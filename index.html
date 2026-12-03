@@ -6,110 +6,99 @@
 <title>Գլուխ 4 · Նյութեր</title>
 <style>
 :root{
-  --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
-  --line:#E5E2EC; --bg:#F5F6FA; --pink:#C74A96;
+  --purple:#2E3192; --teal:#2CA6CD; --pink:#D6336C; --ink:#1B1B22;
+  --line:#E5E2EC; --bg:#F5F6FA;
 }
 *{box-sizing:border-box;}
 body{
   font-family:Arial, "Noto Sans Armenian", sans-serif; color:var(--ink);
   background:var(--bg); margin:0; padding:30px 14px 60px;
 }
-.wrap{max-width:760px; margin:0 auto;}
+.wrap{max-width:900px; margin:0 auto;}
 h1{color:var(--purple); font-size:26px; margin:0 0 22px;}
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
 .sec-card{
   background:#fff; border:1px solid var(--line); border-radius:16px;
-  padding:18px 22px; margin-bottom:16px; box-shadow:0 1px 3px rgba(0,0,0,.04);
+  padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,.05);
 }
-.sec-head{display:flex; align-items:baseline; gap:10px; margin-bottom:14px;}
-.sec-num{color:var(--purple); font-weight:bold; font-size:17px;}
-.sec-title{color:var(--ink); font-size:16px;}
-.linkrow{display:flex; flex-wrap:wrap; gap:10px;}
-.linkbtn{
-  flex:1 1 150px; text-align:center; text-decoration:none; font-family:Arial, sans-serif;
-  font-size:14px; font-weight:bold; padding:11px 10px; border-radius:10px;
-  border:1.5px solid var(--line); color:var(--ink); transition:.15s;
+.sec-tag{color:var(--purple); font-weight:bold; font-size:14px; margin-bottom:4px;}
+.sec-title{color:var(--purple); font-size:18px; font-weight:bold; margin-bottom:14px; line-height:1.3;}
+.btn{
+  display:block; text-align:center; text-decoration:none; font-family:Arial, sans-serif;
+  font-size:14.5px; font-weight:bold; color:#fff; padding:12px 10px; border-radius:10px;
+  margin-bottom:10px; transition:filter .15s;
 }
-.linkbtn.model{border-color:var(--purple); color:var(--purple);}
-.linkbtn.model:hover{background:var(--purple); color:#fff;}
-.linkbtn.test{border-color:var(--pink); color:var(--pink);}
-.linkbtn.test:hover{background:var(--pink); color:#fff;}
-.linkbtn.self{border-color:var(--teal); color:var(--teal);}
-.linkbtn.self:hover{background:var(--teal); color:#fff;}
-@media (max-width:480px){
-  .linkbtn{flex:1 1 100%;}
+.btn:hover{filter:brightness(1.08);}
+.btn-self{background:var(--teal);}
+.btnrow{display:flex; gap:10px; margin-bottom:0;}
+.btnrow .btn{flex:1; margin-bottom:0;}
+.btn-test{background:var(--purple);}
+.btn-model{background:var(--pink);}
+@media (max-width:620px){
+  .grid{grid-template-columns:1fr;}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Գլուխ 4</h1>
+  <div class="grid">
 
     <div class="sec-card">
-      <div class="sec-head">
-        <span class="sec-num">§1</span>
-        <span class="sec-title">Սինուսը և կոսինուսը</span>
-      </div>
-      <div class="linkrow">
-        <a class="linkbtn model" href="ch4-s1-model.html">📱 Ինտերակտիվ մոդել</a>
-        <a class="linkbtn test" href="ch4-s1-test.html">📝 Ինքնաստուգիչ թեստ</a>
-        <a class="linkbtn self" href="ch4-s1-selfcheck.html">✅ Ինքնաստուգում</a>
+      <div class="sec-tag">§1</div>
+      <div class="sec-title">Սինուսը և կոսինուսը</div>
+      <a class="btn btn-self" href="ch4-s1-selfcheck.html">⭐ Ինքնաստուգում</a>
+      <div class="btnrow">
+        <a class="btn btn-test" href="ch4-s1-test.html">📝 Թեստ</a>
+        <a class="btn btn-model" href="ch4-s1-model.html">🧮 Մոդել</a>
       </div>
     </div>
     <div class="sec-card">
-      <div class="sec-head">
-        <span class="sec-num">§2</span>
-        <span class="sec-title">Տանգենսը և կոտանգենսը</span>
-      </div>
-      <div class="linkrow">
-        <a class="linkbtn model" href="ch4-s2-model.html">📱 Ինտերակտիվ մոդել</a>
-        <a class="linkbtn test" href="ch4-s2-test.html">📝 Ինքնաստուգիչ թեստ</a>
-        <a class="linkbtn self" href="ch4-s2-selfcheck.html">✅ Ինքնաստուգում</a>
+      <div class="sec-tag">§2</div>
+      <div class="sec-title">Տանգենսը և կոտանգենսը</div>
+      <a class="btn btn-self" href="ch4-s2-selfcheck.html">⭐ Ինքնաստուգում</a>
+      <div class="btnrow">
+        <a class="btn btn-test" href="ch4-s2-test.html">📝 Թեստ</a>
+        <a class="btn btn-model" href="ch4-s2-model.html">🧮 Մոդել</a>
       </div>
     </div>
     <div class="sec-card">
-      <div class="sec-head">
-        <span class="sec-num">§3</span>
-        <span class="sec-title">Արկսինուս և արկկոսինուս</span>
-      </div>
-      <div class="linkrow">
-        <a class="linkbtn model" href="ch4-s3-model.html">📱 Ինտերակտիվ մոդել</a>
-        <a class="linkbtn test" href="ch4-s3-test.html">📝 Ինքնաստուգիչ թեստ</a>
-        <a class="linkbtn self" href="ch4-s3-selfcheck.html">✅ Ինքնաստուգում</a>
+      <div class="sec-tag">§3</div>
+      <div class="sec-title">Արկսինուս և արկկոսինուս</div>
+      <a class="btn btn-self" href="ch4-s3-selfcheck.html">⭐ Ինքնաստուգում</a>
+      <div class="btnrow">
+        <a class="btn btn-test" href="ch4-s3-test.html">📝 Թեստ</a>
+        <a class="btn btn-model" href="ch4-s3-model.html">🧮 Մոդել</a>
       </div>
     </div>
     <div class="sec-card">
-      <div class="sec-head">
-        <span class="sec-num">§4</span>
-        <span class="sec-title">Արկտանգենս և արկկոտանգենս</span>
-      </div>
-      <div class="linkrow">
-        <a class="linkbtn model" href="ch4-s4-model.html">📱 Ինտերակտիվ մոդել</a>
-        <a class="linkbtn test" href="ch4-s4-test.html">📝 Ինքնաստուգիչ թեստ</a>
-        <a class="linkbtn self" href="ch4-s4-selfcheck.html">✅ Ինքնաստուգում</a>
+      <div class="sec-tag">§4</div>
+      <div class="sec-title">Արկտանգենս և արկկոտանգենս</div>
+      <a class="btn btn-self" href="ch4-s4-selfcheck.html">⭐ Ինքնաստուգում</a>
+      <div class="btnrow">
+        <a class="btn btn-test" href="ch4-s4-test.html">📝 Թեստ</a>
+        <a class="btn btn-model" href="ch4-s4-model.html">🧮 Մոդել</a>
       </div>
     </div>
     <div class="sec-card">
-      <div class="sec-head">
-        <span class="sec-num">§5</span>
-        <span class="sec-title">Պարզագույն եռանկյունաչափական հավասարումներ</span>
-      </div>
-      <div class="linkrow">
-        <a class="linkbtn model" href="ch4-s5-model.html">📱 Ինտերակտիվ մոդել</a>
-        <a class="linkbtn test" href="ch4-s5-test.html">📝 Ինքնաստուգիչ թեստ</a>
-        <a class="linkbtn self" href="ch4-s5-selfcheck.html">✅ Ինքնաստուգում</a>
+      <div class="sec-tag">§5</div>
+      <div class="sec-title">Պարզագույն եռանկյունաչափական հավասարումներ</div>
+      <a class="btn btn-self" href="ch4-s5-selfcheck.html">⭐ Ինքնաստուգում</a>
+      <div class="btnrow">
+        <a class="btn btn-test" href="ch4-s5-test.html">📝 Թեստ</a>
+        <a class="btn btn-model" href="ch4-s5-model.html">🧮 Մոդել</a>
       </div>
     </div>
     <div class="sec-card">
-      <div class="sec-head">
-        <span class="sec-num">§6</span>
-        <span class="sec-title">a sin x + b cos x = c</span>
-      </div>
-      <div class="linkrow">
-        <a class="linkbtn model" href="ch4-s6-model.html">📱 Ինտերակտիվ մոդել</a>
-        <a class="linkbtn test" href="ch4-s6-test.html">📝 Ինքնաստուգիչ թեստ</a>
-        <a class="linkbtn self" href="ch4-s6-selfcheck.html">✅ Ինքնաստուգում</a>
+      <div class="sec-tag">§6</div>
+      <div class="sec-title">a sin x + b cos x = c</div>
+      <a class="btn btn-self" href="ch4-s6-selfcheck.html">⭐ Ինքնաստուգում</a>
+      <div class="btnrow">
+        <a class="btn btn-test" href="ch4-s6-test.html">📝 Թեստ</a>
+        <a class="btn btn-model" href="ch4-s6-model.html">🧮 Մոդել</a>
       </div>
     </div>
+  </div>
 </div>
 </body>
 </html>
