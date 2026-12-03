@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Դինամիկ մոդել՝ Արկսինուս և արկկոսինուս</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
+  --callout-bg:#E5F5F4; --line:#E5E2EC; --lav:#EEEDF7;
+}
+*{box-sizing:border-box;}
+body{font-family:Arial, "Noto Sans Armenian", sans-serif; color:var(--ink); background:#FAFAFC; margin:0; padding:20px 14px 50px;}
+.wrap{max-width:920px; margin:0 auto;}
+h1{color:var(--purple); font-size:21px; margin:0 0 4px;}
+.subtitle{color:var(--ink-soft); font-size:14px; margin:0 0 18px;}
+.layout{display:flex; flex-wrap:wrap; gap:18px;}
+.card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.col-circle{flex:1 1 380px; min-width:320px;}
+.col-graph{flex:1 1 440px; min-width:320px;}
+.controls{margin-top:14px;}
+.controls label{font-size:14px; color:var(--ink-soft); display:block; margin-bottom:6px;}
+input[type=range]{width:100%; accent-color:var(--purple);}
+.readout{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+.pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:120px; text-align:center;}
+.pill b{display:block; font-size:18px; color:var(--purple); margin-top:2px;}
+svg text{font-family:Arial, sans-serif;}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
+.investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
+.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate li{margin-bottom:4px;}
+.tabs{display:flex; gap:8px; margin-bottom:12px;}
+.tab{padding:7px 14px; border-radius:8px; font-size:13.5px; font-weight:bold; cursor:pointer; border:1.5px solid var(--line); color:var(--ink-soft); background:#fff;}
+.tab.active{border-color:var(--purple); color:var(--purple); background:var(--lav);}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Դինամիկ մոդել — §3</h1>
+<p class="subtitle">Թվի արկսինուսը և արկկոսինուսը՝ որպես սահմանափակված հակադարձ ֆունկցիա</p>
+<div class="layout">
+  <div class="card col-circle">
+    <div class="tabs">
+      <div class="tab active" id="tabAsin">arcsin a</div>
+      <div class="tab" id="tabAcos">arccos a</div>
+    </div>
+    <svg id="circleSvg" viewBox="0 0 320 320" width="100%" height="320"></svg>
+    <div class="controls">
+      <label>a &mdash; <span id="aLabel">0,5</span></label>
+      <input type="range" id="aSlider" min="-100" max="100" step="1" value="50">
+    </div>
+    <div class="readout">
+      <div class="pill" id="pillAsin">arcsin a<b id="asinVal">0</b></div>
+      <div class="pill" id="pillAcos" style="display:none">arccos a<b id="acosVal">0</b></div>
+    </div>
+  </div>
+  <div class="card col-graph">
+    <svg id="graphSvg" viewBox="0 0 560 320" width="100%" height="320"></svg>
+    <div class="note">Գրաֆիկը ցույց է տալիս sin x-ի (կամ cos x-ի) միայն սահմանափակված հատվածը, որի վրա ֆունկցիան հակադարձելի է: Հորիզոնական գիծը y = a է, և նրա հատման կետը կորի հետ տալիս է arcsin a-ն (կամ arccos a-ն):</div>
+  </div>
+</div>
+<div class="investigate">
+  <h3>🔍 Հետազոտի՛ր ինքդ</h3>
+  <ol>
+    <li>Շարժիր a-ի սահիկը մինչև a = 1: Ինչի՞ է հավասար arcsin(1): Իսկ a = −1-ի դեպքում:</li>
+    <li>a = 0,5-ի դեպքում գրիր arcsin(0,5)-ի և arccos(0,5)-ի արժեքները: Ի՞նչ գումար են կազմում: Փորձիր նաև a-ի այլ արժեքներով. արդյո՞ք գումարը միշտ նույնն է:</li>
+    <li>Փորձիր բացասական a-երով (օրինակ՝ a = −0,7) և° arcsin, և° arccos ներդիրներում: Ինչպե՞ս է փոխվում կետի դիրքը շրջանագծի վրա:</li>
+    <li>Գտիր a-ի այնպիսի արժեք, որի դեպքում arcsin a = 0: Իսկ ո՞ր a-ի դեպքում arccos a = 0:</li>
+  </ol>
+</div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
+
+let mode = 'asin';
+
+// ---------- Circle panel: unit circle with restricted arc highlighted ----------
+const circleSvg = document.getElementById('circleSvg');
+const CX=160, CY=160, R=120;
+
+function buildCircleStatic(){
+  circleSvg.innerHTML='';
+  circleSvg.appendChild(el('line',{x1:20,y1:CY,x2:300,y2:CY,stroke:'#CFCBE0','stroke-width':1}));
+  circleSvg.appendChild(el('line',{x1:CX,y1:20,x2:CX,y2:300,stroke:'#CFCBE0','stroke-width':1}));
+  circleSvg.appendChild(el('circle',{cx:CX,cy:CY,r:R, fill:'none', stroke:'#E5E2EC','stroke-width':2}));
+  // highlight the restricted arc (right half for asin: -90..90 ; top half for acos: 0..180)
+  let d;
+  if (mode==='asin'){
+    d = 'M ' + (CX) + ' ' + (CY-R) + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX) + ' ' + (CY+R);
+  } else {
+    d = 'M ' + (CX+R) + ' ' + (CY) + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX-R) + ' ' + (CY);
+  }
+  circleSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#3A3878','stroke-width':3}));
+}
+
+const hLine = el('line',{stroke:'#C74A96','stroke-width':1.5,'stroke-dasharray':'4,3'});
+const vLine = el('line',{stroke:'#C74A96','stroke-width':1.5,'stroke-dasharray':'4,3'});
+const pointDot = el('circle',{r:6, fill:'#C74A96'});
+const radiusLine = el('line',{stroke:'#3A3878','stroke-width':2});
+
+function layoutCircleDynamic(){
+  circleSvg.appendChild(radiusLine);
+  circleSvg.appendChild(hLine); circleSvg.appendChild(vLine);
+  circleSvg.appendChild(pointDot);
+}
+
+// ---------- Graph panel ----------
+const graphSvg = document.getElementById('graphSvg');
+const GX0=40, GW=480, GY0=160, GH=110;
+
+function xToPixAsin(t){ return GX0 + GW/2 + (t/(Math.PI/2))*(GW/2); } // domain -pi/2..pi/2 mapped across full width
+function xToPixAcos(t){ return GX0 + (t/(Math.PI))*GW; } // domain 0..pi
+
+function buildGraphStatic(){
+  graphSvg.innerHTML='';
+  graphSvg.appendChild(el('line',{x1:GX0,y1:GY0,x2:GX0+GW,y2:GY0, stroke:'#CFCBE0','stroke-width':1}));
+  graphSvg.appendChild(el('line',{x1:GX0,y1:20,x2:GX0,y2:300, stroke:'#CFCBE0','stroke-width':1}));
+  if (mode==='asin'){
+    const ticks=[[-Math.PI/2,'-π/2'],[0,'0'],[Math.PI/2,'π/2']];
+    ticks.forEach(function(pair){
+      const px=xToPixAsin(pair[0]);
+      graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
+      const txt=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); txt.textContent=pair[1];
+      graphSvg.appendChild(txt);
+    });
+    let d='';
+    for(let i=0;i<=100;i++){
+      const t=-Math.PI/2+(i/100)*Math.PI;
+      const px=xToPixAsin(t); const py=GY0-Math.sin(t)*GH;
+      d+=(i===0?'M':'L')+px.toFixed(1)+','+py.toFixed(1)+' ';
+    }
+    graphSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#1F6E63','stroke-width':2.5}));
+    const lbl=el('text',{x:GX0+GW-70,y:GY0-GH+2,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = sin x';
+    graphSvg.appendChild(lbl);
+  } else {
+    const ticks=[[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']];
+    ticks.forEach(function(pair){
+      const px=xToPixAcos(pair[0]);
+      graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
+      const txt=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); txt.textContent=pair[1];
+      graphSvg.appendChild(txt);
+    });
+    let d='';
+    for(let i=0;i<=100;i++){
+      const t=(i/100)*Math.PI;
+      const px=xToPixAcos(t); const py=GY0-Math.cos(t)*GH;
+      d+=(i===0?'M':'L')+px.toFixed(1)+','+py.toFixed(1)+' ';
+    }
+    graphSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#1F6E63','stroke-width':2.5}));
+    const lbl=el('text',{x:GX0+GW-70,y:GY0-GH+2,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = cos x';
+    graphSvg.appendChild(lbl);
+  }
+}
+
+const hLineG = el('line',{stroke:'#C74A96','stroke-width':1.5,'stroke-dasharray':'4,3'});
+const vLineG = el('line',{stroke:'#C74A96','stroke-width':1.5,'stroke-dasharray':'4,3'});
+const dotG = el('circle',{r:6, fill:'#C74A96'});
+function layoutGraphDynamic(){ graphSvg.appendChild(hLineG); graphSvg.appendChild(vLineG); graphSvg.appendChild(dotG); }
+
+const slider=document.getElementById('aSlider');
+const aLabel=document.getElementById('aLabel');
+const asinVal=document.getElementById('asinVal');
+const acosVal=document.getElementById('acosVal');
+const pillAsin=document.getElementById('pillAsin');
+const pillAcos=document.getElementById('pillAcos');
+
+function fmt(n){ return (Math.round(n*1000)/1000).toString(); }
+
+function update(){
+  const a = parseFloat(slider.value)/100;
+  aLabel.textContent = fmt(a).replace('.', ',');
+  const angAsin = Math.asin(a);
+  const angAcos = Math.acos(a);
+  asinVal.textContent = fmt(angAsin);
+  acosVal.textContent = fmt(angAcos);
+
+  if (mode==='asin'){
+    const px = CX, py = CY - a*R; // point on vertical diameter line representing y=a
+    // actual point on circle at angle angAsin
+    const cx = CX + Math.cos(angAsin)*R, cy = CY - Math.sin(angAsin)*R;
+    radiusLine.setAttribute('x1',CX); radiusLine.setAttribute('y1',CY);
+    radiusLine.setAttribute('x2',cx); radiusLine.setAttribute('y2',cy);
+    pointDot.setAttribute('cx',cx); pointDot.setAttribute('cy',cy);
+    hLine.setAttribute('x1',20); hLine.setAttribute('x2',cx);
+    hLine.setAttribute('y1',cy); hLine.setAttribute('y2',cy);
+    vLine.setAttribute('x1',cx); vLine.setAttribute('x2',cx);
+    vLine.setAttribute('y1',cy); vLine.setAttribute('y2',300);
+
+    const gx = xToPixAsin(angAsin);
+    const gy = GY0 - a*GH;
+    dotG.setAttribute('cx',gx); dotG.setAttribute('cy',gy);
+    hLineG.setAttribute('x1',GX0); hLineG.setAttribute('x2',gx);
+    hLineG.setAttribute('y1',gy); hLineG.setAttribute('y2',gy);
+    vLineG.setAttribute('x1',gx); vLineG.setAttribute('x2',gx);
+    vLineG.setAttribute('y1',gy); vLineG.setAttribute('y2',300);
+  } else {
+    const cx = CX + Math.cos(angAcos)*R, cy = CY - Math.sin(angAcos)*R;
+    radiusLine.setAttribute('x1',CX); radiusLine.setAttribute('y1',CY);
+    radiusLine.setAttribute('x2',cx); radiusLine.setAttribute('y2',cy);
+    pointDot.setAttribute('cx',cx); pointDot.setAttribute('cy',cy);
+    hLine.setAttribute('x1',20); hLine.setAttribute('x2',cx);
+    hLine.setAttribute('y1',CY - a*R); hLine.setAttribute('y2',CY - a*R);
+    vLine.setAttribute('x1',cx); vLine.setAttribute('x2',cx);
+    vLine.setAttribute('y1',cy); vLine.setAttribute('y2',300);
+
+    const gx = xToPixAcos(angAcos);
+    const gy = GY0 - a*GH;
+    dotG.setAttribute('cx',gx); dotG.setAttribute('cy',gy);
+    hLineG.setAttribute('x1',GX0); hLineG.setAttribute('x2',gx);
+    hLineG.setAttribute('y1',gy); hLineG.setAttribute('y2',gy);
+    vLineG.setAttribute('x1',gx); vLineG.setAttribute('x2',gx);
+    vLineG.setAttribute('y1',gy); vLineG.setAttribute('y2',300);
+  }
+}
+
+function rebuild(){
+  buildCircleStatic(); layoutCircleDynamic();
+  buildGraphStatic(); layoutGraphDynamic();
+  update();
+}
+
+slider.addEventListener('input', update);
+document.getElementById('tabAsin').addEventListener('click', function(){
+  mode='asin';
+  this.classList.add('active'); document.getElementById('tabAcos').classList.remove('active');
+  pillAsin.style.display=''; pillAcos.style.display='none';
+  rebuild();
+});
+document.getElementById('tabAcos').addEventListener('click', function(){
+  mode='acos';
+  this.classList.add('active'); document.getElementById('tabAsin').classList.remove('active');
+  pillAcos.style.display=''; pillAsin.style.display='none';
+  rebuild();
+});
+
+rebuild();
+</script>
+</body>
+</html>

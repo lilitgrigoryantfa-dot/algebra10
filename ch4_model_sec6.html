@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Դինամիկ մոդել՝ a sinx + b cosx = c</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
+  --callout-bg:#E5F5F4; --line:#E5E2EC; --lav:#EEEDF7;
+}
+*{box-sizing:border-box;}
+body{font-family:Arial, "Noto Sans Armenian", sans-serif; color:var(--ink); background:#FAFAFC; margin:0; padding:20px 14px 50px;}
+.wrap{max-width:760px; margin:0 auto;}
+h1{color:var(--purple); font-size:21px; margin:0 0 4px;}
+.subtitle{color:var(--ink-soft); font-size:14px; margin:0 0 18px;}
+.card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.sliders{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:6px;}
+.sl{flex:1 1 150px;}
+.sl label{font-size:14px; color:var(--ink-soft); display:block; margin-bottom:4px;}
+.sl b{color:var(--purple);}
+input[type=range]{width:100%; accent-color:var(--purple);}
+.readout{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+.pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:150px; text-align:center;}
+.pill b{display:block; font-size:16px; color:var(--purple); margin-top:2px;}
+svg text{font-family:Arial, sans-serif;}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
+.investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
+.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Դինամիկ մոդել — §6</h1>
+<p class="subtitle">a sinx + b cosx = c հավասարումը՝ A = √(a²+b²) մեծության միջոցով</p>
+<div class="card">
+  <svg id="graphSvg" viewBox="0 0 680 320" width="100%" height="320"></svg>
+  <div class="sliders">
+    <div class="sl"><label>a = <b id="aLabel">1</b></label><input type="range" id="aSlider" min="-500" max="500" value="100"></div>
+    <div class="sl"><label>b = <b id="bLabel">1</b></label><input type="range" id="bSlider" min="-500" max="500" value="100"></div>
+    <div class="sl"><label>c = <b id="cLabel">1</b></label><input type="range" id="cSlider" min="-500" max="500" value="100"></div>
+  </div>
+  <div class="readout">
+    <div class="pill">A = √(a²+b²)<b id="aVal">—</b></div>
+    <div class="pill">Պայման |c| ≤ A<b id="condVal">—</b></div>
+    <div class="pill">Լուծումներ [0; 2π)-ում<b id="solVal">—</b></div>
+  </div>
+  <div class="note">Կանաչ կորը y = a sinx + b cosx ֆունկցիան է, վարդագույն ուղիղը՝ y = c: Նրանց հատման կետերը հավասարման լուծումներն են: Եթե |c| > A, ուղիղը չի հատում կորը, և հավասարումը լուծում չունի:</div>
+  <div class="investigate">
+    <h3>🔍 Հետազոտի՛ր ինքդ</h3>
+    <ol>
+      <li>Սահմանիր a = 3, b = 4: Ինչի՞ է հավասար A = √(a²+b²): Հիմա փորձիր գտնել c-ի ամենամեծ արժեքը, որի դեպքում հավասարումը դեռ ունի լուծում:</li>
+      <li>Համեմատիր այդ c-ի արժեքը A-ի հետ: Ի՞նչ ես նկատում:</li>
+      <li>Սահմանիր c-ն մի փոքր ավելի մեծ, քան A-ն, և դիտիր՝ ինչ է պատահում գրաֆիկի և ուղղի հետ, և ինչպես է փոխվում «Պայման» դաշտը:</li>
+      <li>Փորձիր a = 0 (կամ b = 0): Ի՞նչ տեսքի հավասարման ես հանգում, և արդյոք արդեն գիտես լուծել այն:</li>
+    </ol>
+  </div>
+</div>
+</div>
+<script>
+const NS="http://www.w3.org/2000/svg";
+function el(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); return e; }
+
+const graphSvg = document.getElementById('graphSvg');
+const GX0=40, GW=600, GY0=160;
+function xToPix(t){ return GX0 + (t/(2*Math.PI))*GW; }
+
+let curveEl, lineEl, dotsGroup, bandEl;
+
+function buildStatic(){
+  graphSvg.innerHTML='';
+  bandEl = el('rect',{x:GX0,width:GW, fill:'#EEEDF7'});
+  graphSvg.appendChild(bandEl);
+  graphSvg.appendChild(el('line',{x1:GX0,y1:GY0,x2:GX0+GW,y2:GY0, stroke:'#CFCBE0','stroke-width':1}));
+  graphSvg.appendChild(el('line',{x1:GX0,y1:20,x2:GX0,y2:300, stroke:'#CFCBE0','stroke-width':1}));
+  const ticks=[[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π'],[3*Math.PI/2,'3π/2'],[2*Math.PI,'2π']];
+  ticks.forEach(function(pair){
+    const px=xToPix(pair[0]);
+    graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
+    const t=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
+    graphSvg.appendChild(t);
+  });
+  curveEl = el('path',{fill:'none', stroke:'#1F6E63','stroke-width':2.5});
+  graphSvg.appendChild(curveEl);
+  lineEl = el('line',{x1:GX0,x2:GX0+GW, stroke:'#C74A96','stroke-width':2});
+  graphSvg.appendChild(lineEl);
+  dotsGroup = el('g',{});
+  graphSvg.appendChild(dotsGroup);
+}
+buildStatic();
+
+const aSlider=document.getElementById('aSlider');
+const bSlider=document.getElementById('bSlider');
+const cSlider=document.getElementById('cSlider');
+const aLabel=document.getElementById('aLabel');
+const bLabel=document.getElementById('bLabel');
+const cLabel=document.getElementById('cLabel');
+const aVal=document.getElementById('aVal');
+const condVal=document.getElementById('condVal');
+const solVal=document.getElementById('solVal');
+
+function fmt(n){ return (Math.round(n*100)/100).toString().replace('.', ','); }
+
+function fval(t,a,b){ return a*Math.sin(t)+b*Math.cos(t); }
+
+function solveInPeriod(a,b,c){
+  const sols=[]; const N=2000; const eps=1e-9;
+  let prevSign=0, prevT=0, haveValid=false;
+  function pushIfNew(t){
+    if (!sols.some(function(s){ return Math.abs(s-t) < 0.02; })) sols.push(t);
+  }
+  for(let i=0;i<N;i++){
+    const t=(i/N)*2*Math.PI;
+    const v=fval(t,a,b)-c;
+    if (Math.abs(v) < eps){
+      pushIfNew(t);
+      haveValid=false; // reset so the next real-sign sample doesn't count as a false crossing
+      continue;
+    }
+    const s=Math.sign(v);
+    if (haveValid && s!==prevSign){
+      let lo=prevT, hi=t, flo=fval(lo,a,b)-c;
+      for(let k=0;k<30;k++){
+        const mid=(lo+hi)/2; const fm=fval(mid,a,b)-c;
+        if (Math.sign(fm)===Math.sign(flo)){ lo=mid; flo=fm; } else { hi=mid; }
+      }
+      pushIfNew((lo+hi)/2);
+    }
+    prevSign=s; prevT=t; haveValid=true;
+  }
+  sols.sort(function(x,y){return x-y;});
+  if (sols.length===0){
+    let bestT=0, bestAbs=Infinity;
+    for(let i=0;i<=N;i++){
+      const t=(i/N)*2*Math.PI;
+      const av=Math.abs(fval(t,a,b)-c);
+      if (av<bestAbs){ bestAbs=av; bestT=t; }
+    }
+    if (bestAbs < 0.01) sols.push(bestT);
+  }
+  return sols;
+}
+
+function update(){
+  const a = parseFloat(aSlider.value)/100;
+  const b = parseFloat(bSlider.value)/100;
+  const c = parseFloat(cSlider.value)/100;
+  aLabel.textContent = fmt(a);
+  bLabel.textContent = fmt(b);
+  cLabel.textContent = fmt(c);
+
+  const A = Math.sqrt(a*a+b*b);
+  aVal.textContent = fmt(A);
+  const ok = Math.abs(c) <= A + 1e-9;
+  condVal.textContent = ok ? '✓ այո' : '✗ ոչ';
+
+  const scale = 60; // px per unit
+  bandEl.setAttribute('y', GY0 - A*scale);
+  bandEl.setAttribute('height', Math.max(0, A*scale*2));
+
+  let d='', started=false;
+  for(let i=0;i<=600;i++){
+    const t=(i/600)*2*Math.PI;
+    const v=fval(t,a,b);
+    const px=xToPix(t), py=GY0-v*scale;
+    if (py<10||py>310){ started=false; continue; }
+    d += (started?'L':'M')+px.toFixed(1)+','+py.toFixed(1)+' ';
+    started=true;
+  }
+  curveEl.setAttribute('d', d);
+
+  const cpy = GY0 - c*scale;
+  lineEl.setAttribute('y1', cpy); lineEl.setAttribute('y2', cpy);
+
+  dotsGroup.innerHTML='';
+  if (A > 1e-6){
+    const sols = solveInPeriod(a,b,c);
+    sols.forEach(function(t){
+      const px=xToPix(t);
+      dotsGroup.appendChild(el('circle',{cx:px, cy:cpy, r:5.5, fill:'#3A3878'}));
+    });
+    solVal.textContent = (ok && sols.length) ? sols.map(function(t){return fmt(t);}).join(';  ') : (ok ? '—' : 'չկա');
+  } else {
+    solVal.textContent = Math.abs(c)<1e-6 ? 'Բոլոր x-երը' : 'չկա';
+  }
+}
+
+[aSlider,bSlider,cSlider].forEach(function(s){ s.addEventListener('input', update); });
+update();
+</script>
+</body>
+</html>
