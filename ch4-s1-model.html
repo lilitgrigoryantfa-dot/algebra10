@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Դինամիկ մոդել՝ Սինուսը և կոսինուսը</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
+  --callout-bg:#E5F5F4; --line:#E5E2EC; --lav:#EEEDF7;
+}
+*{box-sizing:border-box;}
+body{font-family:Arial, "Noto Sans Armenian", sans-serif; color:var(--ink); background:#FAFAFC; margin:0; padding:20px 14px 50px;}
+.wrap{max-width:920px; margin:0 auto;}
+h1{color:var(--purple); font-size:21px; margin:0 0 4px;}
+.subtitle{color:var(--ink-soft); font-size:14px; margin:0 0 18px;}
+.layout{display:flex; flex-wrap:wrap; gap:18px;}
+.card{background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.col-circle{flex:1 1 380px; min-width:320px;}
+.col-graph{flex:1 1 440px; min-width:320px;}
+.controls{margin-top:14px;}
+.controls label{font-size:14px; color:var(--ink-soft); display:block; margin-bottom:6px;}
+input[type=range]{width:100%; accent-color:var(--purple);}
+.btnrow{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+button{
+  font-family:Arial, sans-serif; font-size:14px; font-weight:bold; color:#fff;
+  background:var(--purple); border:none; border-radius:8px; padding:9px 16px; cursor:pointer;
+}
+button.secondary{background:#fff; color:var(--purple); border:1.5px solid var(--purple);}
+.readout{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+.pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:120px; text-align:center;}
+.pill b{display:block; font-size:18px; color:var(--purple); margin-top:2px;}
+svg text{font-family:Arial, sans-serif;}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
+.investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
+.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Դինամիկ մոդել — §1</h1>
+<p class="subtitle">Սինուսը և կոսինուսը միավոր շրջանագծի վրա</p>
+<div class="layout">
+  <div class="card col-circle">
+    <svg id="circleSvg" viewBox="0 0 320 320" width="100%" height="320"></svg>
+    <div class="controls">
+      <label>Անկյունը (θ) &mdash; <span id="angleLabel">30°</span></label>
+      <input type="range" id="angleSlider" min="0" max="360" step="1" value="30">
+    </div>
+    <div class="btnrow">
+      <button id="playBtn">▶ Անիմացիա</button>
+      <button class="secondary" id="resetBtn">Վերագրել</button>
+    </div>
+    <div class="readout">
+      <div class="pill">θ (ռադիան)<b id="radVal">0</b></div>
+      <div class="pill">sin θ<b id="sinVal">0</b></div>
+      <div class="pill">cos θ<b id="cosVal">0</b></div>
+    </div>
+  </div>
+  <div class="card col-graph">
+    <svg id="graphSvg" viewBox="0 0 560 320" width="100%" height="320"></svg>
+    <div class="note">Կանաչագույն և վարդագույն կետերը ցույց են տալիս նույն θ անկյանը համապատասխան sin և cos գրաֆիկների կետերը:</div>
+  </div>
+</div>
+<div class="investigate">
+  <h3>🔍 Հետազոտի՛ր ինքդ</h3>
+  <ol>
+    <li>Շարժիր սահիկը և գտիր՝ ո՞ր անկյան դեպքում sin θ = cos θ: Քանի՞ այդպիսի անկյուն կա [0°; 360°) միջակայքում:</li>
+    <li>Գտիր երկու տարբեր անկյուն, որոնց համար sin θ-ի արժեքը նույնն է, բայց cos θ-ինը՝ տարբեր: Ի՞նչ կապ կա այդ երկու անկյունների միջև:</li>
+    <li>Օգտագործելով «Անիմացիա» կոճակը՝ հետևիր, թե երբ է sin θ-ն ամենամեծը, և երբ է ամենափոքրը: Նույնը ստուգիր cos θ-ի համար:</li>
+    <li>Գտիր մի անկյուն, որի դեպքում և° sin θ-ն, և° cos θ-ն բացասական են: Ո՞ր քառորդում է այդ անկյունը:</li>
+  </ol>
+</div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+
+// ---------- Circle panel ----------
+const circleSvg = document.getElementById('circleSvg');
+const CX = 160, CY = 160, R = 120;
+
+function buildCircleStatic(){
+  circleSvg.appendChild(el('line', {x1:20,y1:CY,x2:300,y2:CY,stroke:'#CFCBE0','stroke-width':1}));
+  circleSvg.appendChild(el('line', {x1:CX,y1:20,x2:CX,y2:300,stroke:'#CFCBE0','stroke-width':1}));
+  circleSvg.appendChild(el('circle', {cx:CX,cy:CY,r:R, fill:'none', stroke:'#3A3878','stroke-width':2}));
+  const lbl = el('text',{x:304,y:CY-6, 'font-size':13, fill:'#55525F'}); lbl.textContent='x'; circleSvg.appendChild(lbl);
+  const lbl2 = el('text',{x:CX+8,y:16, 'font-size':13, fill:'#55525F'}); lbl2.textContent='y'; circleSvg.appendChild(lbl2);
+}
+buildCircleStatic();
+
+const cosLine = el('line', {stroke:'#1F6E63','stroke-width':3});
+const sinLine = el('line', {stroke:'#C74A96','stroke-width':3});
+const radiusLine = el('line', {stroke:'#3A3878','stroke-width':2});
+const pointDot = el('circle', {r:6, fill:'#3A3878'});
+const angleArc = el('path', {fill:'none', stroke:'#3A3878','stroke-width':2, 'stroke-dasharray':'3,3'});
+circleSvg.appendChild(cosLine); circleSvg.appendChild(sinLine);
+circleSvg.appendChild(angleArc); circleSvg.appendChild(radiusLine); circleSvg.appendChild(pointDot);
+
+const cosLbl = el('text', {'font-size':13, fill:'#1F6E63', 'font-weight':'bold'}); cosLbl.textContent='cos θ';
+const sinLbl = el('text', {'font-size':13, fill:'#C74A96', 'font-weight':'bold'}); sinLbl.textContent='sin θ';
+circleSvg.appendChild(cosLbl); circleSvg.appendChild(sinLbl);
+
+// ---------- Graph panel ----------
+const graphSvg = document.getElementById('graphSvg');
+const GX0 = 30, GW = 520, GY0 = 160, GH = 110; // origin x, width, baseline y, amplitude px
+
+function xToPix(t){ return GX0 + (t/(2*Math.PI))*GW; }
+function buildGraphStatic(){
+  graphSvg.appendChild(el('line',{x1:GX0,y1:GY0,x2:GX0+GW,y2:GY0, stroke:'#CFCBE0','stroke-width':1}));
+  graphSvg.appendChild(el('line',{x1:GX0,y1:20,x2:GX0,y2:300, stroke:'#CFCBE0','stroke-width':1}));
+  const ticks = [[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π'],[3*Math.PI/2,'3π/2'],[2*Math.PI,'2π']];
+  ticks.forEach(function(pair){
+    const t = pair[0], label = pair[1];
+    const px = xToPix(t);
+    graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
+    const txt = el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); txt.textContent=label;
+    graphSvg.appendChild(txt);
+  });
+  let dSin = '', dCos = '';
+  for(let i=0;i<=200;i++){
+    const t = (i/200)*2*Math.PI;
+    const px = xToPix(t);
+    const pySin = GY0 - Math.sin(t)*GH;
+    const pyCos = GY0 - Math.cos(t)*GH;
+    dSin += (i===0?'M':'L') + px.toFixed(1) + ',' + pySin.toFixed(1) + ' ';
+    dCos += (i===0?'M':'L') + px.toFixed(1) + ',' + pyCos.toFixed(1) + ' ';
+  }
+  graphSvg.appendChild(el('path',{d:dSin, fill:'none', stroke:'#C74A96','stroke-width':2}));
+  graphSvg.appendChild(el('path',{d:dCos, fill:'none', stroke:'#1F6E63','stroke-width':2}));
+  const lg1 = el('text',{x:GX0+GW-60,y:GY0-GH+4,'font-size':13,fill:'#C74A96','font-weight':'bold'}); lg1.textContent='y=sin x';
+  const lg2 = el('text',{x:GX0+GW-60,y:GY0-GH-14,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lg2.textContent='y=cos x';
+  graphSvg.appendChild(lg1); graphSvg.appendChild(lg2);
+}
+buildGraphStatic();
+
+const graphDotSin = el('circle', {r:6, fill:'#C74A96'});
+const graphDotCos = el('circle', {r:6, fill:'#1F6E63'});
+const graphVLine = el('line', {stroke:'#CFCBE0','stroke-width':1,'stroke-dasharray':'3,3'});
+graphSvg.appendChild(graphVLine);
+graphSvg.appendChild(graphDotSin); graphSvg.appendChild(graphDotCos);
+
+// ---------- Update logic ----------
+const slider = document.getElementById('angleSlider');
+const angleLabel = document.getElementById('angleLabel');
+const radVal = document.getElementById('radVal');
+const sinVal = document.getElementById('sinVal');
+const cosVal = document.getElementById('cosVal');
+
+function fmt(n){ return (Math.round(n*1000)/1000).toString(); }
+
+function update(){
+  const deg = parseFloat(slider.value);
+  const rad = deg * Math.PI/180;
+  const s = Math.sin(rad), c = Math.cos(rad);
+  angleLabel.textContent = deg + '°';
+  radVal.textContent = fmt(rad);
+  sinVal.textContent = fmt(s);
+  cosVal.textContent = fmt(c);
+
+  const px = CX + c*R, py = CY - s*R;
+  radiusLine.setAttribute('x1', CX); radiusLine.setAttribute('y1', CY);
+  radiusLine.setAttribute('x2', px); radiusLine.setAttribute('y2', py);
+  pointDot.setAttribute('cx', px); pointDot.setAttribute('cy', py);
+
+  cosLine.setAttribute('x1', CX); cosLine.setAttribute('y1', CY);
+  cosLine.setAttribute('x2', px); cosLine.setAttribute('y2', CY);
+  sinLine.setAttribute('x1', px); sinLine.setAttribute('y1', CY);
+  sinLine.setAttribute('x2', px); sinLine.setAttribute('y2', py);
+
+  cosLbl.setAttribute('x', CX + (px-CX)/2 - 14);
+  cosLbl.setAttribute('y', CY + (c>=0? 18 : -8));
+  sinLbl.setAttribute('x', px + 8);
+  sinLbl.setAttribute('y', CY + (py-CY)/2);
+
+  const arcR = 26;
+  const largeArc = (rad%(2*Math.PI)) > Math.PI ? 1 : 0;
+  const ax = CX + arcR, ay = CY;
+  const bx = CX + Math.cos(rad)*arcR, by = CY - Math.sin(rad)*arcR;
+  const sweep = s>=0 ? 0 : 1;
+  angleArc.setAttribute('d', 'M ' + ax + ' ' + ay + ' A ' + arcR + ' ' + arcR + ' 0 ' + largeArc + ' ' + sweep + ' ' + bx + ' ' + by);
+
+  const tMod = ((rad % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+  const gx = xToPix(tMod);
+  const gySin = GY0 - s*GH;
+  const gyCos = GY0 - c*GH;
+  graphDotSin.setAttribute('cx', gx); graphDotSin.setAttribute('cy', gySin);
+  graphDotCos.setAttribute('cx', gx); graphDotCos.setAttribute('cy', gyCos);
+  graphVLine.setAttribute('x1', gx); graphVLine.setAttribute('x2', gx);
+  graphVLine.setAttribute('y1', 20); graphVLine.setAttribute('y2', 300);
+}
+slider.addEventListener('input', update);
+update();
+
+let playing = false, playTimer = null;
+document.getElementById('playBtn').addEventListener('click', function(){
+  playing = !playing;
+  this.textContent = playing ? '⏸ Կանգնեցնել' : '▶ Անիմացիա';
+  if (playing){
+    playTimer = setInterval(function(){
+      let v = parseFloat(slider.value) + 2;
+      if (v > 360) v -= 360;
+      slider.value = v;
+      update();
+    }, 40);
+  } else {
+    clearInterval(playTimer);
+  }
+});
+document.getElementById('resetBtn').addEventListener('click', function(){
+  playing = false; clearInterval(playTimer);
+  document.getElementById('playBtn').textContent = '▶ Անիմացիա';
+  slider.value = 30; update();
+});
+</script>
+</body>
+</html>

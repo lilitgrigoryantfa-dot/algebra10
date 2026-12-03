@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ինքնաստուգում §1</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
+  --callout-bg:#E5F5F4; --line:#E5E2EC; --pink:#C74A96; --pink-bg:#FBEAF3;
+  --good:#1F8A4C; --bad:#C0392B; --lav:#EEEDF7;
+}
+*{box-sizing:border-box;}
+body{
+  font-family:Arial, "Noto Sans Armenian", sans-serif; color:var(--ink);
+  background:#FAFAFC; margin:0; padding:24px 14px 60px;
+}
+.wrap{max-width:760px; margin:0 auto;}
+h1{color:var(--purple); font-size:22px; margin:0 0 4px;}
+.subtitle{color:var(--ink-soft); font-size:14px; margin:0 0 20px;}
+.card{
+  background:#fff; border:1px solid var(--line); border-radius:12px;
+  padding:20px 22px; box-shadow:0 1px 3px rgba(0,0,0,.04);
+}
+
+.progress-wrap{margin-bottom:18px;}
+.progress-bar{height:8px; background:var(--line); border-radius:4px; overflow:hidden;}
+.progress-fill{height:100%; background:var(--teal); width:0%; transition:width .25s;}
+.progress-label{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+.qtext{font-size:17px; font-weight:bold; color:var(--purple); margin:0 0 16px; line-height:1.5;}
+.opt{
+  display:block; width:100%; text-align:right; padding:12px 16px; margin-bottom:10px;
+  border:1.5px solid var(--line); border-radius:10px; background:#fff; cursor:pointer;
+  font-family:Arial, sans-serif; font-size:15.5px; color:var(--ink); transition:.15s;
+  direction:rtl; unicode-bidi:plaintext;
+}
+.opt:hover{border-color:var(--teal); background:var(--callout-bg);}
+.opt.selected{border-color:var(--purple); background:var(--lav); font-weight:bold;}
+.opt.correct{border-color:var(--good); background:#EAF7EE; font-weight:bold;}
+.opt.incorrect{border-color:var(--bad); background:#FBEAEA; font-weight:bold;}
+.explain{
+  margin-top:14px; padding:12px 16px; border-radius:10px; background:var(--callout-bg);
+  border-right:4px solid var(--teal); font-size:14.5px; color:var(--ink-soft); display:none;
+}
+.btnrow{display:flex; justify-content:flex-end; gap:10px; margin-top:20px;}
+button.nav{
+  font-family:Arial, sans-serif; font-size:15px; font-weight:bold; color:#fff;
+  background:var(--purple); border:none; border-radius:8px; padding:11px 24px; cursor:pointer;
+}
+button.nav:disabled{background:#B9B7C9; cursor:not-allowed;}
+button.nav.secondary{background:#fff; color:var(--purple); border:1.5px solid var(--purple);}
+.result-score{font-size:40px; font-weight:bold; color:var(--purple); text-align:center; margin:6px 0;}
+.result-sub{text-align:center; color:var(--ink-soft); font-size:15px; margin-bottom:22px;}
+.review-item{border-top:1px solid var(--line); padding:14px 0;}
+.review-q{font-weight:bold; color:var(--ink); margin-bottom:6px;}
+.review-tag{display:inline-block; font-size:12px; font-weight:bold; padding:2px 10px; border-radius:20px; margin-left:8px;}
+.tag-ok{background:#EAF7EE; color:var(--good);}
+.tag-bad{background:#FBEAEA; color:var(--bad);}
+.review-ans{font-size:14px; color:var(--ink-soft); margin:2px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>📝 Ինքնաստուգման թեսթ— §1</h1>
+<p class="subtitle">Սինուսը և կոսինուսը</p>
+<p style="color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;">Ստուգիր քո գիտելիքները՝ պատասխանելով 10 հարցի։ Ամեն հարցից հետո կտեսնես ճիշտ պատասխանը և բացատրությունը։</p>
+<div class="card">
+  <div id="quizArea"></div>
+</div>
+<script>
+const QUESTIONS = [{"q": "Ինչպիսի՞ն է y = sin x ֆունկցիայի որոշման տիրույթը:", "options": ["[−1; 1]", "Բոլոր իրական թվերը", "R \\ {π/2 + πk}", "[0; 2π]"], "correct": 1, "explain": "sin x-ը որոշված է միավոր շրջանագծի վրա ցանկացած անկյան համար, ուստի որոշման տիրույթը բոլոր իրական թվերն են:"}, {"q": "Ինչպիսի՞ն է y = cos x ֆունկցիայի արժեքների բազմությունը:", "options": ["[0; 1]", "[−1; 1]", "Բոլոր իրական թվերը", "[−1; 0]"], "correct": 1, "explain": "Միավոր շրջանագծի վրա կետի կոորդինատները փոփոխվում են [−1; 1] միջակայքում, ուստի cos x ∈ [−1; 1]:"}, {"q": "Որքա՞ն է y = sin x ֆունկցիայի ամենափոքր դրական պարբերությունը:", "options": ["π", "π/2", "2π", "4π"], "correct": 2, "explain": "sin(x + 2π) = sin x նույնությունից, և 2π-ից փոքր դրական պարբերություն չկա:"}, {"q": "sin(−x)-ը հավասար է՝", "options": ["sin x", "−sin x", "cos x", "−cos x"], "correct": 1, "explain": "y = sin x-ը կենտ ֆունկցիա է, ուստի sin(−x) = −sin x:"}, {"q": "sin(π/6) = ?", "options": ["1/2", "√2/2", "√3/2", "1"], "correct": 0, "explain": "Միավոր շրջանագծի վրա 30°-ին համապատասխանող կետի y-կոորդինատն է 1/2:"}, {"q": "cos(2π/3) = ?", "options": ["1/2", "−√3/2", "√3/2", "−1/2"], "correct": 3, "explain": "2π/3 = π − π/3, ուստի cos(2π/3) = −cos(π/3) = −1/2:"}, {"q": "Ցանկացած x-ի համար sin²x + cos²x = ?", "options": ["0", "1", "2", "sin 2x"], "correct": 1, "explain": "Սա հիմնական եռանկյունաչափական նույնությունն է, որը բխում է Պյութագորասի թեորեմից միավոր շրջանագծի վրա:"}, {"q": "y = cos x ֆունկցիան [0; π] միջակայքում՝", "options": ["Աճում է", "Նվազում է", "Նախ աճում, ապա նվազում է", "Հաստատուն է"], "correct": 1, "explain": "[0; π] միջակայքում cos x-ը մոնոտոն նվազում է 1-ից մինչև −1:"}, {"q": "Համեմատելով՝ sin 10°, sin 170°, sin(−10°) — ո՞րն է ամենամեծը:", "options": ["sin 10° (և հավասար է sin 170°-ին)", "sin 170° միայնակ ամենամեծն է", "sin(−10°)", "երեքն էլ հավասար են"], "correct": 0, "explain": "sin 170° = sin(180° − 170°) = sin 10°, ուստի երկուսն էլ հավասար են միմյանց և մեծ են sin(−10°) = −sin 10°-ից:"}, {"q": "y = 3cos x − 1 ֆունկցիայի արժեքների բազմությունն է՝", "options": ["[−1; 1]", "[−4; 2]", "[−2; 4]", "[−3; 3]"], "correct": 1, "explain": "cos x ∈ [−1; 1] ⇒ 3cos x ∈ [−3; 3] ⇒ 3cos x − 1 ∈ [−4; 2]:"}];
+let current = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let answered = new Array(QUESTIONS.length).fill(false);
+
+function render() {
+  const area = document.getElementById('quizArea');
+  if (current >= QUESTIONS.length) { renderResult(area); return; }
+  const q = QUESTIONS[current];
+  const pct = Math.round((current / QUESTIONS.length) * 100);
+  let optsHtml = '';
+  q.options.forEach((opt, i) => {
+    let cls = 'opt';
+    if (answered[current]) {
+      if (i === q.correct) cls += ' correct';
+      else if (i === answers[current]) cls += ' incorrect';
+    } else if (answers[current] === i) {
+      cls += ' selected';
+    }
+    optsHtml += `<div class="${cls}" onclick="selectOpt(${i})">${opt}</div>`;
+  });
+  const explainShow = answered[current] ? 'display:block;' : 'display:none;';
+  area.innerHTML = `
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="progress-label">Հարց ${current+1} / ${QUESTIONS.length}</div>
+    </div>
+    <p class="qtext">${q.q}</p>
+    ${optsHtml}
+    <div class="explain" style="${explainShow}">💡 ${q.explain}</div>
+    <div class="btnrow">
+      ${current > 0 ? '<button class="nav secondary" onclick="prevQ()">Հետ</button>' : ''}
+      <button class="nav" id="nextBtn" onclick="nextQ()" ${answers[current]===null ? 'disabled' : ''}>
+        ${current === QUESTIONS.length - 1 ? 'Ավարտել' : 'Հաջորդը'}
+      </button>
+    </div>
+  `;
+}
+
+function selectOpt(i) {
+  if (answered[current]) return;
+  answers[current] = i;
+  answered[current] = true;
+  render();
+}
+
+function nextQ() { current++; render(); }
+function prevQ() { current--; render(); }
+
+function renderResult(area) {
+  let score = 0;
+  QUESTIONS.forEach((q, i) => { if (answers[i] === q.correct) score++; });
+  let reviewHtml = '';
+  QUESTIONS.forEach((q, i) => {
+    const ok = answers[i] === q.correct;
+    const userAns = answers[i] === null ? '—' : q.options[answers[i]];
+    reviewHtml += `
+      <div class="review-item">
+        <div class="review-q">${i+1}. ${q.q} <span class="review-tag ${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'չիշտ' : 'սխալ'}</span></div>
+        <div class="review-ans">Ծեր պատասխանը։ ${userAns}</div>
+        ${!ok ? ('<div class="review-ans">Շիջտ պատասխանը։ ' + q.options[q.correct] + '</div>') : ''}
+        <div class="review-ans" style="color:var(--ink-soft); font-style:italic;">${q.explain}</div>
+      </div>
+    `;
+  });
+  area.innerHTML = `
+    <div class="result-score">${score} / ${QUESTIONS.length}</div>
+    <div class="result-sub">Արդյունքը</div>
+    <div class="btnrow" style="justify-content:center; margin-bottom:10px;">
+      <button class="nav secondary" onclick="restart()">Տեստը կրկին</button>
+    </div>
+    ${reviewHtml}
+  `;
+}
+
+function restart() {
+  current = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  answered = new Array(QUESTIONS.length).fill(false);
+  render();
+}
+
+render();
+</script>
+
+</div>
+</body>
+</html>
