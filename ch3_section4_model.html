@@ -1,0 +1,353 @@
+<title>Գրաֆիկի ձևափոխությունները</title>
+<meta name="description" content="Ինտերակտիվ մոդել՝ y = a·f(x − h) + k ձևափոխության պարամետրերի ազդեցությունը ֆունկցիայի գրաֆիկի վրա ուսումնասիրելու համար">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+    --bg:#F7F6F9; --surface:#FFFFFF; --ink:#1B1B22; --ink-soft:#5B586A;
+    --line:#E5E2EC; --grid:#EDEBF4; --axis:#9490A6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+      --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+      --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+    --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+    --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-inline:16px; padding-block:20px 40px;
+    max-width:1000px; margin:0 auto;
+  }
+  h1{
+    font-family:'Sora',system-ui,sans-serif; font-weight:700;
+    font-size:clamp(22px,4vw,30px); margin:0 0 4px;
+    color:var(--purple); text-wrap:balance;
+  }
+  .subtitle{ color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; line-height:1.5; max-width:64ch; }
+
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .tab{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 15px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab:hover{ border-color:var(--purple); color:var(--purple); }
+  .tab.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+  .layout{ display:grid; grid-template-columns:1.35fr 1fr; gap:20px; align-items:start; }
+  @media (max-width:760px){ .layout{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:16px; box-shadow:0 1px 2px rgba(20,15,40,.04);
+  }
+
+  .graph-wrap{ position:relative; }
+  canvas{ width:100%; height:auto; display:block; border-radius:12px; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:13px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .dash{ width:16px; height:0; border-top:2.5px dashed var(--teal); display:inline-block; }
+
+  .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:15.5px; color:var(--purple); margin-bottom:16px; }
+  .eq .base{ color:var(--teal); font-weight:500; font-size:13px; display:block; margin-top:4px; }
+
+  .field-title{
+    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-soft); margin:0 0 10px;
+  }
+
+  .slider-row{ margin-bottom:14px; }
+  .slider-row label{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .slider-row .val{ font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+  input[type=range]{ width:100%; accent-color:var(--purple); }
+  .reset-btn{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:12.5px;
+    padding:7px 12px; border-radius:8px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer; margin-bottom:14px;
+  }
+  .reset-btn:hover{ border-color:var(--purple); color:var(--purple); }
+
+  .desc-list{ display:flex; flex-direction:column; gap:6px; margin-bottom:4px; }
+  .desc-item{ font-size:12.5px; padding:8px 10px; border-radius:8px; background:var(--bg); color:var(--ink); line-height:1.5; }
+  .desc-item b{ color:var(--purple); }
+
+  .hint-btn{
+    width:100%; font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:11px 14px; border-radius:10px; border:1.5px solid var(--purple);
+    background:transparent; color:var(--purple); cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .hint-btn:hover{ background:var(--purple); color:#fff; }
+  .hint-chevron{ transition:transform .2s ease; }
+  .hint-btn[aria-expanded="true"] .hint-chevron{ transform:rotate(180deg); }
+
+  .hint-panel{
+    margin-top:10px; padding:13px 14px; border-radius:10px;
+    background:var(--bg); border:1px solid var(--line);
+    font-size:13.5px; line-height:1.65; color:var(--ink);
+  }
+  .hint-panel ul{ margin:0; padding-left:20px; }
+  .hint-panel li{ margin-bottom:4px; }
+
+  footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+</style>
+
+<h1>Ֆունկցիայի գրաֆիկի ձևափոխությունները</h1>
+<p class="subtitle">Ընտրիր բազային ֆունկցիա և տեղափոխիր a, h, k սահիկները՝ տեսնելու, թե ինչպես է y = a·f(x − h) + k գրաֆիկը ստացվում f(x)-ի գրաֆիկից։</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="layout">
+  <div class="card graph-wrap">
+    <canvas id="graph" width="640" height="640"></canvas>
+    <div class="legend">
+      <span><i class="dash"></i>f(x) — բազային</span>
+      <span><i class="dot" style="background:var(--purple)"></i>ձևափոխված գրաֆիկ</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="eq">
+        <span id="eqTransformed"></span>
+        <span class="base" id="eqBase"></span>
+      </div>
+
+      <button class="reset-btn" id="resetBtn">↺ Զրոյացնել (a=1, h=0, k=0)</button>
+
+      <div class="slider-row">
+        <label>a — ուղղահայաց ձգում/սեղմում/արտացոլում <span class="val" id="aVal"></span></label>
+        <input type="range" id="aSlider" min="-3" max="3" step="0.1" value="1">
+      </div>
+      <div class="slider-row">
+        <label>h — հորիզոնական տեղաշարժ <span class="val" id="hVal"></span></label>
+        <input type="range" id="hSlider" min="-4" max="4" step="0.1" value="0">
+      </div>
+      <div class="slider-row">
+        <label>k — ուղղահայաց տեղաշարժ <span class="val" id="kVal"></span></label>
+        <input type="range" id="kSlider" min="-4" max="4" step="0.1" value="0">
+      </div>
+
+      <div class="desc-list" id="descList"></div>
+    </div>
+
+    <div class="card">
+      <button class="hint-btn" id="hintBtn" aria-expanded="false">
+        <span>💡 Հուշում՝ պարամետրերի ազդեցությունը</span>
+        <span class="hint-chevron">▾</span>
+      </button>
+      <div class="hint-panel" id="hintPanel" hidden>
+        <ul>
+          <li><b>h</b>-ը գրաֆիկը տեղաշարժում է հորիզոնական ուղղությամբ. <b>x − h</b> ձևը աջ է տեղաշարժում, երբ h > 0։</li>
+          <li><b>k</b>-ն գրաֆիկը տեղաշարժում է ուղղահայաց ուղղությամբ. գումարվում է վերջում, ուստի k > 0-ն վեր է բարձրացնում։</li>
+          <li><b>|a| > 1</b>-ը գրաֆիկը ձգում է ուղղահայաց ուղղությամբ (դարձնում ավելի «նեղ»), <b>0 < |a| < 1</b>-ը՝ սեղմում (ավելի «հարթ»)։</li>
+          <li><b>a < 0</b>-ն գրաֆիկը արտացոլում է x առանցքի նկատմամբ։</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Փորձիր սկզբում փոխել միայն մեկ պարամետրը՝ տեսնելու նրա մաքուր ազդեցությունը, ապա համատեղիր մի քանիսը։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const PRESETS = [
+    { name: "Պարաբոլ", fLabel: "f(x) = x²", f: x => x*x, viewR: 8 },
+    { name: "Բացարձակ արժեք", fLabel: "f(x) = |x|", f: x => Math.abs(x), viewR: 8 },
+    { name: "Խորանարդային", fLabel: "f(x) = x³", f: x => x*x*x, viewR: 8 },
+    { name: "Արմատային", fLabel: "f(x) = √x, x ≥ 0", f: x => x < 0 ? NaN : Math.sqrt(x), viewR: 8 }
+  ];
+
+  let current = 0;
+  let a = 1, h = 0, k = 0;
+
+  const tabsEl = document.getElementById('tabs');
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const aSlider = document.getElementById('aSlider');
+  const hSlider = document.getElementById('hSlider');
+  const kSlider = document.getElementById('kSlider');
+  const hintBtn = document.getElementById('hintBtn');
+  const hintPanel = document.getElementById('hintPanel');
+  const resetBtn = document.getElementById('resetBtn');
+
+  PRESETS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === 0 ? ' active' : '');
+    b.textContent = p.name;
+    b.addEventListener('click', () => { current = i; render(); });
+    tabsEl.appendChild(b);
+  });
+
+  hintBtn.addEventListener('click', () => {
+    const expanded = hintBtn.getAttribute('aria-expanded') === 'true';
+    hintBtn.setAttribute('aria-expanded', String(!expanded));
+    hintPanel.hidden = expanded;
+  });
+
+  resetBtn.addEventListener('click', () => {
+    a = 1; h = 0; k = 0;
+    aSlider.value = 1; hSlider.value = 0; kSlider.value = 0;
+    render();
+  });
+
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function worldToCanvas(x, y, R, W, H){
+    const cx = W/2 + (x / R) * (W/2 * 0.86);
+    const cy = H/2 - (y / R) * (H/2 * 0.86);
+    return [cx, cy];
+  }
+
+  function drawGrid(R, W, H){
+    const line = cssVar('--grid');
+    const axis = cssVar('--axis');
+    const ink = cssVar('--ink-soft');
+    ctx.save();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    const step = R <= 7 ? 1 : (R <= 13 ? 2 : 5);
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [x1] = worldToCanvas(v, -R, R, W, H);
+      ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke();
+      let [,ya] = worldToCanvas(-R, v, R, W, H);
+      let [,yb] = worldToCanvas(R, v, R, W, H);
+      ctx.beginPath(); ctx.moveTo(0,ya); ctx.lineTo(W,yb); ctx.stroke();
+    }
+    ctx.strokeStyle = axis;
+    ctx.lineWidth = 1.6;
+    let [ox,oy] = worldToCanvas(0,0,R,W,H);
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.fillStyle = axis;
+    ctx.beginPath(); ctx.moveTo(W-4,oy); ctx.lineTo(W-14,oy-5); ctx.lineTo(W-14,oy+5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox,4); ctx.lineTo(ox-5,14); ctx.lineTo(ox+5,14); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = '600 13px Inter, sans-serif';
+    ctx.fillText('x', W-18, oy-8);
+    ctx.fillText('y', ox+8, 16);
+    ctx.fillText('O', ox+6, oy+16);
+    ctx.font = '400 11px Inter, sans-serif';
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [xn] = worldToCanvas(v, 0, R, W, H);
+      ctx.fillText(String(v), xn-6, oy+16);
+      let [,ym] = worldToCanvas(0, v, R, W, H);
+      ctx.fillText(String(v), ox+6, ym+4);
+    }
+    ctx.restore();
+  }
+
+  function drawCurve(fn, R, W, H, color, dashed){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = dashed ? 2 : 3.2;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    if (dashed) ctx.setLineDash([6,6]);
+    const samples = 500;
+    let started = false;
+    for (let i = 0; i <= samples; i++){
+      const x = -R*1.6 + (R*3.2) * (i / samples);
+      const y = fn(x);
+      if (!isFinite(y) || Math.abs(y) > R * 1.6){ started = false; continue; }
+      const [cx, cy] = worldToCanvas(x, y, R, W, H);
+      if (!started){ ctx.beginPath(); ctx.moveTo(cx, cy); started = true; }
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function fmt(n){
+    return (Math.round(n*10)/10).toString();
+  }
+
+  function transformedLabel(p){
+    const aStr = fmt(a);
+    let inner = h === 0 ? 'x' : (h > 0 ? `x − ${fmt(h)}` : `x + ${fmt(-h)}`);
+    let core = `${aStr}·f(${inner})`;
+    if (Math.abs(a - 1) < 0.001) core = `f(${inner})`;
+    else if (Math.abs(a + 1) < 0.001) core = `−f(${inner})`;
+    let tail = k === 0 ? '' : (k > 0 ? ` + ${fmt(k)}` : ` − ${fmt(-k)}`);
+    return `y = ${core}${tail}`;
+  }
+
+  function render(){
+    const p = PRESETS[current];
+    document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i === current));
+
+    a = Number(aSlider.value); h = Number(hSlider.value); k = Number(kSlider.value);
+    document.getElementById('aVal').textContent = fmt(a);
+    document.getElementById('hVal').textContent = fmt(h);
+    document.getElementById('kVal').textContent = fmt(k);
+
+    document.getElementById('eqBase').textContent = p.fLabel;
+    document.getElementById('eqTransformed').textContent = transformedLabel(p);
+
+    const W = canvas.width, H = canvas.height, R = p.viewR;
+    ctx.clearRect(0,0,W,H);
+    const surface = cssVar('--surface');
+    ctx.fillStyle = surface;
+    ctx.fillRect(0,0,W,H);
+
+    drawGrid(R, W, H);
+
+    const teal = cssVar('--teal'), purple = cssVar('--purple');
+    drawCurve(p.f, R, W, H, teal, true);
+    drawCurve(x => a * p.f(x - h) + k, R, W, H, purple, false);
+
+    const descs = [];
+    if (Math.abs(h) > 0.05) descs.push(`Հորիզոնական տեղաշարժ ${h > 0 ? 'աջ' : 'ձախ'} ${fmt(Math.abs(h))} միավորով։`);
+    if (Math.abs(k) > 0.05) descs.push(`Ուղղահայաց տեղաշարժ ${k > 0 ? 'վեր' : 'վար'} ${fmt(Math.abs(k))} միավորով։`);
+    if (a < -0.05) descs.push(`Արտացոլում x առանցքի նկատմամբ (a < 0)։`);
+    if (Math.abs(Math.abs(a) - 1) > 0.05){
+      descs.push(Math.abs(a) > 1 ? `Ուղղահայաց ձգում |a| = ${fmt(Math.abs(a))} անգամ (գրաֆիկն ավելի «նեղ» է)։` : `Ուղղահայաց սեղմում |a| = ${fmt(Math.abs(a))} անգամ (գրաֆիկն ավելի «հարթ» է)։`);
+    }
+    if (descs.length === 0) descs.push('Ընթացիկ գրաֆիկը նույնական է բազային f(x)-ի հետ (a = 1, h = 0, k = 0)։');
+
+    const descList = document.getElementById('descList');
+    descList.innerHTML = '';
+    descs.forEach(d => {
+      const div = document.createElement('div');
+      div.className = 'desc-item';
+      div.textContent = d;
+      descList.appendChild(div);
+    });
+  }
+
+  aSlider.addEventListener('input', render);
+  hSlider.addEventListener('input', render);
+  kSlider.addEventListener('input', render);
+
+  render();
+
+  window.addEventListener('resize', render);
+  if (window.matchMedia){
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  }
+})();
+</script>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ֆունկցիայի հետազոտման ուրվագիծը և գրաֆիկի կառուցումը</title>
+<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի լրիվ հետազոտության քայլերը (տիրույթ, զույգություն, հատման կետեր, ասիմպտոտներ, մոնոտոնություն, ծայրահեղումներ, արժեքների տիրույթ) միասին տեսնելու համար">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C; --orange:#C97A26;
+    --bg:#F7F6F9; --surface:#FFFFFF; --ink:#1B1B22; --ink-soft:#5B586A;
+    --line:#E5E2EC; --grid:#EDEBF4; --axis:#9490A6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4; --orange:#E8A85C;
+      --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+      --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4; --orange:#E8A85C;
+    --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+    --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-inline:16px; padding-block:20px 40px;
+    max-width:1000px; margin:0 auto;
+  }
+  h1{
+    font-family:'Sora',system-ui,sans-serif; font-weight:700;
+    font-size:clamp(20px,4vw,28px); margin:0 0 4px;
+    color:var(--purple); text-wrap:balance;
+  }
+  .subtitle{ color:var(--ink-soft); font-size:14.5px; margin:0 0 22px; line-height:1.5; max-width:66ch; }
+
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .tab{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 15px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab:hover{ border-color:var(--purple); color:var(--purple); }
+  .tab.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+  .layout{ display:grid; grid-template-columns:1.25fr 1fr; gap:20px; align-items:start; }
+  @media (max-width:760px){ .layout{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:16px; box-shadow:0 1px 2px rgba(20,15,40,.04);
+  }
+
+  canvas{ width:100%; height:auto; display:block; border-radius:12px; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:13px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .swatch{ width:16px; height:3px; border-radius:2px; display:inline-block; }
+  .swatch.dashed{ background:none; border-top:2px dashed var(--pink); height:0; }
+  .dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+
+  .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); margin-bottom:12px; }
+
+  .steps{ display:flex; flex-direction:column; gap:10px; }
+  .step{
+    padding:11px 13px; border-radius:10px; background:var(--bg); border:1px solid var(--line);
+  }
+  .step .lab{
+    display:flex; align-items:center; gap:8px; font-size:11px; font-weight:700;
+    letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px;
+  }
+  .step .num{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:18px; height:18px; border-radius:50%; background:var(--purple); color:#fff;
+    font-size:10.5px; font-weight:700;
+  }
+  .step .content{ font-size:13.5px; line-height:1.6; color:var(--ink); }
+  .step .content b{ color:var(--purple); }
+
+  footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+</style>
+</head>
+<body>
+
+<h1>Ֆունկցիայի հետազոտման ուրվագիծը և գրաֆիկի կառուցումը</h1>
+<p class="subtitle">Ընտրիր ֆունկցիա և տես, թե ինչպես է ստացվում նրա գրաֆիկը՝ հետազոտության բոլոր քայլերը (տիրույթ, զույգություն/կենտություն, հատման կետեր, ասիմպտոտներ, մոնոտոնություն, ծայրահեղումներ, արժեքների տիրույթ) հերթականությամբ անցնելով։</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="layout">
+  <div class="card">
+    <canvas id="graph" width="640" height="640"></canvas>
+    <div class="legend" id="legend">
+      <span><i class="swatch" style="background:var(--teal)"></i>f(x) գրաֆիկը</span>
+      <span><i class="dot" style="background:var(--orange)"></i>հատման / ծայրահեղման կետ</span>
+      <span id="asymLegend" style="display:none"><i class="swatch dashed"></i>ասիմպտոտ</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="card">
+      <div class="eq" id="eqF"></div>
+      <div class="steps">
+        <div class="step"><div class="lab"><span class="num">1</span>Որոշման տիրույթ՝ D(f)</div><div class="content" id="stepDomain"></div></div>
+        <div class="step"><div class="lab"><span class="num">2</span>Զույգություն / կենտություն</div><div class="content" id="stepParity"></div></div>
+        <div class="step"><div class="lab"><span class="num">3</span>Հատման կետեր առանցքների հետ</div><div class="content" id="stepZeros"></div></div>
+        <div class="step"><div class="lab"><span class="num">4</span>Ասիմպտոտներ</div><div class="content" id="stepAsym"></div></div>
+        <div class="step"><div class="lab"><span class="num">5</span>Մոնոտոնություն և ծայրահեղումներ</div><div class="content" id="stepMono"></div></div>
+        <div class="step"><div class="lab"><span class="num">6</span>Արժեքների տիրույթ՝ E(f)</div><div class="content" id="stepRange"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Ֆունկցիայի լրիվ հետազոտության ուրվագիծը ներառում է վերը նշված բոլոր քայլերը. յուրաքանչյուր քայլն ավելացնում է մեկ նոր մանրամասնություն, մինչև ի վերջո բոլորը միասին թույլ են տալիս ստույգ կառուցել ֆունկցիայի գրաֆիկը։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const PRESETS = [
+    {
+      name: "y = x² − 2x − 3",
+      fLabel: "f(x) = x² − 2x − 3",
+      f: x => x*x - 2*x - 3,
+      plotRange: [-3.2, 5.2],
+      viewR: 6, viewRy: 10,
+      domain: "D(f) = R (բազմանդամային ֆունկցիան սահմանված է ցանկացած իրական x-ի համար)։",
+      parity: "Ո՛չ զույգ է, ո՛չ էլ կենտ (f(−x) = x² + 2x − 3 ≠ f(x), ≠ −f(x))։",
+      zeros: [{x:-1,y:0},{x:3,y:0},{x:0,y:-3}],
+      zerosText: "Ox-ի հետ՝ <b>x = −1</b> և <b>x = 3</b>. Oy-ի հետ՝ <b>f(0) = −3</b>։",
+      asymptotes: [],
+      asymText: "Չկան (բազմանդամային ֆունկցիաները ասիմպտոտներ չունեն)։",
+      mono: "Նվազում է (−∞; 1]-ում, աճում է [1; +∞)-ում։",
+      extrema: [{x:1, y:-4, kind:'min'}],
+      range: "E(f) = [−4; +∞) (նվազագույն արժեքը՝ f(1) = −4)։"
+    },
+    {
+      name: "y = 1/(x − 2) + 1",
+      fLabel: "f(x) = 1/(x − 2) + 1",
+      f: x => 1/(x-2) + 1,
+      plotRange: [-4, 8],
+      viewR: 8, viewRy: 8,
+      domain: "D(f) = R \\ {2} (հայտարարը զրո չի կարող լինել)։",
+      parity: "Ո՛չ զույգ է, ո՛չ էլ կենտ (կենտրոնը (2; 1)-ում է, ոչ թե սկզբնակետում)։",
+      zeros: [{x:1,y:0},{x:0,y:0.5}],
+      zerosText: "Ox-ի հետ՝ <b>x = 1</b>. Oy-ի հետ՝ <b>f(0) = 0,5</b>։",
+      asymptotes: [{type:'v', at:2}, {type:'h', at:1}],
+      asymText: "Ուղղահայաց ասիմպտոտ՝ <b>x = 2</b>. հորիզոնական ասիմպտոտ՝ <b>y = 1</b>։",
+      mono: "Նվազում է (−∞; 2)-ում և նվազում է (2; +∞)-ում (երկու ճյուղում էլ)։",
+      extrema: [],
+      range: "E(f) = R \\ {1} (հորիզոնական ասիմպտոտի արժեքը երբեք չի ձեռք բերվում)։"
+    },
+    {
+      name: "y = x³ − 3x",
+      fLabel: "f(x) = x³ − 3x",
+      f: x => x*x*x - 3*x,
+      plotRange: [-2.3, 2.3],
+      viewR: 4, viewRy: 8,
+      domain: "D(f) = R։",
+      parity: "Կենտ ֆունկցիա է (f(−x) = −x³ + 3x = −f(x))։",
+      zeros: [{x:0,y:0},{x:Math.sqrt(3),y:0},{x:-Math.sqrt(3),y:0}],
+      zerosText: "Ox-ի հետ՝ <b>x = 0, x = √3 ≈ 1,73</b> և <b>x = −√3 ≈ −1,73</b>. Oy-ի հետ՝ <b>f(0) = 0</b>։",
+      asymptotes: [],
+      asymText: "Չկան (բազմանդամային ֆունկցիա)։",
+      mono: "Աճում է (−∞; −1]-ում, նվազում է [−1; 1]-ում, աճում է [1; +∞)-ում։",
+      extrema: [{x:-1, y:2, kind:'max'}, {x:1, y:-2, kind:'min'}],
+      range: "E(f) = R (կենտ աստիճանի բազմանդամը անվերջ մեծանում/փոքրանում է երկու ուղղություններով)։"
+    },
+    {
+      name: "y = |x| − 2",
+      fLabel: "f(x) = |x| − 2",
+      f: x => Math.abs(x) - 2,
+      plotRange: [-5, 5],
+      viewR: 6, viewRy: 8,
+      domain: "D(f) = R։",
+      parity: "Զույգ ֆունկցիա է (f(−x) = |−x| − 2 = |x| − 2 = f(x))։",
+      zeros: [{x:2,y:0},{x:-2,y:0},{x:0,y:-2}],
+      zerosText: "Ox-ի հետ՝ <b>x = 2</b> և <b>x = −2</b>. Oy-ի հետ՝ <b>f(0) = −2</b>։",
+      asymptotes: [],
+      asymText: "Չկան։",
+      mono: "Նվազում է (−∞; 0]-ում, աճում է [0; +∞)-ում։",
+      extrema: [{x:0, y:-2, kind:'min'}],
+      range: "E(f) = [−2; +∞)։"
+    }
+  ];
+
+  let current = 0;
+
+  const tabsEl = document.getElementById('tabs');
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const asymLegend = document.getElementById('asymLegend');
+
+  PRESETS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === 0 ? ' active' : '');
+    b.textContent = p.name;
+    b.addEventListener('click', () => { current = i; render(); });
+    tabsEl.appendChild(b);
+  });
+
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function worldToCanvas(x, y, Rx, Ry, W, H){
+    const cx = W/2 + (x / Rx) * (W/2 * 0.86);
+    const cy = H/2 - (y / Ry) * (H/2 * 0.86);
+    return [cx, cy];
+  }
+
+  function drawGrid(Rx, Ry, W, H){
+    const line = cssVar('--grid');
+    const axis = cssVar('--axis');
+    const ink = cssVar('--ink-soft');
+    ctx.save();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    const stepX = Rx <= 5 ? 1 : (Rx <= 9 ? 2 : (Rx<=14?2:5));
+    const stepY = Ry <= 5 ? 1 : (Ry <= 9 ? 2 : (Ry<=14?2:5));
+    for (let v = -Math.ceil(Rx); v <= Math.ceil(Rx); v += stepX){
+      if (v === 0) continue;
+      let [x1] = worldToCanvas(v, -Ry, Rx, Ry, W, H);
+      ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke();
+    }
+    for (let v = -Math.ceil(Ry); v <= Math.ceil(Ry); v += stepY){
+      if (v === 0) continue;
+      let [,ya] = worldToCanvas(-Rx, v, Rx, Ry, W, H);
+      let [,yb] = worldToCanvas(Rx, v, Rx, Ry, W, H);
+      ctx.beginPath(); ctx.moveTo(0,ya); ctx.lineTo(W,yb); ctx.stroke();
+    }
+    ctx.strokeStyle = axis;
+    ctx.lineWidth = 1.6;
+    let [ox,oy] = worldToCanvas(0,0,Rx,Ry,W,H);
+    oy = Math.max(4, Math.min(H-4, oy));
+    ox = Math.max(4, Math.min(W-4, ox));
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.fillStyle = axis;
+    ctx.beginPath(); ctx.moveTo(W-4,oy); ctx.lineTo(W-14,oy-5); ctx.lineTo(W-14,oy+5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox,4); ctx.lineTo(ox-5,14); ctx.lineTo(ox+5,14); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = '600 13px Inter, sans-serif';
+    ctx.fillText('x', W-18, oy-8);
+    ctx.fillText('y', ox+8, 16);
+    ctx.restore();
+  }
+
+  function drawCurve(fn, xMin, xMax, Rx, Ry, W, H, color, samples){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    let started = false;
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++){
+      const x = xMin + (xMax - xMin) * (i / samples);
+      const y = fn(x);
+      const outOfRange = !isFinite(y) || Math.abs(y) > Ry * 1.4;
+      if (outOfRange){ started = false; continue; }
+      const [cx, cy] = worldToCanvas(x, y, Rx, Ry, W, H);
+      if (!started){ ctx.moveTo(cx, cy); started = true; }
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoint(x, y, Rx, Ry, W, H, color, surface, r){
+    const [ax, ay] = worldToCanvas(x, y, Rx, Ry, W, H);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(ax, ay, r||6, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = surface; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawAsymptotes(list, Rx, Ry, W, H, color){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([6,5]);
+    list.forEach(a => {
+      if (a.type === 'v'){
+        const [cx] = worldToCanvas(a.at, 0, Rx, Ry, W, H);
+        ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+      } else {
+        const [,cy] = worldToCanvas(0, a.at, Rx, Ry, W, H);
+        ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+      }
+    });
+    ctx.restore();
+  }
+
+  function render(){
+    const p = PRESETS[current];
+    document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i === current));
+
+    document.getElementById('eqF').textContent = p.fLabel;
+    document.getElementById('stepDomain').innerHTML = p.domain;
+    document.getElementById('stepParity').innerHTML = p.parity;
+    document.getElementById('stepZeros').innerHTML = p.zerosText;
+    document.getElementById('stepAsym').innerHTML = p.asymText;
+    document.getElementById('stepMono').innerHTML = p.mono + (p.extrema.length ? '<br>' + p.extrema.map(e => {
+      const label = e.kind === 'max' ? 'տեղային մաքսիմում' : 'տեղային մինիմում';
+      return `<b>${label}</b>՝ x = ${e.x}, f(${e.x}) = ${e.y}`;
+    }).join('; ') + '։' : ' Ծայրահեղումներ չկան։');
+    document.getElementById('stepRange').innerHTML = p.range;
+
+    asymLegend.style.display = p.asymptotes.length ? 'inline-flex' : 'none';
+
+    const W = canvas.width, H = canvas.height, Rx = p.viewR, Ry = p.viewRy;
+    ctx.clearRect(0,0,W,H);
+    const surface = cssVar('--surface');
+    ctx.fillStyle = surface;
+    ctx.fillRect(0,0,W,H);
+
+    drawGrid(Rx, Ry, W, H);
+
+    const teal = cssVar('--teal'), orange = cssVar('--orange'), pink = cssVar('--pink');
+
+    if (p.asymptotes.length) drawAsymptotes(p.asymptotes, Rx, Ry, W, H, pink);
+
+    const [pxMin, pxMax] = p.plotRange;
+    if (p.asymptotes.some(a => a.type === 'v')){
+      const vAt = p.asymptotes.find(a => a.type === 'v').at;
+      drawCurve(p.f, pxMin, vAt - 0.02, Rx, Ry, W, H, teal, 400);
+      drawCurve(p.f, vAt + 0.02, pxMax, Rx, Ry, W, H, teal, 400);
+    } else {
+      drawCurve(p.f, pxMin, pxMax, Rx, Ry, W, H, teal, 700);
+    }
+
+    p.zeros.forEach(z => {
+      if (Math.abs(z.y) <= Ry * 1.4 && Math.abs(z.x) <= Rx * 1.4) drawPoint(z.x, z.y, Rx, Ry, W, H, orange, surface, 5.5);
+    });
+    p.extrema.forEach(e => {
+      if (Math.abs(e.y) <= Ry * 1.4) drawPoint(e.x, e.y, Rx, Ry, W, H, orange, surface, 6);
+    });
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>

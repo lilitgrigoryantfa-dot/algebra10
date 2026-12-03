@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ֆունկցիայի պարբերականությունը</title>
+<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի պարբերականության և հիմնական պարբերության հասկացության ուսումնասիրության համար">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C; --orange:#C97A26;
+    --bg:#F7F6F9; --surface:#FFFFFF; --ink:#1B1B22; --ink-soft:#5B586A;
+    --line:#E5E2EC; --grid:#EDEBF4; --axis:#9490A6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4; --orange:#E8A85C;
+      --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+      --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4; --orange:#E8A85C;
+    --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+    --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-inline:16px; padding-block:20px 40px;
+    max-width:1000px; margin:0 auto;
+  }
+  h1{
+    font-family:'Sora',system-ui,sans-serif; font-weight:700;
+    font-size:clamp(20px,4vw,28px); margin:0 0 4px;
+    color:var(--purple); text-wrap:balance;
+  }
+  .subtitle{ color:var(--ink-soft); font-size:14.5px; margin:0 0 22px; line-height:1.5; max-width:66ch; }
+
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .tab{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 15px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab:hover{ border-color:var(--purple); color:var(--purple); }
+  .tab.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+  .layout{ display:grid; grid-template-columns:1.35fr 1fr; gap:20px; align-items:start; }
+  @media (max-width:760px){ .layout{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:16px; box-shadow:0 1px 2px rgba(20,15,40,.04);
+  }
+
+  canvas{ width:100%; height:auto; display:block; border-radius:12px; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:13px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .swatch{ width:16px; height:3px; border-radius:2px; display:inline-block; }
+  .dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+
+  .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); margin-bottom:6px; }
+  .period-line{ font-size:13.5px; color:var(--ink-soft); margin-bottom:14px; }
+  .period-line b{ color:var(--purple); font-family:'Sora',sans-serif; }
+
+  .toggle-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:11px 13px; border-radius:12px; background:var(--bg); border:1.5px solid var(--line);
+    margin-bottom:14px; cursor:pointer; user-select:none;
+  }
+  .toggle-row span{ font-size:13.5px; font-weight:600; }
+  .switch{ position:relative; width:40px; height:22px; border-radius:999px; background:var(--line); flex-shrink:0; transition:background .15s ease; }
+  .switch::after{ content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%; background:var(--surface); transition:transform .15s ease; box-shadow:0 1px 3px rgba(0,0,0,.25); }
+  .switch.on{ background:var(--purple); }
+  .switch.on::after{ transform:translateX(18px); }
+
+  .readout{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-bottom:16px; padding:12px; border-radius:12px; background:var(--bg);
+    flex-wrap:wrap;
+  }
+  .readout .box{ text-align:center; padding:8px 14px; border-radius:10px; background:var(--surface); border:1.5px solid var(--line); }
+  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .readout .box .val{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
+  .readout .box.x0 .val{ color:var(--pink); }
+  .readout .box.xt .val{ color:var(--orange); }
+  .readout .eqmark{ font-family:'Sora',sans-serif; font-weight:700; font-size:18px; color:var(--teal); }
+
+  .match-note{
+    text-align:center; font-size:12.5px; font-weight:600; padding:8px; border-radius:10px;
+    margin-bottom:14px; background:var(--bg); color:var(--teal);
+  }
+
+  .slider-row{ margin-bottom:14px; }
+  .slider-row label{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .slider-row .val{ font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+  input[type=range]{ width:100%; accent-color:var(--purple); }
+
+  .hint-btn{
+    width:100%; font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:11px 14px; border-radius:10px; border:1.5px solid var(--purple);
+    background:transparent; color:var(--purple); cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .hint-btn:hover{ background:var(--purple); color:#fff; }
+  .hint-chevron{ transition:transform .2s ease; }
+  .hint-btn[aria-expanded="true"] .hint-chevron{ transform:rotate(180deg); }
+  .hint-panel{
+    margin-top:10px; padding:13px 14px; border-radius:10px;
+    background:var(--bg); border:1px solid var(--line);
+    font-size:13.5px; line-height:1.65; color:var(--ink);
+  }
+
+  footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+</style>
+</head>
+<body>
+
+<h1>Ֆունկցիայի պարբերականությունը</h1>
+<p class="subtitle">Ընտրիր ֆունկցիա, տեղափոխիր x₀ սահիկը և միացրու «տեղաշարժ T-ով» անջատիչը՝ տեսնելու, թե ինչպես է գրաֆիկը կրկնվում ամեն T քայլով և f(x + T) = f(x)։</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="layout">
+  <div class="card">
+    <canvas id="graph" width="640" height="640"></canvas>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--teal)"></i>f(x) գրաֆիկը</span>
+      <span><i class="swatch" style="background:var(--pink); opacity:.85" id="shiftSwatch"></i>տեղաշարժված գրաֆիկ (x + T)</span>
+      <span><i class="dot" style="background:var(--pink)"></i>x₀</span>
+      <span><i class="dot" style="background:var(--orange)"></i>x₀ + T</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="eq" id="eqF"></div>
+      <div class="period-line">Հիմնական պարբերությունը՝ <b id="periodVal"></b></div>
+
+      <div class="toggle-row" id="shiftToggleRow">
+        <span>Ցույց տալ տեղաշարժը T-ով</span>
+        <div class="switch" id="shiftSwitch"></div>
+      </div>
+
+      <div class="readout">
+        <div class="box x0"><div class="lab">f(x₀)</div><div class="val" id="y0val"></div></div>
+        <div class="eqmark">=</div>
+        <div class="box xt"><div class="lab">f(x₀ + T)</div><div class="val" id="ytval"></div></div>
+      </div>
+      <div class="match-note" id="matchNote"></div>
+
+      <div class="slider-row">
+        <label>x₀ արժեքը <span class="val" id="x0valLabel"></span></label>
+        <input type="range" id="x0slider" min="0" max="1" step="0.001" value="0.35">
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="hint-btn" id="hintBtn" aria-expanded="false">
+        <span>💡 Հուշում՝ ինչ է պարբերականությունը</span>
+        <span class="hint-chevron">▾</span>
+      </button>
+      <div class="hint-panel" id="hintPanel" hidden>
+        <p id="hintNote" style="margin:0;"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>f ֆունկցիան կոչվում է պարբերական, եթե գոյություն ունի T ≠ 0 թիվ, որ ցանկացած x ∈ D(f)-ի համար x ± T ∈ D(f) և f(x + T) = f(x)։ Ամենափոքր դրական այդպիսի T-ն կոչվում է հիմնական պարբերություն։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const PI = Math.PI;
+
+  const PRESETS = [
+    {
+      name: "y = sin x",
+      fLabel: "f(x) = sin x",
+      f: x => Math.sin(x),
+      T: 2*PI,
+      Tlabel: "T = 2π",
+      plotRange: [-2*PI, 2*PI],
+      viewR: 8,
+      hint: "sin x ֆունկցիայի գրաֆիկը ամբողջությամբ կրկնվում է ամեն 2π քայլով. sin(x + 2π) = sin x ցանկացած x-ի համար։ Սա ամենափոքր դրական այդպիսի թիվն է, ուստի հիմնական պարբերությունը 2π է։"
+    },
+    {
+      name: "y = sin 2x",
+      fLabel: "f(x) = sin 2x",
+      f: x => Math.sin(2*x),
+      T: PI,
+      Tlabel: "T = π",
+      plotRange: [-2*PI, 2*PI],
+      viewR: 8,
+      hint: "Երբ արգումենտը «սեղմվում» է 2 անգամ (sin 2x), գրաֆիկը հորիզոնական ուղղությամբ նույնպես սեղմվում է 2 անգամ, ուստի պարբերությունը 2 անգամ փոքրանում է՝ 2π-ի փոխարեն դառնում է π։"
+    },
+    {
+      name: "y = tg x",
+      fLabel: "f(x) = tg x",
+      f: x => Math.tan(x),
+      T: PI,
+      Tlabel: "T = π",
+      plotRange: [-3*PI/2 + 0.05, 3*PI/2 - 0.05],
+      viewR: 9,
+      hint: "tg x ֆունկցիան ունի ուղղահայաց ասիմպտոտներ (π/2-ի կենտ բազմապատիկներում), բայց նույնիսկ այս խզումների միջև նրա գրաֆիկը ճշգրիտ կրկնվում է ամեն π քայլով. tg(x + π) = tg x։"
+    },
+    {
+      name: "y = {x} (կոտորակային մաս)",
+      fLabel: "f(x) = {x}",
+      f: x => x - Math.floor(x),
+      T: 1,
+      Tlabel: "T = 1",
+      plotRange: [-4, 4],
+      viewR: 4.5,
+      hint: "{x}-ը x-ի կոտորակային մասն է (0-ից մինչև 1-ը չհասած)։ Սա տրիգոնոմետրիկ չէ, բայց միևնույն է պարբերական է. ամեն ամբողջ թվից հետո նկարը «կտրվում» և կրկնվում է սկզբից՝ հիմնական պարբերությամբ T = 1։",
+      jump: true
+    },
+    {
+      name: "y = |sin x|",
+      fLabel: "f(x) = |sin x|",
+      f: x => Math.abs(Math.sin(x)),
+      T: PI,
+      Tlabel: "T = π",
+      plotRange: [-2*PI, 2*PI],
+      viewR: 8,
+      hint: "Բացարձեք արժեքը «շրջում» է sin x-ի բացասական կիսաալիքները վերև, ուստի այն, ինչ sin x-ի մոտ կրկնվում էր ամեն 2π-ով, այժմ կրկնվում է 2 անգամ ավելի հաճախ՝ ամեն π-ով։ Հիմնական պարբերությունը կիսվում է 2-ի։"
+    }
+  ];
+
+  let current = 0;
+  let x0Frac = 0.35;
+  let showShift = false;
+
+  const tabsEl = document.getElementById('tabs');
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const slider = document.getElementById('x0slider');
+  const hintBtn = document.getElementById('hintBtn');
+  const hintPanel = document.getElementById('hintPanel');
+  const shiftRow = document.getElementById('shiftToggleRow');
+  const shiftSwitch = document.getElementById('shiftSwitch');
+
+  PRESETS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === 0 ? ' active' : '');
+    b.textContent = p.name;
+    b.addEventListener('click', () => { current = i; x0Frac = 0.35; render(); });
+    tabsEl.appendChild(b);
+  });
+
+  hintBtn.addEventListener('click', () => {
+    const expanded = hintBtn.getAttribute('aria-expanded') === 'true';
+    hintBtn.setAttribute('aria-expanded', String(!expanded));
+    hintPanel.hidden = expanded;
+  });
+
+  shiftRow.addEventListener('click', () => {
+    showShift = !showShift;
+    shiftSwitch.classList.toggle('on', showShift);
+    render();
+  });
+
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function worldToCanvas(x, y, R, W, H){
+    const cx = W/2 + (x / R) * (W/2 * 0.86);
+    const cy = H/2 - (y / R) * (H/2 * 0.86);
+    return [cx, cy];
+  }
+
+  function drawGrid(R, W, H){
+    const line = cssVar('--grid');
+    const axis = cssVar('--axis');
+    const ink = cssVar('--ink-soft');
+    ctx.save();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    const step = R <= 5 ? 1 : (R <= 9 ? 2 : 5);
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [x1] = worldToCanvas(v, -R, R, W, H);
+      ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke();
+      let [,ya] = worldToCanvas(-R, v, R, W, H);
+      let [,yb] = worldToCanvas(R, v, R, W, H);
+      ctx.beginPath(); ctx.moveTo(0,ya); ctx.lineTo(W,yb); ctx.stroke();
+    }
+    ctx.strokeStyle = axis;
+    ctx.lineWidth = 1.6;
+    let [ox,oy] = worldToCanvas(0,0,R,W,H);
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.fillStyle = axis;
+    ctx.beginPath(); ctx.moveTo(W-4,oy); ctx.lineTo(W-14,oy-5); ctx.lineTo(W-14,oy+5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox,4); ctx.lineTo(ox-5,14); ctx.lineTo(ox+5,14); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = '600 13px Inter, sans-serif';
+    ctx.fillText('x', W-18, oy-8);
+    ctx.fillText('y', ox+8, 16);
+    ctx.fillText('O', ox+6, oy+16);
+    ctx.restore();
+  }
+
+  function drawCurve(fn, xMin, xMax, R, W, H, color, samples, dashed, jump){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    if (dashed) ctx.setLineDash([9,6]);
+    let started = false;
+    let prevY = null;
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++){
+      const x = xMin + (xMax - xMin) * (i / samples);
+      const y = fn(x);
+      const outOfRange = !isFinite(y) || Math.abs(y) > R * 1.4;
+      const jumped = jump && prevY !== null && (y < prevY - 0.5);
+      if (outOfRange || jumped){ started = false; prevY = outOfRange ? null : y; continue; }
+      const [cx, cy] = worldToCanvas(x, y, R, W, H);
+      if (!started){ ctx.moveTo(cx, cy); started = true; }
+      else ctx.lineTo(cx, cy);
+      prevY = y;
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoint(x, y, R, W, H, color, surface){
+    const [ax, ay] = worldToCanvas(x, y, R, W, H);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = surface; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGuide(x, R, W, H, color){
+    if (Math.abs(x) > R) return;
+    const [cx] = worldToCanvas(x, 0, R, W, H);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = 0.4;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+    ctx.restore();
+  }
+
+  function render(){
+    const p = PRESETS[current];
+    document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i === current));
+
+    document.getElementById('eqF').textContent = p.fLabel;
+    document.getElementById('periodVal').textContent = p.Tlabel;
+    document.getElementById('hintNote').textContent = p.hint;
+
+    const W = canvas.width, H = canvas.height, R = p.viewR;
+    ctx.clearRect(0,0,W,H);
+    const surface = cssVar('--surface');
+    ctx.fillStyle = surface;
+    ctx.fillRect(0,0,W,H);
+
+    drawGrid(R, W, H);
+
+    const teal = cssVar('--teal'), pink = cssVar('--pink'), orange = cssVar('--orange');
+    drawCurve(p.f, -R*1.25, R*1.25, R, W, H, teal, 700, false, p.jump);
+
+    const [pxMin, pxMax] = p.plotRange;
+    const x0 = pxMin + (pxMax - pxMin) * x0Frac;
+    const xt = x0 + p.T;
+    const y0 = p.f(x0);
+    const yt = p.f(xt);
+
+    if (showShift){
+      drawCurve(x => p.f(x - p.T), -R*1.25, R*1.25, R, W, H, pink, 700, true, p.jump);
+    }
+
+    drawGuide(x0, R, W, H, pink);
+    drawGuide(xt, R, W, H, orange);
+
+    if (Math.abs(y0) <= R * 1.4) drawPoint(x0, y0, R, W, H, pink, surface);
+    if (Math.abs(yt) <= R * 1.4) drawPoint(xt, yt, R, W, H, orange, surface);
+
+    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
+    document.getElementById('y0val').textContent = isFinite(y0) ? y0.toFixed(3) : '—';
+    document.getElementById('ytval').textContent = isFinite(yt) ? yt.toFixed(3) : '—';
+
+    const matchNote = document.getElementById('matchNote');
+    if (isFinite(y0) && isFinite(yt) && Math.abs(y0 - yt) < 1e-6){
+      matchNote.textContent = '✓ f(x₀) = f(x₀ + T) — արժեքները ճշգրիտ համընկնում են';
+      matchNote.style.color = teal;
+    } else {
+      matchNote.textContent = 'x₀-ն ընկել է ասիմպտոտի մոտ. շարժիր սահիկը';
+      matchNote.style.color = orange;
+    }
+  }
+
+  slider.addEventListener('input', () => { x0Frac = Number(slider.value); render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

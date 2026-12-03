@@ -1,0 +1,374 @@
+<title>Կոտորակագծային ֆունկցիա</title>
+<meta name="description" content="Ինտերակտիվ մոդել՝ y = (ax + b)/(cx + d) կոտորակագծային ֆունկցիայի ասիմպտոտները և գրաֆիկը ուսումնասիրելու համար">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+    --bg:#F7F6F9; --surface:#FFFFFF; --ink:#1B1B22; --ink-soft:#5B586A;
+    --line:#E5E2EC; --grid:#EDEBF4; --axis:#9490A6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+      --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+      --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+    --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+    --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-inline:16px; padding-block:20px 40px;
+    max-width:1000px; margin:0 auto;
+  }
+  h1{
+    font-family:'Sora',system-ui,sans-serif; font-weight:700;
+    font-size:clamp(22px,4vw,30px); margin:0 0 4px;
+    color:var(--purple); text-wrap:balance;
+  }
+  .subtitle{ color:var(--ink-soft); font-size:14.5px; margin:0 0 18px; line-height:1.5; max-width:64ch; }
+
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .tab{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 15px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab:hover{ border-color:var(--purple); color:var(--purple); }
+  .tab.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+  .layout{ display:grid; grid-template-columns:1.35fr 1fr; gap:20px; align-items:start; }
+  @media (max-width:760px){ .layout{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:16px; box-shadow:0 1px 2px rgba(20,15,40,.04);
+  }
+
+  .graph-wrap{ position:relative; }
+  canvas{ width:100%; height:auto; display:block; border-radius:12px; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:13px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .dash{ width:16px; height:0; border-top:2.5px dashed var(--purple); display:inline-block; }
+
+  .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); margin-bottom:14px; }
+
+  .field-title{
+    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-soft); margin:0 0 10px;
+  }
+
+  .grid4{ display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-bottom:6px; }
+  .slider-row label{ display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft); margin-bottom:5px; }
+  .slider-row .val{ font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+  input[type=range]{ width:100%; accent-color:var(--purple); }
+
+  .dr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin:16px 0; }
+  .dr-item{ background:var(--bg); border-radius:10px; padding:9px 11px; }
+  .dr-item .k{ font-size:11px; color:var(--ink-soft); margin-bottom:2px; }
+  .dr-item .v{ font-family:'Sora',sans-serif; font-weight:600; font-size:14px; font-variant-numeric:tabular-nums; color:var(--purple); }
+
+  .status{ font-size:12.5px; padding:9px 11px; border-radius:9px; line-height:1.5; background:#E4287C18; color:var(--pink); }
+
+  .hint-btn{
+    width:100%; font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:11px 14px; border-radius:10px; border:1.5px solid var(--purple);
+    background:transparent; color:var(--purple); cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .hint-btn:hover{ background:var(--purple); color:#fff; }
+  .hint-chevron{ transition:transform .2s ease; }
+  .hint-btn[aria-expanded="true"] .hint-chevron{ transform:rotate(180deg); }
+
+  .hint-panel{
+    margin-top:10px; padding:13px 14px; border-radius:10px;
+    background:var(--bg); border:1px solid var(--line);
+    font-size:13.5px; line-height:1.65; color:var(--ink);
+  }
+  .hint-panel ul{ margin:0; padding-left:20px; }
+  .hint-panel li{ margin-bottom:4px; }
+
+  footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+</style>
+
+<h1>Կոտորակագծային ֆունկցիա</h1>
+<p class="subtitle">Կարգավորիր a, b, c, d գործակիցները՝ տեսնելու, թե ինչպես է y = (ax + b) / (cx + d) գրաֆիկը (հիպերբոլը) կախված ասիմպտոտներից։</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="layout">
+  <div class="card graph-wrap">
+    <canvas id="graph" width="640" height="640"></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--teal)"></i>գրաֆիկ</span>
+      <span><i class="dash"></i>ասիմպտոտներ</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="eq" id="eqF"></div>
+
+      <p class="field-title">Գործակիցներ</p>
+      <div class="grid4">
+        <div class="slider-row">
+          <label>a <span class="val" id="aVal"></span></label>
+          <input type="range" id="aSlider" min="-4" max="4" step="0.5" value="1">
+        </div>
+        <div class="slider-row">
+          <label>b <span class="val" id="bVal"></span></label>
+          <input type="range" id="bSlider" min="-4" max="4" step="0.5" value="0">
+        </div>
+        <div class="slider-row">
+          <label>c <span class="val" id="cVal"></span></label>
+          <input type="range" id="cSlider" min="-4" max="4" step="0.5" value="1">
+        </div>
+        <div class="slider-row">
+          <label>d <span class="val" id="dVal"></span></label>
+          <input type="range" id="dSlider" min="-4" max="4" step="0.5" value="-2">
+        </div>
+      </div>
+
+      <p class="field-title">Ասիմպտոտներ և տիրույթներ</p>
+      <div class="dr-grid">
+        <div class="dr-item"><div class="k">Ուղղահայաց ասիմպտոտ</div><div class="v" id="vAsym"></div></div>
+        <div class="dr-item"><div class="k">Հորիզոնական ասիմպտոտ</div><div class="v" id="hAsym"></div></div>
+        <div class="dr-item"><div class="k">D(f)</div><div class="v" id="domF"></div></div>
+        <div class="dr-item"><div class="k">E(f)</div><div class="v" id="ranF"></div></div>
+      </div>
+
+      <div class="status" id="statusBox" hidden></div>
+    </div>
+
+    <div class="card">
+      <button class="hint-btn" id="hintBtn" aria-expanded="false">
+        <span>💡 Հուշում՝ ինչպես գտնել ասիմպտոտները</span>
+        <span class="hint-chevron">▾</span>
+      </button>
+      <div class="hint-panel" id="hintPanel" hidden>
+        <ul>
+          <li><b>Ուղղահայաց ասիմպտոտ</b>. հայտարարը հավասարեցրու 0-ի. cx + d = 0 ⟹ x = −d / c։</li>
+          <li><b>Հորիզոնական ասիմպտոտ</b>. երբ x-ն ձգտում է ±∞, հարաբերությունը ձգտում է a/c-ի (առաջատար գործակիցների հարաբերությունը)։</li>
+          <li><b>D(f) = R \\ {−d/c}</b>, <b>E(f) = R \\ {a/c}</b> (երբ ad ≠ bc)։</li>
+          <li>Եթե <b>ad = bc</b>, ֆունկցիան այլասերվում է հաստատունի, և իրական հիպերբոլ չի ստացվում. փորձիր դա տեսնել՝ սահիկները կարգավորելով։</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Փորձիր փոխել միայն c-ն կամ միայն d-ն՝ տեսնելու, թե դրանցից յուրաքանչյուրն ինչպես է առանձին ազդում ասիմպտոտների վրա։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const PRESETS = [
+    { name: "y = 1 / x", a: 0, b: 1, c: 1, d: 0 },
+    { name: "y = (x − 1) / (x + 2)", a: 1, b: -1, c: 1, d: 2 },
+    { name: "y = (2x + 3) / (x − 1)", a: 2, b: 3, c: 1, d: -1 },
+    { name: "y = (−x + 4) / (x − 1)", a: -1, b: 4, c: 1, d: -1 }
+  ];
+
+  let a = 1, b = 0, c = 1, d = -2;
+
+  const tabsEl = document.getElementById('tabs');
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const aSlider = document.getElementById('aSlider');
+  const bSlider = document.getElementById('bSlider');
+  const cSlider = document.getElementById('cSlider');
+  const dSlider = document.getElementById('dSlider');
+  const hintBtn = document.getElementById('hintBtn');
+  const hintPanel = document.getElementById('hintPanel');
+  const statusBox = document.getElementById('statusBox');
+
+  PRESETS.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (i === 0 ? ' active' : '');
+    btn.textContent = p.name;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      a = p.a; b = p.b; c = p.c; d = p.d;
+      aSlider.value = a; bSlider.value = b; cSlider.value = c; dSlider.value = d;
+      render();
+    });
+    tabsEl.appendChild(btn);
+  });
+
+  hintBtn.addEventListener('click', () => {
+    const expanded = hintBtn.getAttribute('aria-expanded') === 'true';
+    hintBtn.setAttribute('aria-expanded', String(!expanded));
+    hintPanel.hidden = expanded;
+  });
+
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function worldToCanvas(x, y, R, W, H){
+    const cx = W/2 + (x / R) * (W/2 * 0.86);
+    const cy = H/2 - (y / R) * (H/2 * 0.86);
+    return [cx, cy];
+  }
+
+  function drawGrid(R, W, H){
+    const line = cssVar('--grid');
+    const axis = cssVar('--axis');
+    const ink = cssVar('--ink-soft');
+    ctx.save();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    const step = R <= 7 ? 1 : (R <= 13 ? 2 : 5);
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [x1] = worldToCanvas(v, -R, R, W, H);
+      ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke();
+      let [,ya] = worldToCanvas(-R, v, R, W, H);
+      let [,yb] = worldToCanvas(R, v, R, W, H);
+      ctx.beginPath(); ctx.moveTo(0,ya); ctx.lineTo(W,yb); ctx.stroke();
+    }
+    ctx.strokeStyle = axis;
+    ctx.lineWidth = 1.6;
+    let [ox,oy] = worldToCanvas(0,0,R,W,H);
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.fillStyle = axis;
+    ctx.beginPath(); ctx.moveTo(W-4,oy); ctx.lineTo(W-14,oy-5); ctx.lineTo(W-14,oy+5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox,4); ctx.lineTo(ox-5,14); ctx.lineTo(ox+5,14); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = '600 13px Inter, sans-serif';
+    ctx.fillText('x', W-18, oy-8);
+    ctx.fillText('y', ox+8, 16);
+    ctx.fillText('O', ox+6, oy+16);
+    ctx.font = '400 11px Inter, sans-serif';
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [xn] = worldToCanvas(v, 0, R, W, H);
+      ctx.fillText(String(v), xn-6, oy+16);
+      let [,ym] = worldToCanvas(0, v, R, W, H);
+      ctx.fillText(String(v), ox+6, ym+4);
+    }
+    ctx.restore();
+  }
+
+  function fmt(n){ return (Math.round(n*100)/100).toString(); }
+
+  function fracLabel(num, val){
+    if (Math.abs(val) < 1e-9) return null;
+    return val < 0 ? `−${fmt(Math.abs(num/val))}` : fmt(num/val);
+  }
+
+  function render(){
+    a = Number(aSlider.value); b = Number(bSlider.value); c = Number(cSlider.value); d = Number(dSlider.value);
+    document.getElementById('aVal').textContent = fmt(a);
+    document.getElementById('bVal').textContent = fmt(b);
+    document.getElementById('cVal').textContent = fmt(c);
+    document.getElementById('dVal').textContent = fmt(d);
+
+    function coefX(v){
+      if (Math.abs(v - 1) < 1e-9) return 'x';
+      if (Math.abs(v + 1) < 1e-9) return '−x';
+      return `${fmt(v)}x`;
+    }
+    const bStr = b === 0 ? '' : (b > 0 ? ` + ${fmt(b)}` : ` − ${fmt(-b)}`);
+    const dStr = d === 0 ? '' : (d > 0 ? ` + ${fmt(d)}` : ` − ${fmt(-d)}`);
+    document.getElementById('eqF').textContent = `y = (${coefX(a)}${bStr}) / (${coefX(c)}${dStr})`;
+
+    const cSafe = Math.abs(c) < 1e-9 ? (c >= 0 ? 0.001 : -0.001) : c;
+    const vAsymX = -d / cSafe;
+    const hAsymY = a / cSafe;
+    const degenerate = Math.abs(a*d - b*c) < 1e-9;
+
+    if (Math.abs(c) < 1e-9){
+      statusBox.hidden = false;
+      statusBox.textContent = 'c = 0 դեպքում սա այլևս կոտորակագծային ֆունկցիա չէ, այլ գծային։ Սահիկը փոքր-ինչ շեղվեց 0-ից՝ գրաֆիկը ցույց տալու համար։';
+    } else if (degenerate){
+      statusBox.hidden = false;
+      statusBox.textContent = `Այս գործակիցներով ad = bc, ուստի ֆունկցիան այլասերվում է y = ${fmt(hAsymY)} հաստատունի (x ≠ ${fmt(vAsymX)}), և իրական հիպերբոլ չի ստացվում։`;
+    } else {
+      statusBox.hidden = true;
+    }
+
+    document.getElementById('vAsym').textContent = `x = ${fmt(vAsymX)}`;
+    document.getElementById('hAsym').textContent = `y = ${fmt(hAsymY)}`;
+    document.getElementById('domF').textContent = `R \\ {${fmt(vAsymX)}}`;
+    document.getElementById('ranF').textContent = degenerate ? '{' + fmt(hAsymY) + '}' : `R \\ {${fmt(hAsymY)}}`;
+
+    const W = canvas.width, H = canvas.height;
+    const R = Math.max(8, Math.abs(vAsymX) * 1.6, Math.abs(hAsymY) * 1.6, 6);
+    ctx.clearRect(0,0,W,H);
+    const surface = cssVar('--surface');
+    ctx.fillStyle = surface;
+    ctx.fillRect(0,0,W,H);
+
+    drawGrid(R, W, H);
+
+    const purple = cssVar('--purple'), teal = cssVar('--teal');
+
+    // asymptotes
+    ctx.save();
+    ctx.strokeStyle = purple;
+    ctx.lineWidth = 1.6;
+    ctx.setLineDash([6,6]);
+    if (Math.abs(vAsymX) < R * 1.4){
+      const [vx] = worldToCanvas(vAsymX, 0, R, W, H);
+      ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(vx, H); ctx.stroke();
+    }
+    if (Math.abs(hAsymY) < R * 1.4){
+      const [,hy] = worldToCanvas(0, hAsymY, R, W, H);
+      ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+    }
+    ctx.restore();
+
+    // curve
+    const fn = x => (a*x + b) / (c*x + d);
+    const exclude = x => Math.abs(x - vAsymX) < R*0.01;
+    ctx.save();
+    ctx.strokeStyle = teal;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    const samples = 600;
+    let started = false;
+    for (let i = 0; i <= samples; i++){
+      const x = -R*1.5 + (R*3) * (i/samples);
+      if (exclude(x)){ started = false; continue; }
+      const y = fn(x);
+      if (!isFinite(y) || Math.abs(y) > R*1.6){ started = false; continue; }
+      const [cx, cy] = worldToCanvas(x, y, R, W, H);
+      if (!started){ ctx.beginPath(); ctx.moveTo(cx, cy); started = true; }
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  aSlider.addEventListener('input', render);
+  bSlider.addEventListener('input', render);
+  cSlider.addEventListener('input', render);
+  dSlider.addEventListener('input', render);
+
+  render();
+
+  window.addEventListener('resize', render);
+  if (window.matchMedia){
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  }
+})();
+</script>

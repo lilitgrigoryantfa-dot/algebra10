@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Զույգ և կենտ ֆունկցիաներ</title>
+<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի զույգության և կենտության հասկացության ուսումնասիրության համար">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C; --orange:#C97A26;
+    --bg:#F7F6F9; --surface:#FFFFFF; --ink:#1B1B22; --ink-soft:#5B586A;
+    --line:#E5E2EC; --grid:#EDEBF4; --axis:#9490A6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4; --orange:#E8A85C;
+      --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+      --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4; --orange:#E8A85C;
+    --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+    --line:#332F45; --grid:#26243350; --axis:#6E6A85;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-inline:16px; padding-block:20px 40px;
+    max-width:1000px; margin:0 auto;
+  }
+  h1{
+    font-family:'Sora',system-ui,sans-serif; font-weight:700;
+    font-size:clamp(20px,4vw,28px); margin:0 0 4px;
+    color:var(--purple); text-wrap:balance;
+  }
+  .subtitle{ color:var(--ink-soft); font-size:14.5px; margin:0 0 22px; line-height:1.5; max-width:66ch; }
+
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .tab{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 15px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab:hover{ border-color:var(--purple); color:var(--purple); }
+  .tab.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+  .layout{ display:grid; grid-template-columns:1.35fr 1fr; gap:20px; align-items:start; }
+  @media (max-width:760px){ .layout{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:16px; box-shadow:0 1px 2px rgba(20,15,40,.04);
+  }
+
+  canvas{ width:100%; height:auto; display:block; border-radius:12px; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:13px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .swatch{ width:16px; height:3px; border-radius:2px; display:inline-block; }
+  .dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+
+  .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); margin-bottom:10px; }
+
+  .verdict-badge{
+    display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px;
+    margin-bottom:16px; border:1.5px solid var(--line); background:var(--bg);
+  }
+  .verdict-badge.even{ border-color:var(--teal); }
+  .verdict-badge.odd{ border-color:var(--purple); }
+  .verdict-badge.neither{ border-color:var(--pink); }
+  .verdict-badge .vlab{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); }
+  .verdict-badge .vval{ font-family:'Sora',sans-serif; font-weight:700; font-size:17px; }
+  .verdict-badge.even .vval{ color:var(--teal); }
+  .verdict-badge.odd .vval{ color:var(--purple); }
+  .verdict-badge.neither .vval{ color:var(--pink); }
+
+  .readout{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    margin-bottom:10px; padding:12px; border-radius:12px; background:var(--bg);
+    flex-wrap:wrap;
+  }
+  .readout .box{ text-align:center; padding:8px 14px; border-radius:10px; background:var(--surface); border:1.5px solid var(--line); }
+  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .readout .box .val{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
+  .readout .box.x0 .val{ color:var(--pink); }
+  .readout .box.xm .val{ color:var(--orange); }
+  .readout .eqmark{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; color:var(--ink-soft); }
+
+  .relation-note{
+    text-align:center; font-size:12.5px; font-weight:600; padding:8px; border-radius:10px;
+    margin-bottom:16px; background:var(--bg);
+  }
+
+  .slider-row{ margin-bottom:14px; }
+  .slider-row label{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .slider-row .val{ font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+  input[type=range]{ width:100%; accent-color:var(--purple); }
+
+  .hint-btn{
+    width:100%; font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:11px 14px; border-radius:10px; border:1.5px solid var(--purple);
+    background:transparent; color:var(--purple); cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .hint-btn:hover{ background:var(--purple); color:#fff; }
+  .hint-chevron{ transition:transform .2s ease; }
+  .hint-btn[aria-expanded="true"] .hint-chevron{ transform:rotate(180deg); }
+  .hint-panel{
+    margin-top:10px; padding:13px 14px; border-radius:10px;
+    background:var(--bg); border:1px solid var(--line);
+    font-size:13.5px; line-height:1.65; color:var(--ink);
+  }
+
+  footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+</style>
+</head>
+<body>
+
+<h1>Զույգ և կենտ ֆունկցիաներ</h1>
+<p class="subtitle">Ընտրիր ֆունկցիա և տեղափոխիր x₀ սահիկը՝ տեսնելու, թե ինչպես են կապված f(x₀) և f(−x₀) արժեքները, և ինչ համաչափություն ունի գրաֆիկը։</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="layout">
+  <div class="card">
+    <canvas id="graph" width="640" height="640"></canvas>
+    <div class="legend">
+      <span><i class="swatch" style="background:var(--teal)"></i>f(x) գրաֆիկը</span>
+      <span><i class="dot" style="background:var(--pink)"></i>x₀</span>
+      <span><i class="dot" style="background:var(--orange)"></i>−x₀</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="eq" id="eqF"></div>
+
+      <div class="verdict-badge" id="verdictBadge">
+        <div>
+          <div class="vlab">Ֆունկցիայի տեսակը</div>
+          <div class="vval" id="verdictVal"></div>
+        </div>
+      </div>
+
+      <div class="readout">
+        <div class="box x0"><div class="lab">f(x₀)</div><div class="val" id="y0val"></div></div>
+        <div class="eqmark" id="eqMark">?</div>
+        <div class="box xm"><div class="lab">f(−x₀)</div><div class="val" id="ymval"></div></div>
+      </div>
+      <div class="relation-note" id="relationNote"></div>
+
+      <div class="slider-row">
+        <label>x₀ արժեքը <span class="val" id="x0valLabel"></span></label>
+        <input type="range" id="x0slider" min="0" max="1" step="0.001" value="0.75">
+      </div>
+    </div>
+
+    <div class="card">
+      <button class="hint-btn" id="hintBtn" aria-expanded="false">
+        <span>💡 Հուշում՝ ինչպես ճանաչել զույգ/կենտ ֆունկցիան</span>
+        <span class="hint-chevron">▾</span>
+      </button>
+      <div class="hint-panel" id="hintPanel" hidden>
+        <p id="hintNote" style="margin:0;"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>f ֆունկցիան զույգ է, եթե D(f) համաչափ է 0-ի նկատմամբ և f(−x) = f(x)՝ ցանկացած x ∈ D(f)-ի համար (գրաֆիկը համաչափ է Oy առանցքի նկատմամբ)։ Կենտ է, եթե f(−x) = −f(x) (գրաֆիկը համաչափ է կոորդինատների սկզբնակետի նկատմամբ)։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const PI = Math.PI;
+
+  const PRESETS = [
+    {
+      name: "y = x²",
+      fLabel: "f(x) = x²",
+      f: x => x*x,
+      plotRange: [0.3, 3],
+      viewR: 4,
+      kind: "even",
+      hint: "f(−x) = (−x)² = x² = f(x) ցանկացած x-ի համար, ուստի ֆունկցիան զույգ է։ Գրաֆիկը համաչափ է Oy առանցքի նկատմամբ. x₀ և −x₀ կետերում ֆունկցիան ընդունում է նույն արժեքը։"
+    },
+    {
+      name: "y = x³",
+      fLabel: "f(x) = x³",
+      f: x => x*x*x,
+      plotRange: [0.3, 1.8],
+      viewR: 4,
+      kind: "odd",
+      hint: "f(−x) = (−x)³ = −x³ = −f(x) ցանկացած x-ի համար, ուստի ֆունկցիան կենտ է։ Գրաֆիկը համաչափ է կոորդինատների սկզբնակետի (O) նկատմամբ. x₀ և −x₀ կետերում արժեքները հակադիր նշանով են։"
+    },
+    {
+      name: "y = x² + x",
+      fLabel: "f(x) = x² + x",
+      f: x => x*x + x,
+      plotRange: [0.3, 2.8],
+      viewR: 4,
+      kind: "neither",
+      hint: "f(−x) = x² − x, որը հավասար չէ ո՛չ f(x)-ին (x² + x), ո՛չ էլ −f(x)-ին (−x² − x)։ Ուստի ֆունկցիան ո՛չ զույգ է, ո՛չ էլ կենտ. գրաֆիկն ունի ո՛չ մի համաչափություն։"
+    },
+    {
+      name: "y = cos x",
+      fLabel: "f(x) = cos x",
+      f: x => Math.cos(x),
+      plotRange: [0.4, 3*PI/2],
+      viewR: 5,
+      kind: "even",
+      hint: "cos(−x) = cos x ցանկացած x-ի համար (եռանկյունաչափության հիմնական հատկություն), ուստի cos x-ը զույգ ֆունկցիա է. գրաֆիկը համաչափ է Oy առանցքի նկատմամբ։"
+    },
+    {
+      name: "y = x·sin x",
+      fLabel: "f(x) = x · sin x",
+      f: x => x * Math.sin(x),
+      plotRange: [0.4, 3*PI/2],
+      viewR: 5,
+      kind: "even",
+      hint: "x-ը կենտ է, sin x-ը՝ նույնպես կենտ. երկու կենտ ֆունկցիաների արտադրյալը զույգ է. (−x)·sin(−x) = (−x)·(−sin x) = x·sin x = f(x)։ Սա §8-ում ուսումնասիրվող «կենտ × կենտ = զույգ» կանոնի օրինակն է։"
+    }
+  ];
+
+  let current = 0;
+  let x0Frac = 0.75;
+
+  const tabsEl = document.getElementById('tabs');
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const slider = document.getElementById('x0slider');
+  const hintBtn = document.getElementById('hintBtn');
+  const hintPanel = document.getElementById('hintPanel');
+
+  PRESETS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === 0 ? ' active' : '');
+    b.textContent = p.name;
+    b.addEventListener('click', () => { current = i; x0Frac = 0.75; render(); });
+    tabsEl.appendChild(b);
+  });
+
+  hintBtn.addEventListener('click', () => {
+    const expanded = hintBtn.getAttribute('aria-expanded') === 'true';
+    hintBtn.setAttribute('aria-expanded', String(!expanded));
+    hintPanel.hidden = expanded;
+  });
+
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function worldToCanvas(x, y, R, W, H){
+    const cx = W/2 + (x / R) * (W/2 * 0.86);
+    const cy = H/2 - (y / R) * (H/2 * 0.86);
+    return [cx, cy];
+  }
+
+  function drawGrid(R, W, H){
+    const line = cssVar('--grid');
+    const axis = cssVar('--axis');
+    const ink = cssVar('--ink-soft');
+    ctx.save();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    const step = R <= 5 ? 1 : (R <= 9 ? 2 : 5);
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [x1] = worldToCanvas(v, -R, R, W, H);
+      ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke();
+      let [,ya] = worldToCanvas(-R, v, R, W, H);
+      let [,yb] = worldToCanvas(R, v, R, W, H);
+      ctx.beginPath(); ctx.moveTo(0,ya); ctx.lineTo(W,yb); ctx.stroke();
+    }
+    ctx.strokeStyle = axis;
+    ctx.lineWidth = 1.6;
+    let [ox,oy] = worldToCanvas(0,0,R,W,H);
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.fillStyle = axis;
+    ctx.beginPath(); ctx.moveTo(W-4,oy); ctx.lineTo(W-14,oy-5); ctx.lineTo(W-14,oy+5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox,4); ctx.lineTo(ox-5,14); ctx.lineTo(ox+5,14); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = '600 13px Inter, sans-serif';
+    ctx.fillText('x', W-18, oy-8);
+    ctx.fillText('y', ox+8, 16);
+    ctx.fillText('O', ox+6, oy+16);
+    ctx.restore();
+  }
+
+  function drawCurve(fn, xMin, xMax, R, W, H, color, samples){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    let started = false;
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++){
+      const x = xMin + (xMax - xMin) * (i / samples);
+      const y = fn(x);
+      const outOfRange = !isFinite(y) || Math.abs(y) > R * 1.4;
+      if (outOfRange){ started = false; continue; }
+      const [cx, cy] = worldToCanvas(x, y, R, W, H);
+      if (!started){ ctx.moveTo(cx, cy); started = true; }
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawPoint(x, y, R, W, H, color, surface){
+    const [ax, ay] = worldToCanvas(x, y, R, W, H);
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = surface; ctx.lineWidth = 2; ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawGuide(x, R, W, H, color){
+    if (Math.abs(x) > R) return;
+    const [cx] = worldToCanvas(x, 0, R, W, H);
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = 0.4;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(cx, 0); ctx.lineTo(cx, H); ctx.stroke();
+    ctx.restore();
+  }
+
+  function setVerdict(kind){
+    const badge = document.getElementById('verdictBadge');
+    const val = document.getElementById('verdictVal');
+    badge.classList.remove('even','odd','neither');
+    badge.classList.add(kind);
+    if (kind === 'even'){ val.textContent = 'Զույգ ֆունկցիա'; }
+    else if (kind === 'odd'){ val.textContent = 'Կենտ ֆունկցիա'; }
+    else { val.textContent = 'Ոչ զույգ, ոչ կենտ'; }
+  }
+
+  function render(){
+    const p = PRESETS[current];
+    document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i === current));
+
+    document.getElementById('eqF').textContent = p.fLabel;
+    document.getElementById('hintNote').textContent = p.hint;
+    setVerdict(p.kind);
+
+    const W = canvas.width, H = canvas.height, R = p.viewR;
+    ctx.clearRect(0,0,W,H);
+    const surface = cssVar('--surface');
+    ctx.fillStyle = surface;
+    ctx.fillRect(0,0,W,H);
+
+    drawGrid(R, W, H);
+
+    const teal = cssVar('--teal'), pink = cssVar('--pink'), orange = cssVar('--orange');
+    drawCurve(p.f, -R*1.25, R*1.25, R, W, H, teal, 700);
+
+    const [pxMin, pxMax] = p.plotRange;
+    const x0 = pxMin + (pxMax - pxMin) * x0Frac;
+    const xm = -x0;
+    const y0 = p.f(x0);
+    const ym = p.f(xm);
+
+    drawGuide(x0, R, W, H, pink);
+    drawGuide(xm, R, W, H, orange);
+
+    if (Math.abs(y0) <= R * 1.4) drawPoint(x0, y0, R, W, H, pink, surface);
+    if (Math.abs(ym) <= R * 1.4) drawPoint(xm, ym, R, W, H, orange, surface);
+
+    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
+    document.getElementById('y0val').textContent = isFinite(y0) ? y0.toFixed(3) : '—';
+    document.getElementById('ymval').textContent = isFinite(ym) ? ym.toFixed(3) : '—';
+
+    const eqMark = document.getElementById('eqMark');
+    const relationNote = document.getElementById('relationNote');
+    if (p.kind === 'even'){
+      eqMark.textContent = '=';
+      relationNote.textContent = '✓ f(−x₀) = f(x₀) — համաչափ է Oy առանցքի նկատմամբ';
+      relationNote.style.color = teal;
+    } else if (p.kind === 'odd'){
+      eqMark.textContent = '= −';
+      relationNote.textContent = '✓ f(−x₀) = −f(x₀) — համաչափ է O կետի նկատմամբ';
+      relationNote.style.color = cssVar('--purple');
+    } else {
+      eqMark.textContent = '≠';
+      relationNote.textContent = 'f(−x₀) ≠ f(x₀) և f(−x₀) ≠ −f(x₀) — համաչափություն չկա';
+      relationNote.style.color = pink;
+    }
+  }
+
+  slider.addEventListener('input', () => { x0Frac = Number(slider.value); render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

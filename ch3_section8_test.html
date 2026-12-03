@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ինքնաստուգիչ թեստ. Զույգ և կենտ ֆունկցիաներ</title>
+<meta name="description" content="10 հարցից բաղկացած ինքնաստուգիչ թեստ ֆունկցիայի զույգության և կենտության թեմայով, ավտոմատ ստուգմամբ։">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+    --bg:#F7F6F9; --surface:#FFFFFF; --ink:#1B1B22; --ink-soft:#5B586A;
+    --line:#E5E2EC; --grid:#EDEBF4; --good:#1F6E63; --bad:#E4287C;
+    --good-bg:#1F6E6318; --bad-bg:#E4287C18;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+      --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+      --line:#332F45; --grid:#26243350; --good:#3FD9C0; --bad:#FF6FB4;
+      --good-bg:#3FD9C022; --bad-bg:#FF6FB422;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+    --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+    --line:#332F45; --grid:#26243350; --good:#3FD9C0; --bad:#FF6FB4;
+    --good-bg:#3FD9C022; --bad-bg:#FF6FB422;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-inline:16px; padding-block:20px 48px;
+    max-width:760px; margin:0 auto;
+  }
+  h1{
+    font-family:'Sora',system-ui,sans-serif; font-weight:700;
+    font-size:clamp(21px,4vw,28px); margin:0 0 4px; color:var(--purple);
+  }
+  .subtitle{ color:var(--ink-soft); font-size:14.5px; margin:0 0 22px; line-height:1.5; }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:18px 20px 16px; box-shadow:0 1px 2px rgba(20,15,40,.04); margin-bottom:14px;
+    transition:border-color .15s ease;
+  }
+  .card.correct{ border-color:var(--good); }
+  .card.wrong{ border-color:var(--bad); }
+  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin:0 0 8px; }
+  .qtext{ font-family:'Sora',sans-serif; font-weight:600; font-size:15.5px; line-height:1.4; margin:0 0 10px; }
+  .qhint{ font-size:12.5px; color:var(--ink-soft); margin:-4px 0 10px; }
+
+  .answer-input{
+    width:100%; font-family:'Inter',sans-serif; font-size:15px; color:var(--ink);
+    background:var(--bg); border:1.5px solid var(--line); border-radius:12px;
+    padding:11px 14px; outline:none; transition:border-color .12s ease;
+  }
+  .answer-input:focus{ border-color:var(--purple); }
+  .answer-input:disabled{ opacity:.8; }
+
+  .feedback{
+    margin-top:10px; padding:10px 13px; border-radius:10px; font-size:13px; line-height:1.5; display:none;
+  }
+  .feedback.show{ display:block; }
+  .feedback.correct{ background:var(--good-bg); }
+  .feedback.wrong{ background:var(--bad-bg); }
+  .feedback b.verdict-good{ color:var(--good); }
+  .feedback b.verdict-bad{ color:var(--bad); }
+  .feedback .correct-answer{ color:var(--ink); font-weight:600; }
+  .feedback .explain-text{ color:var(--ink-soft); margin-top:5px; }
+
+  .submit-bar{
+    position:sticky; bottom:14px; display:flex; justify-content:center; margin-top:10px;
+  }
+  .submit-btn{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:15px; color:#fff;
+    background:var(--purple); border:none; border-radius:999px; padding:13px 32px; cursor:pointer;
+    box-shadow:0 4px 16px rgba(58,56,120,.28);
+  }
+  .submit-btn:hover{ opacity:.92; }
+  .submit-btn:disabled{ opacity:.5; cursor:default; box-shadow:none; }
+
+  .result-card{
+    background:var(--surface); border:1.5px solid var(--purple); border-radius:18px;
+    padding:24px 22px; text-align:center; display:none; margin-bottom:18px;
+  }
+  .result-card.show{ display:block; }
+  .result-score{ font-family:'Sora',sans-serif; font-weight:700; font-size:36px; color:var(--purple); margin:4px 0; }
+  .result-msg{ font-size:14.5px; color:var(--ink-soft); margin-bottom:16px; }
+  .retry-btn{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:14px; color:#fff;
+    background:var(--purple); border:none; border-radius:999px; padding:11px 22px; cursor:pointer;
+  }
+  .retry-btn:hover{ opacity:.9; }
+  .unanswered-note{ font-size:12.5px; color:var(--pink); text-align:center; margin:-4px 0 14px; display:none; }
+  .unanswered-note.show{ display:block; }
+</style>
+</head>
+<body>
+
+<h1>Ինքնաստուգիչ թեստ. Զույգ և կենտ ֆունկցիաներ</h1>
+<p class="subtitle">Պատասխանիր բոլոր 10 հարցերին և սեղմիր «Ստուգել բոլոր պատասխանները» կոճակը՝ արդյունքը տեսնելու համար։</p>
+
+<div class="result-card" id="resultCard">
+  <div class="qnum">Արդյունք</div>
+  <div class="result-score" id="resultScore">0 / 10</div>
+  <div class="result-msg" id="resultMsg"></div>
+  <button class="retry-btn" id="retryBtn">Կրկին փորձել</button>
+</div>
+
+<div id="quizList"></div>
+<div class="unanswered-note" id="unansweredNote">Խնդրում ենք պատասխանել բոլոր հարցերին նախքան ստուգելը։</div>
+<div class="submit-bar">
+  <button class="submit-btn" id="submitBtn">Ստուգել բոլոր պատասխանները</button>
+</div>
+
+<script>
+// Each question: q (text), hint (optional small note about format), accept (array of
+// acceptable raw answer strings — comma-separated parts are order-independent), explain.
+const QUESTIONS = [
+  {
+    "q": "Ինչպե՞ս է կոչվում ֆունկցիան, եթե D(f) համաչափ է 0-ի նկատմամբ և f(−x) = f(x) ցանկացած x ∈ D(f)-ի համար (մեկ բառով, հայերեն)։",
+    "hint": "Մեկ բառ",
+    "accept": [
+      "զույգ"
+    ],
+    "explain": "Եթե f(−x) = f(x), ապա ֆունկցիան կոչվում է զույգ։"
+  },
+  {
+    "q": "Ինչպե՞ս է կոչվում ֆունկցիան, եթե D(f) համաչափ է 0-ի նկատմամբ և f(−x) = −f(x) ցանկացած x ∈ D(f)-ի համար (մեկ բառով, հայերեն)։",
+    "hint": "Մեկ բառ",
+    "accept": [
+      "կենտ"
+    ],
+    "explain": "Եթե f(−x) = −f(x), ապա ֆունկցիան կոչվում է կենտ։"
+  },
+  {
+    "q": "y = x⁴ + 3 ֆունկցիան զույգ է, կենտ, թե՝ ոչ մեկը («զույգ», «կենտ» կամ «ոչ մեկը»)։",
+    "hint": "Մեկ բառ կամ արտահայտություն",
+    "accept": [
+      "զույգ"
+    ],
+    "explain": "f(−x) = (−x)⁴ + 3 = x⁴ + 3 = f(x), ուստի ֆունկցիան զույգ է։"
+  },
+  {
+    "q": "y = x⁷ − x³ ֆունկցիան զույգ է, կենտ, թե՝ ոչ մեկը («զույգ», «կենտ» կամ «ոչ մեկը»)։",
+    "hint": "Մեկ բառ կամ արտահայտություն",
+    "accept": [
+      "կենտ"
+    ],
+    "explain": "f(−x) = (−x)⁷ − (−x)³ = −x⁷ + x³ = −(x⁷ − x³) = −f(x), ուստի ֆունկցիան կենտ է։"
+  },
+  {
+    "q": "y = 4x² − 7x + 6 ֆունկցիան զույգ է, կենտ, թե՝ ոչ մեկը («զույգ», «կենտ» կամ «ոչ մեկը»)։",
+    "hint": "Մեկ բառ կամ արտահայտություն",
+    "accept": [
+      "ոչ մեկը"
+    ],
+    "explain": "f(−x) = 4x² + 7x + 6, որը հավասար չէ ո՛չ f(x)-ին, ո՛չ էլ −f(x)-ին (−x-ի գործակիցի պատճառով)։ Ուստի ֆունկցիան ո՛չ զույգ է, ո՛չ կենտ։"
+  },
+  {
+    "q": "y = cos x ֆունկցիան զույգ է, կենտ, թե՝ ոչ մեկը («զույգ», «կենտ» կամ «ոչ մեկը»)։",
+    "hint": "Մեկ բառ կամ արտահայտություն",
+    "accept": [
+      "զույգ"
+    ],
+    "explain": "cos(−x) = cos x ցանկացած x-ի համար, ուստի cos x-ը զույգ ֆունկցիա է։"
+  },
+  {
+    "q": "Եթե f-ը կենտ ֆունկցիա է, և 0 ∈ D(f), ապա f(0) ինչի՞ է հավասար։",
+    "hint": "Գրիր միայն թիվը",
+    "accept": [
+      "0"
+    ],
+    "explain": "Կենտության պայմանից՝ f(−0) = −f(0), իսկ −0 = 0, ուստի f(0) = −f(0), որտեղից 2f(0) = 0 և f(0) = 0։"
+  },
+  {
+    "q": "Երկու զույգ ֆունկցիաների արտադրյալը զույգ է, կենտ, թե՝ ոչ մեկը («զույգ», «կենտ» կամ «ոչ մեկը»)։",
+    "hint": "Մեկ բառ",
+    "accept": [
+      "զույգ"
+    ],
+    "explain": "Եթե f և g երկուսն էլ զույգ են, ապա (fg)(−x) = f(−x)g(−x) = f(x)g(x) = (fg)(x), ուստի արտադրյալը զույգ է։"
+  },
+  {
+    "q": "Կենտ և զույգ ֆունկցիաների արտադրյալը զույգ է, կենտ, թե՝ ոչ մեկը («զույգ», «կենտ» կամ «ոչ մեկը»)։",
+    "hint": "Մեկ բառ",
+    "accept": [
+      "կենտ"
+    ],
+    "explain": "Եթե f-ը կենտ է, g-ն՝ զույգ, ապա (fg)(−x) = f(−x)g(−x) = (−f(x))g(x) = −(fg)(x), ուստի արտադրյալը կենտ է։"
+  },
+  {
+    "q": "Ցանկացած f ֆունկցիա, որի D(f) համաչափ է 0-ի նկատմամբ, քանի՞ եղանակով է ներկայացվում որպես մեկ զույգ և մեկ կենտ ֆունկցիայի գումար։",
+    "hint": "Գրիր միայն թիվը",
+    "accept": [
+      "1",
+      "մեկ"
+    ],
+    "explain": "Ապացուցվում է, որ այս ներկայացումը գոյություն ունի, և այն միակն է (միակ հնարավոր եղանակով)։"
+  }
+];
+
+const quizList = document.getElementById("quizList");
+const submitBtn = document.getElementById("submitBtn");
+const unansweredNote = document.getElementById("unansweredNote");
+const resultCard = document.getElementById("resultCard");
+const resultScore = document.getElementById("resultScore");
+const resultMsg = document.getElementById("resultMsg");
+const retryBtn = document.getElementById("retryBtn");
+
+function normalize(s){
+  return s
+    .trim()
+    .toLowerCase()
+    .replace(/−/g, "-")
+    .replace(/\s+/g, "")
+    .replace(/;/g, ",");
+}
+function canon(s){
+  const norm = normalize(s);
+  const parts = norm.split(",").filter(Boolean).sort();
+  return parts.join(",");
+}
+function isCorrect(userAnswer, acceptList){
+  const u = canon(userAnswer);
+  if (!u) return false;
+  return acceptList.some(a => canon(a) === u);
+}
+
+function buildQuiz(){
+  quizList.innerHTML = "";
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.id = `card-${idx}`;
+    card.innerHTML = `
+      <div class="qnum">Հարց ${idx+1} / ${QUESTIONS.length}</div>
+      <div class="qtext">${item.q}</div>
+      ${item.hint ? `<div class="qhint">${item.hint}</div>` : ""}
+      <input type="text" class="answer-input" id="input-${idx}" autocomplete="off" placeholder="Պատասխանդ...">
+      <div class="feedback" id="feedback-${idx}"></div>
+    `;
+    quizList.appendChild(card);
+  });
+}
+
+function gradeAll(){
+  const allInputs = QUESTIONS.map((_, idx) => document.getElementById(`input-${idx}`));
+  const anyEmpty = allInputs.some(inp => !inp.value.trim());
+  if (anyEmpty){
+    unansweredNote.classList.add("show");
+    return;
+  }
+  unansweredNote.classList.remove("show");
+
+  let score = 0;
+  QUESTIONS.forEach((item, idx) => {
+    const input = document.getElementById(`input-${idx}`);
+    const card = document.getElementById(`card-${idx}`);
+    const feedback = document.getElementById(`feedback-${idx}`);
+    input.disabled = true;
+    const ok = isCorrect(input.value, item.accept);
+    if (ok) score++;
+    card.classList.add(ok ? "correct" : "wrong");
+    feedback.classList.add("show", ok ? "correct" : "wrong");
+    feedback.innerHTML = `
+      <div><b class="${ok ? "verdict-good" : "verdict-bad"}">${ok ? "Ճիշտ է։" : "Սխալ է։"}</b>
+      ${!ok ? `<span class="correct-answer"> Ճիշտ պատասխանը՝ ${item.accept[0]}</span>` : ""}</div>
+      <div class="explain-text">${item.explain}</div>
+    `;
+  });
+
+  submitBtn.disabled = true;
+  resultCard.classList.add("show");
+  resultScore.textContent = score + " / " + QUESTIONS.length;
+  let msg;
+  if (score === QUESTIONS.length) msg = "Գերազանց։ Դու հիանալի տիրապետում ես թեմային։";
+  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայիր բացթողումները և կրկնիր դասը։";
+  else msg = "Արժե վերանայել §8 նյութը՝ զույգ և կենտ ֆունկցիայի սահմանումները և հատկությունները, ապա նորից փորձել։";
+  resultMsg.textContent = msg;
+  resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+submitBtn.addEventListener("click", gradeAll);
+retryBtn.addEventListener("click", () => {
+  resultCard.classList.remove("show");
+  unansweredNote.classList.remove("show");
+  submitBtn.disabled = false;
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+buildQuiz();
+</script>
+</body>
+</html>
