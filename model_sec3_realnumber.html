@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Իրական թվեր՝ ներդրված հատվածներ</title>
+<style>
+  :root{--navy:#2E3192;--teal:#2CA6A4;--pink:#D6336C;--gray:#333;--bg:#F7F8FC;--card:#fff;--border:#E1E3F0;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14162a;--card:#1d2040;--border:#2c2f55;--gray:#e7e8f5;}}
+  :root[data-theme="dark"]{--bg:#14162a;--card:#1d2040;--border:#2c2f55;--gray:#e7e8f5;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--gray);font-family:Arial,sans-serif;padding:16px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  h1{color:var(--navy);font-size:1.3rem;margin:0 0 4px;}
+  p.sub{opacity:.75;margin:0 0 16px;font-size:.95rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(46,49,146,.06);}
+  .btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;}
+  .pick{border:2px solid var(--border);background:transparent;color:var(--navy);border-radius:20px;padding:8px 16px;font-size:1rem;cursor:pointer;font-weight:bold;}
+  .pick.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  svg{width:100%;height:auto;}
+  .stepbtns{display:flex;gap:10px;justify-content:center;margin-top:10px;}
+  button.act{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:1rem;font-weight:bold;cursor:pointer;}
+  button.act:hover{opacity:.9;}
+  .interval{font-size:1.1rem;text-align:center;margin:10px 0;color:var(--navy);font-weight:bold;}
+  .foot{font-size:.8rem;opacity:.6;text-align:center;margin-top:6px;}
+  table{width:100%;border-collapse:collapse;font-size:.85rem;margin-top:8px;}
+  td,th{border-bottom:1px solid var(--border);padding:4px 6px;text-align:center;}
+  th{color:var(--navy);}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<div class="wrap">
+  <h1>§3 · Իրական թիվը՝ ներդրված հատվածների սահման</h1>
+  <p class="sub">Ընտրե՛ք իռացիոնալ թիվ և սեղմե՛ք «Հաջորդ քայլ»՝ դիտելու համար, թե ինչպես են ռացիոնալ ծայրերով հատվածները (ա<sub>n</sub>; բ<sub>n</sub>) կիսվելով նեղանում և «սեղմվում» դեպի իրական թիվը:</p>
+
+  <div class="card">
+    <div class="btnrow" id="picker">
+      <button class="pick active" data-t="sqrt2">√2</button>
+      <button class="pick" data-t="sqrt3">√3</button>
+      <button class="pick" data-t="pi">π</button>
+    </div>
+    <svg id="svg" viewBox="0 0 600 90"></svg>
+    <div class="interval" id="interval"></div>
+    <div class="stepbtns">
+      <button class="act" id="stepBtn">Հաջորդ քայլ ▶</button>
+      <button class="act" id="resetBtn" style="background:var(--pink)">Սկսել սկզբից</button>
+    </div>
+    <table>
+      <thead><tr><th>n</th><th>aₙ</th><th>bₙ</th><th>bₙ − aₙ</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <p class="foot">Դինամիկ մոդել · §3 Իրական թվեր</p>
+</div>
+<script>
+const targets = {
+  sqrt2: {val: Math.SQRT2, a:1, b:2, test:(m)=>m*m<2, label:'√2'},
+  sqrt3: {val: Math.sqrt(3), a:1, b:2, test:(m)=>m*m<3, label:'√3'},
+  pi: {val: Math.PI, a:3, b:4, test:(m)=>{
+      // crude: use Math.PI comparisons via decimal digits, but simulate via known value
+      return m < Math.PI;
+    }, label:'π'}
+};
+let cur = 'sqrt2';
+let a, b, n;
+function fmt(x){ return x.toFixed(6).replace('.',','); }
+function reset(){
+  const t = targets[cur];
+  a = t.a; b = t.b; n = 0;
+  document.getElementById('tbody').innerHTML = '';
+  addRow();
+  draw();
+}
+function addRow(){
+  const tb = document.getElementById('tbody');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${n}</td><td>${fmt(a)}</td><td>${fmt(b)}</td><td>${fmt(b-a)}</td>`;
+  tb.appendChild(tr);
+  tb.scrollTop = tb.scrollHeight;
+}
+function step(){
+  const t = targets[cur];
+  const m = (a+b)/2;
+  if(t.test(m)){ a = m; } else { b = m; }
+  n++;
+  addRow();
+  draw();
+}
+function draw(){
+  const t = targets[cur];
+  const lo = t.a - (t.b-t.a)*0.3, hi = t.b + (t.b-t.a)*0.3;
+  const x0=30, x1=570, y=45;
+  const toX = v => x0 + (v-lo)/(hi-lo)*(x1-x0);
+  const ax = toX(a), bx = toX(b), vx = toX(t.val);
+  document.getElementById('svg').innerHTML = `
+    <line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="#999" stroke-width="2"/>
+    <line x1="${ax}" y1="${y}" x2="${bx}" y2="${y}" stroke="#2CA6A4" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+    <circle cx="${ax}" cy="${y}" r="5" fill="#2E3192"/>
+    <circle cx="${bx}" cy="${y}" r="5" fill="#2E3192"/>
+    <line x1="${vx}" y1="${y-22}" x2="${vx}" y2="${y+22}" stroke="#D6336C" stroke-width="2" stroke-dasharray="3,3"/>
+    <text x="${vx}" y="${y-28}" text-anchor="middle" fill="#D6336C" font-size="14" font-weight="bold">${t.label}</text>
+    <text x="${ax}" y="${y+22}" text-anchor="middle" fill="#2E3192" font-size="12">aₙ</text>
+    <text x="${bx}" y="${y+22}" text-anchor="middle" fill="#2E3192" font-size="12">bₙ</text>
+  `;
+  document.getElementById('interval').textContent = `(aₙ; bₙ) = (${fmt(a)}; ${fmt(b)})   երկարություն = ${fmt(b-a)}`;
+}
+document.querySelectorAll('.pick').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.pick').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    cur = btn.dataset.t;
+    reset();
+  });
+});
+document.getElementById('stepBtn').addEventListener('click', step);
+document.getElementById('resetBtn').addEventListener('click', reset);
+reset();
+</script>
+</body>
+</html>

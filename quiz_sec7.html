@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Թեստ §7 · Իրական թվի իռացիոնալ ցուցիչով աստիճանը</title>
+<style>
+:root{--navy:#2E3192;--teal:#2CA6A4;--pink:#D6336C;--gray:#333;--bg:#F7F8FC;--card:#fff;--border:#E1E3F0;--okbg:#E4F5F3;--badbg:#FBEAF0;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14162a;--card:#1d2040;--border:#2c2f55;--gray:#e7e8f5;--okbg:#14403f;--badbg:#4a1d33;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--gray);font-family:Arial,sans-serif;padding:16px}
+.wrap{max-width:660px;margin:0 auto}
+h1{color:var(--navy);font-size:1.25rem;margin:0 0 4px}
+p.sub{opacity:.75;margin:0 0 14px;font-size:.9rem}
+.bar{height:10px;background:var(--border);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--navy));transition:width .3s}
+.progress{font-size:.85rem;opacity:.75;margin-bottom:12px;display:flex;justify-content:space-between}
+.qcard{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 10px rgba(46,49,146,.06);transition:border-color .2s}
+.qcard.ok{border-color:var(--teal)} .qcard.bad{border-color:var(--pink)} .qcard.miss{border-color:#e0a100;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qnum{color:var(--teal);font-weight:bold;font-size:.85rem;margin-bottom:6px;display:flex;justify-content:space-between}
+.mark{font-size:1.1rem}
+.qtext{font-weight:bold;color:var(--navy);margin-bottom:10px;font-size:1.05rem;line-height:1.5}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 10px;border:2px solid var(--border);border-radius:9px;margin-bottom:8px;cursor:pointer;transition:.15s}
+.opt:hover{border-color:var(--teal)}
+.opt input{accent-color:var(--navy);width:18px;height:18px}
+.opt.correct{border-color:var(--teal);background:var(--okbg)}
+.opt.wrong{border-color:var(--pink);background:var(--badbg)}
+.textans{width:100%;padding:10px;font-size:1.05rem;border:2px solid var(--border);border-radius:8px;background:transparent;color:var(--gray)}
+.textans:focus{outline:none;border-color:var(--teal)}
+.textans.good{border-color:var(--teal);background:var(--okbg)} .textans.badin{border-color:var(--pink);background:var(--badbg)}
+.fb{margin-top:6px;font-size:.9rem;font-weight:bold;min-height:1.2em}
+.fb.ok{color:var(--teal)} .fb.bad{color:var(--pink)}
+.rad{border-top:1.5px solid currentColor;padding:0 2px;margin-left:1px;display:inline-block;line-height:1.1}
+button{background:var(--navy);color:#fff;border:none;border-radius:10px;padding:14px;font-size:1.05rem;font-weight:bold;cursor:pointer;width:100%;margin-top:6px}
+button.alt{background:var(--teal)}
+button:hover{opacity:.92} button:disabled{opacity:.5;cursor:not-allowed}
+.result{display:none;text-align:center;background:var(--card);border:3px solid var(--navy);border-radius:18px;padding:22px 16px;margin-top:16px}
+.result.show{display:block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.emoji{font-size:4rem;line-height:1.1}
+.stars{font-size:2rem;letter-spacing:4px;margin:6px 0}
+.big{font-size:2.2rem;font-weight:bold;color:var(--pink)}
+.badge{display:inline-block;background:var(--navy);color:#fff;border-radius:99px;padding:5px 14px;font-weight:bold;margin:8px 0}
+.msg{color:var(--navy);font-weight:bold;font-size:1.05rem;margin:4px 0}
+.best{font-size:.85rem;opacity:.7;margin-top:8px}
+.foot{font-size:.8rem;opacity:.6;text-align:center;margin-top:12px}
+#confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <h1>Ինքնաստուգիչ թեստ · §7</h1>
+  <p class="sub">Իրական թվի իռացիոնալ ցուցիչով աստիճանը — պատասխանե՛ք բոլոր հարցերին և սեղմե՛ք «Ստուգել»։ Ավարտին կստանաք արդյունքն ու խրախուսանք։</p>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="progress"><span id="progress">Պատասխանված է՝ 0 / 10</span><span>⏱ առանց ժամանակի սահմանափակման</span></div>
+  <div id="quiz"></div>
+  <button id="checkBtn">Ստուգել</button>
+  <div class="result" id="result">
+    <div class="emoji" id="emoji"></div>
+    <div class="stars" id="stars"></div>
+    <div class="big" id="scoreBig"></div>
+    <div class="badge" id="badge"></div>
+    <div class="msg" id="scoreMsg"></div>
+    <div class="best" id="best"></div>
+    <button class="alt" id="retryBtn">🔄 Նորից փորձել</button>
+  </div>
+  <p class="foot">Դինամիկ ինքնաստուգիչ թեստ · §7 Իրական թվի իռացիոնալ ցուցիչով աստիճանը</p>
+</div>
+<script>
+const DATA = [{"q": "a<sup>√2</sup> · a<sup>√3</sup> = ? (a > 0)", "options": ["a<sup>√2+√3</sup>", "a<sup>√6</sup>", "a<sup>2√6</sup>", "a<sup>√5</sup>"], "correct": 0}, {"q": "a<sup>√5</sup> : a<sup>√2</sup> = ? (a > 0)", "options": ["a<sup>√5−√2</sup>", "a<sup>√3</sup>", "a<sup>√5+√2</sup>", "a<sup>√10</sup>"], "correct": 0}, {"q": "(2<sup>√3</sup>)<sup>√3</sup> = ?", "type": "input", "answer": ["8"]}, {"q": "(3<sup>√2</sup>)<sup>√2</sup> = ?", "type": "input", "answer": ["9"]}, {"q": "5<sup>√2</sup> · 5<sup>−√2</sup> = ?", "type": "input", "answer": ["1"]}, {"q": "Եթե a > 1, ապա a<sup>√2</sup> և a<sup>√3</sup> թվերից ո՞րն է մեծ", "options": ["a<sup>√2</sup>", "a<sup>√3</sup>", "հավասար են", "չի կարելի որոշել"], "correct": 1}, {"q": "Եթե 0 < a < 1, ապա a<sup>√2</sup> և a<sup>√3</sup> թվերից ո՞րն է մեծ", "options": ["a<sup>√2</sup>", "a<sup>√3</sup>", "հավասար են", "չի կարելի որոշել"], "correct": 0}, {"q": "(2<sup>√2</sup>)<sup>√8</sup> = ?", "type": "input", "answer": ["16"]}, {"q": "1<sup>√7</sup> = ?", "type": "input", "answer": ["1"]}, {"q": "a<sup>√2</sup> թիվը (a > 0) միշտ ինչպիսի՞ նշան ունի", "options": ["դրական", "բացասական", "կարող է լինել 0", "կախված է a-ի նշանից"], "correct": 0}];
+const N = DATA.length, SEC = 7;
+const quizEl=document.getElementById('quiz');
+let checked=false;
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return String(s).trim().toLowerCase().replace(/\s+/g,'').replace(/\./g,',')}
+
+function build(){
+  quizEl.innerHTML='';checked=false;
+  DATA.forEach((it,qi)=>{
+    const card=document.createElement('div');card.className='qcard';card.id='q'+qi;
+    if(it.type==='input'){
+      card.innerHTML=`<div class="qnum"><span>Հարց ${qi+1} / ${N} · մուտքագրվող պատասխան</span><span class="mark"></span></div>
+        <div class="qtext">${it.q}</div>
+        <input type="text" class="textans" data-qi="${qi}" placeholder="Ձեր պատասխանը" inputmode="decimal" autocomplete="off">
+        <div class="fb" data-qi="${qi}"></div>`;
+    } else {
+      const order=shuffle(it.options.map((t,i)=>({t,ok:i===it.correct})));
+      it._order=order;
+      card.innerHTML=`<div class="qnum"><span>Հարց ${qi+1} / ${N}</span><span class="mark"></span></div>
+        <div class="qtext">${it.q}</div>`+order.map((o,oi)=>`
+        <label class="opt" data-oi="${oi}"><input type="radio" name="q${qi}" value="${oi}"><span>${String.fromCharCode(1377+oi)}) ${o.t}</span></label>`).join('');
+    }
+    quizEl.appendChild(card);
+  });
+  document.getElementById('checkBtn').disabled=false;
+  document.getElementById('result').classList.remove('show');
+  update();
+}
+function answeredCount(){
+  let c=0;
+  DATA.forEach((it,qi)=>{
+    if(it.type==='input'){const b=document.querySelector(`.textans[data-qi="${qi}"]`);if(b&&b.value.trim()!=='')c++}
+    else if(document.querySelector(`input[name="q${qi}"]:checked`))c++;
+  });return c;
+}
+function update(){
+  const c=answeredCount();
+  document.getElementById('progress').textContent=`Պատասխանված է՝ ${c} / ${N}`;
+  document.getElementById('barFill').style.width=(c/N*100)+'%';
+}
+quizEl.addEventListener('change',update);
+quizEl.addEventListener('input',update);
+
+function tier(pct){
+  if(pct===100) return {e:'🏆',b:'Վարպետ',m:'Կատարյալ արդյունք։ Դու այս թեման հիանալի գիտես։',conf:true};
+  if(pct>=90) return {e:'🌟',b:'Փայլուն',m:'Գերազանց։ Գրեթե առանց սխալ։',conf:true};
+  if(pct>=80) return {e:'🎉',b:'Շատ լավ',m:'Շատ լավ արդյունք։ Մի փոքր էլ, և կլինի կատարյալ։',conf:true};
+  if(pct>=70) return {e:'😊',b:'Լավ',m:'Լավ արդյունք։ Նայի՛ր սխալներին և կրկին փորձի՛ր։',conf:true};
+  if(pct>=50) return {e:'🙂',b:'Բավարար',m:'Լավ սկիզբ է։ Կրկնի՛ր նյութը և փորձի՛ր նորից։'};
+  if(pct>=30) return {e:'🤔',b:'Շարունակի՛ր',m:'Դեռ մի քիչ աշխատանք է պետք։ Կարդա՛ §'+SEC+'-ը և փորձի՛ր նորից։'};
+  return {e:'💪',b:'Մի՛ հուսահատվիր',m:'Սխալները ուսման մասն են։ Նայի՛ր բացատրությանը և փորձի՛ր նորից։'};
+}
+function check(){
+  const miss=[];
+  DATA.forEach((it,qi)=>{
+    const has = it.type==='input' ? document.querySelector(`.textans[data-qi="${qi}"]`).value.trim()!=='' : !!document.querySelector(`input[name="q${qi}"]:checked`);
+    if(!has) miss.push(qi);
+  });
+  if(miss.length){
+    miss.forEach(i=>{const c=document.getElementById('q'+i);c.classList.remove('miss');void c.offsetWidth;c.classList.add('miss')});
+    document.getElementById('q'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});
+    document.getElementById('progress').textContent=`Խնդրում ենք պատասխանել նաև՝ հարց ${miss.map(i=>i+1).join(', ')}`;
+    return;
+  }
+  checked=true;let score=0;
+  DATA.forEach((it,qi)=>{
+    const card=document.getElementById('q'+qi);let ok=false;
+    if(it.type==='input'){
+      const box=card.querySelector('.textans'),fb=card.querySelector('.fb');
+      ok=it.answer.some(a=>norm(a)===norm(box.value));
+      box.disabled=true;box.classList.add(ok?'good':'badin');
+      fb.textContent=ok?'Ճիշտ է ✓':`Սխալ է. ճիշտ պատասխանն է ${it.answer[0]}`;fb.className='fb '+(ok?'ok':'bad');
+    } else {
+      const ch=card.querySelector('input:checked');
+      card.querySelectorAll('.opt').forEach(l=>{
+        const oi=+l.dataset.oi;const isOk=it._order[oi].ok;
+        l.querySelector('input').disabled=true;
+        if(isOk) l.classList.add('correct'); else if(ch&&+ch.value===oi) l.classList.add('wrong');
+      });
+      ok=it._order[+ch.value].ok;
+    }
+    card.classList.remove('miss');card.classList.add(ok?'ok':'bad');
+    card.querySelector('.mark').textContent=ok?'✅':'❌';
+    if(ok)score++;
+  });
+  const pct=Math.round(score/N*100),t=tier(pct);
+  document.getElementById('emoji').textContent=t.e;
+  const st=Math.round(score/N*5);
+  document.getElementById('stars').textContent='★'.repeat(st)+'☆'.repeat(5-st);
+  document.getElementById('stars').style.color='#E0A100';
+  document.getElementById('scoreBig').textContent=`${score} / ${N} (${pct}%)`;
+  document.getElementById('badge').textContent=t.b;
+  document.getElementById('scoreMsg').textContent=t.m;
+  let best=null;
+  try{const k='quiz_best_sec'+SEC;best=parseInt(localStorage.getItem(k));if(isNaN(best)||score>best){localStorage.setItem(k,score);best=(isNaN(best)?null:best)}else{}
+    const cur=parseInt(localStorage.getItem(k));document.getElementById('best').textContent=`Լավագույն արդյունքդ այս սարքում՝ ${cur} / ${N}`}catch(e){document.getElementById('best').textContent=''}
+  document.getElementById('checkBtn').disabled=true;
+  const r=document.getElementById('result');r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'center'});
+  if(t.conf) confetti(pct===100?220:110);
+}
+document.getElementById('checkBtn').addEventListener('click',check);
+document.getElementById('retryBtn').addEventListener('click',()=>{build();window.scrollTo({top:0,behavior:'smooth'})});
+
+/* confetti */
+function confetti(n){
+  const cv=document.getElementById('confetti'),ctx=cv.getContext('2d');
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#2E3192','#2CA6A4','#D6336C','#E0A100','#7B61FF'];
+  const ps=Array.from({length:n},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,r:4+Math.random()*6,c:cols[Math.floor(Math.random()*cols.length)],vy:2+Math.random()*4,vx:-2+Math.random()*4,a:Math.random()*6}));
+  let f=0;
+  (function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.a+=.15;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore()});
+    if(++f<200) requestAnimationFrame(loop); else ctx.clearRect(0,0,cv.width,cv.height);
+  })();
+}
+build();
+</script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Կոտորակ → Տասնորդական</title>
+<style>
+  :root{--navy:#2E3192;--teal:#2CA6A4;--pink:#D6336C;--gray:#333;--bg:#F7F8FC;--card:#fff;--border:#E1E3F0;}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14162a;--card:#1d2040;--border:#2c2f55;--gray:#e7e8f5;}}
+  :root[data-theme="dark"]{--bg:#14162a;--card:#1d2040;--border:#2c2f55;--gray:#e7e8f5;}
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--gray);font-family:Arial,sans-serif;padding:16px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  h1{color:var(--navy);font-size:1.3rem;margin:0 0 4px;}
+  p.sub{opacity:.75;margin:0 0 16px;font-size:.95rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(46,49,146,.06);}
+  .row{display:flex;gap:10px;align-items:center;}
+  input[type=number]{width:100%;padding:10px;font-size:1.1rem;border:2px solid var(--border);border-radius:8px;background:transparent;color:var(--gray);}
+  label{font-weight:bold;color:var(--navy);display:block;margin-bottom:6px;font-size:.9rem;}
+  .frac{display:flex;align-items:center;gap:10px;font-size:1.6rem;justify-content:center;margin:10px 0;}
+  .fracbox{display:flex;flex-direction:column;align-items:center;}
+  .fracbox .top,.fracbox .bot{width:70px;}
+  .fracbox .bar{width:70px;height:2px;background:var(--gray);margin:2px 0;}
+  button{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:1rem;cursor:pointer;font-weight:bold;}
+  button:hover{opacity:.9;}
+  .result{font-size:1.3rem;text-align:center;margin:14px 0;letter-spacing:.5px;}
+  .rep{color:var(--pink);font-weight:bold;text-decoration:overline;text-decoration-color:var(--pink);}
+  .steps{font-family:monospace;font-size:.95rem;background:var(--bg);border-radius:8px;padding:10px;max-height:220px;overflow-y:auto;line-height:1.5;}
+  .tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.8rem;font-weight:bold;margin-top:8px;}
+  .tag.term{background:#E4F5F3;color:var(--teal);}
+  .tag.rep{background:#FBEAF0;color:var(--pink);}
+  .foot{font-size:.8rem;opacity:.6;text-align:center;margin-top:6px;}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<div class="wrap">
+  <h1>§2 · Կոտորակ → Տասնորդական</h1>
+  <p class="sub">Մուտքագրե՛ք p/q ցանկացած ռացիոնալ կոտորակ և տեսե՛ք՝ քայլ առ քայլ երկարացված բաժանումը, ստանալով կա՛մ վերջավոր, կա՛մ անվերջ պարբերական տասնորդական կոտորակ:</p>
+
+  <div class="card">
+    <div class="frac">
+      <label style="margin:0">p =</label>
+      <input type="number" id="p" value="7" style="width:90px">
+      <span style="font-size:2rem;color:var(--navy)">/</span>
+      <label style="margin:0">q =</label>
+      <input type="number" id="q" value="11" style="width:90px">
+    </div>
+    <div style="text-align:center;margin-top:10px;">
+      <button id="go">Հաշվե՛լ</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="result" id="result">—</div>
+    <div style="text-align:center" id="tagWrap"></div>
+    <div style="margin-top:14px;">
+      <label>Բաժանման քայլերը</label>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+  <p class="foot">Դինամիկ մոդել · §2 Ռացիոնալ թվերի գրառումը տասնորդական կոտորակների տեսքով</p>
+</div>
+<script>
+function longDivision(p,q){
+  q = Math.abs(q);
+  const sign = (p<0) !== (q<0) ? '−' : '';
+  p = Math.abs(p);
+  let intPart = Math.floor(p/q);
+  let rem = p % q;
+  let steps = [`${p} ÷ ${q} = ${intPart}, մնացորդ ${rem}`];
+  if(rem===0){
+    return {text: sign+intPart, steps, repeating:false};
+  }
+  let digits = '';
+  let seen = new Map();
+  let repStart = -1;
+  let i=0;
+  while(rem!==0 && i<200){
+    if(seen.has(rem)){ repStart = seen.get(rem); break; }
+    seen.set(rem, i);
+    rem *= 10;
+    const d = Math.floor(rem/q);
+    steps.push(`${rem} ÷ ${q} = ${d}, մնացորդ ${rem % q}   (թիվ ${i+1})`);
+    digits += d;
+    rem = rem % q;
+    i++;
+  }
+  if(repStart>=0){
+    const nonRep = digits.slice(0, repStart);
+    const repBlock = digits.slice(repStart);
+    return {text: sign+intPart+'.'+nonRep, rep:repBlock, steps, repeating:true};
+  }
+  return {text: sign+intPart+'.'+digits, steps, repeating:false};
+}
+function run(){
+  const p = parseInt(document.getElementById('p').value,10);
+  const q = parseInt(document.getElementById('q').value,10);
+  const resEl = document.getElementById('result');
+  const tagWrap = document.getElementById('tagWrap');
+  const stepsEl = document.getElementById('steps');
+  if(!q){ resEl.textContent='q ≠ 0'; stepsEl.innerHTML=''; tagWrap.innerHTML=''; return; }
+  const r = longDivision(p,q);
+  if(r.repeating){
+    resEl.innerHTML = `${r.text}<span class="rep">${r.rep}</span> = ${r.text}(${r.rep})`;
+    tagWrap.innerHTML = '<span class="tag rep">Անվերջ պարբերական կոտորակ</span>';
+  } else {
+    resEl.innerHTML = r.text.includes('.') ? r.text : r.text+' (ամբողջ)';
+    tagWrap.innerHTML = '<span class="tag term">Վերջավոր տասնորդական կոտորակ</span>';
+  }
+  stepsEl.innerHTML = r.steps.map(s=>s.replace('÷','⁚')).join('<br>');
+}
+document.getElementById('go').addEventListener('click', run);
+run();
+</script>
+</body>
+</html>

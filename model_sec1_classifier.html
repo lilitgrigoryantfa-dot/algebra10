@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Թվերի դասակարգիչ</title>
+<style>
+  :root{
+    --navy:#2E3192; --navy-dark:#202468; --teal:#2CA6A4; --pink:#D6336C;
+    --gray:#333; --bg:#F7F8FC; --card:#ffffff; --border:#E1E3F0;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){ --bg:#14162a; --card:#1d2040; --border:#2c2f55; --gray:#e7e8f5; }
+  }
+  :root[data-theme="dark"]{ --bg:#14162a; --card:#1d2040; --border:#2c2f55; --gray:#e7e8f5; }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--gray);font-family:Arial,"Noto Sans Armenian",sans-serif;padding:16px;}
+  .wrap{max-width:640px;margin:0 auto;}
+  h1{color:var(--navy);font-size:1.3rem;margin:0 0 4px;}
+  p.sub{color:var(--gray);opacity:.75;margin:0 0 16px;font-size:.95rem;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 10px rgba(46,49,146,.06);}
+  label{font-weight:bold;color:var(--navy);display:block;margin-bottom:8px;}
+  input[type=text]{width:100%;padding:10px 12px;font-size:1.1rem;border:2px solid var(--border);border-radius:8px;background:transparent;color:var(--gray);}
+  input[type=text]:focus{outline:none;border-color:var(--teal);}
+  .sets{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .chip{flex:1;min-width:70px;text-align:center;padding:10px 6px;border-radius:10px;border:2px solid var(--border);font-weight:bold;opacity:.35;transition:.25s;}
+  .chip.on{opacity:1;transform:scale(1.05);}
+  .chip.N{border-color:var(--teal);color:var(--teal);}
+  .chip.N.on{background:var(--teal);color:#fff;}
+  .chip.Z{border-color:var(--navy);color:var(--navy);}
+  .chip.Z.on{background:var(--navy);color:#fff;}
+  .chip.Q{border-color:var(--pink);color:var(--pink);}
+  .chip.Q.on{background:var(--pink);color:#fff;}
+  .chip.I{border-color:#8A6D00;color:#8A6D00;}
+  .chip.I.on{background:#8A6D00;color:#fff;}
+  .msg{margin-top:12px;font-size:.95rem;min-height:1.4em;}
+  svg{width:100%;height:auto;display:block;}
+  .abs-line{stroke:var(--pink);stroke-width:3;}
+  .foot{font-size:.8rem;opacity:.6;text-align:center;margin-top:6px;}
+  .examples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .ex-btn{background:var(--bg);border:1px solid var(--border);color:var(--navy);border-radius:20px;padding:6px 14px;font-size:.85rem;cursor:pointer;}
+  .ex-btn:hover{border-color:var(--teal);}
+</style>
+</head>
+<body><a href="../index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<div class="wrap">
+  <h1>§1 · Թվերի դասակարգիչ</h1>
+  <p class="sub">Մուտքագրե՛ք ցանկացած թիվ (ամբողջ, կոտորակային կամ տասնորդական) և տեսե՛ք, թե որ բազմություններին է այն պատկանում, ինչպես նաև՝ նրա տեղը թվային առանցքի վրա և բացարձակ արժեքը:</p>
+
+  <div class="card">
+    <label for="numIn">Ձեր թիվը</label>
+    <input type="text" id="numIn" value="-3.5" inputmode="decimal">
+    <div class="examples">
+      <button class="ex-btn" data-v="7">7</button>
+      <button class="ex-btn" data-v="-4">−4</button>
+      <button class="ex-btn" data-v="3/4">3/4</button>
+      <button class="ex-btn" data-v="-3.5">−3,5</button>
+      <button class="ex-btn" data-v="0">0</button>
+      <button class="ex-btn" data-v="1.414213562">√2 ≈</button>
+    </div>
+    <div class="sets" id="sets">
+      <div class="chip N">ℕ</div>
+      <div class="chip Z">ℤ</div>
+      <div class="chip Q">ℚ</div>
+      <div class="chip I">ℝ\ℚ</div>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <svg id="lineSvg" viewBox="0 0 600 130"></svg>
+    <div class="msg" id="absMsg"></div>
+  </div>
+
+  <p class="foot">Դինամիկ մոդել · §1 Բնական, ամբողջ և ռացիոնալ թվեր</p>
+</div>
+<script>
+function parseNum(raw){
+  raw = raw.trim().replace(/,/g,'.').replace(/\s/g,'').replace('−','-');
+  if(raw.includes('/')){
+    const [a,b] = raw.split('/').map(Number);
+    if(!isFinite(a)||!isFinite(b)||b===0) return null;
+    return a/b;
+  }
+  const v = Number(raw);
+  return isFinite(v) ? v : null;
+}
+function isRational(raw){
+  raw = raw.trim();
+  // treat "√" starting inputs as irrational demo values
+  if(raw.startsWith('√')) return false;
+  return true;
+}
+function classify(raw){
+  const v = parseNum(raw);
+  if(v===null) return null;
+  const rational = isRational(raw) && !(raw.replace(/[-0-9.,/]/g,'').length>0 && !raw.includes('/'));
+  const N = Number.isInteger(v) && v>0;
+  const Z = Number.isInteger(v);
+  const Q = rational;
+  return {v, N, Z, Q, I: !Q};
+}
+const numIn = document.getElementById('numIn');
+const msg = document.getElementById('msg');
+const absMsg = document.getElementById('absMsg');
+const chips = {N:document.querySelector('.chip.N'), Z:document.querySelector('.chip.Z'),
+               Q:document.querySelector('.chip.Q'), I:document.querySelector('.chip.I')};
+const svg = document.getElementById('lineSvg');
+
+function drawLine(v){
+  const clamped = Math.max(-8, Math.min(8, v));
+  const x0=40, x1=560, y=65;
+  const scale = (x1-x0)/16; // -8..8
+  const toX = t => x0 + (t+8)*scale;
+  let ticks = '';
+  for(let i=-8;i<=8;i++){
+    const x = toX(i);
+    ticks += `<line x1="${x}" y1="${y-6}" x2="${x}" y2="${y+6}" stroke="#999" stroke-width="1"/>`;
+    if(i%2===0) ticks += `<text x="${x}" y="${y+24}" font-size="12" text-anchor="middle" fill="#888">${i}</text>`;
+  }
+  const px = toX(clamped);
+  const zx = toX(0);
+  svg.innerHTML = `
+    <line x1="${x0-15}" y1="${y}" x2="${x1+15}" y2="${y}" stroke="#999" stroke-width="2" marker-end="url(#arrow)"/>
+    ${ticks}
+    <line class="abs-line" x1="${zx}" y1="${y-30}" x2="${px}" y2="${y-30}"/>
+    <circle cx="${px}" cy="${y}" r="7" fill="#D6336C" stroke="#fff" stroke-width="2"/>
+    <text x="${px}" y="${y-36}" font-size="13" fill="#D6336C" text-anchor="middle" font-weight="bold">${(v).toString().replace('.',',')}</text>
+  `;
+}
+function update(){
+  const raw = numIn.value;
+  const c = classify(raw);
+  Object.values(chips).forEach(ch=>ch.classList.remove('on'));
+  if(!c){ msg.textContent = 'Անվավեր մուտք'; absMsg.textContent=''; return; }
+  if(c.N) chips.N.classList.add('on');
+  if(c.Z) chips.Z.classList.add('on');
+  if(c.Q) chips.Q.classList.add('on');
+  if(c.I) chips.I.classList.add('on');
+  let sets = [];
+  if(c.N) sets.push('ℕ (բնական)');
+  if(c.Z) sets.push('ℤ (ամբողջ)');
+  if(c.Q) sets.push('ℚ (ռացիոնալ)');
+  if(c.I) sets.push('ℝ\\ℚ (իռացիոնալ)');
+  msg.innerHTML = `<b>${raw}</b> պատկանում է՝ ${sets.join(', ')}`;
+  drawLine(c.v);
+  absMsg.innerHTML = `|${raw}| = <b>${Math.abs(c.v).toString().replace('.',',')}</b> — հեռավորությունը զրոյից`;
+}
+numIn.addEventListener('input', update);
+document.querySelectorAll('.ex-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{ numIn.value=b.dataset.v; update(); });
+});
+update();
+</script>
+</body>
+</html>
