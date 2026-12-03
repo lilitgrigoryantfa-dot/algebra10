@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Երկու անկյունների գումարի/տարբերության բանաձևեր</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+  --ink:#1B1B22; --callout-bg:#E5F5F4; --teal-border:#5B9487;
+  --bg:#F7F7FA; --card:#FFFFFF;
+}
+*{box-sizing:border-box;}
+body{margin:0; padding:16px; background:var(--bg); font-family:-apple-system,"Segoe UI",Arial,sans-serif; color:var(--ink);}
+h1{font-size:1.08rem; color:var(--purple); margin:0 0 4px; line-height:1.3;}
+.sub{color:#55525F; font-size:0.85rem; margin:0 0 14px;}
+.card{background:var(--card); border:1px solid var(--teal-border); border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+svg{width:100%; height:auto; display:block;}
+.ctrl-label{display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--purple); margin-bottom:4px;}
+input[type=range]{width:100%; accent-color:var(--pink); height:28px;}
+.btnrow{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.btn{border:1px solid var(--teal-border); background:#fff; color:var(--teal); border-radius:8px; padding:8px 10px; font-size:0.8rem; cursor:pointer; flex:1 1 auto; text-align:center;}
+.btn.active{background:var(--teal); color:#fff;}
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.pill{flex:1 1 120px; background:var(--callout-bg); border-radius:10px; padding:8px 10px; text-align:center;}
+.pill .lab{font-size:0.72rem; color:var(--teal); font-weight:600;}
+.pill .val{font-size:1.05rem; font-weight:700; color:var(--ink); margin-top:2px; word-break:break-word;}
+.formula{font-size:0.95rem; text-align:center; margin:4px 0; color:var(--purple); font-weight:700;}
+.num{font-size:0.92rem; text-align:center; color:var(--ink); margin:2px 0;}
+.check{font-size:0.95rem; text-align:center; color:var(--teal); font-weight:700; margin-top:4px;}
+.warn{font-size:0.92rem; text-align:center; color:var(--pink); font-weight:700; margin-top:4px;}
+.legend{font-size:0.78rem; color:#55525F; margin-top:4px;}
+.dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:middle;}
+table{width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:6px;}
+th,td{border:1px solid var(--teal-border); text-align:center; padding:6px 2px;}
+th{background:var(--callout-bg); color:var(--purple);}
+td.hl{background:#FBEAF3; font-weight:700; color:var(--pink);}
+.steps{font-size:0.82rem; color:#3d3b47; margin-top:6px; line-height:1.5;}
+.hide{display:none !important;}
+footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
+
+
+</style>
+</head>
+<body>
+<a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>sin(α ± β) բանաձևերը</h1>
+<p class="sub">Ընտրե՛ք գումարում կամ հանում, շարժե՛ք α-ի և β-ի սահիչները՝ համեմատելու համար բանաձևով և ուղղակի հաշվարկով ստացված արժեքները։</p>
+
+<div class="card">
+  <div class="btnrow" id="modeRow"></div>
+</div>
+
+<div class="card">
+  <svg id="circleSvg" viewBox="0 0 320 320"></svg>
+  <div class="legend">
+    <span class="dot" style="background:#E4287C"></span>α&nbsp;&nbsp;
+    <span class="dot" style="background:#1F6E63"></span>β&nbsp;&nbsp;
+    <span class="dot" style="background:#3A3878"></span>արդյունքի անկյուն
+  </div>
+</div>
+
+<div class="card">
+  <div class="ctrl-label"><span>Անկյուն α</span><span id="aReadout">40°</span></div>
+  <input type="range" id="aSlider" min="0" max="360" step="1" value="40">
+  <div class="ctrl-label" style="margin-top:10px;"><span>Անկյուն β</span><span id="bReadout">25°</span></div>
+  <input type="range" id="bSlider" min="0" max="360" step="1" value="25">
+</div>
+
+<div class="card">
+  <div class="formula" id="sinFormula">sin(α + β) = sinα·cosβ + cosα·sinβ</div>
+  <div class="num" id="sinNums">sin(65°) = 0.906</div>
+  <div class="num" id="sinCompute">sin40°cos25° + cos40°sin25° = 0.906</div>
+  <div class="check" id="sinCheck">✓ Համընկնում է</div>
+</div>
+
+<script>
+
+function normDeg(d){ return ((d%360)+360)%360; }
+function quadrantOf(deg){
+  const d = normDeg(deg);
+  if(d>0 && d<90) return 'I';
+  if(d>90 && d<180) return 'II';
+  if(d>180 && d<270) return 'III';
+  if(d>270 && d<360) return 'IV';
+  return 'առանցքի վրա';
+}
+function pointFor(deg,R,CX,CY){
+  const rad = deg*Math.PI/180;
+  return {x: CX+R*Math.cos(rad), y: CY-R*Math.sin(rad)};
+}
+
+const R=120, CX=160, CY=160;
+const svg = document.getElementById('circleSvg');
+const aSlider = document.getElementById('aSlider');
+const bSlider = document.getElementById('bSlider');
+
+const modes = [
+  {key:'sum', label:'Գումարում (α+β)'},
+  {key:'diff', label:'Հանում (α−β)'},
+];
+let curMode = modes[0];
+
+function buildStatic(){
+  let s='';
+  s += `<line x1="${CX-R-20}" y1="${CY}" x2="${CX+R+20}" y2="${CY}" stroke="#c9c7d1" stroke-width="1"/>`;
+  s += `<line x1="${CX}" y1="${CY-R-20}" x2="${CX}" y2="${CY+R+20}" stroke="#c9c7d1" stroke-width="1"/>`;
+  s += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#3A3878" stroke-width="2"/>`;
+  svg.innerHTML = s + `<g id="dyn"></g>`;
+}
+
+function targetAngle(a,b){ return curMode.key==='sum' ? a+b : a-b; }
+
+function render(){
+  const a = +aSlider.value, b = +bSlider.value;
+  const target = normDeg(targetAngle(a,b));
+  const pA = pointFor(normDeg(a),R,CX,CY);
+  const pB = pointFor(normDeg(b),R,CX,CY);
+  const pT = pointFor(target,R,CX,CY);
+
+  let g='';
+  g += `<line x1="${CX}" y1="${CY}" x2="${pT.x}" y2="${pT.y}" stroke="#3A3878" stroke-width="4" opacity="0.85"/>`;
+  g += `<line x1="${CX}" y1="${CY}" x2="${pA.x}" y2="${pA.y}" stroke="#E4287C" stroke-width="2.5"/>`;
+  g += `<line x1="${CX}" y1="${CY}" x2="${pB.x}" y2="${pB.y}" stroke="#1F6E63" stroke-width="2.5" stroke-dasharray="6 3"/>`;
+  g += `<circle cx="${pB.x}" cy="${pB.y}" r="5" fill="#1F6E63"/>`;
+  g += `<circle cx="${pA.x}" cy="${pA.y}" r="5" fill="#E4287C"/>`;
+  g += `<circle cx="${pT.x}" cy="${pT.y}" r="6" fill="#3A3878"/>`;
+  g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
+  document.getElementById('dyn').innerHTML = g;
+
+  document.getElementById('aReadout').textContent = normDeg(a).toFixed(0)+'°';
+  document.getElementById('bReadout').textContent = normDeg(b).toFixed(0)+'°';
+
+  const radA = a*Math.PI/180, radB = b*Math.PI/180, radT = target*Math.PI/180;
+  const sA=Math.sin(radA), cA=Math.cos(radA), sB=Math.sin(radB), cB=Math.cos(radB);
+  const sT_direct = Math.sin(radT);
+
+  let formula, computeStr, targetLabel;
+  if(curMode.key==='sum'){
+    formula = 'sin(α + β) = sinα·cosβ + cosα·sinβ';
+    targetLabel = `α+β = ${target.toFixed(0)}°`;
+    computeStr = `sin${a.toFixed(0)}°·cos${b.toFixed(0)}° + cos${a.toFixed(0)}°·sin${b.toFixed(0)}° = ${(sA*cB+cA*sB).toFixed(3)}`;
+  } else {
+    formula = 'sin(α − β) = sinα·cosβ − cosα·sinβ';
+    targetLabel = `α−β = ${target.toFixed(0)}°`;
+    computeStr = `sin${a.toFixed(0)}°·cos${b.toFixed(0)}° − cos${a.toFixed(0)}°·sin${b.toFixed(0)}° = ${(sA*cB-cA*sB).toFixed(3)}`;
+  }
+
+  document.getElementById('sinFormula').textContent = formula;
+  document.getElementById('sinNums').textContent = `sin(${targetLabel}) = ${sT_direct.toFixed(3)}   (ուղղակի հաշվարկով)`;
+  document.getElementById('sinCompute').textContent = computeStr;
+
+  const computedVal = parseFloat(computeStr.split('=').pop());
+  const matches = Math.abs(computedVal - sT_direct) < 0.01;
+  document.getElementById('sinCheck').textContent = matches ? '✓ Համընկնում է ուղղակի հաշվարկի հետ' : '';
+}
+
+buildStatic();
+const modeRow = document.getElementById('modeRow');
+modes.forEach((m,i)=>{
+  const btn=document.createElement('button');
+  btn.className='btn'+(i===0?' active':'');
+  btn.textContent=m.label;
+  btn.onclick=()=>{
+    curMode=m;
+    [...modeRow.children].forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  };
+  modeRow.appendChild(btn);
+});
+aSlider.addEventListener('input', render);
+bSlider.addEventListener('input', render);
+render();
+
+</script>
+<footer>Գլուխ 2 · §6 · Ինտերակտիվ մոդել</footer>
+</body>
+</html>

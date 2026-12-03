@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Բերման բանաձևեր</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+  --ink:#1B1B22; --callout-bg:#E5F5F4; --teal-border:#5B9487;
+  --bg:#F7F7FA; --card:#FFFFFF;
+}
+*{box-sizing:border-box;}
+body{margin:0; padding:16px; background:var(--bg); font-family:-apple-system,"Segoe UI",Arial,sans-serif; color:var(--ink);}
+h1{font-size:1.08rem; color:var(--purple); margin:0 0 4px; line-height:1.3;}
+.sub{color:#55525F; font-size:0.85rem; margin:0 0 14px;}
+.card{background:var(--card); border:1px solid var(--teal-border); border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+svg{width:100%; height:auto; display:block;}
+.ctrl-label{display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--purple); margin-bottom:4px;}
+input[type=range]{width:100%; accent-color:var(--pink); height:28px;}
+.btnrow{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.btn{border:1px solid var(--teal-border); background:#fff; color:var(--teal); border-radius:8px; padding:8px 10px; font-size:0.8rem; cursor:pointer; flex:1 1 auto; text-align:center;}
+.btn.active{background:var(--teal); color:#fff;}
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.pill{flex:1 1 120px; background:var(--callout-bg); border-radius:10px; padding:8px 10px; text-align:center;}
+.pill .lab{font-size:0.72rem; color:var(--teal); font-weight:600;}
+.pill .val{font-size:1.05rem; font-weight:700; color:var(--ink); margin-top:2px; word-break:break-word;}
+.formula{font-size:0.95rem; text-align:center; margin:4px 0; color:var(--purple); font-weight:700;}
+.num{font-size:0.92rem; text-align:center; color:var(--ink); margin:2px 0;}
+.check{font-size:0.95rem; text-align:center; color:var(--teal); font-weight:700; margin-top:4px;}
+.warn{font-size:0.92rem; text-align:center; color:var(--pink); font-weight:700; margin-top:4px;}
+.legend{font-size:0.78rem; color:#55525F; margin-top:4px;}
+.dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:middle;}
+table{width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:6px;}
+th,td{border:1px solid var(--teal-border); text-align:center; padding:6px 2px;}
+th{background:var(--callout-bg); color:var(--purple);}
+td.hl{background:#FBEAF3; font-weight:700; color:var(--pink);}
+.steps{font-size:0.82rem; color:#3d3b47; margin-top:6px; line-height:1.5;}
+.hide{display:none !important;}
+footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
+
+
+</style>
+</head>
+<body>
+<a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Բերման բանաձևերը միավոր շրջանագծի վրա</h1>
+<p class="sub">Ընտրե՛ք բերման տիպը և շարժե՛ք α-ի սահիչը՝ տեսնելու, թե ինչպես է սկզբնական կետը (վարդագույն) արտապատկերվում նոր կետի (կանաչ) մեջ։</p>
+
+<div class="card">
+  <svg id="circleSvg" viewBox="0 0 320 320"></svg>
+  <div class="legend">
+    <span class="dot" style="background:#E4287C"></span>α (սկզբնական անկյուն)&nbsp;&nbsp;
+    <span class="dot" style="background:#1F6E63"></span>փոխակերպված անկյուն
+  </div>
+</div>
+
+<div class="card">
+  <div class="ctrl-label"><span>Անկյուն α</span><span id="angleReadout">40°</span></div>
+  <input type="range" id="angleSlider" min="0" max="360" step="1" value="40">
+  <div class="btnrow" id="typeRow"></div>
+</div>
+
+<div class="card">
+  <div class="formula" id="identityLine">sin(180° − α) = sin α</div>
+  <div class="check" id="checkLine">sin(140°) = 0.643 = sin(40°) = 0.643 ✓</div>
+</div>
+
+<script>
+
+function normDeg(d){ return ((d%360)+360)%360; }
+function quadrantOf(deg){
+  const d = normDeg(deg);
+  if(d>0 && d<90) return 'I';
+  if(d>90 && d<180) return 'II';
+  if(d>180 && d<270) return 'III';
+  if(d>270 && d<360) return 'IV';
+  return 'առանցքի վրա';
+}
+function pointFor(deg,R,CX,CY){
+  const rad = deg*Math.PI/180;
+  return {x: CX+R*Math.cos(rad), y: CY-R*Math.sin(rad)};
+}
+
+const R=120, CX=160, CY=160;
+const svg = document.getElementById('circleSvg');
+const slider = document.getElementById('angleSlider');
+
+const types = [
+  {key:'180-a', label:'180° − α', fn:a=>180-a, name:'sin(180° − α) = sin α', func:'sin'},
+  {key:'180+a', label:'180° + α', fn:a=>180+a, name:'sin(180° + α) = −sin α', func:'sin'},
+  {key:'360-a', label:'360° − α (−α)', fn:a=>360-a, name:'cos(−α) = cos α', func:'cos'},
+  {key:'90-a', label:'90° − α', fn:a=>90-a, name:'sin(90° − α) = cos α', func:'cross'},
+  {key:'90+a', label:'90° + α', fn:a=>90+a, name:'cos(90° + α) = −sin α', func:'cross2'},
+];
+let curType = types[0];
+
+function buildStatic(){
+  let s='';
+  s += `<line x1="${CX-R-20}" y1="${CY}" x2="${CX+R+20}" y2="${CY}" stroke="#c9c7d1" stroke-width="1"/>`;
+  s += `<line x1="${CX}" y1="${CY-R-20}" x2="${CX}" y2="${CY+R+20}" stroke="#c9c7d1" stroke-width="1"/>`;
+  s += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#3A3878" stroke-width="2"/>`;
+  svg.innerHTML = s + `<g id="dyn"></g>`;
+}
+
+function render(deg){
+  deg = normDeg(deg);
+  const deg2 = curType.fn(deg);
+  const p1 = pointFor(deg,R,CX,CY);
+  const p2 = pointFor(deg2,R,CX,CY);
+
+  let g = '';
+  g += `<line x1="${CX}" y1="${CY}" x2="${p1.x}" y2="${p1.y}" stroke="#E4287C" stroke-width="2.5"/>`;
+  g += `<line x1="${CX}" y1="${CY}" x2="${p2.x}" y2="${p2.y}" stroke="#1F6E63" stroke-width="2.5" stroke-dasharray="6 3"/>`;
+  g += `<circle cx="${p1.x}" cy="${p1.y}" r="5.5" fill="#E4287C"/>`;
+  g += `<circle cx="${p2.x}" cy="${p2.y}" r="5.5" fill="#1F6E63"/>`;
+  g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
+  document.getElementById('dyn').innerHTML = g;
+
+  document.getElementById('angleReadout').textContent = deg.toFixed(0)+'°';
+
+  const rad1 = deg*Math.PI/180, rad2 = deg2*Math.PI/180;
+  const s1=Math.sin(rad1), c1=Math.cos(rad1), s2=Math.sin(rad2), c2=Math.cos(rad2);
+
+  let identity = curType.name;
+  let check = '';
+  if(curType.func==='sin'){
+    check = `sin(${deg2.toFixed(0)}°) = ${s2.toFixed(3)}   ${curType.key==='180+a'?'= −':'='} sin(${deg.toFixed(0)}°) = ${(curType.key==='180+a'? -s1: s1).toFixed(3)} ${Math.abs(s2-(curType.key==='180+a'?-s1:s1))<1e-6?'✓':''}`;
+  } else if(curType.func==='cos'){
+    check = `cos(${deg2.toFixed(0)}°) = ${c2.toFixed(3)}  =  cos(${deg.toFixed(0)}°) = ${c1.toFixed(3)} ${Math.abs(c2-c1)<1e-6?'✓':''}`;
+  } else if(curType.func==='cross'){
+    check = `sin(${deg2.toFixed(0)}°) = ${s2.toFixed(3)}  =  cos(${deg.toFixed(0)}°) = ${c1.toFixed(3)} ${Math.abs(s2-c1)<1e-6?'✓':''}`;
+  } else if(curType.func==='cross2'){
+    check = `cos(${deg2.toFixed(0)}°) = ${c2.toFixed(3)}  =  −sin(${deg.toFixed(0)}°) = ${(-s1).toFixed(3)} ${Math.abs(c2-(-s1))<1e-6?'✓':''}`;
+  }
+  document.getElementById('identityLine').textContent = identity;
+  document.getElementById('checkLine').textContent = check;
+}
+
+buildStatic();
+const typeRow = document.getElementById('typeRow');
+types.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='btn'+(i===0?' active':'');
+  b.textContent=t.label;
+  b.onclick=()=>{
+    curType=t;
+    [...typeRow.children].forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    render(+slider.value);
+  };
+  typeRow.appendChild(b);
+});
+slider.addEventListener('input', e=>render(+e.target.value));
+render(40);
+
+</script>
+<footer>Գլուխ 2 · §5 · Ինտերակտիվ մոդել</footer>
+</body>
+</html>

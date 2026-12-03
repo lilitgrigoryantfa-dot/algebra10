@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Եռանկյունաչափական ֆունկցիաների սահմանումը</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+  --ink:#1B1B22; --callout-bg:#E5F5F4; --teal-border:#5B9487;
+  --bg:#F7F7FA; --card:#FFFFFF;
+}
+*{box-sizing:border-box;}
+body{margin:0; padding:16px; background:var(--bg); font-family:-apple-system,"Segoe UI",Arial,sans-serif; color:var(--ink);}
+h1{font-size:1.08rem; color:var(--purple); margin:0 0 4px; line-height:1.3;}
+.sub{color:#55525F; font-size:0.85rem; margin:0 0 14px;}
+.card{background:var(--card); border:1px solid var(--teal-border); border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+svg{width:100%; height:auto; display:block;}
+.ctrl-label{display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--purple); margin-bottom:4px;}
+input[type=range]{width:100%; accent-color:var(--pink); height:28px;}
+.btnrow{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.btn{border:1px solid var(--teal-border); background:#fff; color:var(--teal); border-radius:8px; padding:8px 10px; font-size:0.8rem; cursor:pointer; flex:1 1 auto; text-align:center;}
+.btn.active{background:var(--teal); color:#fff;}
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.pill{flex:1 1 120px; background:var(--callout-bg); border-radius:10px; padding:8px 10px; text-align:center;}
+.pill .lab{font-size:0.72rem; color:var(--teal); font-weight:600;}
+.pill .val{font-size:1.05rem; font-weight:700; color:var(--ink); margin-top:2px; word-break:break-word;}
+.formula{font-size:0.95rem; text-align:center; margin:4px 0; color:var(--purple); font-weight:700;}
+.num{font-size:0.92rem; text-align:center; color:var(--ink); margin:2px 0;}
+.check{font-size:0.95rem; text-align:center; color:var(--teal); font-weight:700; margin-top:4px;}
+.warn{font-size:0.92rem; text-align:center; color:var(--pink); font-weight:700; margin-top:4px;}
+.legend{font-size:0.78rem; color:#55525F; margin-top:4px;}
+.dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:middle;}
+table{width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:6px;}
+th,td{border:1px solid var(--teal-border); text-align:center; padding:6px 2px;}
+th{background:var(--callout-bg); color:var(--purple);}
+td.hl{background:#FBEAF3; font-weight:700; color:var(--pink);}
+.steps{font-size:0.82rem; color:#3d3b47; margin-top:6px; line-height:1.5;}
+.hide{display:none !important;}
+footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
+
+
+</style>
+</head>
+<body>
+<a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>cos α, sin α և tg α սահմանումը միավոր շրջանագծով</h1>
+<p class="sub">Շարժե՛ք սահիչը՝ տեսնելու, թե ինչպես են cos α-ն (x կոորդինատը) և sin α-ն (y կոորդինատը) սահմանվում միավոր շրջանագծի վրա։</p>
+
+<div class="card">
+  <svg id="circleSvg" viewBox="0 0 320 320"></svg>
+</div>
+
+<div class="card">
+  <div class="ctrl-label"><span>Անկյուն α</span><span id="angleReadout">60°</span></div>
+  <input type="range" id="angleSlider" min="0" max="360" step="1" value="60">
+  <div class="btnrow" id="presetRow"></div>
+</div>
+
+<div class="card">
+  <div class="row">
+    <div class="pill"><div class="lab">cos α (=x)</div><div class="val" id="cosVal">0.500</div></div>
+    <div class="pill"><div class="lab">sin α (=y)</div><div class="val" id="sinVal">0.866</div></div>
+    <div class="pill"><div class="lab">tg α (=y/x)</div><div class="val" id="tgVal">1.732</div></div>
+  </div>
+  <div style="text-align:center; margin-top:6px;">Ընթացիկ քառորդ՝ <span class="check" id="quadVal">I</span></div>
+</div>
+
+<script>
+
+function normDeg(d){ return ((d%360)+360)%360; }
+function quadrantOf(deg){
+  const d = normDeg(deg);
+  if(d>0 && d<90) return 'I';
+  if(d>90 && d<180) return 'II';
+  if(d>180 && d<270) return 'III';
+  if(d>270 && d<360) return 'IV';
+  return 'առանցքի վրա';
+}
+function pointFor(deg,R,CX,CY){
+  const rad = deg*Math.PI/180;
+  return {x: CX+R*Math.cos(rad), y: CY-R*Math.sin(rad)};
+}
+
+const R=120, CX=160, CY=160;
+const svg = document.getElementById('circleSvg');
+const slider = document.getElementById('angleSlider');
+
+function buildStatic(){
+  let s = '';
+  s += `<line x1="${CX-R-20}" y1="${CY}" x2="${CX+R+20}" y2="${CY}" stroke="#c9c7d1" stroke-width="1"/>`;
+  s += `<line x1="${CX}" y1="${CY-R-20}" x2="${CX}" y2="${CY+R+20}" stroke="#c9c7d1" stroke-width="1"/>`;
+  s += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#3A3878" stroke-width="2"/>`;
+  svg.innerHTML = s + `<g id="dynamicG"></g>`;
+}
+
+function render(deg){
+  const rad = deg*Math.PI/180;
+  const x = Math.cos(rad), y = Math.sin(rad);
+  const p = pointFor(deg,R,CX,CY);
+
+  let g = '';
+  g += `<line x1="${CX}" y1="${CY}" x2="${p.x}" y2="${p.y}" stroke="#1F6E63" stroke-width="2.5"/>`;
+  g += `<line x1="${p.x}" y1="${p.y}" x2="${p.x}" y2="${CY}" stroke="#E4287C" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+  g += `<line x1="${CX}" y1="${p.y}" x2="${p.x}" y2="${p.y}" stroke="#3A3878" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+  g += `<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#E4287C"/>`;
+  g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
+  document.getElementById('dynamicG').innerHTML = g;
+
+  document.getElementById('angleReadout').textContent = normDeg(deg).toFixed(0)+'°';
+  document.getElementById('cosVal').textContent = x.toFixed(3);
+  document.getElementById('sinVal').textContent = y.toFixed(3);
+  document.getElementById('tgVal').textContent = Math.abs(x)<1e-6 ? '—' : (y/x).toFixed(3);
+  document.getElementById('quadVal').textContent = quadrantOf(deg);
+}
+
+buildStatic();
+render(60);
+slider.addEventListener('input', e=> render(+e.target.value));
+const presets = [0,30,45,60,90,120,150,180,210,240,270,300,330];
+const presetRow = document.getElementById('presetRow');
+presets.forEach(p=>{
+  const b = document.createElement('button');
+  b.className='btn'; b.textContent=p+'°';
+  b.onclick=()=>{ slider.value=p; render(p); };
+  presetRow.appendChild(b);
+});
+
+</script>
+<footer>Գլուխ 2 · §2 · Ինտերակտիվ մոդել</footer>
+</body>
+</html>

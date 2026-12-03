@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Նույնական ձևափոխություններ</title>
+<style>
+:root{
+  --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+  --ink:#1B1B22; --callout-bg:#E5F5F4; --teal-border:#5B9487;
+  --bg:#F7F7FA; --card:#FFFFFF;
+}
+*{box-sizing:border-box;}
+body{margin:0; padding:16px; background:var(--bg); font-family:-apple-system,"Segoe UI",Arial,sans-serif; color:var(--ink);}
+h1{font-size:1.08rem; color:var(--purple); margin:0 0 4px; line-height:1.3;}
+.sub{color:#55525F; font-size:0.85rem; margin:0 0 14px;}
+.card{background:var(--card); border:1px solid var(--teal-border); border-radius:14px; padding:14px; margin-bottom:14px; box-shadow:0 1px 3px rgba(0,0,0,0.06);}
+svg{width:100%; height:auto; display:block;}
+.ctrl-label{display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600; color:var(--purple); margin-bottom:4px;}
+input[type=range]{width:100%; accent-color:var(--pink); height:28px;}
+.btnrow{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+.btn{border:1px solid var(--teal-border); background:#fff; color:var(--teal); border-radius:8px; padding:8px 10px; font-size:0.8rem; cursor:pointer; flex:1 1 auto; text-align:center;}
+.btn.active{background:var(--teal); color:#fff;}
+.row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:8px;}
+.pill{flex:1 1 120px; background:var(--callout-bg); border-radius:10px; padding:8px 10px; text-align:center;}
+.pill .lab{font-size:0.72rem; color:var(--teal); font-weight:600;}
+.pill .val{font-size:1.05rem; font-weight:700; color:var(--ink); margin-top:2px; word-break:break-word;}
+.formula{font-size:0.95rem; text-align:center; margin:4px 0; color:var(--purple); font-weight:700;}
+.num{font-size:0.92rem; text-align:center; color:var(--ink); margin:2px 0;}
+.check{font-size:0.95rem; text-align:center; color:var(--teal); font-weight:700; margin-top:4px;}
+.warn{font-size:0.92rem; text-align:center; color:var(--pink); font-weight:700; margin-top:4px;}
+.legend{font-size:0.78rem; color:#55525F; margin-top:4px;}
+.dot{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:middle;}
+table{width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:6px;}
+th,td{border:1px solid var(--teal-border); text-align:center; padding:6px 2px;}
+th{background:var(--callout-bg); color:var(--purple);}
+td.hl{background:#FBEAF3; font-weight:700; color:var(--pink);}
+.steps{font-size:0.82rem; color:#3d3b47; margin-top:6px; line-height:1.5;}
+.hide{display:none !important;}
+footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
+
+
+</style>
+</head>
+<body>
+<a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Զույգ/կենտ և պարբերականության նույնությունները</h1>
+<p class="sub">Ընտրե՛ք նույնությունը և շարժե՛ք α-ի սահիչը (նաև բացասական)՝ ստուգելու համար այն ցանկացած անկյան համար։</p>
+
+<div class="card">
+  <div class="btnrow" id="idRow"></div>
+</div>
+
+<div class="card">
+  <div class="ctrl-label"><span>Անկյուն α</span><span id="aReadout">35°</span></div>
+  <input type="range" id="aSlider" min="-180" max="180" step="1" value="35">
+</div>
+
+<div class="card">
+  <div class="formula" id="formulaLine">sin(−α) = −sin α (կենտ ֆունկցիա)</div>
+  <div class="num" id="leftLine">sin(−35°) = −0.574</div>
+  <div class="num" id="rightLine">−sin(35°) = −0.574</div>
+  <div class="check" id="checkLine">✓ Համընկնում է</div>
+</div>
+
+<script>
+
+const fm=n=>(n<0?'−':'')+Math.abs(n);
+const aSlider = document.getElementById('aSlider');
+const identities = [
+  {key:'odd_sin', label:'sin(−α) = −sinα'},
+  {key:'even_cos', label:'cos(−α) = cosα'},
+  {key:'half_sq', label:'sin²α = (1−cos2α)/2'},
+  {key:'periodic', label:'sin(α+360°) = sinα'},
+];
+let curId = identities[0];
+
+function update(){
+  const a = +aSlider.value;
+  document.getElementById('aReadout').textContent = fm(a)+'°';
+  const rad = a*Math.PI/180;
+  const s = Math.sin(rad), c = Math.cos(rad);
+
+  let formula, leftStr, rightStr, ok;
+  if(curId.key==='odd_sin'){
+    formula = 'sin(−α) = −sin α (կենտ ֆունկցիա)';
+    const left = Math.sin(-rad), right = -s;
+    leftStr = `sin(${fm(-a)}°) = ${left.toFixed(3)}`;
+    rightStr = `−sin(${fm(a)}°) = ${right.toFixed(3)}`;
+    ok = Math.abs(left-right)<1e-6;
+  } else if(curId.key==='even_cos'){
+    formula = 'cos(−α) = cos α (զույգ ֆունկցիա)';
+    const left = Math.cos(-rad), right = c;
+    leftStr = `cos(${fm(-a)}°) = ${left.toFixed(3)}`;
+    rightStr = `cos(${fm(a)}°) = ${right.toFixed(3)}`;
+    ok = Math.abs(left-right)<1e-6;
+  } else if(curId.key==='half_sq'){
+    formula = 'sin²α = (1 − cos 2α) / 2';
+    const left = s*s, right = (1-Math.cos(2*rad))/2;
+    leftStr = `sin²(${fm(a)}°) = ${left.toFixed(3)}`;
+    rightStr = `(1 − cos(${fm(2*a)}°)) / 2 = ${right.toFixed(3)}`;
+    ok = Math.abs(left-right)<1e-6;
+  } else {
+    formula = 'sin(α + 360°) = sin α (պարբերականություն)';
+    const left = Math.sin(rad + 2*Math.PI), right = s;
+    leftStr = `sin(${fm(a+360)}°) = ${left.toFixed(3)}`;
+    rightStr = `sin(${fm(a)}°) = ${right.toFixed(3)}`;
+    ok = Math.abs(left-right)<1e-6;
+  }
+  document.getElementById('formulaLine').textContent = formula;
+  document.getElementById('leftLine').textContent = leftStr;
+  document.getElementById('rightLine').textContent = rightStr;
+  document.getElementById('checkLine').textContent = ok ? '✓ Համընկնում է' : '';
+}
+
+const idRow = document.getElementById('idRow');
+identities.forEach((idn,i)=>{
+  const b=document.createElement('button');
+  b.className='btn'+(i===0?' active':'');
+  b.textContent=idn.label;
+  b.onclick=()=>{
+    curId=idn;
+    [...idRow.children].forEach(c=>c.classList.remove('active'));
+    b.classList.add('active');
+    update();
+  };
+  idRow.appendChild(b);
+});
+aSlider.addEventListener('input', update);
+update();
+
+</script>
+<footer>Գլուխ 2 · §10 · Ինտերակտիվ մոդել</footer>
+</body>
+</html>
