@@ -1,0 +1,440 @@
+<title>Թվային ֆունկցիա</title>
+<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի՝ որպես համապատասխանության կանոնի, և նրա որոշման ու արժեքների տիրույթների ուսումնասիրության համար">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
+    --bg:#F7F6F9; --surface:#FFFFFF; --ink:#1B1B22; --ink-soft:#5B586A;
+    --line:#E5E2EC; --grid:#EDEBF4; --axis:#9490A6; --band:#E4287C22;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+      --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+      --line:#332F45; --grid:#26243350; --axis:#6E6A85; --band:#FF6FB433;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --purple:#A6A2E6; --teal:#3FD9C0; --pink:#FF6FB4;
+    --bg:#15141C; --surface:#1E1D28; --ink:#F1EFF7; --ink-soft:#B7B3C8;
+    --line:#332F45; --grid:#26243350; --axis:#6E6A85; --band:#FF6FB433;
+    color-scheme: dark;
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    padding-inline:16px; padding-block:20px 40px;
+    max-width:1000px; margin:0 auto;
+  }
+  h1{
+    font-family:'Sora',system-ui,sans-serif; font-weight:700;
+    font-size:clamp(22px,4vw,30px); margin:0 0 4px;
+    color:var(--purple); text-wrap:balance;
+  }
+  .subtitle{ color:var(--ink-soft); font-size:14.5px; margin:0 0 22px; line-height:1.5; max-width:64ch; }
+
+  .tabs{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .tab{
+    font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:9px 15px; border-radius:999px; border:1.5px solid var(--line);
+    background:var(--surface); color:var(--ink-soft); cursor:pointer;
+    transition:all .15s ease;
+  }
+  .tab:hover{ border-color:var(--purple); color:var(--purple); }
+  .tab.active{ background:var(--purple); border-color:var(--purple); color:#fff; }
+
+  .layout{ display:grid; grid-template-columns:1.35fr 1fr; gap:20px; align-items:start; }
+  @media (max-width:760px){ .layout{ grid-template-columns:1fr; } }
+
+  .card{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px;
+    padding:16px; box-shadow:0 1px 2px rgba(20,15,40,.04);
+  }
+
+  .graph-wrap{ position:relative; }
+  canvas{ width:100%; height:auto; display:block; border-radius:12px; touch-action:none; cursor:grab; }
+  canvas:active{ cursor:grabbing; }
+
+  .legend{ display:flex; flex-wrap:wrap; gap:14px; margin-top:12px; font-size:13px; color:var(--ink-soft); }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .dot{ width:11px; height:11px; border-radius:50%; display:inline-block; }
+  .swatch{ width:14px; height:11px; border-radius:3px; display:inline-block; }
+
+  .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); margin-bottom:14px; }
+
+  .field-title{
+    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--ink-soft); margin:0 0 10px;
+  }
+
+  .dr-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; margin-bottom:16px; }
+  .dr-item{ background:var(--bg); border-radius:10px; padding:9px 11px; }
+  .dr-item .k{ font-size:11px; color:var(--ink-soft); margin-bottom:2px; }
+  .dr-item .v{ font-family:'Sora',sans-serif; font-weight:600; font-size:14px; font-variant-numeric:tabular-nums; color:var(--teal); }
+
+  .machine{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin-bottom:16px; padding:12px; border-radius:12px; background:var(--bg);
+  }
+  .machine .box{
+    flex:1 1 auto; text-align:center; padding:10px 6px; border-radius:10px;
+    background:var(--surface); border:1.5px solid var(--line);
+  }
+  .machine .box .lab{ font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .machine .box .val{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
+  .machine .box.x .val{ color:var(--teal); }
+  .machine .box.y .val{ color:var(--pink); }
+  .machine .box.y.undef .val{ font-size:12px; color:var(--pink); }
+  .machine .arrow{ flex:0 0 auto; font-size:20px; color:var(--purple); font-weight:700; }
+  .machine .rule{ position:absolute; }
+
+  .slider-row{ margin-bottom:14px; }
+  .slider-row label{ display:flex; justify-content:space-between; font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .slider-row .val{ font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink); }
+  input[type=range]{ width:100%; accent-color:var(--purple); }
+
+  .status{ font-size:13px; margin-bottom:14px; padding:9px 11px; border-radius:9px; line-height:1.5; }
+  .status.ok{ background:#1F6E6318; color:var(--teal); }
+  .status.bad{ background:#E4287C18; color:var(--pink); }
+
+  .hint-btn{
+    width:100%; font-family:'Inter',sans-serif; font-weight:600; font-size:13.5px;
+    padding:11px 14px; border-radius:10px; border:1.5px solid var(--purple);
+    background:transparent; color:var(--purple); cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+  }
+  .hint-btn:hover{ background:var(--purple); color:#fff; }
+  .hint-chevron{ transition:transform .2s ease; }
+  .hint-btn[aria-expanded="true"] .hint-chevron{ transform:rotate(180deg); }
+
+  .hint-panel{
+    margin-top:10px; padding:13px 14px; border-radius:10px;
+    background:var(--bg); border:1px solid var(--line);
+    font-size:13.5px; line-height:1.65; color:var(--ink);
+  }
+  .hint-panel ul{ margin:0 0 10px; padding-left:20px; }
+  .hint-panel li{ margin-bottom:4px; }
+  .hint-note{
+    margin-top:8px; padding-top:10px; border-top:1px dashed var(--line);
+    color:var(--ink-soft); font-style:italic;
+  }
+
+  footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+</style>
+
+<h1>Թվային ֆունկցիա</h1>
+<p class="subtitle">Ընտրիր ֆունկցիա և տեղափոխիր սահիկը՝ տեսնելու, թե ինչպես է x արժեքին համապատասխանեցվում ուղիղ մեկ y արժեք։ Հատուկ ուշադրություն դարձրու այն կետերին, որտեղ ֆունկցիան որոշված չէ։</p>
+
+<div class="tabs" id="tabs"></div>
+
+<div class="layout">
+  <div class="card graph-wrap">
+    <canvas id="graph" width="640" height="640"></canvas>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--teal)"></i>f(x) գրաֆիկը</span>
+      <span><i class="dot" style="background:var(--pink)"></i>ընթացիկ կետը</span>
+      <span><i class="swatch" style="background:var(--band)"></i>որոշման տիրույթից դուրս</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="eq" id="eqF"></div>
+
+      <p class="field-title">Տիրույթներ</p>
+      <div class="dr-grid">
+        <div class="dr-item"><div class="k">D(f) — որոշման տիրույթ</div><div class="v" id="domF"></div></div>
+        <div class="dr-item"><div class="k">E(f) — արժեքների բազմություն</div><div class="v" id="ranF"></div></div>
+      </div>
+
+      <p class="field-title">Մուտք → ելք</p>
+      <div class="machine">
+        <div class="box x"><div class="lab">x</div><div class="val" id="xval"></div></div>
+        <div class="arrow">→ f →</div>
+        <div class="box y" id="ybox"><div class="lab">f(x)</div><div class="val" id="yval"></div></div>
+      </div>
+
+      <div class="slider-row">
+        <label>x-ի արժեքը <span class="val" id="x0valLabel"></span></label>
+        <input type="range" id="x0slider" min="0" max="1" step="0.001" value="0.5">
+      </div>
+
+      <div class="status" id="statusBox"></div>
+    </div>
+
+    <div class="card">
+      <button class="hint-btn" id="hintBtn" aria-expanded="false">
+        <span>💡 Հուշում՝ ինչ է ֆունկցիան</span>
+        <span class="hint-chevron">▾</span>
+      </button>
+      <div class="hint-panel" id="hintPanel" hidden>
+        <ul>
+          <li>Ֆունկցիան այնպիսի համապատասխանություն է, որ որոշման տիրույթի <b>յուրաքանչյուր x</b>-ի կցում է <b>ուղիղ մեկ</b> y = f(x) արժեք։</li>
+          <li><b>D(f)</b>-ն այն x արժեքների բազմությունն է, որոնց համար ֆունկցիան որոշված է (հաշվարկելի)։</li>
+          <li><b>E(f)</b>-ն այն բոլոր y արժեքների բազմությունն է, որոնք ֆունկցիան իրականում ընդունում է։</li>
+          <li>Ֆունկցիան կարող է չլինել որոշված որոշ կետերում՝ եթե, օրինակ, հայտարարը դառնում է 0, կամ արմատի տակ բացասական թիվ է ստացվում։</li>
+        </ul>
+        <div class="hint-note" id="hintNote"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>Ուղղահայաց գծի թեստ. եթե ցանկացած ուղղահայաց ուղիղ գրաֆիկը հատում է առավելագույնը մեկ կետում, ապա գրաֆիկը իսկապես ներկայացնում է ֆունկցիա։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const PRESETS = [
+    {
+      name: "Գծային",
+      fLabel: "f(x) = x + 2",
+      f: x => x + 2,
+      plotRange: [-6, 6],
+      viewR: 9,
+      domF: "R (բոլոր իրական թվեր)",
+      ranF: "R (բոլոր իրական թվեր)",
+      hint: "Գծային ֆունկցիան որոշված է ցանկացած x-ի համար, ուստի D(f) = R, և ինքն էլ ընդունում է ցանկացած իրական արժեք։"
+    },
+    {
+      name: "Քառակուսային",
+      fLabel: "f(x) = x² − 1",
+      f: x => x*x - 1,
+      plotRange: [-3.2, 3.2],
+      viewR: 9,
+      domF: "R (բոլոր իրական թվեր)",
+      ranF: "[−1; +∞)",
+      hint: "Թեև D(f) = R, ֆունկցիան երբեք չի ընդունում −1-ից փոքր արժեքներ, ուստի E(f) = [−1; +∞)։ Ուշադրություն՝ x = 2-ը և x = −2-ը տալիս են նույն y = 3 արժեքը, բայց դա հակասություն չէ, քանի որ սահմանումը պահանջում է միայն մեկ y ամեն x-ի համար, ոչ թե հակառակը։"
+    },
+    {
+      name: "Կոտորակային",
+      fLabel: "f(x) = 1 / (x − 1)",
+      f: x => 1 / (x - 1),
+      plotRange: [-4, 6],
+      viewR: 10,
+      domF: "R \\ {1}",
+      ranF: "R \\ {0}",
+      hint: "x = 1-ի դեպքում հայտարարը դառնում է 0, ուստի ֆունկցիան այնտեղ որոշված չէ։ Փորձիր մոտեցնել սահիկը x = 1-ին և տես, թե ինչպես է y-ը կտրուկ մեծանում կամ փոքրանում։",
+      exclude: x => Math.abs(x - 1) < 0.02,
+      band: [0.97, 1.03]
+    },
+    {
+      name: "Արմատային",
+      fLabel: "f(x) = √(x + 3)",
+      f: x => x < -3 ? NaN : Math.sqrt(x + 3),
+      plotRange: [-3, 6],
+      viewR: 9,
+      domF: "[−3; +∞)",
+      ranF: "[0; +∞)",
+      hint: "Արմատի տակ չի կարող լինել բացասական թիվ, ուստի պահանջվում է x + 3 ≥ 0, այսինքն՝ x ≥ −3։ Այդ իսկ պատճառով D(f) = [−3; +∞)։",
+      band: [-9, -3]
+    },
+    {
+      name: "Խառը (ընդհատվող)",
+      fLabel: "f(x) = 1 / (x² − 4)",
+      f: x => 1 / (x*x - 4),
+      plotRange: [-4.5, 4.5],
+      viewR: 8,
+      domF: "R \\ {−2; 2}",
+      ranF: "(−∞; −1/4] ∪ (0; +∞)",
+      hint: "Այստեղ հայտարարը զրո է դառնում երկու կետում՝ x = −2 և x = 2, ուստի երկուսն էլ պետք է բացառվեն որոշման տիրույթից։",
+      exclude: x => Math.abs(x - 2) < 0.025 || Math.abs(x + 2) < 0.025
+    }
+  ];
+
+  let current = 0;
+  let x0Frac = 0.5;
+
+  const tabsEl = document.getElementById('tabs');
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const slider = document.getElementById('x0slider');
+  const hintBtn = document.getElementById('hintBtn');
+  const hintPanel = document.getElementById('hintPanel');
+  const statusBox = document.getElementById('statusBox');
+  const ybox = document.getElementById('ybox');
+
+  PRESETS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === 0 ? ' active' : '');
+    b.textContent = p.name;
+    b.addEventListener('click', () => { current = i; x0Frac = 0.5; render(); });
+    tabsEl.appendChild(b);
+  });
+
+  hintBtn.addEventListener('click', () => {
+    const expanded = hintBtn.getAttribute('aria-expanded') === 'true';
+    hintBtn.setAttribute('aria-expanded', String(!expanded));
+    hintPanel.hidden = expanded;
+  });
+
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function worldToCanvas(x, y, R, W, H){
+    const cx = W/2 + (x / R) * (W/2 * 0.86);
+    const cy = H/2 - (y / R) * (H/2 * 0.86);
+    return [cx, cy];
+  }
+
+  function drawGrid(R, W, H){
+    const line = cssVar('--grid');
+    const axis = cssVar('--axis');
+    const ink = cssVar('--ink-soft');
+    ctx.save();
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    const step = R <= 7 ? 1 : (R <= 13 ? 2 : 5);
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [x1] = worldToCanvas(v, -R, R, W, H);
+      ctx.beginPath(); ctx.moveTo(x1,0); ctx.lineTo(x1,H); ctx.stroke();
+      let [,ya] = worldToCanvas(-R, v, R, W, H);
+      let [,yb] = worldToCanvas(R, v, R, W, H);
+      ctx.beginPath(); ctx.moveTo(0,ya); ctx.lineTo(W,yb); ctx.stroke();
+    }
+    ctx.strokeStyle = axis;
+    ctx.lineWidth = 1.6;
+    let [ox,oy] = worldToCanvas(0,0,R,W,H);
+    ctx.beginPath(); ctx.moveTo(0,oy); ctx.lineTo(W,oy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(ox,0); ctx.lineTo(ox,H); ctx.stroke();
+    ctx.fillStyle = axis;
+    ctx.beginPath(); ctx.moveTo(W-4,oy); ctx.lineTo(W-14,oy-5); ctx.lineTo(W-14,oy+5); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(ox,4); ctx.lineTo(ox-5,14); ctx.lineTo(ox+5,14); ctx.fill();
+    ctx.fillStyle = ink;
+    ctx.font = '600 13px Inter, sans-serif';
+    ctx.fillText('x', W-18, oy-8);
+    ctx.fillText('y', ox+8, 16);
+    ctx.fillText('O', ox+6, oy+16);
+    ctx.font = '400 11px Inter, sans-serif';
+    for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
+      if (v === 0) continue;
+      let [xn] = worldToCanvas(v, 0, R, W, H);
+      ctx.fillText(String(v), xn-6, oy+16);
+      let [,ym] = worldToCanvas(0, v, R, W, H);
+      ctx.fillText(String(v), ox+6, ym+4);
+    }
+    ctx.restore();
+  }
+
+  function drawBand(band, R, W, H){
+    if (!band) return;
+    const [b0, b1] = band;
+    const lo = Math.max(b0, -R), hi = Math.min(b1, R);
+    if (hi <= lo) return;
+    const [x1] = worldToCanvas(lo, 0, R, W, H);
+    const [x2] = worldToCanvas(hi, 0, R, W, H);
+    ctx.save();
+    ctx.fillStyle = cssVar('--band');
+    ctx.fillRect(Math.min(x1,x2), 0, Math.abs(x2-x1), H);
+    ctx.restore();
+  }
+
+  function drawCurve(fn, xMin, xMax, R, W, H, color, samples, exclude){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    let started = false;
+    for (let i = 0; i <= samples; i++){
+      const x = xMin + (xMax - xMin) * (i / samples);
+      if (exclude && exclude(x)){ started = false; continue; }
+      const y = fn(x);
+      if (!isFinite(y) || Math.abs(y) > R * 1.4){ started = false; continue; }
+      const [cx, cy] = worldToCanvas(x, y, R, W, H);
+      if (!started){ ctx.beginPath(); ctx.moveTo(cx, cy); started = true; }
+      else ctx.lineTo(cx, cy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function render(){
+    const p = PRESETS[current];
+    document.querySelectorAll('.tab').forEach((b,i) => b.classList.toggle('active', i === current));
+
+    document.getElementById('eqF').textContent = p.fLabel;
+    document.getElementById('domF').textContent = p.domF;
+    document.getElementById('ranF').textContent = p.ranF;
+    document.getElementById('hintNote').textContent = p.hint;
+
+    const W = canvas.width, H = canvas.height, R = p.viewR;
+    ctx.clearRect(0,0,W,H);
+    const surface = cssVar('--surface');
+    ctx.fillStyle = surface;
+    ctx.fillRect(0,0,W,H);
+
+    drawBand(p.band, R, W, H);
+    drawGrid(R, W, H);
+
+    const teal = cssVar('--teal'), pink = cssVar('--pink');
+    drawCurve(p.f, -R, R, R, W, H, teal, 500, p.exclude);
+
+    const [pxMin, pxMax] = p.plotRange;
+    const x0 = pxMin + (pxMax - pxMin) * x0Frac;
+    const y0 = p.f(x0);
+    const excluded = p.exclude ? p.exclude(x0) : false;
+    const defined = isFinite(y0) && !excluded;
+
+    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
+    document.getElementById('xval').textContent = x0.toFixed(2);
+
+    if (defined){
+      document.getElementById('yval').textContent = y0.toFixed(2);
+      ybox.classList.remove('undef');
+      statusBox.className = 'status ok';
+      statusBox.textContent = `x = ${x0.toFixed(2)}-ը D(f)-ի մեջ է. f(${x0.toFixed(2)}) = ${y0.toFixed(2)}։`;
+
+      const [ax, ay] = worldToCanvas(x0, y0, R, W, H);
+      ctx.save();
+      ctx.fillStyle = pink;
+      ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle = surface; ctx.lineWidth = 2; ctx.stroke();
+      ctx.restore();
+    } else {
+      document.getElementById('yval').textContent = 'որոշված չէ';
+      ybox.classList.add('undef');
+      statusBox.className = 'status bad';
+      statusBox.textContent = `x = ${x0.toFixed(2)}-ը D(f)-ի մեջ չէ, ուստի f(x)-ը այստեղ որոշված չէ։`;
+
+      const [ax] = worldToCanvas(x0, 0, R, W, H);
+      const [,oy] = worldToCanvas(0, 0, R, W, H);
+      ctx.save();
+      ctx.strokeStyle = pink;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(ax, 0); ctx.lineTo(ax, H); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  slider.addEventListener('input', () => { x0Frac = Number(slider.value); render(); });
+
+  let dragging = false;
+  function pointerToX0(evt){
+    const rect = canvas.getBoundingClientRect();
+    const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+    const fracX = (clientX - rect.left) / rect.width;
+    return Math.min(1, Math.max(0, fracX));
+  }
+  canvas.addEventListener('pointerdown', e => { dragging = true; x0Frac = pointerToX0(e); slider.value = x0Frac; render(); });
+  window.addEventListener('pointermove', e => { if (dragging){ x0Frac = pointerToX0(e); slider.value = x0Frac; render(); } });
+  window.addEventListener('pointerup', () => dragging = false);
+
+  render();
+
+  window.addEventListener('resize', render);
+  if (window.matchMedia){
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+  }
+})();
+</script>
