@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>Լոգարիթմական հավասարումների լաբորատորիա</title>
+<style>
+[hidden]{display:none!important}
+/* Layout: graph left, controls + live property sheet right; stacks on phones. Palette = textbook chapter palette. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bd:#5B9487; --teal-bg:#E5F5F4;
+  --pink:#E4287C; --pink-bg:#FBEAF3; --grid:#ECEAF3; --axis:#1B1B22; --cmp:#3A3878;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3vw,27px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:68ch}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+canvas{width:100%;aspect-ratio:1/1;display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:6px 6px 2px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c);border-top:var(--dash,0)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--purple)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-bottom:10px}
+.ctrl label{font-weight:600;font-style:italic}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.check input{accent-color:var(--purple);width:16px;height:16px}
+.parity{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--pink-bg);color:var(--pink)}
+.parity.even{background:var(--teal-bg);color:var(--teal)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)} dd{margin:0;font-weight:600}
+.m{font-style:italic}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;border-left:3px solid var(--teal-bd);padding:6px 10px;background:var(--teal-bg);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---- research section ---- */
+.research{margin-top:26px;border-top:3px solid var(--teal);padding-top:14px}
+.research>h2{color:var(--teal);font-size:clamp(19px,2.6vw,23px);margin:0 0 4px}
+.research>.lead{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.task{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+.task.done{border-color:var(--teal)}
+.task h3{margin:0;font-size:15px;color:var(--purple);display:flex;gap:8px;align-items:baseline}
+.task h3 .no{color:var(--pink);font-variant-numeric:tabular-nums}
+.task p{margin:0;font-size:14.5px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--purple)}
+.btn.main{background:var(--purple);border-color:var(--purple);color:var(--bg);font-weight:700}
+.task input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.task textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{font-size:13.5px;border-radius:6px;padding:5px 10px}
+.fb.ok{background:var(--teal-bg);color:var(--teal)} .fb.bad{background:var(--pink-bg);color:var(--pink)}
+.hint{font-size:13px;color:var(--soft)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right} th{background:var(--panel);color:var(--purple)}
+td.cmp{text-align:center;font-weight:700;color:var(--pink)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14.5px}
+label.opt input{accent-color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 2 · §4</div>
+  <h1>Լոգարիթմական հավասարումներ</h1>
+  <p>Լուծիր log<sub>a</sub> <i>x</i> = <i>b</i> և log<sub>a</sub> <i>x</i> = <i>kx</i> + <i>m</i> հավասարումները գրաֆիկորեն. լուծումները <i>y</i> = log<sub>a</sub> <i>x</i> գրաֆիկի և ուղղի հատման կետերի աբսցիսներն են։</p>
+</header>
+<div class="grid">
+  <div class="plot">
+    <canvas id="cv" width="800" height="800" aria-label="Լոգարիթմական հավասարման գրաֆիկական լուծում"></canvas>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="side">
+    <div class="card">
+      <h2>Կառավարում</h2>
+      <div class="ctrl"><label for="a">a</label><input id="a" type="range" min="0" max="5" step="1" value="3"><output id="aOut">2</output></div>
+      <label class="check"><input type="radio" name="mode" id="mH" checked><span>Հորիզոնական ուղիղ՝ <i>y</i> = <i>b</i></span></label>
+      <div class="ctrl" id="rowB"><label for="b">b</label><input id="b" type="range" min="-3" max="4" step="0.5" value="3"><output id="bOut">3</output></div>
+      <label class="check"><input type="radio" name="mode" id="mL"><span>Ուղիղ՝ <i>y</i> = <i>kx</i> + <i>m</i></span></label>
+      <div class="ctrl" id="rowK" hidden><label for="k">k</label><input id="k" type="range" min="-2" max="2" step="0.5" value="-1"><output id="kOut">−1</output></div>
+      <div class="ctrl" id="rowM" hidden><label for="m">m</label><input id="m" type="range" min="-3" max="5" step="0.5" value="3"><output id="mOut">4</output></div>
+      <div class="readout" id="readout"></div>
+    </div>
+    <div class="card">
+      <h2>Հիշի՛ր</h2>
+      <dl id="props"><dt>log<sub>a</sub> x = b</dt><dd>x = a<sup>b</sup>, միշտ միակ արմատ</dd><dt>log<sub>a</sub> u = log<sub>a</sub> v</dt><dd>u = v, u &gt; 0, v &gt; 0</dd><dt>Աճող = նվազող</dt><dd>ամենաշատը մեկ արմատ</dd><dt>Ստուգում</dt><dd>արմատները պետք է պատկանեն ԹԱԲ-ին</dd></dl>
+    </div>
+  </div>
+</div>
+
+<section class="research" aria-labelledby="resH">
+  <h2 id="resH">Հետազոտական աշխատանք</h2>
+  <p class="lead">Օգտվիր վերևի մոդելից. կոճակները մոդելը դնում են անհրաժեշտ վիճակի, իսկ դու դիտարկիր գրաֆիկը, գրանցիր տվյալները և գրիր քո եզրակացությունը։ Յուրաքանչյուր պատասխան կարող ես ստուգել։</p>
+  <div class="prog"><span id="progT">Կատարված է՝ 0 / 6</span><div class="bar"><i id="progB"></i></div></div>
+  <div class="tasks">
+    <div class="task" id="t1">
+      <h3><span class="no">1.</span> Քանի՞ արմատ ունի log<sub>2</sub> x = b</h3>
+      <p>Դի՛ր <i>a</i> = 2 և փոխի՛ր <i>b</i>-ն −3-ից 4։ Քանի՞ արմատ ունի հավասարումը <i>b</i>-ի ցանկացած արժեքի դեպքում։</p>
+      <div class="row2"><button class="btn" data-set='{"a":2,"mode":"H","b":-2}'>b = −2</button><button class="btn" data-set='{"a":2,"mode":"H","b":3}'>b = 3</button></div>
+      <div class="row2"><input type="text" id="a1" placeholder="արմատների քանակը" aria-label="Պատասխան 1"><button class="btn main" data-check="1">Ստուգել</button></div>
+      <div class="fb" id="f1" hidden></div>
+    </div>
+    <div class="task" id="t2">
+      <h3><span class="no">2.</span> Գրաֆիկական լուծում</h3>
+      <p>Լուծի՛ր log<sub>2</sub> <i>x</i> = 3 և log<sub>2</sub> <i>x</i> = −1 հավասարումները՝ դնելով համապատասխան <i>b</i>-ն։</p>
+      <div class="row2"><input type="text" id="a2a" placeholder="log₂ x = 3" aria-label="Պատասխան 2ա" style="flex:1 1 90px"><input type="text" id="a2b" placeholder="log₂ x = −1" aria-label="Պատասխան 2բ" style="flex:1 1 90px"><button class="btn main" data-check="2">Ստուգել</button></div>
+      <div class="fb" id="f2" hidden></div>
+    </div>
+    <div class="task" id="t3">
+      <h3><span class="no">3.</span> Չափումների աղյուսակ</h3>
+      <p>Դի՛ր <i>a</i> = 2 և «Գրանցել» կոճակով գրանցի՛ր log<sub>2</sub> <i>x</i> = <i>b</i> հավասարման արմատը <i>b</i> = 0, 1, 2, 3 արժեքների համար։</p>
+      <div class="row2"><button class="btn" data-set='{"a":2,"mode":"H","b":0}'>Պատրաստել</button><button class="btn main" id="rec">Գրանցել</button><button class="btn" id="clr">Մաքրել աղյուսակը</button></div>
+      <div class="tbl"><table><thead><tr><th>b</th><th>x (արմատ)</th><th>քանի՞ անգամ մեծացավ</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="fb" id="f3" hidden></div>
+    </div>
+    <div class="task" id="t4">
+      <h3><span class="no">4.</span> Օրինաչափությունը</h3>
+      <p>Աղյուսակի հիման վրա պատասխանի՛ր. քանի՞ անգամ է մեծանում log<sub>2</sub> <i>x</i> = <i>b</i> հավասարման արմատը, երբ <i>b</i>-ն մեծանում է 1-ով։</p>
+      <div class="row2"><input type="text" id="a4" placeholder="…" aria-label="Պատասխան 4"><button class="btn main" data-check="4">Ստուգել</button></div>
+      <div class="fb" id="f4" hidden></div>
+    </div>
+    <div class="task" id="t5">
+      <h3><span class="no">5.</span> Աճող և նվազող</h3>
+      <p>Ընտրի՛ր «Ուղիղ» ռեժիմը։ Քանի՞ արմատ ունի log<sub>2</sub> <i>x</i> = 3 − <i>x</i> հավասարումը։ Իսկ log<sub>2</sub> <i>x</i> = <i>x</i> − 1 հավասարումը։</p>
+      <div class="row2"><button class="btn" data-set='{"a":2,"mode":"L","k":-1,"m":3}'>log₂ x = 3 − x</button><button class="btn" data-set='{"a":2,"mode":"L","k":1,"m":-1}'>log₂ x = x − 1</button></div>
+      <div class="row2"><input type="text" id="a5a" placeholder="3 − x" aria-label="Պատասխան 5ա" style="flex:1 1 90px"><input type="text" id="a5b" placeholder="x − 1" aria-label="Պատասխան 5բ" style="flex:1 1 90px"><button class="btn main" data-check="5">Ստուգել</button></div>
+      <div class="fb" id="f5" hidden></div>
+    </div>
+    <div class="task" id="t6">
+      <h3><span class="no">6.</span> Վարկած և եզրակացություն</h3>
+      <p>Ընտրի՛ր ճիշտ պնդումը. եթե հավասարման ձախ մասը աճող ֆունկցիա է, իսկ աջ մասը՝ նվազող, ապա հավասարումը՝</p>
+      <label class="opt"><input type="radio" name="q6" value="a"> միշտ ունի երկու արմատ</label>
+      <label class="opt"><input type="radio" name="q6" value="b"> ունի ամենաշատը մեկ արմատ</label>
+      <label class="opt"><input type="radio" name="q6" value="c"> երբեք արմատ չունի</label>
+      <p>Ձևակերպի՛ր եզրակացություն՝ քանի՞ արմատ ունի log<sub>a</sub> <i>x</i> = <i>b</i> հավասարումը, և ինչո՞ւ պետք է ստուգել լոգարիթմական հավասարման արմատները։</p>
+      <textarea id="a6t" aria-label="Եզրակացություն"></textarea>
+      <div class="row2"><button class="btn main" data-check="6">Ստուգել</button><button class="btn" id="show6">Ցույց տալ նմուշ</button></div>
+      <div class="fb" id="f6" hidden></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const AV=[0.25,0.5,1.5,2,3,4];const X0=-1,X1=10,Y0=-4,Y1=5;
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=v=>{let s=Math.abs(v)>=10?v.toFixed(2):v.toFixed(3);s=s.replace(/\.?0+$/,'');return (s==='-0'?'0':s).replace('-','−').replace('.',',');};
+const st=()=>({a:AV[+$('a').value],b:+$('b').value,k:+$('k').value,m:+$('m').value,mode:$('mH').checked?'H':'L'});
+const LG=(x,a)=>Math.log(x)/Math.log(a);
+function sols(S){const f=x=>LG(x,S.a)-(S.mode==='H'?S.b:S.k*x+S.m);if(S.mode==='H')return [Math.pow(S.a,S.b)];
+  const r=[];let px=1e-6,pv=f(px);for(let i=1;i<=40000;i++){const x=1e-6+40*i/40000,v=f(x);if(v===0)r.push(x);else if(pv*v<0){let a=px,b=x;for(let j=0;j<60;j++){const mm=(a+b)/2;(f(a)*f(mm)<=0)?b=mm:a=mm;}r.push((a+b)/2);}px=x;pv=v;}return r;}
+window.SOLS=()=>sols(st());
+function draw(){const S=st(),W=cv.width,H=cv.height,pad=34,sx=x=>pad+(x-X0)/(X1-X0)*(W-2*pad),sy=y=>H-pad-(y-Y0)/(Y1-Y0)*(H-2*pad);
+  ctx.clearRect(0,0,W,H);ctx.fillStyle=css('--pink-bg');ctx.fillRect(sx(X0),sy(Y1),sx(0)-sx(X0),sy(Y0)-sy(Y1));ctx.strokeStyle=css('--grid');ctx.lineWidth=1;ctx.beginPath();
+  for(let g=X0;g<=X1;g+=1){ctx.moveTo(sx(g),sy(Y0));ctx.lineTo(sx(g),sy(Y1));}for(let g=-4;g<=Y1;g+=1){ctx.moveTo(sx(X0),sy(g));ctx.lineTo(sx(X1),sy(g));}ctx.stroke();
+  const ax=css('--axis');ctx.strokeStyle=ax;ctx.fillStyle=ax;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(X0),sy(0));ctx.lineTo(sx(X1),sy(0));ctx.moveTo(sx(0),sy(Y0));ctx.lineTo(sx(0),sy(Y1));ctx.stroke();
+  const arrow=(x,y,dx,dy)=>{ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-dx*14-dy*6,y-dy*14+dx*6);ctx.lineTo(x-dx*14+dy*6,y-dy*14-dx*6);ctx.closePath();ctx.fill();};
+  arrow(sx(X1),sy(0),1,0);arrow(sx(0),sy(Y1),0,-1);ctx.font='italic 26px '+css('--font');ctx.textAlign='center';ctx.fillText('x',sx(X1)-10,sy(0)+30);ctx.fillText('y',sx(0)-20,sy(Y1)+18);
+  ctx.font='22px '+css('--font');[1,2,3,4,5,6,7,8,9].forEach(t=>{ctx.textAlign='center';ctx.fillText(String(t).replace('-','−'),sx(t),sy(0)+28);});
+  [-3,-2,-1,1,2,3,4].forEach(t=>{ctx.textAlign='right';ctx.fillText(String(t).replace('-','−'),sx(0)-8,sy(t)+8);});ctx.textAlign='right';ctx.fillText('O',sx(0)-8,sy(0)+26);
+  ctx.save();ctx.beginPath();ctx.rect(pad,pad,W-2*pad,H-2*pad);ctx.clip();
+  function curve(f,color,w,dash,a0=X0){ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.beginPath();for(let i=0;i<=1200;i++){const x=a0+(X1-a0)*i/1200,y=Math.max(Y0-5,Math.min(Y1+5,f(x)));i?ctx.lineTo(sx(x),sy(y)):ctx.moveTo(sx(x),sy(y));}ctx.stroke();ctx.setLineDash([]);}
+  curve(S.mode==='H'?()=>S.b:x=>S.k*x+S.m,css('--cmp'),3,[14,8]);curve(x=>LG(x,S.a),css('--pink'),4.5,null,0.0005);
+  const r=sols(S);ctx.fillStyle=css('--teal');ctx.strokeStyle=css('--teal');r.forEach(x=>{const y=LG(x,S.a);ctx.beginPath();ctx.arc(sx(x),sy(y),10,0,7);ctx.fill();ctx.setLineDash([5,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sx(x),sy(y));ctx.lineTo(sx(x),sy(0));ctx.stroke();ctx.setLineDash([]);});
+  ctx.restore();
+  const kx=S.k===0?'':(S.k===1?'':S.k===-1?'−':fmt(S.k))+'x',rhs=S.mode==='H'?fmt(S.b):S.k===0?fmt(S.m):S.m===0?kx:`${kx} ${S.m<0?'−':'+'} ${fmt(Math.abs(S.m))}`;
+  $('legend').innerHTML=`<span style="--c:${css('--pink')}">y = log<sub>${fmt(S.a)}</sub> x</span><span style="--c:${css('--cmp')}">y = ${rhs}</span>`;
+  $('aOut').textContent=fmt(S.a);$('bOut').textContent=fmt(S.b);$('kOut').textContent=fmt(S.k);$('mOut').textContent=fmt(S.m);
+  $('rowB').hidden=S.mode!=='H';$('rowK').hidden=$('rowM').hidden=S.mode==='H';
+  $('readout').innerHTML=`log<sub>${fmt(S.a)}</sub> x = ${rhs}<br>`+(r.length?`Արմատների քանակը՝ <b>${r.length}</b>. x ≈ ${r.map(fmt).join('; ')}`:'<b>Արմատ չունի</b>');}
+['a','b','k','m','mH','mL'].forEach(id=>$(id).addEventListener('input',draw));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts)document.fonts.ready.then(draw);
+window.MODEL={set(o){for(const k in o){if(k==='a')$('a').value=AV.indexOf(o.a);else if(k==='mode'){$('mH').checked=o.mode==='H';$('mL').checked=o.mode==='L';}else $(k).value=o[k];}draw();},get:st};
+draw();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),M=window.MODEL,done=new Set();
+const f=v=>{let s=v.toFixed(3);s=s.replace(/\.?0+$/,'');return (s==='-0'?'0':s).replace('-','−').replace('.',',');};
+function prog(){$('progT').textContent=`Կատարված է՝ ${done.size} / 6`;$('progB').style.width=(done.size/6*100)+'%';}
+function mark(i,ok,msg){const fb=$('f'+i);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;$('t'+i).classList.toggle('done',ok);ok?done.add(i):done.delete(i);prog();}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{M.set(JSON.parse(b.dataset.set));document.querySelector('.grid').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+const norm=s=>s.replace(/[−–—]/g,'-').replace(/\s+/g,'').toLowerCase();
+const num=s=>{const m=norm(s).replace(/(\d),(\d)/,'$1.$2').match(/-?\d+(\.\d+)?/);return m?+m[0]:NaN;};
+const checks={
+  1:()=>(num($('a1').value)===1||/^մեկ|^միակ/.test(norm($('a1').value)))?[1,'Ճիշտ է՝ միշտ մեկ արմատ (x = 2<sup>b</sup>), քանի որ լոգարիթմական ֆունկցիան մոնոտոն է և ընդունում է բոլոր իրական արժեքները։']:[0,'Դեռ ոչ։ Քանի՞ կետում է հորիզոնական ուղիղը հատում գրաֆիկը։'],
+  2:()=>num($('a2a').value)===8&&num($('a2b').value)===0.5?[1,'Ճիշտ է՝ 8 և 0,5, քանի որ 2<sup>3</sup> = 8 և 2<sup>−1</sup> = 0,5։']:[0,'Դեռ ոչ։ Նայի՛ր հատման կետի աբսցիսին։'],
+  4:()=>num($('a4').value)===2?[1,'Ճիշտ է՝ 2 անգամ, քանի որ 2<sup>b+1</sup> = 2 · 2<sup>b</sup>։']:[0,'Դեռ ոչ։ Նայի՛ր աղյուսակի վերջին սյունակին։'],
+  5:()=>num($('a5a').value)===1&&num($('a5b').value)===2?[1,'Ճիշտ է։ log<sub>2</sub> x = 3 − <i>x</i>-ն ունի մեկ արմատ՝ <i>x</i> = 2 (աճող = նվազող), իսկ log<sub>2</sub> x = <i>x</i> − 1-ը՝ երկու (<i>x</i> = 1 և <i>x</i> = 2)։']:[0,'Դեռ ոչ։ Հաշվի՛ր հատման կետերի քանակը յուրաքանչյուր դեպքում։'],
+  6:()=>{const r=document.querySelector('input[name=q6]:checked');if(!r)return[0,'Ընտրի՛ր պնդումներից մեկը։'];if(r.value!=='b')return[0,'Դեռ ոչ։ Վերադարձի՛ր 5-րդ առաջադրանքին։'];
+    return $('a6t').value.trim().length<20?[0,'Պնդումը ճիշտ է։ Հիմա գրի՛ր նաև եզրակացությունը։']:[1,'Ճիշտ է։ Համեմատիր քո եզրակացությունը նմուշի հետ։'];}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check;const [ok,msg]=checks[i]();mark(i,!!ok,msg);}));
+$('show6').addEventListener('click',()=>{const fb=$('f6');fb.hidden=false;fb.className='fb ok';fb.innerHTML='<b>Նմուշ.</b> log<sub>a</sub> <i>x</i> = <i>b</i> հավասարումը ցանկացած <i>b</i>-ի դեպքում ունի միակ արմատ՝ <i>x</i> = <i>a</i><sup>b</sup>։ Բարդ հավասարումները լոգարիթմի հատկություններով կամ տեղադրմամբ բերում ենք պարզագույնի։ Լոգարիթմներից ազատվելիս կարող են առաջանալ կողմնակի արմատներ, ուստի արմատները պետք է ստուգել ԹԱԲ-ով։ Եթե մի կողմը աճող է, մյուսը՝ նվազող, արմատը մեկից ավելի չի կարող լինել։';});
+const rows=[];
+function render(){$('tb').innerHTML=rows.map((r,i)=>`<tr><td>${f(r.b)}</td><td>${f(r.x)}</td><td class="cmp">${i?'× '+f(r.x/rows[i-1].x):'—'}</td></tr>`).join('');}
+$('rec').addEventListener('click',()=>{const S=M.get();if(S.mode!=='H'){mark(3,false,'Դի՛ր «Հորիզոնական ուղիղ» ռեժիմը։');return;}
+  if(rows.length&&rows[0].a!==S.a)rows.length=0;if(!rows.some(r=>r.b===S.b)){rows.push({a:S.a,b:S.b,x:Math.pow(S.a,S.b)});rows.sort((p,q)=>p.b-q.b);}render();
+  const ok=S.a===2&&[0,1,2,3].every(v=>rows.some(r=>r.b===v));mark(3,ok,ok?'Լավ է. աղյուսակը լրացված է։ Անցի՛ր 4-րդ առաջադրանքին։':`Գրանցված է ${rows.length} տող։ Անհրաժեշտ է a = 2 և b = 0, 1, 2, 3։`);});
+$('clr').addEventListener('click',()=>{rows.length=0;render();$('f3').hidden=true;done.delete(3);$('t3').classList.remove('done');prog();});
+render();
+})();
+</script>
+
+
+</body>
+</html>

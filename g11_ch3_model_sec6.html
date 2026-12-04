@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>Արքիմեդի մեթոդը</title>
+<style>
+[hidden]{display:none!important}
+/* Layout: graph left, controls + live property sheet right; stacks on phones. Palette = textbook chapter palette. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bd:#5B9487; --teal-bg:#E5F5F4;
+  --pink:#E4287C; --pink-bg:#FBEAF3; --grid:#ECEAF3; --axis:#1B1B22; --cmp:#3A3878;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3vw,27px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:68ch}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+canvas{width:100%;aspect-ratio:1/1;display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:6px 6px 2px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c);border-top:var(--dash,0)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--purple)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-bottom:10px}
+.ctrl label{font-weight:600;font-style:italic}
+.seg{display:flex;gap:6px;margin:4px 0 12px}.seg button{font:inherit;font-size:16px;font-weight:700;min-width:2.6em;padding:5px 10px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.check input{accent-color:var(--purple);width:16px;height:16px}
+.parity{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--pink-bg);color:var(--pink)}
+.parity.even{background:var(--teal-bg);color:var(--teal)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)} dd{margin:0;font-weight:600}
+.m{font-style:italic}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;border-left:3px solid var(--teal-bd);padding:6px 10px;background:var(--teal-bg);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---- research section ---- */
+.research{margin-top:26px;border-top:3px solid var(--teal);padding-top:14px}
+.research>h2{color:var(--teal);font-size:clamp(19px,2.6vw,23px);margin:0 0 4px}
+.research>.lead{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.task{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+.task.done{border-color:var(--teal)}
+.task h3{margin:0;font-size:15px;color:var(--purple);display:flex;gap:8px;align-items:baseline}
+.task h3 .no{color:var(--pink);font-variant-numeric:tabular-nums}
+.task p{margin:0;font-size:14.5px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--purple)}
+.btn.main{background:var(--purple);border-color:var(--purple);color:var(--bg);font-weight:700}
+.task input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.task textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{font-size:13.5px;border-radius:6px;padding:5px 10px}
+.fb.ok{background:var(--teal-bg);color:var(--teal)} .fb.bad{background:var(--pink-bg);color:var(--pink)}
+.hint{font-size:13px;color:var(--soft)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right} th{background:var(--panel);color:var(--purple)}
+td.cmp{text-align:center;font-weight:700;color:var(--pink)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14.5px}
+label.opt input{accent-color:var(--purple)}
+select{font:inherit;font-size:14.5px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 3 · §6</div>
+  <h1>Արքիմեդի մեթոդը</h1>
+  <p>Շրջանագծին ներգծիր և արտագծիր կանոնավոր <i>n</i>-անկյուններ։ Կողմերի թիվը մեծացնելիս նրանց պարագծերը և մակերեսները մոտենում են շրջանագծի երկարությանը և շրջանի մակերեսին, իսկ π թիվը «սեղմվում» է երկու գնահատականների միջև։</p>
+</header>
+<div class="grid">
+  <div class="plot"><canvas id="cv" width="800" height="800" aria-label="Շրջանագիծ և կանոնավոր բազմանկյուններ"></canvas><div class="legend" id="legend"></div></div>
+  <div class="side">
+    <div class="card"><h2>Կառավարում</h2>
+      <div class="ctrl"><label for="n">n</label><input id="n" type="range" min="0" max="13" step="1" value="3"><output id="nOut"></output></div>
+      <div class="row2" style="margin-bottom:10px"><button class="btn" id="dbl">Կրկնապատկել n-ը</button><button class="btn" id="rst">n = 6</button></div>
+      <label class="check"><input type="checkbox" id="sIn" checked><span>ներգծյալ բազմանկյուն</span></label>
+      <label class="check"><input type="checkbox" id="sOut" checked><span>արտագծյալ բազմանկյուն</span></label>
+      <div class="readout" id="readout"></div>
+    </div>
+    <div class="card"><h2>Հիշի՛ր (R = 1)</h2>
+      <dl><dt>ներգծյալի կողմը</dt><dd>2 sin(π/n)</dd><dt>կիսապարագծեր</dt><dd>n·sin(π/n) &lt; π &lt; n·tg(π/n)</dd><dt>ներգծյալի մակերես</dt><dd>(n/2)·sin(2π/n) → π</dd><dt>հիմնական սահման</dt><dd>sin h : h → 1, երբ h → 0</dd></dl></div>
+  </div>
+</div>
+<section class="research" aria-labelledby="resH">
+  <h2 id="resH">Հետազոտական աշխատանք</h2>
+  <p class="lead">Շրջանագծի շառավիղը՝ R = 1։ Թվերը գրիր տասնորդական կոտորակով (օրինակ՝ 3,464)։</p>
+  <div class="prog"><span id="progT">Կատարված է՝ 0 / 6</span><div class="bar"><i id="progB"></i></div></div>
+  <div class="tasks">
+    <div class="task" id="t1"><h3><span class="no">1.</span> Վեցանկյուններ</h3>
+      <p>n = 6։ Գտի՛ր ներգծյալ և արտագծյալ վեցանկյունների կիսապարագծերը (0,001 ճշտությամբ)։ Ի՞նչ գնահատական ես ստանում π-ի համար։</p>
+      <div class="row2"><button class="btn" data-n="6">Դնել</button></div>
+      <div class="row2"><input type="text" id="a1a" placeholder="ներգծյալ" style="flex:1 1 100px"><input type="text" id="a1b" placeholder="արտագծյալ" style="flex:1 1 100px"><button class="btn main" data-check="1">Ստուգել</button></div><div class="fb" id="f1" hidden></div></div>
+    <div class="task" id="t2"><h3><span class="no">2.</span> Արքիմեդի աղյուսակը</h3>
+      <p>Սկսելով n = 6-ից՝ կրկնապատկի՛ր կողմերի թիվը (12, 24, 48, 96) և ամեն անգամ գրանցի՛ր արդյունքը։</p>
+      <div class="row2"><button class="btn main" id="rec">Գրանցել</button><button class="btn" id="clr">Մաքրել</button></div>
+      <div class="tbl"><table><thead><tr><th>n</th><th>ներգծյալ</th><th>արտագծյալ</th><th>տարբերությունը</th></tr></thead><tbody id="tb"></tbody></table></div><div class="fb" id="f2" hidden></div></div>
+    <div class="task" id="t3"><h3><span class="no">3.</span> Օրինաչափություն</h3>
+      <p>Աղյուսակի հիման վրա ընտրի՛ր. երբ n-ը կրկնապատկվում է, երկու գնահատականների տարբերությունը մոտավորապես՝</p>
+      <label class="opt"><input type="radio" name="q3" value="a"> կրկնապատկվում է</label><label class="opt"><input type="radio" name="q3" value="b"> փոքրանում է մոտ 4 անգամ</label><label class="opt"><input type="radio" name="q3" value="c"> չի փոխվում</label>
+      <div class="row2"><button class="btn main" data-check="3">Ստուգել</button></div><div class="fb" id="f3" hidden></div></div>
+    <div class="task" id="t4"><h3><span class="no">4.</span> Երկու ճիշտ նիշ</h3>
+      <p>Սահիչի արժեքներից գտի՛ր ամենափոքր n-ը, որի դեպքում երկու գնահատականներն էլ սկսվում են 3,14-ով։</p>
+      <div class="row2"><input type="text" id="a4a" placeholder="n" style="flex:1 1 100px"><button class="btn main" data-check="4">Ստուգել</button></div><div class="fb" id="f4" hidden></div></div>
+    <div class="task" id="t5"><h3><span class="no">5.</span> Մակերես</h3>
+      <p>Գտի՛ր ներգծյալ կանոնավոր 12-անկյան մակերեսը (R = 1)։ Ապացուցի՛ր պատասխանը առանց հաշվիչի՝ օգտվելով S<sub>n</sub> = (n/2)·sin(2π/n) բանաձևից։</p>
+      <div class="row2"><button class="btn" data-n="12">Դնել</button></div>
+      <div class="row2"><input type="text" id="a5a" placeholder="S₁₂" style="flex:1 1 100px"><button class="btn main" data-check="5">Ստուգել</button></div><div class="fb" id="f5" hidden></div></div>
+    <div class="task" id="t6"><h3><span class="no">6.</span> Եզրակացություն</h3>
+      <p>Ընտրի՛ր ճիշտ պնդումը.</p>
+      <label class="opt"><input type="radio" name="q6" value="a"> շրջանագծի երկարությունը հավասար է ներգծյալ 96-անկյան պարագծին</label>
+      <label class="opt"><input type="radio" name="q6" value="b"> շրջանագծի երկարությունը ներգծյալ կանոնավոր բազմանկյունների պարագծերի սահմանն է, երբ n → ∞</label>
+      <label class="opt"><input type="radio" name="q6" value="c"> արտագծյալ բազմանկյան պարագիծը միշտ փոքր է շրջանագծի երկարությունից</label>
+      <p>Բացատրի՛ր, թե ինչու է Արքիմեդի մեթոդը թույլ տալիս գտնել π-ն ցանկացած ճշտությամբ։</p><textarea id="a6t"></textarea>
+      <div class="row2"><button class="btn main" data-check="6">Ստուգել</button><button class="btn" id="show6">Ցույց տալ նմուշ</button></div><div class="fb" id="f6" hidden></div></div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const NV=[3,4,5,6,8,10,12,16,20,24,32,48,64,96];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f5=v=>v.toFixed(5).replace('.',',');
+const st=()=>({n:NV[+$('n').value],sIn:$('sIn').checked,sOut:$('sOut').checked});
+const lo=n=>n*Math.sin(Math.PI/n),hi=n=>n*Math.tan(Math.PI/n),ar=n=>n/2*Math.sin(2*Math.PI/n),arO=n=>n*Math.tan(Math.PI/n);
+window.MODEL={set(n){$('n').value=NV.indexOf(n);draw();},get:st,lo,hi,ar};
+function draw(){const S=st(),W=cv.width,H=cv.height,c=W/2,R=W*0.36;ctx.clearRect(0,0,W,H);
+  const poly=(r,col,fill)=>{ctx.beginPath();for(let k=0;k<=S.n;k++){const t=Math.PI/2+2*Math.PI*k/S.n;const x=c+r*Math.cos(t),y=c-r*Math.sin(t);k?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill();}ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke();};
+  if(S.sOut)poly(R/Math.cos(Math.PI/S.n),css('--teal'),null);
+  if(S.sIn)poly(R,css('--pink'),css('--pink-bg'));
+  ctx.beginPath();ctx.arc(c,c,R,0,7);ctx.strokeStyle=css('--cmp');ctx.lineWidth=2.5;ctx.setLineDash([10,7]);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=css('--axis');ctx.beginPath();ctx.arc(c,c,5,0,7);ctx.fill();ctx.strokeStyle=css('--axis');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(c,c);ctx.lineTo(c,c-R);ctx.stroke();
+  ctx.font='italic 26px '+css('--font');ctx.fillText('R = 1',c+10,c-R/2);
+  $('legend').innerHTML=`<span style="--c:${css('--pink')}">ներգծյալ ${S.n}-անկյուն</span><span style="--c:${css('--teal')}">արտագծյալ ${S.n}-անկյուն</span><span style="--c:${css('--cmp')}">շրջանագիծ</span>`;
+  $('nOut').textContent=S.n;
+  $('readout').innerHTML=`n = ${S.n}<br>կիսապարագծեր՝ <b>${f5(lo(S.n))}</b> &lt; π &lt; <b>${f5(hi(S.n))}</b><br>մակերեսներ՝ ${f5(ar(S.n))} &lt; π &lt; ${f5(arO(S.n))}<br>π = 3,14159…`;}
+['n','sIn','sOut'].forEach(id=>$(id).addEventListener('input',draw));
+$('dbl').addEventListener('click',()=>{const n=st().n;const i=NV.indexOf(2*n);if(i>=0){$('n').value=i;draw();}});
+$('rst').addEventListener('click',()=>{MODEL.set(6);});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts)document.fonts.ready.then(draw);draw();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),M=window.MODEL,done=new Set();
+function prog(){$('progT').textContent=`Կատարված է՝ ${done.size} / 6`;$('progB').style.width=(done.size/6*100)+'%';}
+function mark(i,ok,msg){const fb=$('f'+i);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;$('t'+i).classList.toggle('done',ok);ok?done.add(i):done.delete(i);prog();}
+document.querySelectorAll('[data-n]').forEach(b=>b.addEventListener('click',()=>{M.set(+b.dataset.n);document.querySelector('.grid').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+const num=s=>{s=s.replace(/\s/g,'').replace(',','.');return s===''?NaN:+s;};
+const checks={
+  1:()=>Math.abs(num($('a1a').value)-3)<0.0011&&Math.abs(num($('a1b').value)-3.4641)<0.0011?[1,'Ճիշտ է՝ 3 և 2√3 ≈ 3,464։ Ուրեմն 3 &lt; π &lt; 3,464։']:[0,'Դեռ ոչ։ Դի՛ր n = 6 և կարդա՛ կիսապարագծերը։'],
+  3:()=>{const r=document.querySelector('input[name=q3]:checked');return r&&r.value==='b'?[1,'Ճիշտ է. տարբերությունը ամեն կրկնապատկումից հետո փոքրանում է մոտավորապես 4 անգամ։']:[0,'Դեռ ոչ։ Համեմատի՛ր աղյուսակի «տարբերությունը» սյունակի հարևան թվերը։'];},
+  4:()=>num($('a4a').value)===64?[1,'Ճիշտ է. n = 64 դեպքում 3,14033 &lt; π &lt; 3,14412։ n = 48 դեպքում ներգծյալի կիսապարագիծը դեռ 3,139 է։']:[0,'Դեռ ոչ։ Փորձի՛ր n = 48, 64, 96։'],
+  5:()=>Math.abs(num($('a5a').value)-3)<0.0011?[1,'Ճիշտ է. S₁₂ = 6·sin 30° = 6·0,5 = 3։']:[0,'Դեռ ոչ։ sin(2π/12) = sin 30°։'],
+  6:()=>{const r=document.querySelector('input[name=q6]:checked');if(!r)return[0,'Ընտրի՛ր պնդումներից մեկը։'];if(r.value!=='b')return[0,'Դեռ ոչ։ Համեմատի՛ր բազմանկյունների պարագծերը շրջանագծի երկարության հետ տարբեր n-երի դեպքում։'];return $('a6t').value.trim().length<20?[0,'Պնդումը ճիշտ է։ Հիմա գրի՛ր նաև բացատրությունը։']:[1,'Ճիշտ է։ Համեմատի՛ր նմուշի հետ։'];}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check;const [ok,msg]=checks[i]();mark(i,!!ok,msg);}));
+$('show6').addEventListener('click',()=>{const fb=$('f6');fb.hidden=false;fb.className='fb ok';fb.innerHTML='<b>Նմուշ.</b> Ներգծյալ բազմանկյան կիսապարագիծը միշտ փոքր է π-ից, իսկ արտագծյալինը՝ մեծ։ Կողմերի թիվը մեծացնելիս երկու հաջորդականություններն էլ ձգտում են π-ի, և նրանց տարբերությունը դառնում է որքան ասես փոքր։ Ուստի բավականաչափ մեծ n-ի դեպքում կարող ենք գտնել π-ի ցանկացած քանակի ճիշտ նիշ։';});
+const rows=[];const f5=v=>v.toFixed(5).replace('.',',');
+function render(){$('tb').innerHTML=rows.map(r=>`<tr><td>${r}</td><td>${f5(M.lo(r))}</td><td>${f5(M.hi(r))}</td><td class="cmp">${f5(M.hi(r)-M.lo(r))}</td></tr>`).join('');}
+$('rec').addEventListener('click',()=>{const n=M.get().n;if(!rows.includes(n)){rows.push(n);rows.sort((a,b)=>a-b);}render();
+  const ok=[6,12,24,48,96].every(v=>rows.includes(v));mark(2,ok,ok?'Լավ է։ Ճիշտ այսպես է աշխատել Արքիմեդը մ.թ.ա. III դարում՝ առանց հաշվիչի։':`Գրանցված է ${rows.length} տող։ Անհրաժեշտ է n = 6, 12, 24, 48, 96։`);});
+$('clr').addEventListener('click',()=>{rows.length=0;render();$('f2').hidden=true;done.delete(2);$('t2').classList.remove('done');prog();});
+})();
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>Շոշափողների լաբորատորիա</title>
+<style>
+[hidden]{display:none!important}
+/* Layout: graph left, controls + live property sheet right; stacks on phones. Palette = textbook chapter palette. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bd:#5B9487; --teal-bg:#E5F5F4;
+  --pink:#E4287C; --pink-bg:#FBEAF3; --grid:#ECEAF3; --axis:#1B1B22; --cmp:#3A3878;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3vw,27px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:68ch}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+canvas{width:100%;aspect-ratio:1/1;display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:6px 6px 2px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c);border-top:var(--dash,0)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--purple)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-bottom:10px}
+.ctrl label{font-weight:600;font-style:italic}
+.seg{display:flex;gap:6px;margin:4px 0 12px}.seg button{font:inherit;font-size:16px;font-weight:700;min-width:2.6em;padding:5px 10px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.check input{accent-color:var(--purple);width:16px;height:16px}
+.parity{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--pink-bg);color:var(--pink)}
+.parity.even{background:var(--teal-bg);color:var(--teal)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)} dd{margin:0;font-weight:600}
+.m{font-style:italic}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;border-left:3px solid var(--teal-bd);padding:6px 10px;background:var(--teal-bg);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---- research section ---- */
+.research{margin-top:26px;border-top:3px solid var(--teal);padding-top:14px}
+.research>h2{color:var(--teal);font-size:clamp(19px,2.6vw,23px);margin:0 0 4px}
+.research>.lead{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.task{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+.task.done{border-color:var(--teal)}
+.task h3{margin:0;font-size:15px;color:var(--purple);display:flex;gap:8px;align-items:baseline}
+.task h3 .no{color:var(--pink);font-variant-numeric:tabular-nums}
+.task p{margin:0;font-size:14.5px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--purple)}
+.btn.main{background:var(--purple);border-color:var(--purple);color:var(--bg);font-weight:700}
+.task input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.task textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{font-size:13.5px;border-radius:6px;padding:5px 10px}
+.fb.ok{background:var(--teal-bg);color:var(--teal)} .fb.bad{background:var(--pink-bg);color:var(--pink)}
+.hint{font-size:13px;color:var(--soft)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right} th{background:var(--panel);color:var(--purple)}
+td.cmp{text-align:center;font-weight:700;color:var(--pink)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14.5px}
+label.opt input{accent-color:var(--purple)}
+select{font:inherit;font-size:14.5px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+
+#cv{aspect-ratio:4/3}
+select{font:inherit;font-size:15px;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+
+.tbl table{font-size:13px}
+.ab{display:flex;gap:8px;margin-bottom:10px;align-items:center}.ab input{font:inherit;width:5.5em;padding:5px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+
+#line{width:100%;aspect-ratio:900/150;display:block}
+#gr{width:100%;aspect-ratio:900/560;display:block}
+
+#cv{aspect-ratio:1/1}
+
+#cv{aspect-ratio:4/3}
+.pin{font:inherit;font-size:17px;width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.steps{font-size:14px;line-height:1.8}
+.steps .rule{color:var(--soft);font-size:12.5px}
+
+.frac2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 4 · §9</div>
+  <h1>Շոշափողների լաբորատորիա</h1>
+  <p>Ընտրի՛ր ֆունկցիան և x₀ կետը։ Մոդելը կգրի շոշափողի հավասարումը, կհաշվի Ox առանցքի հետ կազմած անկյունը և շոշափողի ու առանցքների կազմած եռանկյան մակերեսը։ Կարող ես գտնել նաև այն կետերը, որտեղ շոշափողը զուգահեռ է y = kx ուղղին։</p>
+</header>
+<div class="grid">
+  <div class="plot"><canvas id="cv" width="800" height="600" aria-label="գրաֆիկ և շոշափող"></canvas><div class="legend"><span style="--c:var(--pink)">y = f(x)</span><span style="--c:var(--teal)">շոշափող</span><span style="--c:var(--purple)">զուգահեռ շոշափողներ</span></div></div>
+  <div class="side">
+    <div class="card"><h2>Ֆունկցիա և կետ</h2>
+      <div class="frac2"><label for="fn">f(x)</label><select id="fn">
+        <option value="sq">x²</option><option value="cub">x³ − 3x</option><option value="inv">1 : x</option><option value="sqrt">√x</option><option value="sin">sin x</option><option value="exp">eˣ</option><option value="ln">ln x</option></select>
+        <label for="k">k</label><input class="pin" id="k" value="1"></div>
+      <div class="ctrl" style="margin-top:10px"><label for="x0">x₀</label><input id="x0" type="range" min="-4" max="6" step="any" value="1"><output id="x0O"></output></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</div>
+<section class="research" aria-labelledby="resH">
+  <h2 id="resH">Հետազոտական աշխատանք</h2>
+  <p class="lead">Օգտվի՛ր մոդելից։ «Դնել» կոճակը կլրացնի ֆունկցիան և կետը։ Պատասխանը գրի՛ր թվով՝ օրինակ −16 կամ 26,6։</p>
+  <div class="prog"><span id="progT">Կատարված է՝ 0 / 6</span><div class="bar"><i id="progB"></i></div></div>
+  <div class="tasks">
+    <div class="task" id="t1"><h3><span class="no">1.</span> Շոշափողի հավասարում</h3><p>f(x) = x³ − 3x, x₀ = 2։ Շոշափողն է y = 9x + b։ Գտի՛ր b-ն։</p><div class="row2"><button class="btn" data-set="cub|1|2">Դնել</button></div><div class="row2"><input type="text" id="a1" style="flex:1 1 100px"><button class="btn main" data-check="1">Ստուգել</button></div><div class="fb" id="f1" hidden></div></div>
+    <div class="task" id="t2"><h3><span class="no">2.</span> Եռանկյան մակերես</h3><p>f(x) = 1 : x, x₀ = 2։ Գտի՛ր շոշափողի և կոորդինատային առանցքների կազմած եռանկյան մակերեսը։ Փորձի՛ր նաև այլ x₀։</p><div class="row2"><button class="btn" data-set="inv|1|2">Դնել</button></div><div class="row2"><input type="text" id="a2" style="flex:1 1 100px"><button class="btn main" data-check="2">Ստուգել</button></div><div class="fb" id="f2" hidden></div></div>
+    <div class="task" id="t3"><h3><span class="no">3.</span> Անկյուն</h3><p>f(x) = eˣ, x₀ = 0։ Ի՞նչ անկյուն (աստիճաններով) է կազմում շոշափողը Ox առանցքի հետ։</p><div class="row2"><button class="btn" data-set="exp|1|0">Դնել</button></div><div class="row2"><input type="text" id="a3" style="flex:1 1 100px"><button class="btn main" data-check="3">Ստուգել</button></div><div class="fb" id="f3" hidden></div></div>
+    <div class="task" id="t4"><h3><span class="no">4.</span> Զուգահեռ շոշափող</h3><p>f(x) = x²։ Ո՞ր կետում է շոշափողը զուգահեռ y = 4x − 1 ուղղին։ Գրի՛ր կետի աբսցիսը։</p><div class="row2"><button class="btn" data-set="sq|4|0">Դնել</button></div><div class="row2"><input type="text" id="a4" style="flex:1 1 100px"><button class="btn main" data-check="4">Ստուգել</button></div><div class="fb" id="f4" hidden></div></div>
+    <div class="task" id="t5"><h3><span class="no">5.</span> Սինուսոիդ</h3><p>f(x) = sin x, x₀ = π : 3։ Գտի՛ր շոշափողի և Ox առանցքի կազմած անկյունը 0,1° ճշտությամբ։</p><div class="row2"><button class="btn" data-set="sin|1|1.0471976">Դնել</button></div><div class="row2"><input type="text" id="a5" style="flex:1 1 100px"><button class="btn main" data-check="5">Ստուգել</button></div><div class="fb" id="f5" hidden></div></div>
+    <div class="task" id="t6"><h3><span class="no">6.</span> Եզրակացություն</h3><p>Ընտրի՛ր ճիշտ պնդումը.</p>
+      <label class="opt"><input type="radio" name="q6" value="a"> Շոշափողը գրաֆիկի հետ միշտ ունի միայն մեկ ընդհանուր կետ</label>
+      <label class="opt"><input type="radio" name="q6" value="b"> Շոշափողի անկյունային գործակիցը հավասար է f′(x₀)-ի</label>
+      <label class="opt"><input type="radio" name="q6" value="c"> Ամեն անընդհատ ֆունկցիայի գրաֆիկ ամեն կետում ունի շոշափող</label>
+      <p>f(x) = x³ − 3x ֆունկցիայի օրինակով բացատրի՛ր, թե ինչու առաջին պնդումը սխալ է։</p><textarea id="a6t"></textarea>
+      <div class="row2"><button class="btn main" data-check="6">Ստուգել</button><button class="btn" id="show6">Ցույց տալ նմուշ</button></div><div class="fb" id="f6" hidden></div></div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fm=(v,d=3)=>{const r=Math.round(v*10**d)/10**d;return (Object.is(r,-0)?0:r).toString().replace('.',',').replace('-','−');};
+const num=s=>{s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');const m=s.match(/^(-?\d+(?:\.\d+)?)(?:[\/:](\d+(?:\.\d+)?))?$/);return m?(m[2]?+m[1]/+m[2]:+m[1]):NaN;};
+const F={sq:[x=>x*x,x=>2*x],cub:[x=>x**3-3*x,x=>3*x*x-3],inv:[x=>1/x,x=>-1/(x*x)],sqrt:[x=>x>=0?Math.sqrt(x):NaN,x=>x>0?0.5/Math.sqrt(x):NaN],sin:[Math.sin,Math.cos],exp:[Math.exp,Math.exp],ln:[x=>x>0?Math.log(x):NaN,x=>x>0?1/x:NaN]};
+window.MODEL={set(fn,k,x){$('fn').value=fn;$('k').value=k;$('x0').value=x;draw();}};
+function lin(k,b){k=Math.abs(k)<5e-4?0:k;b=Math.abs(b)<5e-4?0:b;const kx=k===0?'':(Math.abs(k-1)<5e-4?'x':Math.abs(k+1)<5e-4?'−x':fm(k)+'x');const bs=b===0?(kx?'':'0'):(kx?(b<0?' − '+fm(-b):' + '+fm(b)):fm(b));return 'y = '+kx+bs;}
+function draw(){const [f,d]=F[$('fn').value],x0=+$('x0').value,kk=num($('k').value);$('x0O').textContent=fm(x0,2);
+  const y0=f(x0),m=d(x0);let h='';
+  if(!isFinite(y0)||!isFinite(m)){h=`x₀ = ${fm(x0,2)} կետում ֆունկցիան կամ ածանցյալը որոշված չէ`;}
+  else{const b=y0-m*x0;let ang=Math.atan(m)*180/Math.PI;if(ang<0)ang+=180;
+    h=`f(x₀) = ${fm(y0)}, f′(x₀) = ${fm(m)}<br>շոշափող՝ <b>${lin(m,b)}</b><br>անկյունը Ox-ի հետ՝ φ ≈ <b>${fm(ang,2)}°</b>`;
+    if(Math.abs(m)>1e-6&&Math.abs(b)>1e-6){const xi=-b/m;h+=`<br>առանցքների հետ հատման կետեր՝ (${fm(xi)}; 0), (0; ${fm(b)})<br>եռանկյան մակերես՝ <b>${fm(Math.abs(xi*b)/2)}</b>`;}}
+  const par=[];if(isFinite(kk)){let pv=null,px=null;for(let i=0;i<=6000;i++){const x=-4.5+11*i/6000,v=d(x)-kk;if(isFinite(v)&&pv!==null&&isFinite(pv)&&(pv*v<0||v===0)){const r=x-(v*(x-px))/(v-pv||1);if(!par.some(q=>Math.abs(q-r)<1e-3))par.push(r);}pv=v;px=x;}}
+  h+=`<br>շոշափողը ∥ ${lin(kk,0)}, երբ x = ${par.length?par.map(r=>fm(r)).join('; '):'այդպիսի կետ չգտնվեց'}`;
+  $('steps').innerHTML=h;
+  const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const X0=-4.5,X1=6.5,lo=-6,hi=8;
+  const X=x=>40+(x-X0)/(X1-X0)*(W-60),Y=y=>H-30-(y-lo)/(hi-lo)*(H-50);
+  ctx.strokeStyle=css('--grid');ctx.lineWidth=1;ctx.beginPath();for(let g=-4;g<=6;g++){ctx.moveTo(X(g),Y(lo));ctx.lineTo(X(g),Y(hi));}for(let g=lo;g<=hi;g+=2){ctx.moveTo(X(X0),Y(g));ctx.lineTo(X(X1),Y(g));}ctx.stroke();
+  ctx.strokeStyle=css('--axis');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(X0),Y(0));ctx.lineTo(X(X1),Y(0));ctx.moveTo(X(0),Y(lo));ctx.lineTo(X(0),Y(hi));ctx.stroke();
+  ctx.fillStyle=css('--soft');ctx.font='17px '+css('--font');ctx.textAlign='center';for(let g=-4;g<=6;g+=2)if(g)ctx.fillText(String(g).replace('-','−'),X(g),Y(0)+20);ctx.textAlign='right';for(let g=lo;g<=hi;g+=2)if(g)ctx.fillText(String(g).replace('-','−'),X(0)-6,Y(g)+6);
+  ctx.save();ctx.beginPath();ctx.rect(40,10,W-60,H-40);ctx.clip();
+  par.forEach(r=>{const yr=f(r);if(!isFinite(yr))return;ctx.strokeStyle=css('--purple');ctx.lineWidth=2;ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(X(X0),Y(yr+kk*(X0-r)));ctx.lineTo(X(X1),Y(yr+kk*(X1-r)));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=css('--purple');ctx.beginPath();ctx.arc(X(r),Y(yr),7,0,7);ctx.fill();});
+  ctx.strokeStyle=css('--pink');ctx.lineWidth=4;ctx.beginPath();let pen=false,prev=null;
+  for(let i=0;i<=1600;i++){const x=X0+(X1-X0)*i/1600,y=f(x);const bad=!isFinite(y)||Math.abs(y)>60||(prev!==null&&Math.abs(y-prev)>20);if(bad){pen=false;prev=isFinite(y)?y:null;continue;}pen?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y));pen=true;prev=y;}ctx.stroke();
+  if(isFinite(y0)&&isFinite(m)){const b=y0-m*x0;ctx.fillStyle=css('--teal')+'22';if(Math.abs(m)>1e-6&&Math.abs(b)>1e-6){ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(-b/m),Y(0));ctx.lineTo(X(0),Y(b));ctx.closePath();ctx.globalAlpha=0.18;ctx.fillStyle=css('--teal');ctx.fill();ctx.globalAlpha=1;}
+    ctx.strokeStyle=css('--teal');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(X0),Y(y0+m*(X0-x0)));ctx.lineTo(X(X1),Y(y0+m*(X1-x0)));ctx.stroke();ctx.fillStyle=css('--pink');ctx.beginPath();ctx.arc(X(x0),Y(y0),8,0,7);ctx.fill();}
+  ctx.restore();}
+['fn','k','x0'].forEach(id=>$(id).addEventListener('input',draw));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts)document.fonts.ready.then(draw);draw();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),M=window.MODEL,done=new Set();
+function prog(){$('progT').textContent=`Կատարված է՝ ${done.size} / 6`;$('progB').style.width=(done.size/6*100)+'%';}
+function mark(i,ok,msg){const fb=$('f'+i);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;$('t'+i).classList.toggle('done',ok);ok?done.add(i):done.delete(i);prog();}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [fn,k,x]=b.dataset.set.split('|');M.set(fn,k,+x);document.querySelector('.grid').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+const num=s=>{s=s.replace(/\s/g,'').replace(',','.').replace('−','-').replace('°','');const m=s.match(/^(-?\d+(?:\.\d+)?)(?:[\/:](\d+(?:\.\d+)?))?$/);return m?(m[2]?+m[1]/+m[2]:+m[1]):NaN;};
+const near=(i,a,t=0.002)=>Math.abs(num($('a'+i).value)-a)<t;
+const checks={
+  1:()=>near(1,-16)?[1,'Ճիշտ է. y = 9(x − 2) + 2 = 9x − 16։']:[0,'Դեռ ոչ։ y = f′(x₀)(x − x₀) + f(x₀), f(2) = 2։'],
+  2:()=>near(2,2)?[1,'Ճիշտ է. շոշափողը՝ y = −x : 4 + 1, հատվածները՝ 4 և 1, մակերեսը՝ 2։ Ցանկացած x₀-ի դեպքում մակերեսը 2 է։']:[0,'Դեռ ոչ։ Գտի՛ր շոշափողի և առանցքների հատման կետերը։'],
+  3:()=>near(3,45,0.01)?[1,'Ճիշտ է. f′(0) = 1 = tg 45°։']:[0,'Դեռ ոչ։ tg φ = f′(0) = e⁰։'],
+  4:()=>near(4,2)?[1,'Ճիշտ է. 2x = 4 ⇒ x = 2, կետը՝ (2; 4)։']:[0,'Դեռ ոչ։ Զուգահեռ ուղիղների անկյունային գործակիցները հավասար են. f′(x) = 4։'],
+  5:()=>near(5,Math.atan(0.5)*180/Math.PI,0.06)?[1,'Ճիշտ է. tg φ = cos(π : 3) = 0,5, φ ≈ 26,6°։']:[0,'Դեռ ոչ։ tg φ = cos(π : 3)։'],
+  6:()=>{const r=document.querySelector('input[name=q6]:checked');if(!r)return[0,'Ընտրի՛ր պնդումներից մեկը։'];if(r.value!=='b')return[0,'Դեռ ոչ։ Մոդելում դիտարկի՛ր x³ − 3x-ը x₀ = 1 կետում և |x|-ի նման ֆունկցիաները։'];return $('a6t').value.trim().length<20?[0,'Պնդումը ճիշտ է։ Հիմա գրի՛ր նաև բացատրությունը։']:[1,'Ճիշտ է։ Համեմատի՛ր նմուշի հետ։'];}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check;const [ok,msg]=checks[i]();mark(i,!!ok,msg);}));
+$('show6').addEventListener('click',()=>{const fb=$('f6');fb.hidden=false;fb.className='fb ok';fb.innerHTML='<b>Նմուշ.</b> x₀ = 1 կետում f(x) = x³ − 3x գրաֆիկի շոշափողը y = −2 ուղիղն է։ x³ − 3x = −2 հավասարումն ունի x = 1 և x = −2 արմատները, ուստի շոշափողը գրաֆիկը հատում է ևս մեկ կետում՝ (−2; −2)։ Շոշափողը որոշվում է միայն կետի «մոտակայքում»։';});
+})();
+</script>
+
+</body>
+</html>

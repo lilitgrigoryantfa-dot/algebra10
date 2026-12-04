@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>§1 Ինքնաստուգում</title>
+<style>
+/* Layout: single column worksheet, numbered questions (real order), one check button, score band on top after checking. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bg:#E5F5F4; --pink:#E4287C; --pink-bg:#FBEAF3;
+  --ok:#1F6E63; --ok-bg:#E5F5F4; --bad:#B4235F; --bad-bg:#FBEAF3;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bg:#173330; --pink:#FF5EA3; --pink-bg:#3A1B2C;
+  --ok:#6FCFBF; --ok-bg:#173330; --bad:#FF7EB3; --bad-bg:#3A1B2C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bg:#173330; --pink:#FF5EA3; --pink-bg:#3A1B2C;
+  --ok:#6FCFBF; --ok-bg:#173330; --bad:#FF7EB3; --bad-bg:#3A1B2C; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:16px}
+.eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3.4vw,26px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);font-size:14px}
+.tip{background:var(--panel);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--soft);margin-bottom:18px}
+.tip b{color:var(--ink)}
+ol{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:12px;counter-reset:q}
+li{counter-increment:q;border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 10px}
+li::before{content:counter(q);grid-row:1/4;font-weight:700;color:var(--pink);font-size:18px;font-variant-numeric:tabular-nums}
+.qt{margin:0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+input[type=text]{flex:1 1 220px;min-width:0;font:inherit;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=text]:focus-visible{outline:2px solid var(--purple);outline-offset:1px}
+.sym{font:inherit;font-size:14px;padding:5px 9px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.sym:hover{border-color:var(--purple)}
+.fb{font-size:14px;border-radius:6px;padding:4px 10px}
+.fb.ok{background:var(--ok-bg);color:var(--ok)} .fb.bad{background:var(--bad-bg);color:var(--bad)}
+li.ok{border-color:var(--ok)} li.bad{border-color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button.main{font:inherit;font-weight:700;padding:10px 22px;border:0;border-radius:8px;background:var(--purple);color:var(--bg);cursor:pointer}
+button.ghost{font:inherit;padding:10px 18px;border:1.5px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:2px solid var(--pink);outline-offset:2px}
+.score{margin-top:16px;padding:12px 16px;border-radius:10px;background:var(--teal-bg);color:var(--teal);font-weight:700;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 1 · §1 · Ինքնաստուգում</div>
+  <h1>Բնական ցուցիչով աստիճանային ֆունկցիա</h1>
+  <p>10 հարց։ Գրիր պատասխանները և սեղմիր «Ստուգել բոլորը»։</p>
+</header>
+<div class="tip">Մի քանի պատասխան գրիր ստորակետով, ցանկացած հերթականությամբ (օրինակ՝ <b>3, −3</b>)։ Միջակայքը գրիր այսպես՝ <b>(−∞; 5]</b>։ ∞-ի փոխարեն կարող ես գրել <b>inf</b>։ Քառորդները գրիր հռոմեական կամ արաբական թվերով։</div>
+
+<ol id="qs"></ol>
+<div class="actions">
+  <button class="main" id="check">Ստուգել բոլորը</button>
+  <button class="ghost" id="reset">Մաքրել</button>
+</div>
+<div class="score" id="score" hidden></div>
+</div>
+
+<script>
+(function(){
+const Q=[
+ {q:'Զույգ է, թե կենտ <i>f</i>(<i>x</i>) = <i>x</i><sup>7</sup> ֆունկցիան։',t:'word',a:['կենտ'],show:'կենտ'},
+ {q:'Գտիր <i>f</i>(<i>x</i>) = <i>x</i><sup>6</sup> ֆունկցիայի արժեքների բազմությունը։',t:'interval',a:['[0;I)','y>=0','y≥0'],show:'[0; +∞)'},
+ {q:'Ո՞ր քառորդներում է գտնվում <i>y</i> = <i>x</i><sup>5</sup> ֆունկցիայի գրաֆիկը։',t:'quad',a:[1,3],show:'I և III'},
+ {q:'Գտիր <i>f</i>(<i>x</i>) = <i>x</i><sup>4</sup> ֆունկցիայի փոքրագույն արժեքը։',t:'set',a:[0],show:'0'},
+ {q:'Հաշվիր <i>f</i>(−2), եթե <i>f</i>(<i>x</i>) = <i>x</i><sup>5</sup>։',t:'set',a:[-32],show:'−32'},
+ {q:'Հաշվիր <i>f</i>(−3), եթե <i>f</i>(<i>x</i>) = <i>x</i><sup>4</sup>։',t:'set',a:[81],show:'81'},
+ {q:'Գտիր <i>y</i> = <i>x</i><sup>8</sup> ֆունկցիայի նվազման միջակայքը։',t:'interval',a:['(-I;0]','(-I;0)'],show:'(−∞; 0]'},
+ {q:'Գտիր <i>y</i> = <i>x</i><sup>3</sup> և <i>y</i> = <i>x</i><sup>7</sup> ֆունկցիաների գրաֆիկների հատման կետերի աբսցիսները։',t:'set',a:[-1,0,1],show:'−1, 0, 1'},
+ {q:'Լուծիր <i>x</i><sup>4</sup> = 16 հավասարումը։',t:'set',a:[-2,2],show:'−2, 2'},
+ {q:'Ո՞ր նշանը պետք է դնել 0,8<sup>5</sup> … 0,8<sup>3</sup> թվերի միջև (&lt;, &gt; կամ =)։',t:'sym',a:['<'],show:'0,8⁵ < 0,8³'}
+];
+const ol=document.getElementById('qs');
+Q.forEach((it,i)=>{
+  const li=document.createElement('li');li.id='q'+i;
+  const syms=it.t==='interval'?['∞','−∞','[',']','(',')',';']:it.t==='sym'?['<','>','=']:it.t==='set'?['−']:[];
+  li.innerHTML=`<p class="qt">${it.q}</p><div class="row"><input type="text" id="a${i}" autocomplete="off" aria-label="Պատասխան ${i+1}">${syms.map(s=>`<button type="button" class="sym" data-s="${s}" data-i="${i}">${s}</button>`).join('')}</div><div class="fb" id="f${i}" hidden></div>`;
+  ol.appendChild(li);
+});
+ol.addEventListener('click',e=>{const b=e.target.closest('.sym');if(!b)return;const inp=document.getElementById('a'+b.dataset.i);
+  const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.s+inp.value.slice(inp.selectionEnd??p);inp.focus();inp.setSelectionRange(p+b.dataset.s.length,p+b.dataset.s.length);});
+
+const base=s=>s.replace(/[−–—]/g,'-').replace(/ /g,' ').trim().toLowerCase();
+function nums(s){
+  s=base(s).replace(/±\s*(\d+(?:[.,]\d+)?)/g,'-$1,$1');
+  const m=s.match(/-?\d+(?:\.\d+)?/g);return m?m.map(Number):[];
+}
+function sameSet(a,b){if(a.length!==b.length)return false;const x=[...a].sort((p,q)=>p-q),y=[...b].sort((p,q)=>p-q);return x.every((v,i)=>Math.abs(v-y[i])<1e-9);}
+function interval(s){return base(s).replace(/\s+/g,'').replace(/infinity|inf|∞/g,'I').replace(/\+I/g,'I').replace(/,/g,';');}
+function quads(s){
+  s=base(s);const set=new Set();
+  const w={'առաջին':1,'երկրորդ':2,'երրորդ':3,'չորրորդ':4};
+  for(const k in w) if(s.includes(k)) set.add(w[k]);
+  (s.match(/\b(iv|iii|ii|i)\b/g)||[]).forEach(r=>set.add({i:1,ii:2,iii:3,iv:4}[r]));
+  (s.match(/[1-4]/g)||[]).forEach(d=>set.add(+d));
+  return [...set];
+}
+function check(it,v){
+  if(!v.trim()) return false;
+  switch(it.t){
+    case 'word': return it.a.includes(base(v).replace(/[.։:!]/g,'').trim());
+    case 'interval': return it.a.map(x=>x.replace(/\s+/g,'')).includes(interval(v));
+    case 'quad': return sameSet(quads(v),it.a);
+    case 'set': return sameSet(nums(v),it.a);
+    case 'sym': return base(v).replace(/0[.,]8\s*\^?\s*[5⁵]|0[.,]8\s*\^?\s*[3³]|\s/g,'')===it.a[0];
+  }
+}
+document.getElementById('check').addEventListener('click',()=>{
+  let ok=0;
+  Q.forEach((it,i)=>{
+    const v=document.getElementById('a'+i).value, good=check(it,v), f=document.getElementById('f'+i), li=document.getElementById('q'+i);
+    if(good) ok++;
+    li.className=good?'ok':'bad'; f.hidden=false; f.className='fb '+(good?'ok':'bad');
+    f.textContent=good?'Ճիշտ է։':(v.trim()?'Սխալ է։ ':'Պատասխան չկա։ ')+'Ճիշտ պատասխանը՝ '+it.show;
+  });
+  const s=document.getElementById('score');s.hidden=false;s.textContent=`Արդյունք՝ ${ok} / ${Q.length}`;
+  s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  Q.forEach((_,i)=>{document.getElementById('a'+i).value='';document.getElementById('f'+i).hidden=true;document.getElementById('q'+i).className='';});
+  document.getElementById('score').hidden=true;
+});
+window.__check=check;window.__Q=Q;
+})();
+</script>
+
+
+</body>
+</html>

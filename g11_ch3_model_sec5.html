@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>Անվերջ գումարների լաբորատորիա</title>
+<style>
+[hidden]{display:none!important}
+/* Layout: graph left, controls + live property sheet right; stacks on phones. Palette = textbook chapter palette. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bd:#5B9487; --teal-bg:#E5F5F4;
+  --pink:#E4287C; --pink-bg:#FBEAF3; --grid:#ECEAF3; --axis:#1B1B22; --cmp:#3A3878;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3vw,27px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:68ch}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+canvas{width:100%;aspect-ratio:1/1;display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:6px 6px 2px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c);border-top:var(--dash,0)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--purple)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-bottom:10px}
+.ctrl label{font-weight:600;font-style:italic}
+.seg{display:flex;gap:6px;margin:4px 0 12px}.seg button{font:inherit;font-size:16px;font-weight:700;min-width:2.6em;padding:5px 10px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.check input{accent-color:var(--purple);width:16px;height:16px}
+.parity{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--pink-bg);color:var(--pink)}
+.parity.even{background:var(--teal-bg);color:var(--teal)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)} dd{margin:0;font-weight:600}
+.m{font-style:italic}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;border-left:3px solid var(--teal-bd);padding:6px 10px;background:var(--teal-bg);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---- research section ---- */
+.research{margin-top:26px;border-top:3px solid var(--teal);padding-top:14px}
+.research>h2{color:var(--teal);font-size:clamp(19px,2.6vw,23px);margin:0 0 4px}
+.research>.lead{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.task{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+.task.done{border-color:var(--teal)}
+.task h3{margin:0;font-size:15px;color:var(--purple);display:flex;gap:8px;align-items:baseline}
+.task h3 .no{color:var(--pink);font-variant-numeric:tabular-nums}
+.task p{margin:0;font-size:14.5px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--purple)}
+.btn.main{background:var(--purple);border-color:var(--purple);color:var(--bg);font-weight:700}
+.task input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.task textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{font-size:13.5px;border-radius:6px;padding:5px 10px}
+.fb.ok{background:var(--teal-bg);color:var(--teal)} .fb.bad{background:var(--pink-bg);color:var(--pink)}
+.hint{font-size:13px;color:var(--soft)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right} th{background:var(--panel);color:var(--purple)}
+td.cmp{text-align:center;font-weight:700;color:var(--pink)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14.5px}
+label.opt input{accent-color:var(--purple)}
+select{font:inherit;font-size:14.5px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+
+#cv{aspect-ratio:auto;height:auto}
+.conv{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.conv input{font:inherit;font-size:16px;width:9em;padding:6px 10px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.steps5{font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums}
+.steps5 b{color:var(--teal)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.92em;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 3 · §5</div>
+  <h1>Անվերջ գումարների լաբորատորիա</h1>
+  <p>Թվային առանցքի վրա յուրաքանչյուր աղեղ պրոգրեսիայի հերթական անդամն է։ Դիտի՛ր, թե ինչպես են մասնակի գումարները «քայլ առ քայլ» մոտենում S = b₁ : (1 − q) թվին։ Ներքևում փոխարկի՛ր պարբերական կոտորակները սովորականի։</p>
+</header>
+<div class="grid">
+  <div class="plot"><canvas id="cv" width="900" height="760" aria-label="Մասնակի գումարները թվային առանցքի վրա և գրաֆիկով"></canvas><div class="legend" id="legend"></div></div>
+  <div class="side">
+    <div class="card"><h2>Պրոգրեսիա</h2>
+      <div class="ctrl"><label for="b">b₁</label><input id="b" type="range" min="0" max="8" step="1" value="1"><output id="bOut"></output></div>
+      <div class="ctrl"><label for="q">q</label><input id="q" type="range" min="0" max="14" step="1" value="9"><output id="qOut"></output></div>
+      <div class="ctrl"><label for="N">n</label><input id="N" type="range" min="1" max="50" step="1" value="5"><output id="NOut"></output></div>
+      <div class="readout" id="readout"></div>
+    </div>
+    <div class="card"><h2>Պարբերական կոտորակ → սովորական</h2>
+      <div class="conv"><input id="dec" value="2,1(6)" aria-label="Պարբերական կոտորակ"><button class="btn main" id="go">Փոխարկել</button></div>
+      <p class="note">Գրի՛ր այսպես՝ 0,(36), 2,1(6) կամ 1,2(18)։</p>
+      <div class="steps5" id="convOut"></div>
+    </div>
+  </div>
+</div>
+<section class="research" aria-labelledby="resH">
+  <h2 id="resH">Հետազոտական աշխատանք</h2>
+  <p class="lead">Օգտվի՛ր մոդելից։ Կոտորակները գրի՛ր այսպես՝ 5/11։</p>
+  <div class="prog"><span id="progT">Կատարված է՝ 0 / 6</span><div class="bar"><i id="progB"></i></div></div>
+  <div class="tasks">
+    <div class="task" id="t1"><h3><span class="no">1.</span> Որքա՞ն անդամ է պետք</h3>
+      <p>b₁ = 6, q = 1/3։ Գտի՛ր ամենափոքր n-ը, որի դեպքում S − Sₙ &lt; 0,01։</p>
+      <div class="row2"><button class="btn" data-set="6,1/3,3">Դնել</button></div>
+      <div class="row2"><input type="text" id="a1" placeholder="n" style="flex:1 1 100px"><button class="btn main" data-check="1">Ստուգել</button></div><div class="fb" id="f1" hidden></div></div>
+    <div class="task" id="t2"><h3><span class="no">2.</span> Արագ և դանդաղ</h3>
+      <p>b₁ = 1։ Քանի՞ անդամ է պետք, որ Sₙ-ը տարբերվի S-ից 1%-ից պակաս. ա) q = 0,5 դեպքում; բ) q = 0,9 դեպքում։</p>
+      <div class="row2"><button class="btn" data-set="1,0.5,7">q = 0,5</button><button class="btn" data-set="1,0.9,40">q = 0,9</button></div>
+      <div class="row2"><input type="text" id="a2a" placeholder="ա)" style="flex:1 1 80px"><input type="text" id="a2b" placeholder="բ)" style="flex:1 1 80px"><button class="btn main" data-check="2">Ստուգել</button></div><div class="fb" id="f2" hidden></div></div>
+    <div class="task" id="t3"><h3><span class="no">3.</span> Բացասական հայտարար</h3>
+      <p>b₁ = 5, q = −0,5։ Ո՞ր մասնակի գումարներն են մեծ S-ից։</p>
+      <div class="row2"><button class="btn" data-set="5,-0.5,8">Դնել</button></div>
+      <label class="opt"><input type="radio" name="q3" value="a"> բոլորը</label><label class="opt"><input type="radio" name="q3" value="b"> կենտ համարով մասնակի գումարները (S₁, S₃, …)</label><label class="opt"><input type="radio" name="q3" value="c"> զույգ համարով մասնակի գումարները (S₂, S₄, …)</label>
+      <div class="row2"><button class="btn main" data-check="3">Ստուգել</button></div><div class="fb" id="f3" hidden></div></div>
+    <div class="task" id="t4"><h3><span class="no">4.</span> Զուտ պարբերական</h3>
+      <p>Գրի՛ր 0,(45)-ը սովորական կոտորակի տեսքով։ Ստուգի՛ր փոխարկիչով։</p>
+      <div class="row2"><input type="text" id="a4" placeholder="p/q" style="flex:1 1 100px"><button class="btn main" data-check="4">Ստուգել</button></div><div class="fb" id="f4" hidden></div></div>
+    <div class="task" id="t5"><h3><span class="no">5.</span> Խառը պարբերական</h3>
+      <p>Գրի՛ր 1,2(18)-ը սովորական կոտորակի տեսքով (անկրճատելի)։</p>
+      <div class="row2"><input type="text" id="a5" placeholder="p/q" style="flex:1 1 100px"><button class="btn main" data-check="5">Ստուգել</button></div><div class="fb" id="f5" hidden></div></div>
+    <div class="task" id="t6"><h3><span class="no">6.</span> Եզրակացություն</h3>
+      <p>Ընտրի՛ր ճիշտ պնդումը.</p>
+      <label class="opt"><input type="radio" name="q6" value="a"> S = b₁ : (1 − q) բանաձևը ճիշտ է ցանկացած q-ի դեպքում</label>
+      <label class="opt"><input type="radio" name="q6" value="b"> անվերջ գումարը մասնակի գումարների սահմանն է, և այն գոյություն ունի, երբ |q| &lt; 1</label>
+      <label class="opt"><input type="radio" name="q6" value="c"> 0,(9)-ը փոքր է 1-ից</label>
+      <p>Բացատրի՛ր, թե ինչու ցանկացած պարբերական կոտորակ ռացիոնալ թիվ է։</p><textarea id="a6t"></textarea>
+      <div class="row2"><button class="btn main" data-check="6">Ստուգել</button><button class="btn" id="show6">Ցույց տալ նմուշ</button></div><div class="fb" id="f6" hidden></div></div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const BV=[1,2,3,5,6,8,9,10,12];
+const QV=[-0.8,-0.6,-0.5,-0.4,-0.2,0.2,0.25,1/3,0.4,0.5,0.6,2/3,0.75,0.8,0.9];
+const QN=['−0,8','−0,6','−0,5','−0,4','−0,2','0,2','1/4','1/3','0,4','0,5','0,6','2/3','0,75','0,8','0,9'];
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const f=(v,d=4)=>(Math.round(v*10**d)/10**d).toString().replace('.',',').replace('-','−');
+const st=()=>({b:BV[+$('b').value],qi:+$('q').value,q:QV[+$('q').value],N:+$('N').value});
+const Sn=(b,q,n)=>b*(1-q**n)/(1-q);
+window.MODEL={set(b,q,N){$('b').value=BV.indexOf(b);$('q').value=QV.findIndex(v=>Math.abs(v-q)<1e-9);$('N').value=N;draw();},get:st,Sn};
+function draw(){const P=st(),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const S=P.b/(1-P.q);let lo=0,hi=Math.max(S,P.b);for(let k=1;k<=P.N;k++){const s=Sn(P.b,P.q,k);lo=Math.min(lo,s);hi=Math.max(hi,s);}
+  const L=60,R=W-40,X=x=>L+(x-lo)/(hi-lo||1)*(R-L)*0.95;
+  // --- number line with hops
+  const y0=230;ctx.strokeStyle=css('--axis');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L-20,y0);ctx.lineTo(R,y0);ctx.stroke();
+  ctx.font='22px '+css('--font');ctx.fillStyle=css('--soft');ctx.textAlign='center';
+  ctx.beginPath();ctx.moveTo(X(0),y0-8);ctx.lineTo(X(0),y0+8);ctx.stroke();ctx.fillText('0',X(0),y0+34);
+  ctx.strokeStyle=css('--pink');ctx.fillStyle=css('--pink');
+  let prev=0;const show=Math.min(P.N,40);
+  for(let k=1;k<=show;k++){const s=Sn(P.b,P.q,k),a=X(prev),c=X(s),r=Math.abs(c-a)/2,h=Math.min(170,Math.max(6,r*0.9));
+    ctx.globalAlpha=Math.max(0.25,1-k*0.04);ctx.lineWidth=k===P.N?4:2.5;ctx.strokeStyle=k%2?css('--pink'):css('--teal');
+    ctx.beginPath();const m=(a+c)/2;const up=k%2?-1:1;ctx.moveTo(a,y0);ctx.quadraticCurveTo(m,y0+up*h*1.6,c,y0);ctx.stroke();prev=s;}
+  ctx.globalAlpha=1;
+  ctx.fillStyle=css('--c3')||css('--purple');ctx.beginPath();ctx.arc(X(prev),y0,9,0,7);ctx.fillStyle=css('--purple');ctx.fill();
+  ctx.strokeStyle=css('--purple');ctx.setLineDash([8,6]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(S),y0-200);ctx.lineTo(X(S),y0+200);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle=css('--purple');ctx.font='bold 24px '+css('--font');ctx.textAlign='left';ctx.fillText('S = '+f(S),X(S)+8,y0-170);
+  // --- chart of S_n
+  const T=470,B=H-50,cL=L,cR=R,n1=Math.max(10,P.N);
+  const yl=Math.min(lo,0),yh=hi*1.08, CX=n=>cL+(n/(n1+0.5))*(cR-cL), CY=v=>B-(v-yl)/(yh-yl)*(B-T);
+  ctx.strokeStyle=css('--grid');ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<=4;i++){const v=yl+(yh-yl)*i/4;ctx.moveTo(cL,CY(v));ctx.lineTo(cR,CY(v));}ctx.stroke();
+  ctx.strokeStyle=css('--axis');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cL,T-10);ctx.lineTo(cL,B);ctx.lineTo(cR,B);ctx.stroke();
+  ctx.font='20px '+css('--font');ctx.fillStyle=css('--soft');ctx.textAlign='right';for(let i=0;i<=4;i++){const v=yl+(yh-yl)*i/4;ctx.fillText(f(v,2),cL-8,CY(v)+7);}
+  ctx.textAlign='center';const stp=n1<=10?1:n1<=25?5:10;for(let n=stp;n<=n1;n+=stp)ctx.fillText(n,CX(n),B+26);
+  ctx.font='italic 22px '+css('--font');ctx.fillText('n',cR-6,B-10);ctx.textAlign='left';ctx.fillText('Sₙ',cL+8,T);
+  ctx.strokeStyle=css('--purple');ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(cL,CY(S));ctx.lineTo(cR,CY(S));ctx.stroke();ctx.setLineDash([]);
+  for(let k=1;k<=P.N;k++){ctx.fillStyle=k===P.N?css('--purple'):css('--pink');ctx.beginPath();ctx.arc(CX(k),CY(Sn(P.b,P.q,k)),k===P.N?8:5,0,7);ctx.fill();}
+  $('legend').innerHTML=`<span style="--c:${css('--pink')}">անդամներ (կենտ)</span><span style="--c:${css('--teal')}">անդամներ (զույգ)</span><span style="--c:${css('--purple')}">S = b₁ : (1 − q)</span>`;
+  $('bOut').textContent=P.b;$('qOut').textContent=QN[P.qi];$('NOut').textContent=P.N;
+  const s=Sn(P.b,P.q,P.N);
+  $('readout').innerHTML=`b₁ = ${P.b}, q = ${QN[P.qi]}<br>S<sub>${P.N}</sub> = <b>${f(s,6)}</b><br>S = ${P.b} : (1 ${P.q<0?'+':'−'} ${QN[P.qi].replace('−','')}) = <b>${f(S,6)}</b><br>S − S<sub>${P.N}</sub> = ${f(S-s,6)}`;}
+['b','q','N'].forEach(id=>$(id).addEventListener('input',draw));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts)document.fonts.ready.then(draw);draw();
+// --- periodic decimal converter
+const gcd=(a,b)=>{a=a<0n?-a:a;while(b){[a,b]=[b,a%b];}return a;};
+const frac=(p,q)=>`<span class="fr"><span>${p}</span><span>${q}</span></span>`;
+function conv(t){t=t.replace(/\s/g,'').replace('.',',');const m=t.match(/^(\d+),(\d*)\((\d+)\)$/);if(!m)return null;
+  const [_,I,A,Pp]=m;const k=Pp.length,a=A.length;
+  const num=BigInt(A+Pp)-BigInt(A||'0'), den=BigInt('9'.repeat(k)+'0'.repeat(a));
+  const tot=BigInt(I)*den+num, g=gcd(tot,den);
+  return {I,A,P:Pp,k,a,num,den,p:tot/g,q:den/g};}
+window.CONV=conv;
+function showConv(){const r=conv($('dec').value);if(!r){$('convOut').innerHTML='Չհաջողվեց կարդալ։ Գրի՛ր, օրինակ, 0,(36) կամ 2,1(6)։';return;}
+  const b1=`${r.P}`, d1='1'+'0'.repeat(r.a+r.k), q='1'+'0'.repeat(r.k);
+  let h=`Ամբողջ մաս՝ <b>${r.I}</b>, ոչ պարբերական մաս՝ <b>${r.A||'—'}</b>, պարբերություն՝ <b>${r.P}</b><br>`;
+  h+=`Պարբերական մասը պրոգրեսիա է. b₁ = ${frac(b1,d1)}, q = ${frac(1,q)}<br>`;
+  h+=`Նրա գումարը՝ ${frac(b1,d1)} : ${frac('9'.repeat(r.k),q)} = ${frac(b1,'9'.repeat(r.k)+'0'.repeat(r.a))}<br>`;
+  h+=`Կանոնով՝ ${r.I!=='0'?r.I+' + ':''}${frac((r.A+r.P)+(r.A?' − '+r.A:''),'9'.repeat(r.k)+'0'.repeat(r.a))} = ${r.I!=='0'?r.I+' + ':''}${frac(r.num,r.den)}<br>`;
+  h+=`Պատասխան՝ <b>${$('dec').value.trim()} = ${r.q===1n?r.p:frac(r.p,r.q)}</b>`;
+  $('convOut').innerHTML=h;}
+$('go').addEventListener('click',showConv);$('dec').addEventListener('keydown',e=>{if(e.key==='Enter')showConv();});showConv();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),M=window.MODEL,done=new Set();
+function prog(){$('progT').textContent=`Կատարված է՝ ${done.size} / 6`;$('progB').style.width=(done.size/6*100)+'%';}
+function mark(i,ok,msg){const fb=$('f'+i);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;$('t'+i).classList.toggle('done',ok);ok?done.add(i):done.delete(i);prog();}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [bb,q,N]=b.dataset.set.split(',');M.set(+bb,eval(q),+N);document.querySelector('.grid').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+const num=s=>{s=s.replace(/\s/g,'').replace(',','.');return s===''?NaN:+s;};
+const fr=s=>{const m=s.replace(/\s/g,'').match(/^(-?\d+)\/(\d+)$/);return m?[+m[1],+m[2]]:null;};
+const checks={
+  1:()=>num($('a1').value)===7?[1,'Ճիշտ է. S = 9, S − Sₙ = 9·(1/3)ⁿ։ n = 6 դեպքում 0,0123, իսկ n = 7 դեպքում՝ 0,0041 &lt; 0,01։']:[0,'Դեռ ոչ։ Դի՛ր b₁ = 6, q = 1/3 և մեծացրո՛ւ n-ը՝ հետևելով S − Sₙ տարբերությանը։'],
+  2:()=>num($('a2a').value)===7&&num($('a2b').value)===44?[1,'Ճիշտ է. (S − Sₙ) : S = qⁿ։ 0,5⁷ ≈ 0,0078 &lt; 0,01, իսկ 0,9-ի դեպքում պետք է 44 անդամ (0,9⁴⁴ ≈ 0,0097)։ Ինչքան |q|-ն մոտ է 1-ին, այնքան դանդաղ է մոտեցումը։']:[0,'Դեռ ոչ։ Հարաբերական տարբերությունը qⁿ է. գտի՛ր, երբ qⁿ &lt; 0,01։'],
+  3:()=>{const r=document.querySelector('input[name=q3]:checked');return r&&r.value==='b'?[1,'Ճիշտ է. S₁ = 5 &gt; 10/3, S₂ = 2,5 &lt; 10/3, S₃ = 3,75 &gt; 10/3 … Կենտ համարով մասնակի գումարները վերևից են մոտենում S-ին, զույգերը՝ ներքևից։']:[0,'Դեռ ոչ։ Համեմատի՛ր S₁, S₂, S₃ գումարները S = 10/3 ≈ 3,333-ի հետ։'];},
+  4:()=>{const x=fr($('a4').value);return x&&x[0]*11===x[1]*5?[1,'Ճիշտ է. 0,(45) = 45/99 = 5/11։']:[0,'Դեռ ոչ։ Պարբերությունը երկնիշ է, հայտարարում գրի՛ր 99։'];},
+  5:()=>{const x=fr($('a5').value);if(!x||x[0]*55!==x[1]*67)return[0,'Դեռ ոչ։ 1,2(18) = 1 + (218 − 2) : 990։'];return x[0]===67?[1,'Ճիշտ է. 1,2(18) = 1 + 216/990 = 1 + 12/55 = 67/55։']:[0,'Արժեքը ճիշտ է, բայց կոտորակը կրճատի՛ր։'];},
+  6:()=>{const r=document.querySelector('input[name=q6]:checked');if(!r)return[0,'Ընտրի՛ր պնդումներից մեկը։'];if(r.value!=='b')return[0,'Դեռ ոչ։ Փորձի՛ր մոդելում q-ի տարբեր արժեքներ և հիշի՛ր, որ 0,(9) = 1։'];return $('a6t').value.trim().length<20?[0,'Պնդումը ճիշտ է։ Հիմա գրի՛ր նաև բացատրությունը։']:[1,'Ճիշտ է։ Համեմատի՛ր նմուշի հետ։'];}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check;const [ok,msg]=checks[i]();mark(i,!!ok,msg);}));
+$('show6').addEventListener('click',()=>{const fb=$('f6');fb.hidden=false;fb.className='fb ok';fb.innerHTML='<b>Նմուշ.</b> Պարբերական կոտորակի պարբերական մասը անվերջ նվազող երկրաչափական պրոգրեսիայի գումար է, որի b₁-ը և q-ն ռացիոնալ թվեր են (q = 1/10<sup>k</sup>)։ Ուստի նրա գումարը՝ b₁ : (1 − q), ռացիոնալ է։ Ոչ պարբերական մասը վերջավոր կոտորակ է, այսինքն՝ նույնպես ռացիոնալ։ Ռացիոնալ թվերի գումարը ռացիոնալ է։';});
+})();
+</script>
+
+</body>
+</html>

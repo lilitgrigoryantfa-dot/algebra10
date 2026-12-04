@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>Տարրական ֆունկցիաների ածանցյալներ</title>
+<style>
+[hidden]{display:none!important}
+/* Layout: graph left, controls + live property sheet right; stacks on phones. Palette = textbook chapter palette. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bd:#5B9487; --teal-bg:#E5F5F4;
+  --pink:#E4287C; --pink-bg:#FBEAF3; --grid:#ECEAF3; --axis:#1B1B22; --cmp:#3A3878;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3vw,27px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:68ch}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+canvas{width:100%;aspect-ratio:1/1;display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:6px 6px 2px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c);border-top:var(--dash,0)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--purple)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-bottom:10px}
+.ctrl label{font-weight:600;font-style:italic}
+.seg{display:flex;gap:6px;margin:4px 0 12px}.seg button{font:inherit;font-size:16px;font-weight:700;min-width:2.6em;padding:5px 10px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.check input{accent-color:var(--purple);width:16px;height:16px}
+.parity{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--pink-bg);color:var(--pink)}
+.parity.even{background:var(--teal-bg);color:var(--teal)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)} dd{margin:0;font-weight:600}
+.m{font-style:italic}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;border-left:3px solid var(--teal-bd);padding:6px 10px;background:var(--teal-bg);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---- research section ---- */
+.research{margin-top:26px;border-top:3px solid var(--teal);padding-top:14px}
+.research>h2{color:var(--teal);font-size:clamp(19px,2.6vw,23px);margin:0 0 4px}
+.research>.lead{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.task{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+.task.done{border-color:var(--teal)}
+.task h3{margin:0;font-size:15px;color:var(--purple);display:flex;gap:8px;align-items:baseline}
+.task h3 .no{color:var(--pink);font-variant-numeric:tabular-nums}
+.task p{margin:0;font-size:14.5px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--purple)}
+.btn.main{background:var(--purple);border-color:var(--purple);color:var(--bg);font-weight:700}
+.task input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.task textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{font-size:13.5px;border-radius:6px;padding:5px 10px}
+.fb.ok{background:var(--teal-bg);color:var(--teal)} .fb.bad{background:var(--pink-bg);color:var(--pink)}
+.hint{font-size:13px;color:var(--soft)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right} th{background:var(--panel);color:var(--purple)}
+td.cmp{text-align:center;font-weight:700;color:var(--pink)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14.5px}
+label.opt input{accent-color:var(--purple)}
+select{font:inherit;font-size:14.5px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+
+#cv{aspect-ratio:4/3}
+select{font:inherit;font-size:15px;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+
+.tbl table{font-size:13px}
+.ab{display:flex;gap:8px;margin-bottom:10px;align-items:center}.ab input{font:inherit;width:5.5em;padding:5px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+
+#line{width:100%;aspect-ratio:900/150;display:block}
+#gr{width:100%;aspect-ratio:900/560;display:block}
+
+#cv{aspect-ratio:1/1}
+
+#cv{aspect-ratio:4/3}
+.pin{font:inherit;font-size:17px;width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.steps{font-size:14px;line-height:1.8}
+.steps .rule{color:var(--soft);font-size:12.5px}
+
+.frac2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 4 · §8</div>
+  <h1>Տարրական ֆունկցիաների ածանցյալներ</h1>
+  <p>F(x) = c · f(kx + b)։ Ընտրի՛ր տարրական f ֆունկցիան, գրի՛ր c, k, b թվերը։ Մոդելը կգրի ածանցյալի բանաձևը՝ F′(x) = c · k · f′(kx + b), կհաշվի նրա արժեքը x₀ կետում և կկառուցի F-ի ու F′-ի գրաֆիկները։</p>
+</header>
+<div class="grid">
+  <div class="plot"><canvas id="cv" width="800" height="600" aria-label="F և F′ գրաֆիկներ"></canvas><div class="legend"><span style="--c:var(--pink)">y = F(x)</span><span style="--c:var(--purple)">y = F′(x)</span><span style="--c:var(--teal)">շոշափող</span></div></div>
+  <div class="side">
+    <div class="card"><h2>F(x) = c · f(kx + b)</h2>
+      <div class="frac2"><label for="fn">f</label><select id="fn">
+        <option value="sin">sin u</option><option value="cos">cos u</option><option value="tg">tg u</option><option value="exp">eᵘ</option><option value="pow">aᵘ</option><option value="ln">ln u</option><option value="log">logₐ u</option><option value="atg">arctg u</option></select>
+        <label for="a">a</label><input class="pin" id="a" value="2">
+        <label for="c">c</label><input class="pin" id="c" value="1">
+        <label for="k">k</label><input class="pin" id="k" value="1">
+        <label for="b">b</label><input class="pin" id="b" value="0"></div>
+      <div class="ctrl" style="margin-top:10px"><label for="x0">x₀</label><input id="x0" type="range" min="-4" max="6" step="any" value="1"><output id="x0O"></output></div>
+      <div class="steps" id="steps"></div>
+    </div>
+  </div>
+</div>
+<section class="research" aria-labelledby="resH">
+  <h2 id="resH">Հետազոտական աշխատանք</h2>
+  <p class="lead">Օգտվի՛ր մոդելից։ «Դնել» կոճակը մոդելում կլրացնի ֆունկցիան։ Պատասխանը գրի՛ր թվով կամ կոտորակով՝ 3/4 կամ 0,75։</p>
+  <div class="prog"><span id="progT">Կատարված է՝ 0 / 6</span><div class="bar"><i id="progB"></i></div></div>
+  <div class="tasks">
+    <div class="task" id="t1"><h3><span class="no">1.</span> Սինուս</h3><p>F(x) = sin 2x։ Գտի՛ր F′(0)-ն։</p><div class="row2"><button class="btn" data-set="sin|2|1|2|0|0">Դնել</button></div><div class="row2"><input type="text" id="a1" style="flex:1 1 100px"><button class="btn main" data-check="1">Ստուգել</button></div><div class="fb" id="f1" hidden></div></div>
+    <div class="task" id="t2"><h3><span class="no">2.</span> Ցուցիչ</h3><p>F(x) = e<sup>3x</sup>։ Գտի՛ր F′(0)-ն։</p><div class="row2"><button class="btn" data-set="exp|2|1|3|0|0">Դնել</button></div><div class="row2"><input type="text" id="a2" style="flex:1 1 100px"><button class="btn main" data-check="2">Ստուգել</button></div><div class="fb" id="f2" hidden></div></div>
+    <div class="task" id="t3"><h3><span class="no">3.</span> Լոգարիթմ</h3><p>F(x) = ln(2x + 1)։ Գտի՛ր F′(1)-ը։</p><div class="row2"><button class="btn" data-set="ln|2|1|2|1|1">Դնել</button></div><div class="row2"><input type="text" id="a3" style="flex:1 1 100px"><button class="btn main" data-check="3">Ստուգել</button></div><div class="fb" id="f3" hidden></div></div>
+    <div class="task" id="t4"><h3><span class="no">4.</span> Կոսինուս</h3><p>F(x) = 3 cos x։ Գտի՛ր F′(π : 2)-ը։</p><div class="row2"><button class="btn" data-set="cos|2|3|1|0|1.5707963">Դնել</button></div><div class="row2"><input type="text" id="a4" style="flex:1 1 100px"><button class="btn main" data-check="4">Ստուգել</button></div><div class="fb" id="f4" hidden></div></div>
+    <div class="task" id="t5"><h3><span class="no">5.</span> Աճ կրկնապատկումով</h3><p>F(x) = 2ˣ։ Գտի՛ր F′(3)-ը 0,01 ճշտությամբ։</p><div class="row2"><button class="btn" data-set="pow|2|1|1|0|3">Դնել</button></div><div class="row2"><input type="text" id="a5" style="flex:1 1 100px"><button class="btn main" data-check="5">Ստուգել</button></div><div class="fb" id="f5" hidden></div></div>
+    <div class="task" id="t6"><h3><span class="no">6.</span> Եզրակացություն</h3><p>Ո՞ր ֆունկցիայի գրաֆիկն է համընկնում իր ածանցյալի գրաֆիկի հետ։ Ստուգի՛ր մոդելով։</p>
+      <label class="opt"><input type="radio" name="q6" value="a"> y = sin x</label>
+      <label class="opt"><input type="radio" name="q6" value="b"> y = eˣ</label>
+      <label class="opt"><input type="radio" name="q6" value="c"> y = ln x</label>
+      <p>Բացատրի՛ր, թե ինչու y = 2ˣ ֆունկցիայի համար դա տեղի չունի։</p><textarea id="a6t"></textarea>
+      <div class="row2"><button class="btn main" data-check="6">Ստուգել</button><button class="btn" id="show6">Ցույց տալ նմուշ</button></div><div class="fb" id="f6" hidden></div></div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fm=(v,d=3)=>(Math.round(v*10**d)/10**d).toString().replace('.',',').replace('-','−');
+const num=s=>{s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');const m=s.match(/^(-?\d+(?:\.\d+)?)(?:[\/:](\d+(?:\.\d+)?))?$/);return m?(m[2]?+m[1]/+m[2]:+m[1]):NaN;};
+const F={
+ sin:{f:u=>Math.sin(u),d:u=>Math.cos(u),n:'sin u',dn:'cos u'},
+ cos:{f:u=>Math.cos(u),d:u=>-Math.sin(u),n:'cos u',dn:'−sin u'},
+ tg:{f:u=>Math.tan(u),d:u=>1/Math.cos(u)**2,n:'tg u',dn:'1 : cos² u'},
+ exp:{f:u=>Math.exp(u),d:u=>Math.exp(u),n:'e<sup>u</sup>',dn:'e<sup>u</sup>'},
+ pow:{f:(u,a)=>Math.pow(a,u),d:(u,a)=>Math.pow(a,u)*Math.log(a),n:'a<sup>u</sup>',dn:'a<sup>u</sup> · ln a'},
+ ln:{f:u=>u>0?Math.log(u):NaN,d:u=>u>0?1/u:NaN,n:'ln u',dn:'1 : u'},
+ log:{f:(u,a)=>u>0?Math.log(u)/Math.log(a):NaN,d:(u,a)=>u>0?1/(u*Math.log(a)):NaN,n:'logₐ u',dn:'1 : (u · ln a)'},
+ atg:{f:u=>Math.atan(u),d:u=>1/(1+u*u),n:'arctg u',dn:'1 : (1 + u²)'}
+};
+window.MODEL={set(fn,a,c,k,b,x){$('fn').value=fn;$('a').value=a;$('c').value=c;$('k').value=k;$('b').value=b;$('x0').value=x;draw();}};
+function draw(){const key=$('fn').value,G=F[key],a=num($('a').value),c=num($('c').value),k=num($('k').value),b=num($('b').value),x0=+$('x0').value;$('x0O').textContent=fm(x0,2);
+  const needA=key==='pow'||key==='log';
+  if(![c,k,b].every(isFinite)||(needA&&!(a>0&&a!==1))){$('steps').innerHTML='Չհաջողվեց կարդալ։ Գրի՛ր թվեր, a &gt; 0, a ≠ 1';ctx.clearRect(0,0,cv.width,cv.height);return;}
+  const Fx=x=>c*G.f(k*x+b,a),Fd=x=>c*k*G.d(k*x+b,a);
+  const u=`${fm(k)==='1'?'':fm(k)}x${b?(b>0?' + ':' − ')+fm(Math.abs(b)):''}`;
+  const U=u==='x'?'x':'('+u+')';const sub=s=>s.replace(/<sup>u<\/sup>/g,'<sup>'+u+'</sup>').replace(/u(?![^<]*<\/sup>)/g,U).replace(/(^|[^t])a(?![^<]*>)/g,(m,p)=>p+(needA?fm(a):'a')).replace(/^−(.*)$/,'(−$1)');
+  let h=`u = kx + b = <b>${u}</b><br>f(u) = ${sub(G.n)}, f′(u) = ${sub(G.dn)}<br>F′(x) = c · k · f′(u) = ${fm(c*k)} · ${sub(G.dn)}<br>`;
+  const v=Fx(x0),d=Fd(x0);
+  h+=(isFinite(v)&&isFinite(d))?`x₀ = ${fm(x0,2)}. F(x₀) = ${fm(v)}, F′(x₀) = <b>${fm(d)}</b>`:`x₀ = ${fm(x0,2)} կետում F-ը որոշված չէ`;
+  $('steps').innerHTML=h;
+  const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);const X0=-4.5,X1=6.5,lo=-6,hi=8;
+  const X=x=>40+(x-X0)/(X1-X0)*(W-60),Y=y=>H-30-(y-lo)/(hi-lo)*(H-50);
+  ctx.strokeStyle=css('--grid');ctx.lineWidth=1;ctx.beginPath();for(let g=-4;g<=6;g++){ctx.moveTo(X(g),Y(lo));ctx.lineTo(X(g),Y(hi));}for(let g=lo;g<=hi;g+=2){ctx.moveTo(X(X0),Y(g));ctx.lineTo(X(X1),Y(g));}ctx.stroke();
+  ctx.strokeStyle=css('--axis');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(X0),Y(0));ctx.lineTo(X(X1),Y(0));ctx.moveTo(X(0),Y(lo));ctx.lineTo(X(0),Y(hi));ctx.stroke();
+  ctx.fillStyle=css('--soft');ctx.font='17px '+css('--font');ctx.textAlign='center';for(let g=-4;g<=6;g+=2)if(g)ctx.fillText(String(g).replace('-','−'),X(g),Y(0)+20);ctx.textAlign='right';for(let g=lo;g<=hi;g+=2)if(g)ctx.fillText(String(g).replace('-','−'),X(0)-6,Y(g)+6);
+  ctx.save();ctx.beginPath();ctx.rect(40,10,W-60,H-40);ctx.clip();
+  [[Fx,css('--pink'),[]],[Fd,css('--purple'),[10,7]]].forEach(([Fn,col,dd])=>{ctx.strokeStyle=col;ctx.lineWidth=4;ctx.setLineDash(dd);ctx.beginPath();let pen=false,prev=null;
+    for(let i=0;i<=1600;i++){const x=X0+(X1-X0)*i/1600,y=Fn(x);const bad=!isFinite(y)||Math.abs(y)>60||(prev!==null&&Math.abs(y-prev)>20);if(bad){pen=false;prev=isFinite(y)?y:null;continue;}pen?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y));pen=true;prev=y;}ctx.stroke();});ctx.setLineDash([]);
+  if(isFinite(v)&&isFinite(d)){ctx.strokeStyle=css('--teal');ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(X(x0-1.3),Y(v-1.3*d));ctx.lineTo(X(x0+1.3),Y(v+1.3*d));ctx.stroke();ctx.fillStyle=css('--pink');ctx.beginPath();ctx.arc(X(x0),Y(v),8,0,7);ctx.fill();}
+  ctx.restore();}
+['fn','a','c','k','b','x0'].forEach(id=>$(id).addEventListener('input',draw));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts)document.fonts.ready.then(draw);draw();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),M=window.MODEL,done=new Set();
+function prog(){$('progT').textContent=`Կատարված է՝ ${done.size} / 6`;$('progB').style.width=(done.size/6*100)+'%';}
+function mark(i,ok,msg){const fb=$('f'+i);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;$('t'+i).classList.toggle('done',ok);ok?done.add(i):done.delete(i);prog();}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [fn,a,c,k,bb,x]=b.dataset.set.split('|');M.set(fn,a,c,k,bb,+x);document.querySelector('.grid').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+const num=s=>{s=s.replace(/\s/g,'').replace(',','.').replace('−','-');const m=s.match(/^(-?\d+(?:\.\d+)?)(?:[\/:](\d+(?:\.\d+)?))?$/);return m?(m[2]?+m[1]/+m[2]:+m[1]):NaN;};
+const near=(i,a,t=0.002)=>Math.abs(num($('a'+i).value)-a)<t;
+const checks={
+  1:()=>near(1,2)?[1,'Ճիշտ է. F′ = 2 cos 2x, F′(0) = 2։']:[0,'Դեռ ոչ։ Մի՛ մոռացիր k = 2 գործակիցը։'],
+  2:()=>near(2,3)?[1,'Ճիշտ է. F′ = 3e³ˣ, F′(0) = 3։']:[0,'Դեռ ոչ։ (eᵏˣ)′ = k · eᵏˣ։'],
+  3:()=>near(3,2/3)?[1,'Ճիշտ է. F′ = 2 : (2x + 1), F′(1) = 2/3։']:[0,'Դեռ ոչ։ (ln u)′ = u′ : u, իսկ u′ = 2։'],
+  4:()=>near(4,-3)?[1,'Ճիշտ է. F′ = −3 sin x, F′(π : 2) = −3։']:[0,'Դեռ ոչ։ (cos x)′ = −sin x։'],
+  5:()=>near(5,8*Math.log(2),0.006)?[1,'Ճիշտ է. F′ = 2ˣ · ln 2, F′(3) = 8 ln 2 ≈ 5,55։']:[0,'Դեռ ոչ։ (aˣ)′ = aˣ · ln a, ln 2 ≈ 0,693։'],
+  6:()=>{const r=document.querySelector('input[name=q6]:checked');if(!r)return[0,'Ընտրի՛ր տարբերակներից մեկը։'];if(r.value!=='b')return[0,'Դեռ ոչ։ Մոդելում համեմատի՛ր վարդագույն և մանուշակագույն գրաֆիկները։'];return $('a6t').value.trim().length<20?[0,'Պատասխանը ճիշտ է։ Հիմա գրի՛ր նաև բացատրությունը։']:[1,'Ճիշտ է։ Համեմատի՛ր նմուշի հետ։'];}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check;const [ok,msg]=checks[i]();mark(i,!!ok,msg);}));
+$('show6').addEventListener('click',()=>{const fb=$('f6');fb.hidden=false;fb.className='fb ok';fb.innerHTML='<b>Նմուշ.</b> (eˣ)′ = eˣ, ուստի F-ի և F′-ի գրաֆիկները համընկնում են։ Իսկ (2ˣ)′ = 2ˣ · ln 2, և ln 2 ≈ 0,69 ≠ 1։ Ուրեմն 2ˣ-ի ածանցյալի գրաֆիկը մոտ 0,69 անգամ «ցածր» է ֆունկցիայի գրաֆիկից։';});
+})();
+</script>
+
+</body>
+</html>

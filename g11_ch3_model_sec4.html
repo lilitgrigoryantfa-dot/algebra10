@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>body{margin:0}img{max-width:100%}*{box-sizing:border-box}</style>
+<title>Անընդհատ բարդ տոկոս</title>
+<style>
+[hidden]{display:none!important}
+/* Layout: graph left, controls + live property sheet right; stacks on phones. Palette = textbook chapter palette. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bd:#5B9487; --teal-bg:#E5F5F4;
+  --pink:#E4287C; --pink-bg:#FBEAF3; --grid:#ECEAF3; --axis:#1B1B22; --cmp:#3A3878;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3vw,27px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:68ch}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+canvas{width:100%;aspect-ratio:1/1;display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:6px 6px 2px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c);border-top:var(--dash,0)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--purple)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-bottom:10px}
+.ctrl label{font-weight:600;font-style:italic}
+.seg{display:flex;gap:6px;margin:4px 0 12px}.seg button{font:inherit;font-size:16px;font-weight:700;min-width:2.6em;padding:5px 10px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.check input{accent-color:var(--purple);width:16px;height:16px}
+.parity{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--pink-bg);color:var(--pink)}
+.parity.even{background:var(--teal-bg);color:var(--teal)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)} dd{margin:0;font-weight:600}
+.m{font-style:italic}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;border-left:3px solid var(--teal-bd);padding:6px 10px;background:var(--teal-bg);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---- research section ---- */
+.research{margin-top:26px;border-top:3px solid var(--teal);padding-top:14px}
+.research>h2{color:var(--teal);font-size:clamp(19px,2.6vw,23px);margin:0 0 4px}
+.research>.lead{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.task{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+.task.done{border-color:var(--teal)}
+.task h3{margin:0;font-size:15px;color:var(--purple);display:flex;gap:8px;align-items:baseline}
+.task h3 .no{color:var(--pink);font-variant-numeric:tabular-nums}
+.task p{margin:0;font-size:14.5px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--purple)}
+.btn.main{background:var(--purple);border-color:var(--purple);color:var(--bg);font-weight:700}
+.task input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.task textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{font-size:13.5px;border-radius:6px;padding:5px 10px}
+.fb.ok{background:var(--teal-bg);color:var(--teal)} .fb.bad{background:var(--pink-bg);color:var(--pink)}
+.hint{font-size:13px;color:var(--soft)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right} th{background:var(--panel);color:var(--purple)}
+td.cmp{text-align:center;font-weight:700;color:var(--pink)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14.5px}
+label.opt input{accent-color:var(--purple)}
+select{font:inherit;font-size:14.5px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 3 · §4</div>
+  <h1>Անընդհատ բարդ տոկոս</h1>
+  <p>Համեմատիր ավանդի աճը տարբեր կապիտալացումների դեպքում։ Վարդագույն կետերը ցույց են տալիս գումարը յուրաքանչյուր տարվա վերջում, իսկ կանաչ կորը՝ անընդհատ կապիտալացման դեպքում (S = S₀·e<sup>rt</sup>)։</p>
+</header>
+<div class="grid">
+  <div class="plot"><canvas id="cv" width="800" height="800" aria-label="Ավանդի աճի գրաֆիկը"></canvas><div class="legend" id="legend"></div></div>
+  <div class="side">
+    <div class="card"><h2>Կառավարում</h2>
+      <div class="ctrl"><label for="r">r, %</label><input id="r" type="range" min="1" max="30" step="1" value="10"><output id="rOut"></output></div>
+      <div class="ctrl"><label for="m">n</label><select id="m" style="grid-column:2/4"><option value="1">տարին 1 անգամ</option><option value="2">կիսամյակային (2)</option><option value="4">եռամսյակային (4)</option><option value="12">ամսական (12)</option><option value="365">օրական (365)</option></select></div>
+      <div class="ctrl"><label for="t">t, տարի</label><input id="t" type="range" min="1" max="30" step="1" value="10"><output id="tOut"></output></div>
+      <div class="readout" id="readout"></div>
+    </div>
+    <div class="card"><h2>Հիշի՛ր</h2>
+      <dl><dt>e</dt><dd>lim (1 + 1/n)ⁿ ≈ 2,71828</dd><dt>n անգամ տարեկան</dt><dd>S = S₀(1 + r/n)<sup>nt</sup></dd><dt>անընդհատ</dt><dd>S = S₀·e<sup>rt</sup>, քանի որ (1 + r/n)ⁿ → e<sup>r</sup></dd><dt>կրկնապատկում</dt><dd>e<sup>rt</sup> = 2 ⇒ t = ln 2 : r ≈ 0,693 : r</dd></dl></div>
+  </div>
+</div>
+<section class="research" aria-labelledby="resH">
+  <h2 id="resH">Հետազոտական աշխատանք</h2>
+  <p class="lead">Ավանդը՝ S₀ = 1 000 000 դրամ։ Գումարները գրիր ամբողջ դրամներով, ժամկետները՝ տարիներով (կարող ես գրել տասնորդական կոտորակ)։</p>
+  <div class="prog"><span id="progT">Կատարված է՝ 0 / 6</span><div class="bar"><i id="progB"></i></div></div>
+  <div class="tasks">
+    <div class="task" id="t1"><h3><span class="no">1.</span> Տարեկան և ամսական</h3>
+      <p>Տարեկան 10%։ Որքա՞ն կլինի ավանդը 1 տարի հետո ա) տարեկան, բ) ամսական կապիտալացման դեպքում։</p>
+      <div class="row2"><button class="btn" data-set='{"r":10,"m":1,"t":1}'>ա)</button><button class="btn" data-set='{"r":10,"m":12,"t":1}'>բ)</button></div>
+      <div class="row2"><input type="text" id="a1a" placeholder="ա)" style="flex:1 1 110px"><input type="text" id="a1b" placeholder="բ)" style="flex:1 1 110px"><button class="btn main" data-check="1">Ստուգել</button></div><div class="fb" id="f1" hidden></div></div>
+    <div class="task" id="t2"><h3><span class="no">2.</span> Չափումների աղյուսակ</h3>
+      <p>r = 10%, t = 1։ Գրանցի՛ր ավանդը n = 1, 4, 12, 365 դեպքերում։ Համեմատի՛ր անընդհատ կապիտալացման արդյունքի հետ։</p>
+      <div class="row2"><button class="btn" data-set='{"r":10,"m":1,"t":1}'>Պատրաստել</button><button class="btn main" id="rec">Գրանցել</button><button class="btn" id="clr">Մաքրել</button></div>
+      <div class="tbl"><table><thead><tr><th>n</th><th>ավանդը</th><th>տարբերությունը S₀e<sup>r</sup>-ից</th></tr></thead><tbody id="tb"></tbody></table></div><div class="fb" id="f2" hidden></div></div>
+    <div class="task" id="t3"><h3><span class="no">3.</span> Օրինաչափություն</h3>
+      <p>Աղյուսակի հիման վրա ընտրի՛ր. երբ կապիտալացումների n թիվը անսահմանափակ մեծանում է, (1 + r/n)ⁿ-ը՝</p>
+      <label class="opt"><input type="radio" name="q3" value="a"> անսահմանափակ մեծանում է</label><label class="opt"><input type="radio" name="q3" value="b"> ձգտում է e<sup>r</sup>-ի</label><label class="opt"><input type="radio" name="q3" value="c"> ձգտում է 1 + r-ի</label>
+      <div class="row2"><button class="btn main" data-check="3">Ստուգել</button></div><div class="fb" id="f3" hidden></div></div>
+    <div class="task" id="t4"><h3><span class="no">4.</span> Կրկնապատկում</h3>
+      <p>Անընդհատ կապիտալացում, r = 7%։ Մոդելով գտի՛ր, թե մոտավորապես քանի՞ տարում ավանդը կկրկնապատկվի, ապա ստուգի՛ր t = ln 2 : r բանաձևով (0,1 ճշտությամբ)։</p>
+      <div class="row2"><button class="btn" data-set='{"r":7,"m":365,"t":10}'>Դնել</button></div>
+      <div class="row2"><input type="text" id="a4a" placeholder="t" style="flex:1 1 110px"><button class="btn main" data-check="4">Ստուգել</button></div><div class="fb" id="f4" hidden></div></div>
+    <div class="task" id="t5"><h3><span class="no">5.</span> 70-ի կանոն</h3>
+      <p>Ֆինանսիստները կրկնապատկման ժամկետը գնահատում են «70 : (տոկոսադրույքը %-ով)» բանաձևով։ Ինչու՞ 70։ Գրի՛ր 100·ln 2-ի արժեքը 0,1 ճշտությամբ։</p>
+      <div class="row2"><input type="text" id="a5a" placeholder="100·ln 2" style="flex:1 1 110px"><button class="btn main" data-check="5">Ստուգել</button></div><div class="fb" id="f5" hidden></div></div>
+    <div class="task" id="t6"><h3><span class="no">6.</span> Եզրակացություն</h3>
+      <p>Ընտրի՛ր ճիշտ պնդումը.</p>
+      <label class="opt"><input type="radio" name="q6" value="a"> կապիտալացումը որքան հաճախ, այնքան ավանդը կարող է աճել անսահմանափակ</label>
+      <label class="opt"><input type="radio" name="q6" value="b"> հաճախակի կապիտալացումը մեծացնում է գումարը, բայց այն չի գերազանցում S₀e<sup>rt</sup>-ն</label>
+      <label class="opt"><input type="radio" name="q6" value="c"> կապիտալացման հաճախականությունը չի ազդում գումարի վրա</label>
+      <p>Բացատրի՛ր, թե ինչ կապ ունի e թիվը բանկային ավանդի հետ։</p><textarea id="a6t"></textarea>
+      <div class="row2"><button class="btn main" data-check="6">Ստուգել</button><button class="btn" id="show6">Ցույց տալ նմուշ</button></div><div class="fb" id="f6" hidden></div></div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const money=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const st=()=>({r:+$('r').value,m:+$('m').value,t:+$('t').value});
+const disc=(S,t)=>1e6*Math.pow(1+S.r/100/S.m,S.m*t),cont=(S,t)=>1e6*Math.exp(S.r/100*t);
+window.MODEL={set(o){for(const k in o)$(k).value=o[k];draw();},get:st,disc:(S)=>disc(S,S.t),cont:S=>cont(S,S.t)};
+function draw(){const S=st(),W=cv.width,H=cv.height,pad=34,X0=-1.5,X1=31,Ym=Math.max(2.2e6,cont(S,30)*1.05),Y0=-0.08*Ym,Y1=Ym;
+  const sx=x=>pad+(x-X0)/(X1-X0)*(W-2*pad),sy=y=>H-pad-(y-Y0)/(Y1-Y0)*(H-2*pad);
+  ctx.clearRect(0,0,W,H);const step=[5e5,1e6,2e6,5e6,1e7,2e7].find(g=>Ym/g<=8);
+  ctx.strokeStyle=css('--grid');ctx.lineWidth=1;ctx.beginPath();for(let g=0;g<=30;g+=5){ctx.moveTo(sx(g),sy(Y0));ctx.lineTo(sx(g),sy(Y1));}for(let g=step;g<=Y1;g+=step){ctx.moveTo(sx(X0),sy(g));ctx.lineTo(sx(X1),sy(g));}ctx.stroke();
+  const ax=css('--axis');ctx.strokeStyle=ax;ctx.fillStyle=ax;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(X0),sy(0));ctx.lineTo(sx(X1),sy(0));ctx.moveTo(sx(0),sy(Y0));ctx.lineTo(sx(0),sy(Y1));ctx.stroke();
+  ctx.font='20px '+css('--font');ctx.textAlign='center';[5,10,15,20,25,30].forEach(t=>ctx.fillText(t,sx(t),sy(0)+26));ctx.textAlign='right';for(let g=step;g<=Y1;g+=step)ctx.fillText((g/1e6).toString().replace('.',',')+' մլն',sx(0)-6,sy(g)+7);
+  ctx.font='italic 24px '+css('--font');ctx.textAlign='center';ctx.fillText('t',sx(X1)-10,sy(0)+28);
+  ctx.save();ctx.beginPath();ctx.rect(pad,pad,W-2*pad,H-2*pad);ctx.clip();
+  ctx.strokeStyle=css('--cmp');ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(X0),sy(2e6));ctx.lineTo(sx(X1),sy(2e6));ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle=css('--teal');ctx.lineWidth=4;ctx.beginPath();for(let i=0;i<=300;i++){const t=30*i/300;i?ctx.lineTo(sx(t),sy(cont(S,t))):ctx.moveTo(sx(t),sy(cont(S,t)));}ctx.stroke();
+  for(let t=0;t<=30;t++){ctx.fillStyle=t===S.t?css('--cmp'):css('--pink');ctx.beginPath();ctx.arc(sx(t),sy(disc(S,t)),t===S.t?10:6.5,0,7);ctx.fill();}
+  ctx.restore();
+  $('legend').innerHTML=`<span style="--c:${css('--pink')}">S₀(1 + r/n)ⁿᵗ</span><span style="--c:${css('--teal')}">S₀·eʳᵗ</span><span style="--c:${css('--cmp')}">2 000 000</span>`;
+  $('rOut').textContent=S.r+'%';$('tOut').textContent=S.t;
+  $('readout').innerHTML=`t = ${S.t} տարի հետո՝<br>n = ${S.m} կապիտալացումով՝ <b>${money(disc(S,S.t))}</b> դրամ<br>անընդհատ կապիտալացումով՝ <b>${money(cont(S,S.t))}</b> դրամ`;}
+['r','m','t'].forEach(id=>$(id).addEventListener('input',draw));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(document.fonts)document.fonts.ready.then(draw);draw();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),M=window.MODEL,done=new Set();
+function prog(){$('progT').textContent=`Կատարված է՝ ${done.size} / 6`;$('progB').style.width=(done.size/6*100)+'%';}
+function mark(i,ok,msg){const fb=$('f'+i);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;$('t'+i).classList.toggle('done',ok);ok?done.add(i):done.delete(i);prog();}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{M.set(JSON.parse(b.dataset.set));document.querySelector('.grid').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+const num=s=>{s=s.replace(/\s/g,'').replace(',','.');return s===''?NaN:+s;};
+const checks={
+  1:()=>Math.abs(num($('a1a').value)-1100000)<=1&&Math.abs(num($('a1b').value)-1104713)<=2?[1,'Ճիշտ է՝ 1 100 000 և ≈ 1 104 713 դրամ։ Ամսական կապիտալացումը տալիս է մոտ 4 713 դրամ ավելի։']:[0,'Դեռ ոչ։ Կարդա՛ գումարը ցուցմունքում (t = 1)։'],
+  3:()=>{const r=document.querySelector('input[name=q3]:checked');return r&&r.value==='b'?[1,'Ճիշտ է. (1 + r/n)ⁿ → e<sup>r</sup>։ r = 0,1 դեպքում e<sup>0,1</sup> ≈ 1,10517։']:[0,'Դեռ ոչ։ Նայի՛ր աղյուսակի վերջին սյունակին։'];},
+  4:()=>Math.abs(num($('a4a').value)-9.9)<0.11?[1,'Ճիշտ է. t = ln 2 : 0,07 ≈ 9,9 տարի։']:[0,'Դեռ ոչ։ Փոխի՛ր t-ն և գտի՛ր, երբ է կանաչ կորը հատում 2 000 000 ուղիղը։'],
+  5:()=>Math.abs(num($('a5a').value)-69.3)<0.06?[1,'Ճիշտ է. 100·ln 2 ≈ 69,3։ Հաշվարկի հարմարության համար այն կլորացնում են մինչև 70 (կամ 72, որն ունի շատ բաժանարարներ)։']:[0,'Դեռ ոչ։ ln 2 ≈ 0,693։'],
+  6:()=>{const r=document.querySelector('input[name=q6]:checked');if(!r)return[0,'Ընտրի՛ր պնդումներից մեկը։'];if(r.value!=='b')return[0,'Դեռ ոչ։ Համեմատի՛ր վարդագույն կետերը կանաչ կորի հետ։'];return $('a6t').value.trim().length<20?[0,'Պնդումը ճիշտ է։ Հիմա գրի՛ր նաև բացատրությունը։']:[1,'Ճիշտ է։ Համեմատի՛ր նմուշի հետ։'];}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check;const [ok,msg]=checks[i]();mark(i,!!ok,msg);}));
+$('show6').addEventListener('click',()=>{const fb=$('f6');fb.hidden=false;fb.className='fb ok';fb.innerHTML='<b>Նմուշ.</b> Եթե տարեկան r տոկոսը կապիտալացվում է n անգամ, ավանդը մեկ տարում բազմապատկվում է (1 + r/n)ⁿ-ով։ Երբ n-ը անսահմանափակ մեծանում է, այս թիվը ձգտում է e<sup>r</sup>-ի. սա «անընդհատ» կապիտալացումն է։ Հաճախակի կապիտալացումը փոքր-ինչ մեծացնում է եկամուտը, բայց գումարը չի գերազանցում S₀e<sup>rt</sup>-ն։';});
+const rows=[];const money=v=>Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function render(){$('tb').innerHTML=rows.map(r=>`<tr><td>${r.m}</td><td>${money(r.v)}</td><td class="cmp">${money(r.c-r.v)}</td></tr>`).join('');}
+$('rec').addEventListener('click',()=>{const S=M.get();if(S.r!==10||S.t!==1){mark(2,false,'Դի՛ր r = 10% և t = 1։');return;}if(!rows.some(r=>r.m===S.m)){rows.push({m:S.m,v:M.disc(S),c:M.cont(S)});rows.sort((a,b)=>a.m-b.m);}render();
+  const ok=[1,4,12,365].every(m=>rows.some(r=>r.m===m));mark(2,ok,ok?'Լավ է։ Ի՞նչ է կատարվում տարբերության հետ n-ը մեծացնելիս։':`Գրանցված է ${rows.length} տող։ Անհրաժեշտ է n = 1, 4, 12, 365։`);});
+$('clr').addEventListener('click',()=>{rows.length=0;render();$('f2').hidden=true;done.delete(2);$('t2').classList.remove('done');prog();});
+})();
+</script>
+
+
+</body>
+</html>
