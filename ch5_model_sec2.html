@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ո՞րն է ավելի հավանական</title>
+<style>
+/* Layout: single-column card stack; settings -> bar chart -> step-function graph -> investigation. Palette matches the chapter's house style (purple/teal). */
+:root{
+  --bg:#F7F6FB; --surface:#FFFFFF; --ink:#211F2E; --ink-soft:#5B5870;
+  --accent:#3A3878; --accent-2:#1F6E63; --green:#2F8F5B; --yellow:#C98A12;
+  --line:#E4E1EE; --shadow:0 1px 2px rgba(33,31,46,.06), 0 6px 20px rgba(33,31,46,.06);
+  --font-display:"Noto Serif Armenian", Georgia, serif;
+  --font-body:"Noto Sans Armenian", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+    --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --yellow:#E8B646;
+    --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+  --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --yellow:#E8B646;
+  --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body);
+  padding:24px 16px 40px; max-width:760px; margin:0 auto;
+}
+h1{
+  font-family:var(--font-display); font-weight:700; font-size:clamp(22px,5vw,30px);
+  margin:4px 0 6px; text-wrap:balance; color:var(--accent);
+}
+.lede{color:var(--ink-soft); line-height:1.65; margin:0 0 22px; font-size:15px}
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:16px;
+  padding:18px 18px 20px; margin-bottom:18px; box-shadow:var(--shadow);
+}
+.card h2{
+  font-family:var(--font-display); font-size:17px; margin:0 0 12px; color:var(--ink);
+  display:flex; align-items:center; gap:8px;
+}
+.card h2 .n{
+  font-family:var(--font-body); font-size:12px; font-weight:700; color:var(--surface);
+  background:var(--accent-2); border-radius:7px; min-width:22px; height:22px;
+  display:inline-flex; align-items:center; justify-content:center; padding:0 5px;
+}
+.tabs{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap}
+.tab{
+  flex:1; min-width:120px; border:1.5px solid var(--line); background:transparent;
+  color:var(--ink-soft); font-family:var(--font-body); font-weight:600; font-size:14px;
+  border-radius:10px; padding:10px 12px; cursor:pointer; transition:.15s;
+}
+.tab.active{border-color:var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.row{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px}
+.row:last-child{margin-bottom:0}
+.lbl{font-size:14px; color:var(--ink-soft); min-width:150px}
+.stepper{display:flex; align-items:center; gap:10px}
+.stepper button{
+  width:34px; height:34px; border-radius:9px; border:1.5px solid var(--line);
+  background:var(--surface); color:var(--accent); font-size:18px; font-weight:700;
+  cursor:pointer; line-height:1;
+}
+.stepper button:disabled{opacity:.35; cursor:default}
+.stepper .val{min-width:28px; text-align:center; font-weight:700; font-variant-numeric:tabular-nums}
+.badge{
+  display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+  font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+}
+.badge.ok{background:color-mix(in srgb, var(--green) 18%, transparent); color:var(--green)}
+.badge.bad{background:color-mix(in srgb, var(--yellow) 20%, transparent); color:var(--yellow)}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.svgwrap{overflow-x:auto}
+.sum-line{display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:14px; color:var(--ink-soft)}
+table{width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums}
+table caption{text-align:left; color:var(--ink-soft); font-size:13px; margin-bottom:8px}
+th,td{padding:7px 8px; text-align:center; border-bottom:1px solid var(--line)}
+th{color:var(--ink-soft); font-weight:600; font-size:12.5px}
+td.xcell{font-weight:700; color:var(--accent)}
+.quest{border-top:1px dashed var(--line); padding:16px 0}
+.quest:first-of-type{border-top:none; padding-top:4px}
+.quest p.q{font-weight:600; margin:0 0 8px; line-height:1.5}
+.quest textarea{
+  width:100%; min-height:56px; resize:vertical; border:1.5px solid var(--line);
+  border-radius:10px; padding:9px 11px; font-family:var(--font-body); font-size:14px;
+  background:var(--bg); color:var(--ink); margin-bottom:8px;
+}
+details.reveal summary{
+  cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none;
+}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"💡 "}
+details.reveal .ans{
+  margin-top:8px; padding:10px 12px; background:color-mix(in srgb, var(--accent-2) 10%, transparent);
+  border-radius:9px; font-size:13.5px; line-height:1.55; color:var(--ink);
+}
+footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.6}
+</style>
+</head>
+<body>
+<h1>Ո՞րն է ավելի հավանական</h1>
+<p class="lede">Ընտրիր փորձ՝ մետաղադրամների նետում կամ զառերի գցում, և տե՛ս, թե ինչպես է կառուցվում դիսկրետ պատահական մեծության բաշխման օրենքը. ո՛ր արժեքներն են հնարավոր, ինչ հավանականությամբ, և ինչպես է այս ամենը կապված §2-ի բաշխման ֆունկցիայի հետ։</p>
+
+<div class="card">
+  <h2><span class="n">1</span>Ընտրի՛ր փորձը</h2>
+  <div class="tabs">
+    <button class="tab active" id="tabCoins" type="button">🪙 Մետաղադրամներ</button>
+    <button class="tab" id="tabDice" type="button">🎲 Զառեր</button>
+  </div>
+
+  <div id="coinsControls">
+    <div class="row">
+      <span class="lbl">Մետաղադրամների քանակ (n)</span>
+      <div class="stepper">
+        <button id="coinMinus" type="button" aria-label="Պակասել">−</button>
+        <span class="val" id="coinVal">3</span>
+        <button id="coinPlus" type="button" aria-label="Ավելացնել">+</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">X = զինանշանների քանակը</span>
+      <span class="badge ok" id="coinBadge">0 … n</span>
+    </div>
+  </div>
+
+  <div id="diceControls" hidden>
+    <div class="row">
+      <span class="lbl">Զառերի քանակ</span>
+      <div class="stepper">
+        <button class="tab" id="dice1" type="button" style="min-width:60px">1 զառ</button>
+        <button class="tab" id="dice2" type="button" style="min-width:60px">2 զառ</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lbl">X = ցուցանիշների գումարը</span>
+      <span class="badge ok" id="diceBadge">1 … 6</span>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span>Բաշխման աղյուսակը և դիագրամը</h2>
+  <div class="svgwrap"><svg id="bars" viewBox="0 0 680 280"></svg></div>
+  <table id="distTable">
+    <caption>X-ի արժեքները և P(X=x) հավանականությունները</caption>
+    <thead><tr id="rowX"></tr></thead>
+    <tbody><tr id="rowP"></tr></tbody>
+  </table>
+  <div class="sum-line">
+    <span>Ստուգում. p₁+p₂+...+pₙ =</span>
+    <span class="badge" id="sumBadge">1,000</span>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n">3</span>Բաշխման ֆունկցիան F(x) = P(X &lt; x)</h2>
+  <div class="svgwrap"><svg id="stepfn" viewBox="0 0 680 220"></svg></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">4</span>Հետազոտական մաս</h2>
+
+  <div class="quest">
+    <p class="q">1) Մեծացրո՛ւ մետաղադրամների քանակը n-ը 1-ից մինչև 8։ Ինչպես է փոխվում դիագրամի ուրվագիծը. ավելի «սուր ցից» է դառնում, թե՞ ավելի «լայն ու հարթ»։ Ո՞ր X արժեքն է միշտ ամենահավանականը մեծ n-երի դեպքում, և ինչու՞։</p>
+    <textarea data-key="rv-q1" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Երբ n-ն աճում է, հավանականությունը «տարածվում» է ավելի շատ արժեքների վրա, և դիագրամն աստիճանաբար ավելի հարթ, զանգաձև տեսք է ստանում՝ կենտրոնացած n/2 արժեքի շուրջ։ n/2-ը (կամ դրան մոտակա ամբողջ թիվը) միշտ ամենահավանականն է, քանի որ ամենաշատ կոմբինացիաները («որ մետաղադրամներից քանիսն ընկան զինանշան») հենվում են հենվում են հենվում են միջին արժեքի շուրջ։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">2) Անցի՛ր 2 զառի փորձին։ Ինչու՞ է X=7-ը ամենահավանական արժեքը, իսկ X=2-ը և X=12-ը՝ ամենաքիչ հավանական։ Օգտվի՛ր աղյուսակից՝ հաշվելով, թե քանի զույգ (առաջինի, երկրորդի ցուցանիշ) տալիս է յուրաքանչյուր գումար։</p>
+    <textarea data-key="rv-q2" placeholder="Գրի՛ր քո բացատրությունը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">X=7-ը ստացվում է 6 տարբեր զույգով (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), մինչդեռ X=2-ը և X=12-ը՝ ընդամենը մեկական զույգով (1+1 և 6+6)։ Ավելի շատ զույգեր՝ ավելի մեծ հավանականություն, ուստի p₇ > p₂ = p₁₂։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">3) Ներքևի F(x) աստիճանաձև գրաֆիկից որոշի՛ր F(x)-ի արժեքը այն կետում, որտեղ x-ը հենվում է ընթացիկ փորձի X-ի միջին արժեքի վրա (օրինակ՝ 2 մետաղադրամի դեպքում՝ x=1-ում)։ Ի՞նչ հավանականություն է այն փոխանցում բառերով (P(X &lt; ...))։</p>
+    <textarea data-key="rv-q3" placeholder="Գրի՛ր քո պատասխանը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">F(x)-ի արժեքը այդ կետում հավասար է X-ի այն արժեքներից փոքր բոլոր արժեքների հավանականությունների գումարին։ Օրինակ՝ F(1) = P(X &lt; 1) = P(X=0), քանի որ 0-ն է միակ X-ի արժեքը, որը խիստ փոքր է 1-ից։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">4) Քննադատական մտածողություն. մտածի՛ր երեք թիվ, որոնք կարող են ծառայել որպես ինչ-որ դիսկրետ պատահական մեծության բաշխման օրենք, բայց որոնք ԵՐԲԵՎ չեն հայտնվի այս էջի «մետաղադրամ» կամ «զառ» փորձերում։ Ստուգի՛ր, որ դրանք բավարարում են §2-ի երկու պայմաններին։</p>
+    <textarea data-key="rv-q4" placeholder="Գրի՛ր քո օրինակը և ստուգումը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Ցանկացած երեք ոչ-բացասական թիվ, որոնց գումարը 1 է, պիտանի են. օրինակ՝ 0,1; 0,1; 0,8 (խիստ ոչ-համասեռ բաշխում, ի տարբերություն մետաղադրամների ու զառերի համեմատաբար համաչափ պատկերից)։ Երկու պայմանը՝ pᵢ ≥ 0 բոլորի համար, և գումարը = 1, ահա ստուգումն է։</div></details>
+  </div>
+</div>
+
+<footer>Փոքրիկ ինտերակտիվ գործիք՝ §2-ի («Դիսկրետ պատահական մեծություններ») ուսումնասիրության համար։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var state = { mode: "coins", n: 3, dice: 1 };
+
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function fmt(x, d){
+    d = d===undefined ? 3 : d;
+    var r = Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+    var s = r.toFixed(d);
+    return s.replace(".", ",");
+  }
+  function binom(n,k){
+    if(k<0||k>n) return 0;
+    var r=1;
+    for(var i=0;i<k;i++){ r = r*(n-i)/(i+1); }
+    return Math.round(r);
+  }
+
+  function model(){
+    if(state.mode === "coins"){
+      var n = state.n, total = Math.pow(2,n);
+      var xs=[], ps=[], counts=[];
+      for(var k=0;k<=n;k++){ xs.push(k); counts.push(binom(n,k)); ps.push(binom(n,k)/total); }
+      return { xs:xs, ps:ps, counts:counts, denom:total, title:"X = զինանշանների քանակը ("+n+" մետաղադրամից)" };
+    } else {
+      if(state.dice === 1){
+        var xs1=[1,2,3,4,5,6], ps1=xs1.map(function(){return 1/6;}), c1=xs1.map(function(){return 1;});
+        return { xs:xs1, ps:ps1, counts:c1, denom:6, title:"X = զառի ցուցանիշը (1 զառ)" };
+      } else {
+        var freq = {2:1,3:2,4:3,5:4,6:5,7:6,8:5,9:4,10:3,11:2,12:1};
+        var xs2=[], ps2=[], c2=[];
+        for(var v=2; v<=12; v++){ xs2.push(v); c2.push(freq[v]); ps2.push(freq[v]/36); }
+        return { xs:xs2, ps:ps2, counts:c2, denom:36, title:"X = երկու զառերի գումարը" };
+      }
+    }
+  }
+
+  function svgEl(tag, attrs){
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(var k in attrs){ el.setAttribute(k, attrs[k]); }
+    return el;
+  }
+  function cssVar(name){
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+
+  function drawBars(m){
+    var svg = document.getElementById("bars");
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var W=680, H=280, padL=40, padR=16, padT=20, padB=46;
+    var plotW = W-padL-padR, plotH = H-padT-padB;
+    var n = m.xs.length;
+    var maxP = Math.max.apply(null, m.ps);
+    var gap = 10;
+    var bw = (plotW - gap*(n-1)) / n;
+    var ink = cssVar("--ink"), inkSoft = cssVar("--ink-soft"), accent = cssVar("--accent"), line = cssVar("--line");
+
+    // axis baseline
+    svg.appendChild(svgEl("line", {x1:padL, y1:H-padB, x2:W-padR, y2:H-padB, stroke:line, "stroke-width":1.5}));
+
+    for(var i=0;i<n;i++){
+      var x = padL + i*(bw+gap);
+      var h = (m.ps[i]/maxP) * (plotH-10);
+      var y = H-padB-h;
+      svg.appendChild(svgEl("rect", {x:x, y:y, width:bw, height:h, rx:5, fill:accent, "fill-opacity":0.85}));
+      svg.appendChild(svgEl("text", {x:x+bw/2, y:y-7, "text-anchor":"middle", "font-size":12, fill:ink, "font-weight":700}, )).textContent = fmt(m.ps[i],3);
+      svg.appendChild(svgEl("text", {x:x+bw/2, y:H-padB+18, "text-anchor":"middle", "font-size":13, fill:inkSoft, "font-weight":600})).textContent = m.xs[i];
+    }
+    svg.appendChild(svgEl("text", {x:W/2, y:H-6, "text-anchor":"middle", "font-size":12.5, fill:inkSoft})).textContent = m.title;
+  }
+
+  function drawStep(m){
+    var svg = document.getElementById("stepfn");
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var W=680, H=220, padL=40, padR=16, padT=18, padB=34;
+    var plotW=W-padL-padR, plotH=H-padT-padB;
+    var xs=m.xs, n=xs.length;
+    var xmin = xs[0]-1, xmax = xs[n-1]+1;
+    var xScale = function(x){ return padL + (x-xmin)/(xmax-xmin)*plotW; };
+    var yScale = function(p){ return padT + (1-p)*plotH; };
+    var ink = cssVar("--ink"), inkSoft = cssVar("--ink-soft"), accent2 = cssVar("--accent-2"), line = cssVar("--line");
+
+    svg.appendChild(svgEl("line", {x1:padL, y1:padT, x2:padL, y2:H-padB, stroke:line, "stroke-width":1.5}));
+    svg.appendChild(svgEl("line", {x1:padL, y1:H-padB, x2:W-padR, y2:H-padB, stroke:line, "stroke-width":1.5}));
+    [0,0.5,1].forEach(function(p){
+      var y = yScale(p);
+      svg.appendChild(svgEl("line", {x1:padL, y1:y, x2:W-padR, y2:y, stroke:line, "stroke-width":1, "stroke-dasharray":"3,4"}));
+      svg.appendChild(svgEl("text", {x:padL-8, y:y+4, "text-anchor":"end", "font-size":11, fill:inkSoft})).textContent = fmt(p,1);
+    });
+
+    var cum = 0;
+    var pts = [[xmin,0]];
+    for(var i=0;i<n;i++){
+      pts.push([xs[i], cum]);
+      cum += m.ps[i];
+      pts.push([xs[i], cum]);
+    }
+    pts.push([xmax, cum]);
+
+    var d = "";
+    for(var j=0;j<pts.length;j++){
+      var px = xScale(pts[j][0]), py = yScale(pts[j][1]);
+      d += (j===0 ? "M" : "L") + px.toFixed(1) + "," + py.toFixed(1) + " ";
+    }
+    svg.appendChild(svgEl("path", {d:d, fill:"none", stroke:accent2, "stroke-width":2.5, "stroke-linejoin":"round"}));
+
+    cum = 0;
+    for(var k=0;k<n;k++){
+      var jx = xScale(xs[k]), jyBefore = yScale(cum);
+      svg.appendChild(svgEl("circle", {cx:jx, cy:jyBefore, r:3.5, fill: cssVar("--surface"), stroke:accent2, "stroke-width":2}));
+      cum += m.ps[k];
+      var jyAfter = yScale(cum);
+      svg.appendChild(svgEl("circle", {cx:jx, cy:jyAfter, r:3.5, fill:accent2}));
+      svg.appendChild(svgEl("text", {x:jx, y:H-padB+16, "text-anchor":"middle", "font-size":11, fill:inkSoft})).textContent = xs[k];
+    }
+    svg.appendChild(svgEl("text", {x:(padL+W-padR)/2, y:H-6, "text-anchor":"middle", "font-size":12, fill:inkSoft})).textContent = "x";
+  }
+
+  function drawTable(m){
+    var rowX = document.getElementById("rowX"), rowP = document.getElementById("rowP");
+    rowX.innerHTML = ""; rowP.innerHTML = "";
+    var thX = document.createElement("th"); thX.textContent = "X"; rowX.appendChild(thX);
+    var thP = document.createElement("th"); thP.textContent = "P"; rowP.appendChild(thP);
+    for(var i=0;i<m.xs.length;i++){
+      var tdX = document.createElement("td"); tdX.className="xcell"; tdX.textContent = m.xs[i];
+      var tdP = document.createElement("td"); tdP.textContent = fmt(m.ps[i],3) + (m.counts? " ("+m.counts[i]+"/"+m.denom+")" : "");
+      rowX.appendChild(tdX); rowP.appendChild(tdP);
+    }
+    var sum = m.ps.reduce(function(a,b){return a+b;}, 0);
+    var sb = document.getElementById("sumBadge");
+    sb.textContent = fmt(sum,3);
+    sb.className = "badge " + (Math.abs(sum-1) < 0.0005 ? "ok" : "bad");
+  }
+
+  function render(){
+    var m = model();
+    drawBars(m);
+    drawStep(m);
+    drawTable(m);
+  }
+
+  // tabs
+  var tabCoins = document.getElementById("tabCoins"), tabDice = document.getElementById("tabDice");
+  var coinsControls = document.getElementById("coinsControls"), diceControls = document.getElementById("diceControls");
+  tabCoins.addEventListener("click", function(){
+    state.mode = "coins";
+    tabCoins.classList.add("active"); tabDice.classList.remove("active");
+    coinsControls.hidden = false; diceControls.hidden = true;
+    render();
+  });
+  tabDice.addEventListener("click", function(){
+    state.mode = "dice";
+    tabDice.classList.add("active"); tabCoins.classList.remove("active");
+    diceControls.hidden = false; coinsControls.hidden = true;
+    render();
+  });
+
+  var coinVal = document.getElementById("coinVal");
+  document.getElementById("coinMinus").addEventListener("click", function(){
+    state.n = clamp(state.n-1, 1, 8); coinVal.textContent = state.n;
+    document.getElementById("coinBadge").textContent = "0 … " + state.n;
+    render();
+  });
+  document.getElementById("coinPlus").addEventListener("click", function(){
+    state.n = clamp(state.n+1, 1, 8); coinVal.textContent = state.n;
+    document.getElementById("coinBadge").textContent = "0 … " + state.n;
+    render();
+  });
+
+  var dice1 = document.getElementById("dice1"), dice2 = document.getElementById("dice2");
+  function setDice(d){
+    state.dice = d;
+    dice1.classList.toggle("active", d===1);
+    dice2.classList.toggle("active", d===2);
+    document.getElementById("diceBadge").textContent = d===1 ? "1 … 6" : "2 … 12";
+    render();
+  }
+  dice1.addEventListener("click", function(){ setDice(1); });
+  dice2.addEventListener("click", function(){ setDice(2); });
+  setDice(1);
+
+  // investigation drafts (per-viewer convenience only)
+  document.querySelectorAll(".quest textarea[data-key]").forEach(function(ta){
+    var key = "discrete-rv-" + ta.getAttribute("data-key");
+    try{
+      var saved = localStorage.getItem(key);
+      if(saved) ta.value = saved;
+    }catch(e){}
+    ta.addEventListener("input", function(){
+      try{ localStorage.setItem(key, ta.value); }catch(e){}
+    });
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

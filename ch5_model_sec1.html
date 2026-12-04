@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Անկախ թե՞ կախյալ</title>
+<style>
+/* Layout: a controls panel feeding a live two-level probability tree, a
+   results table, and a guided-investigation strip below — one scrolling
+   column, tree redraws on every input change. */
+:root{
+  --bg:#F7F6FB; --surface:#FFFFFF; --ink:#211F2E; --ink-soft:#5B5870;
+  --accent:#3A3878; --accent-2:#1F6E63; --green:#2F8F5B; --yellow:#C98A12;
+  --line:#E4E1EE; --shadow:0 1px 2px rgba(33,31,46,.06), 0 8px 24px -12px rgba(33,31,46,.18);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15131F; --surface:#1E1C2B; --ink:#EDEBF5; --ink-soft:#A9A5C0;
+    --accent:#8D86D6; --accent-2:#5FC2AC; --green:#5BBE88; --yellow:#E0A740;
+    --line:#332F47; --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15131F; --surface:#1E1C2B; --ink:#EDEBF5; --ink-soft:#A9A5C0;
+  --accent:#8D86D6; --accent-2:#5FC2AC; --green:#5BBE88; --yellow:#E0A740;
+  --line:#332F47; --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Armenian",sans-serif;margin:0;padding-inline:20px;padding-block:28px}
+.wrap{max-width:760px;margin:0 auto}
+h1{font-family:"Noto Serif Armenian",serif;font-weight:700;font-size:clamp(26px,5vw,34px);line-height:1.15;margin:0 0 6px;text-wrap:balance;color:var(--ink)}
+.sub{color:var(--ink-soft);font-size:15px;line-height:1.55;margin:0 0 26px;max-width:62ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:20px}
+.card h2{font-family:"Noto Serif Armenian",serif;font-size:19px;margin:0 0 14px;color:var(--accent)}
+.row{display:flex;gap:18px;flex-wrap:wrap}
+.field{flex:1;min-width:150px}
+.field label{display:block;font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+.stepper{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px}
+.stepper button{width:30px;height:30px;border-radius:8px;border:none;background:var(--surface);color:var(--ink);font-size:17px;cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--line)}
+.stepper input{width:100%;border:none;background:transparent;text-align:center;font-size:16px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.stepper input:focus{outline:none}
+.toggle{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:6px}
+.toggle button{flex:1;padding:10px 8px;border:none;background:var(--surface);color:var(--ink-soft);font-size:13.5px;cursor:pointer;font-family:inherit}
+.toggle button.on{background:var(--accent);color:#fff;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;margin-top:14px}
+.badge.indep{background:color-mix(in srgb, var(--accent-2) 16%, transparent);color:var(--accent-2)}
+.badge.dep{background:color-mix(in srgb, var(--yellow) 20%, transparent);color:var(--yellow)}
+svg{width:100%;height:auto;display:block}
+.tlabel{font-family:"Noto Sans Armenian",sans-serif;font-weight:600;font-size:13px;fill:var(--ink)}
+.tprob{font-family:"Noto Sans Armenian",sans-serif;font-weight:700;font-size:13px}
+.tleaf{font-family:"Noto Sans Armenian",sans-serif;font-weight:600;font-size:12.5px;fill:var(--ink-soft)}
+.branch{stroke:var(--line);stroke-width:2}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}
+th{color:var(--ink-soft);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+td.num{text-align:right;font-weight:600}
+tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;padding-top:12px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px}
+.quest{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.quest:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.quest p{margin:0 0 10px;line-height:1.55;font-size:14.5px}
+.quest .n{color:var(--accent);font-weight:700;margin-inline-end:6px}
+.quest textarea{width:100%;min-height:52px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:14px;background:var(--bg);color:var(--ink)}
+.quest textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.reveal{margin-top:8px}
+.reveal summary{cursor:pointer;color:var(--accent-2);font-size:13px;font-weight:600;list-style:none}
+.reveal summary::marker,.reveal summary::-webkit-details-marker{display:none}
+.reveal summary::before{content:"→ "}
+.reveal[open] summary::before{content:"↓ "}
+.reveal .ans{margin-top:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.55;background:var(--bg);border-radius:10px;padding:10px 12px}
+.foot{color:var(--ink-soft);font-size:12.5px;text-align:center;margin-top:8px;line-height:1.6}
+@media (max-width:480px){.row{gap:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Անկախ թե՞ կախյալ</h1>
+  <p class="sub">Տոպրակում կան կանաչ և դեղին գնդակներ։ Հանում ենք երկու գնդակ իրար հետևից։ Փոխի՛ր գնդակների քանակը և ընտրի՛ր՝ հետ ես դնում, թե ոչ, և դիտի՛ր, թե ինչպես է փոխվում ծառաձև դիագրամը։</p>
+
+  <div class="card">
+    <h2>Կարգավորումներ</h2>
+    <div class="row">
+      <div class="field">
+        <label for="greenCount">🟢 Կանաչ գնդակներ</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" data-for="green">−</button>
+          <input id="greenCount" inputmode="numeric" value="3">
+          <button type="button" data-step="1" data-for="green">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="yellowCount">🟡 Դեղին գնդակներ</label>
+        <div class="stepper">
+          <button type="button" data-step="-1" data-for="yellow">−</button>
+          <input id="yellowCount" inputmode="numeric" value="2">
+          <button type="button" data-step="1" data-for="yellow">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="field" style="margin-top:16px">
+      <label>Հանված գնդակը հետ ենք դնում տոպրակի մեջ՞</label>
+      <div class="toggle" role="group">
+        <button type="button" id="btnWith" class="on">Այո՝ վերադարձով</button>
+        <button type="button" id="btnWithout">Ոչ՝ առանց վերադարձի</button>
+      </div>
+    </div>
+    <span class="badge" id="badge"></span>
+  </div>
+
+  <div class="card">
+    <h2>Ծառաձև դիագրամ</h2>
+    <svg id="tree" viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" aria-label="Հավանականությունների ծառաձև դիագրամ"></svg>
+  </div>
+
+  <div class="card">
+    <h2>Արդյունքների աղյուսակ</h2>
+    <table>
+      <thead><tr><th>Արդյունք</th><th>Հաշվարկ</th><th class="num">Հավանականություն</th></tr></thead>
+      <tbody id="resultsBody"></tbody>
+      <tfoot><tr><td colspan="2">Գումար</td><td class="num" id="sumCell"></td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Հետազոտական մաս</h2>
+    <p class="sub" style="margin-bottom:18px">Չորս փոքրիկ խնդիր՝ մոդելի հետ փորձարկելու և եզրակացություն անելու համար։ Գրի՛ր քո դիտարկումը յուրաքանչյուր հարցի տակ, հետո բացի՛ր հուշումը՝ ստուգելու համար։</p>
+
+    <div class="quest">
+      <p><span class="n">1.</span>Դի՛ր 3 կանաչ, 2 դեղին, ռեժիմը՝ <b>վերադարձով</b>։ Համեմատի՛ր առաջին հանման P(կանաչ)-ը երկրորդ հանման P(կանաչ | առաջինը կանաչ էր) հետ։ Հավասա՞ր են։</p>
+      <textarea placeholder="Գրի՛ր քո դիտարկումը..." data-key="q1"></textarea>
+      <details class="reveal"><summary>Հուշում</summary><div class="ans">Վերադարձով ռեժիմում տոպրակի բաղադրությունը երբեք չի փոխվում, ուստի երկու հավանականություններն էլ հավասար են 3/5-ի. երկրորդ հանումը ոչնչով կախված չէ առաջինից։</div></details>
+    </div>
+
+    <div class="quest">
+      <p><span class="n">2.</span>Հիմա փոխի՛ր ռեժիմը <b>առանց վերադարձի</b>-ի (նույն 3 կանաչ, 2 դեղին)։ Ի՞նչ եղավ P(կանաչ | առաջինը կանաչ էր) արժեքի հետ՝ համեմատած 1-ին հարցի հետ։</p>
+      <textarea placeholder="Գրի՛ր քո դիտարկումը..." data-key="q2"></textarea>
+      <details class="reveal"><summary>Հուշում</summary><div class="ans">Այն փոքրացավ (դարձավ 2/4)։ Քանի որ առաջին կանաչ գնդակը տոպրակում չի մնում, մնացած գնդակների բաղադրությունն արդեն այլ է. երկրորդ հանումը այժմ կախված է առաջինից։</div></details>
+    </div>
+
+    <div class="quest">
+      <p><span class="n">3.</span>Փորձի՛ր շատ մեծ թվեր՝ օրինակ 300 կանաչ և 200 դեղին, ռեժիմը՝ <b>առանց վերադարձի</b>։ Համեմատի՛ր P(կանաչ | առաջինը կանաչ էր)-ը 1-ին հարցի «վերադարձով» արժեքի հետ (3/5 = 0,6)։ Ի՞նչ ես նկատում։</p>
+      <textarea placeholder="Գրի՛ր քո դիտարկումը..." data-key="q3"></textarea>
+      <details class="reveal"><summary>Հուշում</summary><div class="ans">Արժեքները գրեթե հավասարվում են (299/499 ≈ 0,599, շատ մոտ 0,6-ի)։ Մեկ գնդակի հեռացումը գրեթե չի ազդում հսկայական տոպրակի բաղադրության վրա։</div></details>
+    </div>
+
+    <div class="quest">
+      <p><span class="n">4.</span>Ելնելով 3-րդ հարցից՝ բացատրի՛ր սեփական բառերով, թե ինչու մեծ բնակչությունից (օրինակ՝ ամբողջ երկրի բնակչությունից) առանց վերադարձի ընտրանք կազմելը գործնականում կարելի է համարել մոտավորապես անկախ պատահույթների շարք։</p>
+      <textarea placeholder="Գրի՛ր բացատրությունդ..." data-key="q4"></textarea>
+      <details class="reveal"><summary>Հուշում</summary><div class="ans">Երբ ընդհանուր բազմությունը շատ մեծ է, մեկ կամ մի քանի տարրի հեռացումը չնչին չափով է փոխում մնացածի համամասնությունը, ուստի հաջորդ ընտրության հավանականությունները գործնականում չեն փոխվում. կախվածությունը դառնում է աննկատելի, թեև տեսականորեն շարունակում է գոյություն ունենալ։</div></details>
+    </div>
+  </div>
+
+  <p class="foot">Մոդելը կառուցված է §1 «Անկախ և կախյալ պատահույթներ» նյութի համար։<br>Քո գրառումները պահվում են միայն այս զննարկիչում։</p>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var state = { green: 3, yellow: 2, mode: "with" }; // mode: with | without
+
+  var $ = function(id){ return document.getElementById(id); };
+  var greenInput = $("greenCount"), yellowInput = $("yellowCount");
+  var btnWith = $("btnWith"), btnWithout = $("btnWithout");
+
+  function clamp(n){ n = Math.round(n); if (isNaN(n)) n = 1; return Math.max(1, Math.min(50, n)); }
+
+  function fmt(x){
+    // Armenian decimal comma, trimmed to 3 significant decimals
+    var r = Math.round(x * 1000) / 1000;
+    var s = r.toString().replace(".", ",");
+    return s;
+  }
+  function frac(a,b){ return a + "⁄" + b; }
+
+  function compute(){
+    var g = state.green, y = state.yellow, n = g + y;
+    var withRepl = state.mode === "with";
+    var pG1 = g/n, pY1 = y/n;
+    var pG2_G1, pY2_G1, pG2_Y1, pY2_Y1;
+    if (withRepl){
+      pG2_G1 = g/n; pY2_G1 = y/n; pG2_Y1 = g/n; pY2_Y1 = y/n;
+    } else {
+      var n1 = n - 1;
+      pG2_G1 = n1 > 0 ? (g-1)/n1 : 0; pY2_G1 = n1 > 0 ? y/n1 : 0;
+      pG2_Y1 = n1 > 0 ? g/n1 : 0;     pY2_Y1 = n1 > 0 ? (y-1)/n1 : 0;
+    }
+    return {
+      g:g, y:y, n:n, withRepl:withRepl,
+      pG1:pG1, pY1:pY1,
+      pG2_G1:pG2_G1, pY2_G1:pY2_G1, pG2_Y1:pG2_Y1, pY2_Y1:pY2_Y1,
+      GG: pG1*pG2_G1, GY: pG1*pY2_G1, YG: pY1*pG2_Y1, YY: pY1*pY2_Y1
+    };
+  }
+
+  function svgEl(tag, attrs){
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function drawTree(c){
+    var svg = $("tree");
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var rootX=50, rootY=180, l1X=300, l2X=600;
+    var l1Y=[90,270], l2Y=[[40,140],[220,320]];
+    var ink = getComputedStyle(document.body).getPropertyValue("--ink").trim();
+    var green = getComputedStyle(document.body).getPropertyValue("--green").trim();
+    var yellow = getComputedStyle(document.body).getPropertyValue("--yellow").trim();
+
+    function node(x,y,color){ svg.appendChild(svgEl("circle",{cx:x,cy:y,r:7,fill:color})); }
+    function branch(x1,y1,x2,y2){ svg.appendChild(svgEl("line",{x1:x1,y1:y1,x2:x2,y2:y2,class:"branch"})); }
+    function label(x,y,text,cls,color,anchor){
+      var t = svgEl("text",{x:x,y:y,class:cls,"text-anchor":anchor||"start"});
+      if (color) t.setAttribute("fill", color);
+      t.textContent = text;
+      svg.appendChild(t);
+    }
+
+    node(rootX, rootY, ink);
+    label(rootX-14, rootY+26, "Սկիզբ", "tlabel", null, "middle");
+
+    // level 1 branches
+    branch(rootX, rootY, l1X, l1Y[0]);
+    branch(rootX, rootY, l1X, l1Y[1]);
+    node(l1X, l1Y[0], green); node(l1X, l1Y[1], yellow);
+    label((rootX+l1X)/2, (rootY+l1Y[0])/2-10, fmt(c.pG1), "tprob", green);
+    label((rootX+l1X)/2, (rootY+l1Y[1])/2+20, fmt(c.pY1), "tprob", yellow);
+    label(l1X+14, l1Y[0]+5, "1-ին՝ կանաչ", "tlabel");
+    label(l1X+14, l1Y[1]+5, "1-ին՝ դեղին", "tlabel");
+
+    // level 2 from green
+    branch(l1X, l1Y[0], l2X, l2Y[0][0]);
+    branch(l1X, l1Y[0], l2X, l2Y[0][1]);
+    node(l2X, l2Y[0][0], green); node(l2X, l2Y[0][1], yellow);
+    label((l1X+l2X)/2, (l1Y[0]+l2Y[0][0])/2-10, fmt(c.pG2_G1), "tprob", green);
+    label((l1X+l2X)/2, (l1Y[0]+l2Y[0][1])/2+18, fmt(c.pY2_G1), "tprob", yellow);
+    label(l2X+14, l2Y[0][0]+4, "2-րդ՝ կանաչ  (" + fmt(c.GG) + ")", "tleaf");
+    label(l2X+14, l2Y[0][1]+4, "2-րդ՝ դեղին  (" + fmt(c.GY) + ")", "tleaf");
+
+    // level 2 from yellow
+    branch(l1X, l1Y[1], l2X, l2Y[1][0]);
+    branch(l1X, l1Y[1], l2X, l2Y[1][1]);
+    node(l2X, l2Y[1][0], green); node(l2X, l2Y[1][1], yellow);
+    label((l1X+l2X)/2, (l1Y[1]+l2Y[1][0])/2-6, fmt(c.pG2_Y1), "tprob", green);
+    label((l1X+l2X)/2, (l1Y[1]+l2Y[1][1])/2+20, fmt(c.pY2_Y1), "tprob", yellow);
+    label(l2X+14, l2Y[1][0]+4, "2-րդ՝ կանաչ  (" + fmt(c.YG) + ")", "tleaf");
+    label(l2X+14, l2Y[1][1]+4, "2-րդ՝ դեղին  (" + fmt(c.YY) + ")", "tleaf");
+  }
+
+  function drawTable(c){
+    var rows = [
+      ["🟢🟢 Կանաչ, ապա կանաչ", fmt(c.pG1)+" · "+fmt(c.pG2_G1), c.GG],
+      ["🟢🟡 Կանաչ, ապա դեղին", fmt(c.pG1)+" · "+fmt(c.pY2_G1), c.GY],
+      ["🟡🟢 Դեղին, ապա կանաչ", fmt(c.pY1)+" · "+fmt(c.pG2_Y1), c.YG],
+      ["🟡🟡 Դեղին, ապա դեղին", fmt(c.pY1)+" · "+fmt(c.pY2_Y1), c.YY]
+    ];
+    var body = $("resultsBody");
+    body.innerHTML = "";
+    var sum = 0;
+    rows.forEach(function(r){
+      sum += r[2];
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td>"+r[0]+"</td><td>"+r[1]+"</td><td class='num'>"+fmt(r[2])+"</td>";
+      body.appendChild(tr);
+    });
+    $("sumCell").textContent = fmt(sum);
+  }
+
+  function updateBadge(c){
+    var b = $("badge");
+    if (c.withRepl){
+      b.className = "badge indep";
+      b.innerHTML = "<span class='dot' style='background:var(--accent-2)'></span>Անկախ պատահույթներ";
+    } else {
+      b.className = "badge dep";
+      b.innerHTML = "<span class='dot' style='background:var(--yellow)'></span>Կախյալ պատահույթներ";
+    }
+  }
+
+  function render(){
+    var c = compute();
+    drawTree(c);
+    drawTable(c);
+    updateBadge(c);
+  }
+
+  function setMode(mode){
+    state.mode = mode;
+    btnWith.classList.toggle("on", mode === "with");
+    btnWithout.classList.toggle("on", mode === "without");
+    render();
+  }
+
+  btnWith.addEventListener("click", function(){ setMode("with"); });
+  btnWithout.addEventListener("click", function(){ setMode("without"); });
+
+  function bindStepper(input, key){
+    input.addEventListener("change", function(){
+      state[key] = clamp(parseInt(input.value, 10));
+      input.value = state[key];
+      render();
+    });
+  }
+  bindStepper(greenInput, "green");
+  bindStepper(yellowInput, "yellow");
+
+  document.querySelectorAll("[data-step]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var key = btn.getAttribute("data-for");
+      var input = key === "green" ? greenInput : yellowInput;
+      state[key] = clamp(state[key] + parseInt(btn.getAttribute("data-step"), 10));
+      input.value = state[key];
+      render();
+    });
+  });
+
+  // Guided-investigation drafts: per-viewer convenience only, never required to work.
+  document.querySelectorAll("textarea[data-key]").forEach(function(ta){
+    var key = "indep-dep-" + ta.getAttribute("data-key");
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved) ta.value = saved;
+    } catch(e){}
+    ta.addEventListener("input", function(){
+      try { localStorage.setItem(key, ta.value); } catch(e){}
+    });
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Արդա՞ր է արդյոք խաղը</title>
+<style>
+/* Layout: tab bar switching between three financial scenarios (lottery / insurance / investment), each a self-contained calculator card; investigation card at the bottom. House palette shared with the chapter's other models. */
+:root{
+  --bg:#F7F6FB; --surface:#FFFFFF; --ink:#211F2E; --ink-soft:#5B5870;
+  --accent:#3A3878; --accent-2:#1F6E63; --green:#2F8F5B; --red:#C34F4F; --yellow:#C98A12;
+  --line:#E4E1EE; --shadow:0 1px 2px rgba(33,31,46,.06), 0 6px 20px rgba(33,31,46,.06);
+  --font-display:"Noto Serif Armenian", Georgia, serif;
+  --font-body:"Noto Sans Armenian", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+    --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+    --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+  --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+  --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--font-body); padding:24px 16px 40px; max-width:760px; margin:0 auto}
+h1{font-family:var(--font-display); font-weight:700; font-size:clamp(22px,5vw,30px); margin:4px 0 6px; text-wrap:balance; color:var(--accent)}
+.lede{color:var(--ink-soft); line-height:1.65; margin:0 0 18px; font-size:15px}
+.tabs{display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap}
+.tabs button{
+  flex:1; min-width:120px; border:1.5px solid var(--line); background:var(--surface);
+  color:var(--ink-soft); font-family:var(--font-body); font-weight:700; font-size:13.5px;
+  border-radius:11px; padding:11px 10px; cursor:pointer; transition:.15s; box-shadow:var(--shadow);
+}
+.tabs button.active{border-color:var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 10%, transparent)}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 18px 20px; margin-bottom:18px; box-shadow:var(--shadow)}
+.card h2{font-family:var(--font-display); font-size:17px; margin:0 0 12px; color:var(--ink); display:flex; align-items:center; gap:8px}
+.card h2 .n{font-family:var(--font-body); font-size:12px; font-weight:700; color:var(--surface); background:var(--accent-2); border-radius:7px; min-width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px}
+.field{margin-bottom:12px}
+.field label{display:flex; justify-content:space-between; font-size:13.5px; color:var(--ink-soft); margin-bottom:5px; font-weight:600}
+.field label b{color:var(--accent); font-variant-numeric:tabular-nums}
+.field input[type=range]{width:100%}
+.field input[type=number]{
+  width:100%; padding:9px 10px; border-radius:9px; border:1.5px solid var(--line);
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:14.5px;
+  font-variant-numeric:tabular-nums;
+}
+.twocol{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:480px){ .twocol{grid-template-columns:1fr} }
+.stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-top:12px}
+.stat{background:var(--bg); border-radius:10px; padding:10px 8px; text-align:center}
+.stat .lbl{font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em}
+.stat .val{font-family:var(--font-display); font-size:16px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; margin-top:3px}
+.verdict{margin-top:14px; padding:12px 14px; border-radius:11px; font-size:14px; line-height:1.5; font-weight:600}
+.verdict.fair{background:color-mix(in srgb, var(--green) 15%, transparent); color:var(--green)}
+.verdict.org{background:color-mix(in srgb, var(--yellow) 18%, transparent); color:var(--yellow)}
+.verdict.participant{background:color-mix(in srgb, var(--accent-2) 15%, transparent); color:var(--accent-2)}
+.svgwrap{overflow-x:auto; margin-top:12px}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.panels{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width:620px){ .panels{grid-template-columns:1fr} }
+.panel{border:1.5px solid var(--line); border-radius:13px; padding:14px}
+.panel.A{border-left:3px solid var(--accent)}
+.panel.B{border-left:3px solid var(--accent-2)}
+.panel h3{font-family:var(--font-display); font-size:14.5px; margin:0 0 10px; color:var(--ink)}
+.panel.A .stat .val{color:var(--accent)}
+.panel.B .stat .val{color:var(--accent-2)}
+[hidden]{display:none!important}
+.quest{border-top:1px dashed var(--line); padding:16px 0}
+.quest:first-of-type{border-top:none; padding-top:4px}
+.quest p.q{font-weight:600; margin:0 0 8px; line-height:1.5}
+.quest textarea{
+  width:100%; min-height:56px; resize:vertical; border:1.5px solid var(--line);
+  border-radius:10px; padding:9px 11px; font-family:var(--font-body); font-size:14px;
+  background:var(--bg); color:var(--ink); margin-bottom:8px;
+}
+details.reveal summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"💡 "}
+details.reveal .ans{margin-top:8px; padding:10px 12px; background:color-mix(in srgb, var(--accent-2) 10%, transparent); border-radius:9px; font-size:13.5px; line-height:1.55; color:var(--ink)}
+footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.6}
+</style>
+</head>
+<body>
+<h1>Արդա՞ր է արդյոք խաղը</h1>
+<p class="lede">Երեք ֆինանսական իրավիճակ, ինչպես §5-ում. վիճակախաղ, ապահովագրություն և ներդրում։ Փոփոխի՛ր թվերը և տե՛ս, թե ինչպես է ակնկալվող արժեքը (E(X)) և ռիսկը (D(X), σ(X)) որոշում, թե ում օգտին է աշխատում գործարքը։</p>
+
+<div class="tabs">
+  <button class="tab active" data-tab="lottery" type="button">🎟️ Վիճակախաղ</button>
+  <button class="tab" data-tab="insurance" type="button">🛡️ Ապահովագրություն</button>
+  <button class="tab" data-tab="invest" type="button">📈 Ներդրում</button>
+</div>
+
+<!-- ===== TAB 1: LOTTERY / FAIR PRICE ===== -->
+<div id="tabLottery">
+  <div class="card">
+    <h2><span class="n">1</span>Վիճակախաղի տոմս</h2>
+    <div class="field">
+      <label>Տոմսի գինը <b id="priceVal">100</b> դրամ</label>
+      <input type="range" id="priceSlider" min="0" max="500" step="5" value="100">
+    </div>
+    <div class="field">
+      <label>Հաղթանակի հավանականությունը <b id="pWinVal">0,001</b></label>
+      <input type="range" id="pWinSlider" min="0.0001" max="0.02" step="0.0001" value="0.001">
+    </div>
+    <div class="field">
+      <label>Հաղթանակի գումարը <b id="prizeVal">50 000</b> դրամ</label>
+      <input type="range" id="prizeSlider" min="1000" max="200000" step="1000" value="50000">
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">E(շահում)</div><div class="val" id="eWin">—</div></div>
+      <div class="stat"><div class="lbl">Արդար գին</div><div class="val" id="fairPrice">—</div></div>
+      <div class="stat"><div class="lbl">E(X) զուտ</div><div class="val" id="netE">—</div></div>
+    </div>
+    <div class="svgwrap"><svg id="lotteryBars" viewBox="0 0 680 120"></svg></div>
+    <div class="verdict" id="lotteryVerdict"></div>
+  </div>
+</div>
+
+<!-- ===== TAB 2: INSURANCE / LAW OF LARGE NUMBERS ===== -->
+<div id="tabInsurance" hidden>
+  <div class="card">
+    <h2><span class="n">1</span>Ապահովագրական պայմանագիր</h2>
+    <div class="field">
+      <label>Ապահովագրավճարը <b id="premVal">20 000</b> դրամ</label>
+      <input type="range" id="premSlider" min="1000" max="100000" step="1000" value="20000">
+    </div>
+    <div class="field">
+      <label>Վթարի հավանականությունը <b id="pClaimVal">0,02</b></label>
+      <input type="range" id="pClaimSlider" min="0.001" max="0.2" step="0.001" value="0.02">
+    </div>
+    <div class="field">
+      <label>Վճարվող գումարը վթարի դեպքում <b id="payoutVal">800 000</b> դրամ</label>
+      <input type="range" id="payoutSlider" min="50000" max="3000000" step="10000" value="800000">
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">E(X), 1 պայմանագիր</div><div class="val" id="insE1">—</div></div>
+      <div class="stat"><div class="lbl">σ(X), 1 պայմանագիր</div><div class="val" id="insSigma1">—</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="n">2</span>Մեծ թվերի էֆեկտը</h2>
+    <div class="field">
+      <label>Պայմանագրերի թիվը (n) <b id="nContractsVal">1</b></label>
+      <input type="range" id="nContractsSlider" min="0" max="4" step="0.01" value="0">
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lbl">E(S)</div><div class="val" id="insES">—</div></div>
+      <div class="stat"><div class="lbl">σ(S)</div><div class="val" id="insSigmaS">—</div></div>
+      <div class="stat"><div class="lbl">σ(S) / E(S)</div><div class="val" id="insRelRisk">—</div></div>
+    </div>
+    <div class="svgwrap"><svg id="riskChart" viewBox="0 0 680 200"></svg></div>
+    <p class="note" style="font-size:13px;color:var(--ink-soft);line-height:1.5;margin-top:8px">Հորիզոնական առանցքը լոգարիթմական է (1-ից մինչև 10&nbsp;000 պայմանագիր)։ Կարմիր կետը ցույց է տալիս ընթացիկ n-ը։</p>
+  </div>
+</div>
+
+<!-- ===== TAB 3: INVESTMENT RISK COMPARISON ===== -->
+<div id="tabInvest" hidden>
+  <div class="card">
+    <h2><span class="n">1</span>Համեմատիր երկու ներդրում</h2>
+    <div class="panels">
+      <div class="panel A">
+        <h3>Տարբերակ Ա</h3>
+        <div class="field">
+          <label>Հաջողության հավանականություն <b id="pAVal">0,5</b></label>
+          <input type="range" id="pASlider" min="0" max="1" step="0.01" value="0.5">
+        </div>
+        <div class="field">
+          <label>Եկամուտ հաջողության դեպքում <b id="payA1Val">200 000</b></label>
+          <input type="range" id="payA1Slider" min="0" max="500000" step="5000" value="200000">
+        </div>
+        <div class="field">
+          <label>Եկամուտ ձախողման դեպքում <b id="payA2Val">0</b></label>
+          <input type="range" id="payA2Slider" min="0" max="500000" step="5000" value="0">
+        </div>
+        <div class="svgwrap"><svg id="svgA" viewBox="0 0 300 110"></svg></div>
+        <div class="stats">
+          <div class="stat"><div class="lbl">E(Ա)</div><div class="val" id="eA">—</div></div>
+          <div class="stat"><div class="lbl">σ(Ա)</div><div class="val" id="sA">—</div></div>
+        </div>
+      </div>
+      <div class="panel B">
+        <h3>Տարբերակ Բ</h3>
+        <div class="field">
+          <label>Հաջողության հավանականություն <b id="pBVal">0,8</b></label>
+          <input type="range" id="pBSlider" min="0" max="1" step="0.01" value="0.8">
+        </div>
+        <div class="field">
+          <label>Եկամուտ հաջողության դեպքում <b id="payB1Val">120 000</b></label>
+          <input type="range" id="payB1Slider" min="0" max="500000" step="5000" value="120000">
+        </div>
+        <div class="field">
+          <label>Եկամուտ ձախողման դեպքում <b id="payB2Val">20 000</b></label>
+          <input type="range" id="payB2Slider" min="0" max="500000" step="5000" value="20000">
+        </div>
+        <div class="svgwrap"><svg id="svgB" viewBox="0 0 300 110"></svg></div>
+        <div class="stats">
+          <div class="stat"><div class="lbl">E(Բ)</div><div class="val" id="eB">—</div></div>
+          <div class="stat"><div class="lbl">σ(Բ)</div><div class="val" id="sB">—</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="verdict participant" id="investVerdict"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span>Հետազոտական մաս</h2>
+
+  <div class="quest">
+    <p class="q">1) «Վիճակախաղ» ներդիրում կարգավորի՛ր տոմսի գինը այնպես, որ այն ճիշտ հավասար լինի «Արդար գին»-ին։ Ի՞նչ է ցույց տալիս E(X) զուտ-ը այդ պահին։ Իսկ իրականում խաղատներն ու վիճակախաղերը սովորաբար ո՞ր ուղղությամբ են շեղում գինը։</p>
+    <textarea data-key="fin-q1" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Երբ տոմսի գինը ճիշտ հավասար է արդար գնին, E(X) զուտ = 0՝ խաղն արդար է։ Իրականում կազմակերպիչները գինը սահմանում են ավելի բարձր, քան արդար գինը, որպեսզի իրենց ակնկալվող շահույթը դրական լինի։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">2) «Ապահովագրություն» ներդիրում մեծացրո՛ւ n-ը մինչև 10 000։ Ինչպե՞ս է փոխվում σ(S)/E(S) հարաբերակցությունը։ Ինչու՞ է սա բացատրում, թե ինչու ապահովագրական ընկերությունները կարող են կանխատեսելիորեն աշխատել շահույթով։</p>
+    <textarea data-key="fin-q2" placeholder="Գրի՛ր քո բացատրությունը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">n-ի մեծացմանը զուգընթաց σ(S)/E(S) հարաբերական ռիսկը կտրուկ նվազում է (քանի որ E(S)-ը մեծանում է ուղիղ համեմատական n-ին, իսկ σ(S)-ը՝ միայն √n-ին)։ Հենց սա է թույլ տալիս ընկերությանը վստահ լինել երկարաժամկետ շահութաբերության մեջ՝ չնայած մեկ առանձին պայմանագրի անկանխատեսելիությանը։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">3) «Ներդրում» ներդիրում կարգավորի՛ր երկու տարբերակների արժեքներն այնպես, որ E(Ա) = E(Բ), բայց σ(Ա)-ն լինի զգալիորեն ավելի մեծ, քան σ(Բ)-ն։ Ո՞ր տարբերակը կընտրեր ռիսկից խուսափող ներդրողը, և ինչու՞։</p>
+    <textarea data-key="fin-q3" placeholder="Գրի՛ր քո պատասխանը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Հավասար ակնկալվող եկամտի դեպքում ռիսկից խուսափող ներդրողը կընտրի ավելի փոքր σ ունեցող տարբերակը, քանի որ դրա արդյունքներն ավելի կանխատեսելի են, նույնիսկ եթե երկուսի միջին եկամուտն էլ նույնն է։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">4) Քննադատական մտածողություն. ինչպիսի՞ հաճախորդի համար (ի՞նչ իրավիճակում) կարող է ողջամիտ լինել ընտրել ավելի մեծ σ ունեցող, բայց նույն E(X)-ով տարբերակը՝ փոքր σ-ով տարբերակի փոխարեն։</p>
+    <textarea data-key="fin-q4" placeholder="Գրի՛ր քո օրինակը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Օրինակ՝ մի հաճախորդ, ում արդեն կա կայուն եկամտի այլ աղբյուր և ով փնտրում է հնարավորություն «կտրուկ շրջադարձի» համար (օրինակ՝ երիտասարդ ներդրող՝ երկար ժամանակահատվածով), կարող է գիտակցաբար ընտրել ավելի ռիսկային տարբերակը՝ հույս ունենալով բացառիկ մեծ արդյունքի, և ի վիճակի լինելով դիմանալու հնարավոր կորստին։</div></details>
+  </div>
+</div>
+
+<footer>Փոքրիկ ինտերակտիվ գործիք՝ §5-ի («Հավանականությունը ֆինանսական որոշումներում») ուսումնասիրության համար։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  function fmt(x, d){
+    d = d===undefined ? 0 : d;
+    var r = Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+    var s = r.toFixed(d);
+    var parts = s.split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+    s = parts.join(",");
+    return s.replace("-", "−");
+  }
+  function fmtP(x){
+    var s = x.toFixed(4).replace(/0+$/,"").replace(/,$/,"");
+    if(s.endsWith(".")) s = s.slice(0,-1);
+    return s.replace(".", ",");
+  }
+
+  function svgEl(tag, attrs){
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(var k in attrs){ el.setAttribute(k, attrs[k]); }
+    return el;
+  }
+  function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  // ---------- tab switching ----------
+  var tabs = document.querySelectorAll(".tab");
+  var views = { lottery: document.getElementById("tabLottery"), insurance: document.getElementById("tabInsurance"), invest: document.getElementById("tabInvest") };
+  tabs.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      tabs.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      Object.keys(views).forEach(function(k){ views[k].hidden = (k !== btn.dataset.tab); });
+    });
+  });
+
+  // ================= TAB 1: LOTTERY =================
+  var priceSlider = document.getElementById("priceSlider");
+  var pWinSlider = document.getElementById("pWinSlider");
+  var prizeSlider = document.getElementById("prizeSlider");
+
+  function renderLottery(){
+    var price = parseFloat(priceSlider.value);
+    var pWin = parseFloat(pWinSlider.value);
+    var prize = parseFloat(prizeSlider.value);
+    document.getElementById("priceVal").textContent = fmt(price);
+    document.getElementById("pWinVal").textContent = fmtP(pWin);
+    document.getElementById("prizeVal").textContent = fmt(prize);
+
+    var eWin = prize * pWin;
+    var fairPrice = eWin;
+    var netE = eWin - price;
+
+    document.getElementById("eWin").textContent = fmt(eWin,1) + " դր.";
+    document.getElementById("fairPrice").textContent = fmt(fairPrice,1) + " դր.";
+    document.getElementById("netE").textContent = fmt(netE,1) + " դր.";
+
+    var svg = document.getElementById("lotteryBars");
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var W=680, H=120, padL=120, padR=40, padT=16, padB=20;
+    var maxV = Math.max(price, fairPrice, 1) * 1.15;
+    function xScale(v){ return padL + (v/maxV)*(W-padL-padR); }
+    var rows = [ {label:"Իրական գին", v:price, color:cssVar("--accent")}, {label:"Արդար գին", v:fairPrice, color:cssVar("--accent-2")} ];
+    var rowH = 34, gap = 14;
+    rows.forEach(function(r, i){
+      var y = padT + i*(rowH+gap);
+      svg.appendChild(svgEl("text", {x:padL-10, y:y+rowH/2+4, "text-anchor":"end", "font-size":12.5, fill:cssVar("--ink-soft"), "font-weight":600})).textContent = r.label;
+      svg.appendChild(svgEl("rect", {x:padL, y:y, width:Math.max(xScale(r.v)-padL,2), height:rowH, rx:6, fill:r.color, "fill-opacity":0.85}));
+      svg.appendChild(svgEl("text", {x:xScale(r.v)+8, y:y+rowH/2+4, "font-size":12.5, fill:cssVar("--ink"), "font-weight":700})).textContent = fmt(r.v,1) + " դր.";
+    });
+
+    var verdict = document.getElementById("lotteryVerdict");
+    if(Math.abs(netE) < Math.max(fairPrice,1)*0.01){
+      verdict.className = "verdict fair";
+      verdict.textContent = "Արդար խաղ. E(X) ≈ 0: մասնակցի ակնկալվող զուտ արդյունքը մոտավորապես զրո է։";
+    } else if(netE < 0){
+      verdict.className = "verdict org";
+      verdict.textContent = "Կազմակերպչի օգտին. մասնակցի ակնկալվող զուտ կորուստը կազմում է " + fmt(Math.abs(netE),1) + " դրամ՝ ամեն խաղարկության համար։";
+    } else {
+      verdict.className = "verdict participant";
+      verdict.textContent = "Մասնակցի օգտին. ակնկալվող զուտ շահույթը կազմում է " + fmt(netE,1) + " դրամ (իրական կյանքում հազվադեպ իրավիճակ է)։";
+    }
+  }
+  [priceSlider, pWinSlider, prizeSlider].forEach(function(el){ el.addEventListener("input", renderLottery); });
+
+  // ================= TAB 2: INSURANCE =================
+  var premSlider = document.getElementById("premSlider");
+  var pClaimSlider = document.getElementById("pClaimSlider");
+  var payoutSlider = document.getElementById("payoutSlider");
+  var nContractsSlider = document.getElementById("nContractsSlider");
+
+  function insuranceStats1(prem, pClaim, payout){
+    var xNo = prem, xYes = prem - payout;
+    var pNo = 1 - pClaim, pYes = pClaim;
+    var E = xNo*pNo + xYes*pYes;
+    var E2 = xNo*xNo*pNo + xYes*xYes*pYes;
+    var D = Math.max(E2 - E*E, 0);
+    return { E:E, D:D, sigma:Math.sqrt(D) };
+  }
+
+  function nFromSlider(v){
+    // v in [0,4] maps log-scale to n in [1, 10000]
+    return Math.round(Math.pow(10, v));
+  }
+
+  function renderInsurance(){
+    var prem = parseFloat(premSlider.value);
+    var pClaim = parseFloat(pClaimSlider.value);
+    var payout = parseFloat(payoutSlider.value);
+    document.getElementById("premVal").textContent = fmt(prem);
+    document.getElementById("pClaimVal").textContent = fmtP(pClaim);
+    document.getElementById("payoutVal").textContent = fmt(payout);
+
+    var st1 = insuranceStats1(prem, pClaim, payout);
+    document.getElementById("insE1").textContent = fmt(st1.E,1) + " դր.";
+    document.getElementById("insSigma1").textContent = fmt(st1.sigma,1) + " դր.";
+
+    var n = nFromSlider(parseFloat(nContractsSlider.value));
+    document.getElementById("nContractsVal").textContent = fmt(n);
+    var ES = n*st1.E, sigmaS = Math.sqrt(n)*st1.sigma;
+    var relRisk = Math.abs(ES) > 0.0001 ? Math.abs(sigmaS/ES)*100 : NaN;
+    document.getElementById("insES").textContent = fmt(ES,0) + " դր.";
+    document.getElementById("insSigmaS").textContent = fmt(sigmaS,0) + " դր.";
+    document.getElementById("insRelRisk").textContent = isFinite(relRisk) ? fmt(relRisk,1) + "%" : "—";
+
+    drawRiskChart(st1, n);
+  }
+
+  function drawRiskChart(st1, currentN){
+    var svg = document.getElementById("riskChart");
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var W=680, H=200, padL=56, padR=20, padT=20, padB=36;
+    var plotW=W-padL-padR, plotH=H-padT-padB;
+    var ink = cssVar("--ink"), inkSoft = cssVar("--ink-soft"), accent2 = cssVar("--accent-2"), line = cssVar("--line"), red = cssVar("--red");
+
+    var logMin=0, logMax=4; // n from 1 to 10000
+    var pts = [];
+    for(var lv=logMin; lv<=logMax+0.001; lv+=0.05){
+      var n = Math.pow(10, lv);
+      var ES = n*st1.E, sigmaS = Math.sqrt(n)*st1.sigma;
+      var rr = Math.abs(ES) > 0.0001 ? Math.abs(sigmaS/ES)*100 : 0;
+      pts.push([lv, rr]);
+    }
+    var maxRR = Math.max.apply(null, pts.map(function(p){return p[1];})) || 1;
+    function xScale(lv){ return padL + (lv-logMin)/(logMax-logMin)*plotW; }
+    function yScale(rr){ return padT + (1 - Math.min(rr,maxRR)/maxRR)*plotH; }
+
+    svg.appendChild(svgEl("line", {x1:padL, y1:padT, x2:padL, y2:H-padB, stroke:line, "stroke-width":1.5}));
+    svg.appendChild(svgEl("line", {x1:padL, y1:H-padB, x2:W-padR, y2:H-padB, stroke:line, "stroke-width":1.5}));
+
+    [0,1,2,3,4].forEach(function(lv){
+      var x = xScale(lv);
+      svg.appendChild(svgEl("line", {x1:x, y1:padT, x2:x, y2:H-padB, stroke:line, "stroke-width":1, "stroke-dasharray":"2,4"}));
+      svg.appendChild(svgEl("text", {x:x, y:H-padB+16, "text-anchor":"middle", "font-size":11, fill:inkSoft})).textContent = fmt(Math.pow(10,lv),0);
+    });
+
+    var d = "";
+    pts.forEach(function(p, i){
+      var x = xScale(p[0]), y = yScale(p[1]);
+      d += (i===0?"M":"L") + x.toFixed(1) + "," + y.toFixed(1) + " ";
+    });
+    svg.appendChild(svgEl("path", {d:d, fill:"none", stroke:accent2, "stroke-width":2.5}));
+
+    var curLv = Math.log10(Math.max(currentN,1));
+    var curRR = Math.abs(currentN*st1.E) > 0.0001 ? Math.abs(Math.sqrt(currentN)*st1.sigma/(currentN*st1.E))*100 : 0;
+    svg.appendChild(svgEl("circle", {cx:xScale(curLv), cy:yScale(curRR), r:5.5, fill:red}));
+    svg.appendChild(svgEl("text", {x:xScale(curLv), y:yScale(curRR)-12, "text-anchor":"middle", "font-size":11.5, fill:red, "font-weight":700})).textContent = fmt(curRR,1) + "%";
+
+    svg.appendChild(svgEl("text", {x:12, y:padT+4, "font-size":11, fill:inkSoft, transform:"rotate(-90 12 "+(padT+4)+")"})).textContent = "";
+    svg.appendChild(svgEl("text", {x:padL-44, y:padT-4, "font-size":10.5, fill:inkSoft})).textContent = "σ(S)/E(S)";
+    svg.appendChild(svgEl("text", {x:(padL+W-padR)/2, y:H-6, "text-anchor":"middle", "font-size":11.5, fill:inkSoft})).textContent = "Պայմանագրերի թիվը n (լոգարիթմական առանցք)";
+  }
+  [premSlider, pClaimSlider, payoutSlider, nContractsSlider].forEach(function(el){ el.addEventListener("input", renderInsurance); });
+
+  // ================= TAB 3: INVESTMENT =================
+  var pASlider=document.getElementById("pASlider"), payA1Slider=document.getElementById("payA1Slider"), payA2Slider=document.getElementById("payA2Slider");
+  var pBSlider=document.getElementById("pBSlider"), payB1Slider=document.getElementById("payB1Slider"), payB2Slider=document.getElementById("payB2Slider");
+
+  function investStats(p1, v1, v2){
+    var p2 = 1-p1;
+    var E = v1*p1 + v2*p2;
+    var E2 = v1*v1*p1 + v2*v2*p2;
+    var D = Math.max(E2-E*E,0);
+    return { E:E, D:D, sigma:Math.sqrt(D), p1:p1, v1:v1, v2:v2 };
+  }
+
+  function drawInvestPanel(svgId, st){
+    var svg = document.getElementById(svgId);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var W=300, H=110, padL=20, padR=20, axisY=70;
+    var color = svgId === "svgA" ? cssVar("--accent") : cssVar("--accent-2");
+    var ink = cssVar("--ink"), inkSoft = cssVar("--ink-soft"), line = cssVar("--line");
+    var lo = Math.min(st.v1, st.v2, st.E), hi = Math.max(st.v1, st.v2, st.E);
+    var span = Math.max(hi-lo, 1);
+    var domainLo = lo - span*0.15, domainHi = hi + span*0.15;
+    function xScale(v){ return padL + (v-domainLo)/(domainHi-domainLo)*(W-padL-padR); }
+
+    svg.appendChild(svgEl("line", {x1:padL-6, y1:axisY, x2:W-padR+6, y2:axisY, stroke:line, "stroke-width":1.5}));
+
+    [ {v:st.v1, p:st.p1, label:"հաջողություն"}, {v:st.v2, p:1-st.p1, label:"ձախողում"} ].forEach(function(pt){
+      var cx = xScale(pt.v);
+      var r = 7 + 15*Math.sqrt(Math.max(pt.p,0));
+      svg.appendChild(svgEl("circle", {cx:cx, cy:axisY, r:r, fill:color, "fill-opacity":0.8}));
+      svg.appendChild(svgEl("text", {x:cx, y:axisY-r-7, "text-anchor":"middle", "font-size":10.5, fill:ink, "font-weight":700})).textContent = fmt(pt.v,0);
+      svg.appendChild(svgEl("text", {x:cx, y:axisY+r+15, "text-anchor":"middle", "font-size":9.5, fill:inkSoft})).textContent = fmtP(pt.p);
+    });
+
+    var ex = xScale(st.E);
+    svg.appendChild(svgEl("polygon", {points:(ex-7)+","+(axisY+24)+" "+(ex+7)+","+(axisY+24)+" "+ex+","+(axisY+11), fill:ink}));
+    svg.appendChild(svgEl("text", {x:ex, y:axisY+38, "text-anchor":"middle", "font-size":10.5, fill:ink, "font-weight":700})).textContent = "E=" + fmt(st.E,0);
+  }
+
+  function renderInvest(){
+    var pA = parseFloat(pASlider.value), a1 = parseFloat(payA1Slider.value), a2 = parseFloat(payA2Slider.value);
+    var pB = parseFloat(pBSlider.value), b1 = parseFloat(payB1Slider.value), b2 = parseFloat(payB2Slider.value);
+    document.getElementById("pAVal").textContent = fmtP(pA);
+    document.getElementById("payA1Val").textContent = fmt(a1);
+    document.getElementById("payA2Val").textContent = fmt(a2);
+    document.getElementById("pBVal").textContent = fmtP(pB);
+    document.getElementById("payB1Val").textContent = fmt(b1);
+    document.getElementById("payB2Val").textContent = fmt(b2);
+
+    var stA = investStats(pA, a1, a2);
+    var stB = investStats(pB, b1, b2);
+    document.getElementById("eA").textContent = fmt(stA.E,0);
+    document.getElementById("sA").textContent = fmt(stA.sigma,0);
+    document.getElementById("eB").textContent = fmt(stB.E,0);
+    document.getElementById("sB").textContent = fmt(stB.sigma,0);
+    drawInvestPanel("svgA", stA);
+    drawInvestPanel("svgB", stB);
+
+    var verdict = document.getElementById("investVerdict");
+    var sameE = Math.abs(stA.E - stB.E) < Math.max(Math.abs(stA.E),1)*0.02;
+    if(sameE){
+      var safer = stA.sigma < stB.sigma ? "Ա" : (stB.sigma < stA.sigma ? "Բ" : null);
+      verdict.textContent = safer
+        ? "Երկու տարբերակների ակնկալվող եկամուտը մոտավորապես հավասար է, բայց Տարբերակ " + safer + "-ն ունի զգալիորեն փոքր ստանդարտ շեղում, հետևաբար այն ավելի քիչ ռիսկային է։"
+        : "Երկու տարբերակներն ունեն մոտավորապես հավասար ակնկալվող եկամուտ և ռիսկ։";
+    } else {
+      var better = stA.E > stB.E ? "Ա" : "Բ";
+      verdict.textContent = "Ակնկալվող եկամուտները տարբեր են (Տարբերակ " + better + "-ի E(X)-ն ավելի մեծ է), ուստի համեմատությունը բարդանում է. պետք է կշռել թե՛ եկամուտը, թե՛ ռիսկը։";
+    }
+  }
+  [pASlider,payA1Slider,payA2Slider,pBSlider,payB1Slider,payB2Slider].forEach(function(el){ el.addEventListener("input", renderInvest); });
+
+  // ---------- investigation drafts ----------
+  document.querySelectorAll(".quest textarea[data-key]").forEach(function(ta){
+    var key = "financial-prob-" + ta.getAttribute("data-key");
+    try{
+      var saved = localStorage.getItem(key);
+      if(saved) ta.value = saved;
+    }catch(e){}
+    ta.addEventListener("input", function(){
+      try{ localStorage.setItem(key, ta.value); }catch(e){}
+    });
+  });
+
+  renderLottery();
+  renderInsurance();
+  renderInvest();
+})();
+</script>
+
+</body>
+</html>

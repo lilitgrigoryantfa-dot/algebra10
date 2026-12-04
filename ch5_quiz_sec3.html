@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Թեստ. Մաթ. սպասում և դիսպերսիա</title>
+<style>
+/* Layout: single quiz card, one question at a time, progress bar above, results screen replaces it at the end. House palette shared with the chapter's other interactive models. */
+:root{
+  --bg:#F7F6FB; --surface:#FFFFFF; --ink:#211F2E; --ink-soft:#5B5870;
+  --accent:#3A3878; --accent-2:#1F6E63; --green:#2F8F5B; --red:#C34F4F; --yellow:#C98A12;
+  --line:#E4E1EE; --shadow:0 1px 2px rgba(33,31,46,.06), 0 6px 20px rgba(33,31,46,.06);
+  --font-display:"Noto Serif Armenian", Georgia, serif;
+  --font-body:"Noto Sans Armenian", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+    --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+    --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+  --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+  --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--font-body); padding:24px 16px 40px; max-width:700px; margin:0 auto}
+h1{font-family:var(--font-display); font-weight:700; font-size:clamp(21px,5vw,27px); margin:4px 0 6px; text-wrap:balance; color:var(--accent)}
+.lede{color:var(--ink-soft); line-height:1.6; margin:0 0 18px; font-size:14.5px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.progress-wrap{flex:1; min-width:140px}
+.progress-track{height:8px; border-radius:99px; background:var(--line); overflow:hidden}
+.progress-fill{height:100%; background:var(--accent-2); border-radius:99px; transition:width .25s}
+.progress-label{font-size:12.5px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums}
+.score-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; font-size:13.5px; font-weight:700; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow)}
+.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px}
+.qtext{font-family:var(--font-display); font-size:17px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
+details.hint{margin-bottom:16px}
+details.hint summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
+details.hint summary::-webkit-details-marker{display:none}
+details.hint summary::before{content:"\1F4A1 "}
+details.hint .hinttext{margin-top:7px; padding:9px 11px; background:color-mix(in srgb, var(--accent-2) 10%, transparent); border-radius:9px; font-size:13.5px; line-height:1.5}
+.opts{display:flex; flex-direction:column; gap:9px; margin-bottom:14px}
+.opt{text-align:left; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); border-radius:11px; padding:11px 14px; font-family:var(--font-body); font-size:14.5px; line-height:1.4; cursor:pointer; transition:.12s; display:flex; align-items:flex-start; gap:10px}
+.opt .mark{flex:0 0 auto; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:1px}
+.opt:hover:not(.locked){border-color:var(--accent)}
+.opt.correct{border-color:var(--green); background:color-mix(in srgb, var(--green) 14%, var(--bg))}
+.opt.correct .mark{background:var(--green); border-color:var(--green); color:#fff}
+.opt.wrong{border-color:var(--red); background:color-mix(in srgb, var(--red) 12%, var(--bg))}
+.opt.wrong .mark{background:var(--red); border-color:var(--red); color:#fff}
+.opt.locked{cursor:default}
+.explain{display:none; padding:12px 14px; border-radius:11px; background:color-mix(in srgb, var(--accent) 9%, transparent); font-size:14px; line-height:1.55; margin-bottom:16px}
+.explain b{color:var(--accent)}
+.navrow{display:flex; justify-content:flex-end}
+.btn{border:none; background:var(--accent); color:#fff; font-family:var(--font-body); font-weight:700; font-size:14.5px; padding:11px 22px; border-radius:11px; cursor:pointer; transition:.12s}
+.btn:disabled{opacity:.35; cursor:default}
+.btn.secondary{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
+.results h2{font-family:var(--font-display); font-size:20px; margin:0 0 4px; color:var(--accent)}
+.score-big{font-family:var(--font-display); font-size:44px; font-weight:700; color:var(--accent-2); margin:6px 0 2px; font-variant-numeric:tabular-nums}
+.score-sub{color:var(--ink-soft); font-size:14px; margin:0 0 20px}
+.recap{display:flex; flex-direction:column; gap:8px; margin-bottom:20px}
+.recap-item{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13.5px; line-height:1.45}
+.recap-item .icon{flex:0 0 auto; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; margin-top:1px}
+.recap-item .icon.ok{background:var(--green)}
+.recap-item .icon.bad{background:var(--red)}
+footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Թեստ. Մաթ. սպասում և դիսպերսիա</h1>
+<p class="lede">Տասը հարց՝ մաթեմատիկական սպասման, դիսպերսիայի և ստանդարտ շեղման հասկացությունների և հատկությունների շուրջ։</p>
+
+<div id="quizView">
+  <div class="topbar">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progFill" style="width:10%"></div></div>
+      <div class="progress-label" id="progLabel">Հարց 1 / 10</div>
+    </div>
+    <span class="score-badge" id="scoreBadge">Միավոր 0 / 10</span>
+  </div>
+
+  <div class="card">
+    <p class="qnum" id="qnum">Հարց 1</p>
+    <p class="qtext" id="qtext"></p>
+    <details class="hint" id="hintBox">
+      <summary>Հուշում</summary>
+      <div class="hinttext" id="hinttext"></div>
+    </details>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="navrow"><button class="btn" id="nextBtn" disabled>Հաջորդը</button></div>
+  </div>
+</div>
+
+<div id="resultsView" class="card results" hidden>
+  <h2>Արդյունք</h2>
+  <div class="score-big" id="finalScore">0 / 10</div>
+  <p class="score-sub" id="finalMsg"></p>
+  <div class="recap" id="recap"></div>
+  <button class="btn secondary" id="restartBtn">Նորից փորձել</button>
+</div>
+
+<footer>Ինքնաստուգիչ թեստ՝ §3-ի ուսումնասիրության ամրապնդման համար։</footer>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [{"q": "E(X) մաթեմատիկական սպասման բանաձևն է...", "hint": "Հիշի՛ր §3-ի սահմանումը։", "options": ["x₁+x₂+...+xₙ", "x₁p₁+x₂p₂+...+xₙpₙ", "(x₁+x₂+...+xₙ)/n", "p₁+p₂+...+pₙ"], "correct": 1, "explain": "E(X) = x₁p₁ + x₂p₂ + ... + xₙpₙ, այսինքն՝ արժեքների և իրենց հավանականությունների արտադրյալների գումարը։"}, {"q": "Զառը մեկ անգամ նետելիս որքա՞ն է E(X)-ը։", "hint": "Բոլոր վեց արժեքները հավասարահավանական են, մեկ վեցերորդ հավանականությամբ։", "options": ["3", "3,5", "4", "6"], "correct": 1, "explain": "E(X) = (1+2+3+4+5+6)/6 = 21/6 = 3,5։"}, {"q": "Եթե C-ն հաստատուն է, ապա E(C) հավասար է...", "hint": "Հաստատունը ոչ մի այլ արժեք չի ընդունում, քան իրեն։", "options": ["0", "1", "C", "C²"], "correct": 2, "explain": "Հաստատունի մաթեմատիկական սպասումը հենց ինքն է. E(C) = C։"}, {"q": "D(X)-ի հարմար (այլընտրանքային) հաշվարկային բանաձևն է...", "hint": "Այն ստացվում է, եթե բացենք (X−E(X))² փակագծերը։", "options": ["E(X²) − (E(X))²", "(E(X))² − E(X²)", "E(X) − E(X²)", "E(X²) + (E(X))²"], "correct": 0, "explain": "D(X) = E(X²) − (E(X))², ինչը հաճախ ավելի հարմար է հաշվարկելու համար, քան ուղիղ սահմանումը։"}, {"q": "Եթե C-ն հաստատուն է, ապա D(C) հավասար է...", "hint": "Հաստատունը չի ցրվում իր միջինից, քանի որ ինքն է իր միջինը։", "options": ["C", "C²", "0", "1"], "correct": 2, "explain": "D(C) = 0, քանի որ հաստատունը չունի ցրվածություն՝ միշտ նույն արժեքն է ընդունում։"}, {"q": "σ(X) ստանդարտ շեղումը սահմանվում է որպես...", "hint": "Նշանակումը ցույց է տալիս մեկ գործողություն D(X)-ի վրա։", "options": ["D(X)²", "√D(X) (D(X)-ի քառակուսի արմատը)", "D(X)/E(X)", "E(X) − D(X)"], "correct": 1, "explain": "σ(X)-ը D(X)-ի քառակուսի արմատն է, ինչը թույլ է տալիս արտահայտել ցրվածությունը X-ի հետ նույն չափման միավորով։"}, {"q": "Երկու հաստոց արտադրում են 50 մմ անվանական երկարությամբ դետալ՝ նույն E(X) = 50 մմ-ով, բայց Հաստոց Ա-ի D(X) = 0,5, իսկ Հաստոց Բ-ի՝ D(Y) = 4,5։ Ո՞ր հաստոցն է ավելի կայուն/ճշգրիտ։", "hint": "Փոքր դիսպերսիան նշանակում է ավելի քիչ ցրվածություն միջինի շուրջ։", "options": ["Հաստոց Ա (փոքր D)", "Հաստոց Բ (մեծ D)", "Երկուսն էլ հավասարապես կայուն են", "Հնարավոր չէ որոշել միայն D-ով"], "correct": 0, "explain": "Ավելի փոքր դիսպերսիան (0,5 ընդդեմ 4,5) ցույց է տալիս, որ Հաստոց Ա-ի դետալների չափերը շատ ավելի մոտ են անվանական արժեքին, հետևաբար այն ավելի ճշգրիտ է։"}, {"q": "Եթե X և Y անկախ են, ապա D(X+Y) հավասար է...", "hint": "Սա դիսպերսիայի գումարման հատկությունն է, բայց միայն անկախության պայմանով։", "options": ["D(X) + D(Y)", "D(X) · D(Y)", "D(X) − D(Y)", "(D(X)+D(Y))²"], "correct": 0, "explain": "Եթե X և Y անկախ են, D(X+Y) = D(X) + D(Y)։ Ուշադրություն՝ այս հատկությունը ճշմարիտ չէ կախյալ պատահական մեծությունների համար ընդհանուր դեպքում։"}, {"q": "Խաղացող Ա-ի միավորների D(Ա) = 2, Խաղացող Բ-ի՝ D(Բ) = 50, երկուսի E(X)-ն էլ՝ 20 միավոր։ Ո՞ր խաղացողն է ավելի անկանխատեսելի։", "hint": "Համեմատի՛ր ստանդարտ շեղումները՝ σ(Ա) ≈ 1,41, σ(Բ) ≈ 7,07։", "options": ["Խաղացող Ա", "Խաղացող Բ", "Երկուսն էլ հավասարապես անկանխատեսելի են", "E(X)-ը հավասար է, ուստի տարբերություն չկա"], "correct": 1, "explain": "Խաղացող Բ-ի մեծ դիսպերսիան (50 ընդդեմ 2-ի) նշանակում է, որ նրա արդյունքները շատ ավելի ցրված են խաղ առ խաղ, հետևաբար նա ավելի անկանխատեսելի է։"}, {"q": "Քննադատական մտածողություն. եթե D(X) = 0, ի՞նչ կարելի է ասել X-ի մասին։", "hint": "Մտածի՛ր, թե ինչ դեպքում ցրվածությունը կարող է լինել ուղիղ զրո։", "options": ["X-ը միշտ ընդունում է միևնույն (հաստատուն) արժեքը", "X-ը կարող է ընդունել ցանկացած արժեք", "E(X) պարտադիր հավասար է 0-ի", "Նման դեպք գոյություն չունի"], "correct": 0, "explain": "D(X) = 0 հենարանով ցույց է տալիս, որ X-ի արժեքները ընդհանրապես չեն ցրվում իրենց միջինից, այսինքն՝ X-ը փորձից փորձ միշտ ընդունում է միևնույն արժեքը (դառնում է, ըստ էության, հաստատուն)։"}];
+
+  var state = { idx:0, answered:[], correctFlags:[] };
+
+  var elQnum = document.getElementById("qnum");
+  var elQtext = document.getElementById("qtext");
+  var elHint = document.getElementById("hinttext");
+  var elHintBox = document.getElementById("hintBox");
+  var elOpts = document.getElementById("opts");
+  var elExplain = document.getElementById("explain");
+  var elNext = document.getElementById("nextBtn");
+  var elProgFill = document.getElementById("progFill");
+  var elProgLabel = document.getElementById("progLabel");
+  var elScoreBadge = document.getElementById("scoreBadge");
+  var quizView = document.getElementById("quizView");
+  var resultsView = document.getElementById("resultsView");
+
+  function scoreSoFar(){
+    var s=0;
+    for(var i=0;i<state.correctFlags.length;i++){ if(state.correctFlags[i]) s++; }
+    return s;
+  }
+
+  function renderQuestion(){
+    var i = state.idx;
+    var q = QUESTIONS[i];
+    elQnum.textContent = "Հարց " + (i+1);
+    elQtext.textContent = q.q;
+    elHint.textContent = q.hint;
+    elHintBox.open = false;
+    elExplain.style.display = "none";
+    elExplain.innerHTML = "";
+    elOpts.innerHTML = "";
+    elNext.disabled = true;
+    elNext.textContent = (i === QUESTIONS.length-1) ? "Ավարտել" : "Հաջորդը";
+
+    q.options.forEach(function(optText, oi){
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.type = "button";
+      var mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = String.fromCharCode(65+oi);
+      var label = document.createElement("span");
+      label.textContent = optText;
+      btn.appendChild(mark);
+      btn.appendChild(label);
+      btn.addEventListener("click", function(){ selectOption(oi); });
+      elOpts.appendChild(btn);
+    });
+
+    elProgFill.style.width = ((i+1)/QUESTIONS.length*100) + "%";
+    elProgLabel.textContent = "Հարց " + (i+1) + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+  }
+
+  function selectOption(oi){
+    if(state.answered[state.idx]) return;
+    var q = QUESTIONS[state.idx];
+    state.answered[state.idx] = true;
+    var isCorrect = (oi === q.correct);
+    state.correctFlags[state.idx] = isCorrect;
+
+    var btns = elOpts.querySelectorAll(".opt");
+    btns.forEach(function(b, bi){
+      b.classList.add("locked");
+      if(bi === q.correct) b.classList.add("correct");
+      if(bi === oi && !isCorrect) b.classList.add("wrong");
+    });
+
+    elExplain.style.display = "block";
+    var strong = document.createElement("b");
+    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Ոչ ճիշտ։ ";
+    elExplain.appendChild(strong);
+    elExplain.appendChild(document.createTextNode(q.explain));
+
+    elNext.disabled = false;
+    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+  }
+
+  function renderResults(){
+    quizView.hidden = true;
+    resultsView.hidden = false;
+    var score = scoreSoFar();
+    document.getElementById("finalScore").textContent = score + " / " + QUESTIONS.length;
+    var msg;
+    if(score === QUESTIONS.length) msg = "Գերազանց։ Նյութը հիանալի ես տիրապետում։";
+    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է․ կրկնի՛ր միայն սխալված հարցերը։";
+    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ յուրացված է․ արժե վերանայել տեսությունը։";
+    else msg = "Արժե կրկին կարդալ պարագրաֆի տեսությունը և նորից փորձել։";
+    document.getElementById("finalMsg").textContent = msg;
+
+    var recap = document.getElementById("recap");
+    recap.innerHTML = "";
+    QUESTIONS.forEach(function(q, i){
+      var row = document.createElement("div");
+      row.className = "recap-item";
+      var icon = document.createElement("span");
+      icon.className = "icon " + (state.correctFlags[i] ? "ok" : "bad");
+      icon.textContent = state.correctFlags[i] ? "✓" : "✕";
+      var txt = document.createElement("span");
+      txt.textContent = (i+1) + ") " + q.q + " — Ճիշտ պատասխան. " + q.options[q.correct];
+      row.appendChild(icon);
+      row.appendChild(txt);
+      recap.appendChild(row);
+    });
+  }
+
+  elNext.addEventListener("click", function(){
+    if(state.idx < QUESTIONS.length-1){
+      state.idx++;
+      renderQuestion();
+    } else {
+      renderResults();
+    }
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    state = { idx:0, answered:[], correctFlags:[] };
+    resultsView.hidden = true;
+    quizView.hidden = false;
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>

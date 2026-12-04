@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Թեստ. Դիսկրետ պատահական մեծություններ</title>
+<style>
+/* Layout: single quiz card, one question at a time, progress bar above, results screen replaces it at the end. House palette shared with the chapter's other interactive models. */
+:root{
+  --bg:#F7F6FB; --surface:#FFFFFF; --ink:#211F2E; --ink-soft:#5B5870;
+  --accent:#3A3878; --accent-2:#1F6E63; --green:#2F8F5B; --red:#C34F4F; --yellow:#C98A12;
+  --line:#E4E1EE; --shadow:0 1px 2px rgba(33,31,46,.06), 0 6px 20px rgba(33,31,46,.06);
+  --font-display:"Noto Serif Armenian", Georgia, serif;
+  --font-body:"Noto Sans Armenian", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+    --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+    --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+  --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+  --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--font-body); padding:24px 16px 40px; max-width:700px; margin:0 auto}
+h1{font-family:var(--font-display); font-weight:700; font-size:clamp(21px,5vw,27px); margin:4px 0 6px; text-wrap:balance; color:var(--accent)}
+.lede{color:var(--ink-soft); line-height:1.6; margin:0 0 18px; font-size:14.5px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.progress-wrap{flex:1; min-width:140px}
+.progress-track{height:8px; border-radius:99px; background:var(--line); overflow:hidden}
+.progress-fill{height:100%; background:var(--accent-2); border-radius:99px; transition:width .25s}
+.progress-label{font-size:12.5px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums}
+.score-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; font-size:13.5px; font-weight:700; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow)}
+.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px}
+.qtext{font-family:var(--font-display); font-size:17px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
+details.hint{margin-bottom:16px}
+details.hint summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
+details.hint summary::-webkit-details-marker{display:none}
+details.hint summary::before{content:"\1F4A1 "}
+details.hint .hinttext{margin-top:7px; padding:9px 11px; background:color-mix(in srgb, var(--accent-2) 10%, transparent); border-radius:9px; font-size:13.5px; line-height:1.5}
+.opts{display:flex; flex-direction:column; gap:9px; margin-bottom:14px}
+.opt{text-align:left; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); border-radius:11px; padding:11px 14px; font-family:var(--font-body); font-size:14.5px; line-height:1.4; cursor:pointer; transition:.12s; display:flex; align-items:flex-start; gap:10px}
+.opt .mark{flex:0 0 auto; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:1px}
+.opt:hover:not(.locked){border-color:var(--accent)}
+.opt.correct{border-color:var(--green); background:color-mix(in srgb, var(--green) 14%, var(--bg))}
+.opt.correct .mark{background:var(--green); border-color:var(--green); color:#fff}
+.opt.wrong{border-color:var(--red); background:color-mix(in srgb, var(--red) 12%, var(--bg))}
+.opt.wrong .mark{background:var(--red); border-color:var(--red); color:#fff}
+.opt.locked{cursor:default}
+.explain{display:none; padding:12px 14px; border-radius:11px; background:color-mix(in srgb, var(--accent) 9%, transparent); font-size:14px; line-height:1.55; margin-bottom:16px}
+.explain b{color:var(--accent)}
+.navrow{display:flex; justify-content:flex-end}
+.btn{border:none; background:var(--accent); color:#fff; font-family:var(--font-body); font-weight:700; font-size:14.5px; padding:11px 22px; border-radius:11px; cursor:pointer; transition:.12s}
+.btn:disabled{opacity:.35; cursor:default}
+.btn.secondary{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
+.results h2{font-family:var(--font-display); font-size:20px; margin:0 0 4px; color:var(--accent)}
+.score-big{font-family:var(--font-display); font-size:44px; font-weight:700; color:var(--accent-2); margin:6px 0 2px; font-variant-numeric:tabular-nums}
+.score-sub{color:var(--ink-soft); font-size:14px; margin:0 0 20px}
+.recap{display:flex; flex-direction:column; gap:8px; margin-bottom:20px}
+.recap-item{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13.5px; line-height:1.45}
+.recap-item .icon{flex:0 0 auto; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; margin-top:1px}
+.recap-item .icon.ok{background:var(--green)}
+.recap-item .icon.bad{background:var(--red)}
+footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Թեստ. Դիսկրետ պատահական մեծություններ</h1>
+<p class="lede">Տասը հարց՝ դիսկրետ պատահական մեծության, բաշխման օրենքի և բաշխման ֆունկցիայի շուրջ։</p>
+
+<div id="quizView">
+  <div class="topbar">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progFill" style="width:10%"></div></div>
+      <div class="progress-label" id="progLabel">Հարց 1 / 10</div>
+    </div>
+    <span class="score-badge" id="scoreBadge">Միավոր 0 / 10</span>
+  </div>
+
+  <div class="card">
+    <p class="qnum" id="qnum">Հարց 1</p>
+    <p class="qtext" id="qtext"></p>
+    <details class="hint" id="hintBox">
+      <summary>Հուշում</summary>
+      <div class="hinttext" id="hinttext"></div>
+    </details>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="navrow"><button class="btn" id="nextBtn" disabled>Հաջորդը</button></div>
+  </div>
+</div>
+
+<div id="resultsView" class="card results" hidden>
+  <h2>Արդյունք</h2>
+  <div class="score-big" id="finalScore">0 / 10</div>
+  <p class="score-sub" id="finalMsg"></p>
+  <div class="recap" id="recap"></div>
+  <button class="btn secondary" id="restartBtn">Նորից փորձել</button>
+</div>
+
+<footer>Ինքնաստուգիչ թեստ՝ §2-ի ուսումնասիրության ամրապնդման համար։</footer>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [{"q": "Պատահական մեծությունը կոչվում է դիսկրետ, եթե նրա հնարավոր արժեքները կազմում են...", "hint": "Հիշի՛ր §2-ի սահմանումը։", "options": ["Վերջավոր կամ հաշվելի բազմություն", "Ցանկացած իրական թվերի բազմություն", "Միայն դրական թվեր", "Միայն ամբողջ թվեր 0-ից 1"], "correct": 0, "explain": "Դիսկրետ պատահական մեծության հնարավոր արժեքները կարելի է համարակալել՝ դրանք կազմում են վերջավոր կամ հաշվելի բազմություն։"}, {"q": "Բաշխման օրենքում p₁ = 0,2, p₂ = 0,3, p₃ = ?, իսկ արժեքներն ընդամենը երեքն են։ Որքա՞ն է p₃-ը։", "hint": "Հիշի՛ր՝ հավանականությունների գումարը պետք է լինի 1։", "options": ["0,5", "0,4", "0,3", "1"], "correct": 0, "explain": "p₃ = 1 − p₁ − p₂ = 1 − 0,2 − 0,3 = 0,5։"}, {"q": "Երկու մետաղադրամ նետելիս X-ը զինանշանների քանակն է։ Որքա՞ն է P(X=1)-ը։", "hint": "Հիշի՛ր Օրինակ 1-ի աղյուսակը՝ X = 0, 1, 2։", "options": ["0,25", "0,5", "0,75", "0,1"], "correct": 1, "explain": "X=1-ը ստացվում է երկու ելքով (Զինանշան-Թիվ և Թիվ-Զինանշան) 4-ից, ուստի P(X=1) = 2/4 = 0,5։"}, {"q": "Ցանկացած դիսկրետ պատահական մեծության բաշխման օրենքում p₁+p₂+...+pₙ հավասար է...", "hint": "Սա ստուգիչ հատկություն է, որը միշտ պետք է ճշտել։", "options": ["0", "1", "n", "Կախված է X-ից"], "correct": 1, "explain": "Քանի որ X = x₁, ..., X = xₙ պատահույթները կազմում են լրիվ խումբ, նրանց հավանականությունների գումարը միշտ հավասար է 1-ի։"}, {"q": "Երկու զառ նետելիս X-ը ցուցանիշների գումարն է։ Ո՞ր արժեքն է ամենահավանականը։", "hint": "Հաշվի՛ր, թե քանի զույգով է ստացվում յուրաքանչյուր գումար։", "options": ["2", "7", "12", "6"], "correct": 1, "explain": "X=7-ը ստացվում է 6 տարբեր զույգով (ավելի շատ, քան որևէ այլ արժեք), ուստի այն ամենահավանականն է։"}, {"q": "Բաշխման ֆունկցիան F(x) սահմանվում է որպես...", "hint": "Ուշադրություն՝ խիստ անհավասարություն է, ոչ թե ≤։", "options": ["P(X = x)", "P(X < x)", "P(X > x)", "P(X ≤ x) − 1"], "correct": 1, "explain": "F(x) = P(X < x), այսինքն՝ հավանականությունը, որ X-ը կընդունի x-ից խիստ փոքր արժեք։"}, {"q": "Դիսկրետ պատահական մեծության F(x) ֆունկցիան...", "hint": "Նայի՛ր, թե ինչպես է այն փոխվում՝ x-ի մեծացումով։", "options": ["Կարող է նաև նվազել", "Միշտ ոչ նվազող է", "Միշտ աճող է, երբեք հաստատուն չէ", "Միշտ հաստատուն է"], "correct": 1, "explain": "F(x)-ը միշտ ոչ նվազող է. այն հաստատուն մնում է միջակայքերում և թռիչքաձև աճում է xᵢ կետերում։"}, {"q": "3 երեխա ունեցող ընտանիքում (յուրաքանչյուրը՝ 0,5 հավանականությամբ աղջիկ/տղա, անկախ) X-ը աղջիկների թիվն է։ Որքա՞ն է P(X=0)-ը։", "hint": "Ութ հավասարահավանական ելքից միայն մեկն է ՏՏՏ (0 աղջիկ)։", "options": ["0,125", "0,375", "0,25", "0,5"], "correct": 0, "explain": "X=0-ն ստացվում է միայն ՏՏՏ հաջորդականությամբ՝ 8 ելքից մեկով, ուստի P(X=0) = 1/8 = 0,125։"}, {"q": "x → +∞ ուղղությամբ F(x)-ը ձգտում է...", "hint": "F(x)-ը հավանականություն է, և ի վերջո բոլոր հնարավոր արժեքները «ներառված» են։", "options": ["0", "0,5", "1", "∞"], "correct": 2, "explain": "Երբ x-ը մեծանում է X-ի բոլոր հնարավոր արժեքներից, F(x) = P(X < x) ձգտում է 1-ի։"}, {"q": "Քննադատական մտածողություն. կարո՞ղ է բաշխման օրենքում pᵢ-ն լինել բացասական թիվ։", "hint": "Հիշի՛ր §2-ի «Ուշադրություն» տուփի երկու պայմանը։", "options": ["Այո, եթե գումարը դեռ հավասար է 1-ի", "Ոչ, pᵢ ≥ 0 միշտ պարտադիր է", "Այո, եթե X-ը բացասական արժեք ունի", "Կախված է X-ի տեսակից"], "correct": 1, "explain": "Բաշխման օրենք կարող են ծառայել միայն այն թվերը, որոնք բավարարում են pᵢ ≥ 0 և գումարը = 1 պայմաններին. բացասական հավանականություն գոյություն չունի։"}];
+
+  var state = { idx:0, answered:[], correctFlags:[] };
+
+  var elQnum = document.getElementById("qnum");
+  var elQtext = document.getElementById("qtext");
+  var elHint = document.getElementById("hinttext");
+  var elHintBox = document.getElementById("hintBox");
+  var elOpts = document.getElementById("opts");
+  var elExplain = document.getElementById("explain");
+  var elNext = document.getElementById("nextBtn");
+  var elProgFill = document.getElementById("progFill");
+  var elProgLabel = document.getElementById("progLabel");
+  var elScoreBadge = document.getElementById("scoreBadge");
+  var quizView = document.getElementById("quizView");
+  var resultsView = document.getElementById("resultsView");
+
+  function scoreSoFar(){
+    var s=0;
+    for(var i=0;i<state.correctFlags.length;i++){ if(state.correctFlags[i]) s++; }
+    return s;
+  }
+
+  function renderQuestion(){
+    var i = state.idx;
+    var q = QUESTIONS[i];
+    elQnum.textContent = "Հարց " + (i+1);
+    elQtext.textContent = q.q;
+    elHint.textContent = q.hint;
+    elHintBox.open = false;
+    elExplain.style.display = "none";
+    elExplain.innerHTML = "";
+    elOpts.innerHTML = "";
+    elNext.disabled = true;
+    elNext.textContent = (i === QUESTIONS.length-1) ? "Ավարտել" : "Հաջորդը";
+
+    q.options.forEach(function(optText, oi){
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.type = "button";
+      var mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = String.fromCharCode(65+oi);
+      var label = document.createElement("span");
+      label.textContent = optText;
+      btn.appendChild(mark);
+      btn.appendChild(label);
+      btn.addEventListener("click", function(){ selectOption(oi); });
+      elOpts.appendChild(btn);
+    });
+
+    elProgFill.style.width = ((i+1)/QUESTIONS.length*100) + "%";
+    elProgLabel.textContent = "Հարց " + (i+1) + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+  }
+
+  function selectOption(oi){
+    if(state.answered[state.idx]) return;
+    var q = QUESTIONS[state.idx];
+    state.answered[state.idx] = true;
+    var isCorrect = (oi === q.correct);
+    state.correctFlags[state.idx] = isCorrect;
+
+    var btns = elOpts.querySelectorAll(".opt");
+    btns.forEach(function(b, bi){
+      b.classList.add("locked");
+      if(bi === q.correct) b.classList.add("correct");
+      if(bi === oi && !isCorrect) b.classList.add("wrong");
+    });
+
+    elExplain.style.display = "block";
+    var strong = document.createElement("b");
+    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Ոչ ճիշտ։ ";
+    elExplain.appendChild(strong);
+    elExplain.appendChild(document.createTextNode(q.explain));
+
+    elNext.disabled = false;
+    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+  }
+
+  function renderResults(){
+    quizView.hidden = true;
+    resultsView.hidden = false;
+    var score = scoreSoFar();
+    document.getElementById("finalScore").textContent = score + " / " + QUESTIONS.length;
+    var msg;
+    if(score === QUESTIONS.length) msg = "Գերազանց։ Նյութը հիանալի ես տիրապետում։";
+    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է․ կրկնի՛ր միայն սխալված հարցերը։";
+    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ յուրացված է․ արժե վերանայել տեսությունը։";
+    else msg = "Արժե կրկին կարդալ պարագրաֆի տեսությունը և նորից փորձել։";
+    document.getElementById("finalMsg").textContent = msg;
+
+    var recap = document.getElementById("recap");
+    recap.innerHTML = "";
+    QUESTIONS.forEach(function(q, i){
+      var row = document.createElement("div");
+      row.className = "recap-item";
+      var icon = document.createElement("span");
+      icon.className = "icon " + (state.correctFlags[i] ? "ok" : "bad");
+      icon.textContent = state.correctFlags[i] ? "✓" : "✕";
+      var txt = document.createElement("span");
+      txt.textContent = (i+1) + ") " + q.q + " — Ճիշտ պատասխան. " + q.options[q.correct];
+      row.appendChild(icon);
+      row.appendChild(txt);
+      recap.appendChild(row);
+    });
+  }
+
+  elNext.addEventListener("click", function(){
+    if(state.idx < QUESTIONS.length-1){
+      state.idx++;
+      renderQuestion();
+    } else {
+      renderResults();
+    }
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    state = { idx:0, answered:[], correctFlags:[] };
+    resultsView.hidden = true;
+    quizView.hidden = false;
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>

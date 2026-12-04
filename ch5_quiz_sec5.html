@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Թեստ. Հավանականությունը ֆինանսներում</title>
+<style>
+/* Layout: single quiz card, one question at a time, progress bar above, results screen replaces it at the end. House palette shared with the chapter's other interactive models. */
+:root{
+  --bg:#F7F6FB; --surface:#FFFFFF; --ink:#211F2E; --ink-soft:#5B5870;
+  --accent:#3A3878; --accent-2:#1F6E63; --green:#2F8F5B; --red:#C34F4F; --yellow:#C98A12;
+  --line:#E4E1EE; --shadow:0 1px 2px rgba(33,31,46,.06), 0 6px 20px rgba(33,31,46,.06);
+  --font-display:"Noto Serif Armenian", Georgia, serif;
+  --font-body:"Noto Sans Armenian", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+    --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+    --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+  --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --red:#E38080; --yellow:#E8B646;
+  --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--font-body); padding:24px 16px 40px; max-width:700px; margin:0 auto}
+h1{font-family:var(--font-display); font-weight:700; font-size:clamp(21px,5vw,27px); margin:4px 0 6px; text-wrap:balance; color:var(--accent)}
+.lede{color:var(--ink-soft); line-height:1.6; margin:0 0 18px; font-size:14.5px}
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; flex-wrap:wrap}
+.progress-wrap{flex:1; min-width:140px}
+.progress-track{height:8px; border-radius:99px; background:var(--line); overflow:hidden}
+.progress-fill{height:100%; background:var(--accent-2); border-radius:99px; transition:width .25s}
+.progress-label{font-size:12.5px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums}
+.score-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; font-size:13.5px; font-weight:700; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow)}
+.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px}
+.qtext{font-family:var(--font-display); font-size:17px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
+details.hint{margin-bottom:16px}
+details.hint summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
+details.hint summary::-webkit-details-marker{display:none}
+details.hint summary::before{content:"\1F4A1 "}
+details.hint .hinttext{margin-top:7px; padding:9px 11px; background:color-mix(in srgb, var(--accent-2) 10%, transparent); border-radius:9px; font-size:13.5px; line-height:1.5}
+.opts{display:flex; flex-direction:column; gap:9px; margin-bottom:14px}
+.opt{text-align:left; border:1.5px solid var(--line); background:var(--bg); color:var(--ink); border-radius:11px; padding:11px 14px; font-family:var(--font-body); font-size:14.5px; line-height:1.4; cursor:pointer; transition:.12s; display:flex; align-items:flex-start; gap:10px}
+.opt .mark{flex:0 0 auto; width:20px; height:20px; border-radius:50%; border:1.5px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; margin-top:1px}
+.opt:hover:not(.locked){border-color:var(--accent)}
+.opt.correct{border-color:var(--green); background:color-mix(in srgb, var(--green) 14%, var(--bg))}
+.opt.correct .mark{background:var(--green); border-color:var(--green); color:#fff}
+.opt.wrong{border-color:var(--red); background:color-mix(in srgb, var(--red) 12%, var(--bg))}
+.opt.wrong .mark{background:var(--red); border-color:var(--red); color:#fff}
+.opt.locked{cursor:default}
+.explain{display:none; padding:12px 14px; border-radius:11px; background:color-mix(in srgb, var(--accent) 9%, transparent); font-size:14px; line-height:1.55; margin-bottom:16px}
+.explain b{color:var(--accent)}
+.navrow{display:flex; justify-content:flex-end}
+.btn{border:none; background:var(--accent); color:#fff; font-family:var(--font-body); font-weight:700; font-size:14.5px; padding:11px 22px; border-radius:11px; cursor:pointer; transition:.12s}
+.btn:disabled{opacity:.35; cursor:default}
+.btn.secondary{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
+.results h2{font-family:var(--font-display); font-size:20px; margin:0 0 4px; color:var(--accent)}
+.score-big{font-family:var(--font-display); font-size:44px; font-weight:700; color:var(--accent-2); margin:6px 0 2px; font-variant-numeric:tabular-nums}
+.score-sub{color:var(--ink-soft); font-size:14px; margin:0 0 20px}
+.recap{display:flex; flex-direction:column; gap:8px; margin-bottom:20px}
+.recap-item{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line); border-radius:10px; font-size:13.5px; line-height:1.45}
+.recap-item .icon{flex:0 0 auto; width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff; margin-top:1px}
+.recap-item .icon.ok{background:var(--green)}
+.recap-item .icon.bad{background:var(--red)}
+footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Թեստ. Հավանականությունը ֆինանսներում</h1>
+<p class="lede">Տասը հարց՝ «արդար գնի», ապահովագրության, մեծ թվերի օրենքի և ներդրումային ռիսկի գնահատման շուրջ։</p>
+
+<div id="quizView">
+  <div class="topbar">
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" id="progFill" style="width:10%"></div></div>
+      <div class="progress-label" id="progLabel">Հարց 1 / 10</div>
+    </div>
+    <span class="score-badge" id="scoreBadge">Միավոր 0 / 10</span>
+  </div>
+
+  <div class="card">
+    <p class="qnum" id="qnum">Հարց 1</p>
+    <p class="qtext" id="qtext"></p>
+    <details class="hint" id="hintBox">
+      <summary>Հուշում</summary>
+      <div class="hinttext" id="hinttext"></div>
+    </details>
+    <div class="opts" id="opts"></div>
+    <div class="explain" id="explain"></div>
+    <div class="navrow"><button class="btn" id="nextBtn" disabled>Հաջորդը</button></div>
+  </div>
+</div>
+
+<div id="resultsView" class="card results" hidden>
+  <h2>Արդյունք</h2>
+  <div class="score-big" id="finalScore">0 / 10</div>
+  <p class="score-sub" id="finalMsg"></p>
+  <div class="recap" id="recap"></div>
+  <button class="btn secondary" id="restartBtn">Նորից փորձել</button>
+</div>
+
+<footer>Ինքնաստուգիչ թեստ՝ §5-ի ուսումնասիրության ամրապնդման համար։</footer>
+
+<script>
+(function(){
+  "use strict";
+  var QUESTIONS = [{"q": "Խաղը (կամ գործարքը) կոչվում է արդար, եթե...", "hint": "Հիշի՛ր §5-ի սահմանումը՝ զուտ արդյունքի մասին։", "options": ["Մասնակցության գինը 0 է", "Մասնակցի ակնկալվող զուտ արդյունքը հավասար է 0-ի, E(X)=0", "Հաղթանակի հավանականությունը 0,5 է", "Կազմակերպիչը չի կարող վնասել"], "correct": 1, "explain": "Խաղն արդար է, եթե մասնակցի ակնկալվող զուտ արդյունքը (շահումը հանած վճարած գումարը) հավասար է զրոյի՝ E(X) = 0։"}, {"q": "Վիճակախաղի տոմսի գինը 100 դրամ է, հաղթանակի հավանականությունը՝ 0,001, հաղթած դեպքում շահումը՝ 50 000 դրամ։ Որքա՞ն է ակնկալվող շահումը E(շահում)-ը։", "hint": "Բազմապատկի՛ր շահումը հավանականությամբ (0 դրամ դեպքն ավելացնում է 0)։", "options": ["50 դրամ", "100 դրամ", "500 դրամ", "50 000 դրամ"], "correct": 0, "explain": "E(շահում) = 50 000 · 0,001 + 0 · 0,999 = 50 դրամ։"}, {"q": "Նույն օրինակում, մասնակցի զուտ ակնկալվող արդյունքը E(X)-ը (շահումը հանած 100 դրամ գինը) հավասար է...", "hint": "E(X) = E(շահում) − գին։", "options": ["0 դրամ", "+50 դրամ", "−50 դրամ", "−100 դրամ"], "correct": 2, "explain": "E(X) = 50 − 100 = −50 դրամ, ուստի խաղն արդար չէ. մասնակցի համար միջինում վնասաբեր է։"}, {"q": "Ապահովագրական ընկերության օրինակում (20 000 դրամ ապահովագրավճար, 0,02 հավանականությամբ 800 000 դրամ վճարում) ընկերության ակնկալվող զուտ արդյունքը մեկ պայմանագրից կազմում է...", "hint": "E(X) = 20 000·0,98 + (−780 000)·0,02։", "options": ["20 000 դրամ", "0 դրամ", "4 000 դրամ", "−4 000 դրամ"], "correct": 2, "explain": "E(X) = 19 600 − 15 600 = 4 000 դրամ՝ ընկերության օգտին։"}, {"q": "Ինչու՞ է ապահովագրական ընկերությունը վստահ երկարաժամկետ շահութաբերության մեջ, թեև մեկ պայմանագրի արդյունքն անկանխատեսելի է։", "hint": "Պատասխանը կապված է մեծ թվով անկախ պայմանագրերի հետ։", "options": ["Որովհետև յուրաքանչյուր հաճախորդ վճարում է նույն գումարը", "Որովհետև մեծ թվով անկախ պայմանագրերի դեպքում հարաբերական անկայունությունը (σ/E) կտրուկ նվազում է", "Որովհետև վթարի հավանականությունը դառնում է 0", "Որովհետև ապահովագրավճարը ամեն տարի մեծանում է"], "correct": 1, "explain": "Շատ անկախ պայմանագրերի գումարման դեպքում ընդհանուր ակնկալվող շահույթը մեծանում է ուղիղ համեմատականորեն պայմանագրերի թվին, մինչդեռ ստանդարտ շեղումը մեծանում է ավելի դանդաղ, ուստի հարաբերական ռիսկը նվազում է։"}, {"q": "10 000 անկախ պայմանագրի դեպքում ստանդարտ շեղումը σ(S) կազմում է ընդհանուր ակնկալվող շահույթի E(S) ի՜նչ տոկոսը (ըստ օրինակի հաշվարկի)։", "hint": "Համեմատի՛ր 11 200 000 դրամը 40 000 000 դրամի հետ։", "options": ["2800%", "100%", "28%", "4%"], "correct": 2, "explain": "σ(S)/E(S) = 11 200 000 / 40 000 000 ≈ 0,28, այսինքն՝ 28%, ի տարբերություն մեկ պայմանագրի դեպքի 2800%-ի։"}, {"q": "Ներդրումային երկու տարբերակներն ունեն նույն E(X) = 100 000 դրամ, բայց Տարբերակ Ա-ի σ = 100 000 դրամ, Տարբերակ Բ-ի՝ σ = 40 000 դրամ։ Ո՞րն է ավելի ռիսկային։", "hint": "Ավելի մեծ ստանդարտ շեղումը նշանակում է ավելի մեծ ցրվածություն/ռիսկ։", "options": ["Տարբերակ Ա", "Տարբերակ Բ", "Երկուսն էլ հավասարապես ռիսկային են", "Հնարավոր չէ որոշել, քանի որ E(X)-ը նույնն է"], "correct": 0, "explain": "Չնայած հավասար ակնկալվող եկամտին, Տարբերակ Ա-ի զգալիորեն ավելի մեծ ստանդարտ շեղումը (100 000 ընդդեմ 40 000 դրամի) ցույց է տալիս, որ այն ավելի ռիսկային է։"}, {"q": "Ընդհանուր սկզբունքը, երբ երկու ֆինանսական տարբերակների E(X)-ը հավասար է, բայց D(X)-ը տարբեր...", "hint": "Հիշի՛ր §5-ի եզրակացությունը։", "options": ["Միշտ ընտրել ավելի մեծ D(X) ունեցող տարբերակը", "Ռիսկից խուսափելու դեպքում ընտրել ավելի փոքր D(X) (կամ σ) ունեցող տարբերակը", "D(X)-ը կարևոր չէ, եթե E(X)-ը նույնն է", "Միշտ ընտրել պատահականորեն"], "correct": 1, "explain": "Հավասար ակնկալվող եկամտի դեպքում ռիսկից խուսափող որոշում կայացնողը նախընտրում է ավելի փոքր դիսպերսիա (ստանդարտ շեղում) ունեցող տարբերակը՝ ավելի կայուն արդյունքի համար։"}, {"q": "Ինչն է կոչվում «կազմակերպչի առավելություն» վիճակախաղերում և խաղատներում։", "hint": "Համեմատի՛ր իրական գինը արդար գնի հետ։", "options": ["Այն, որ կազմակերպիչը սահմանում է գին, որը մեծ է ակնկալվող շահումից՝ իր ակնկալվող շահույթն ապահովելու համար", "Այն, որ հաղթանակի հավանականությունը միշտ 0,5 է", "Այն, որ խաղը միշտ արդար է", "Այն, որ մասնակիցը երբեք չի կարող հաղթել"], "correct": 0, "explain": "Կազմակերպիչները գրեթե երբեք չեն սահմանում ճշգրիտ արդար գին, այլ մի փոքր ավելի բարձր՝ որպեսզի իրենք ունենան դրական ակնկալվող շահույթ, իսկ մասնակիցը՝ բացասական ակնկալվող արդյունք։"}, {"q": "Քննադատական մտածողություն. ֆինանսական խորհրդատուն երկու ներդրում է առաջարկում ռիսկից խուսափող հաճախորդին. մեկը ունի մի փոքր ավելի մեծ E(X), բայց զգալիորեն ավելի մեծ σ(X)։ Ի՞նչ պետք է հիմնականում հաշվի առնի խորհրդատուն։", "hint": "Հիշի՛ր §5-ի ներդրումային օրինակի եզրակացությունը՝ Տարբերակ Ա և Բ-ի մասին։", "options": ["Միայն E(X)-ը, որը մեծ է՝ ուստի այն և՛ ընտրել", "Ոչ միայն ակնկալվող եկամուտը, այլև հաճախորդի ռիսկի հանդուրժողականությունը՝ համեմատած σ(X)-ի հետ", "Ոչինչ, քանի որ ավելի մեծ E(X)-ը միշտ ավելի լավն է", "Միայն պատմական տվյալները՝ առանց հավանականային հաշվարկի"], "correct": 1, "explain": "Ինչպես ցույց տրվեց ներդրումային օրինակում, ավելի բարձր ակնկալվող եկամուտը կարող է ուղեկցվել զգալիորեն ավելի մեծ ռիսկով, ուստի ռիսկից խուսափող հաճախորդի համար կարևոր է հավասարակշռել E(X)-ը և σ(X)-ը, ոչ թե նայել միայն ակնկալվող եկամուտին։"}];
+
+  var state = { idx:0, answered:[], correctFlags:[] };
+
+  var elQnum = document.getElementById("qnum");
+  var elQtext = document.getElementById("qtext");
+  var elHint = document.getElementById("hinttext");
+  var elHintBox = document.getElementById("hintBox");
+  var elOpts = document.getElementById("opts");
+  var elExplain = document.getElementById("explain");
+  var elNext = document.getElementById("nextBtn");
+  var elProgFill = document.getElementById("progFill");
+  var elProgLabel = document.getElementById("progLabel");
+  var elScoreBadge = document.getElementById("scoreBadge");
+  var quizView = document.getElementById("quizView");
+  var resultsView = document.getElementById("resultsView");
+
+  function scoreSoFar(){
+    var s=0;
+    for(var i=0;i<state.correctFlags.length;i++){ if(state.correctFlags[i]) s++; }
+    return s;
+  }
+
+  function renderQuestion(){
+    var i = state.idx;
+    var q = QUESTIONS[i];
+    elQnum.textContent = "Հարց " + (i+1);
+    elQtext.textContent = q.q;
+    elHint.textContent = q.hint;
+    elHintBox.open = false;
+    elExplain.style.display = "none";
+    elExplain.innerHTML = "";
+    elOpts.innerHTML = "";
+    elNext.disabled = true;
+    elNext.textContent = (i === QUESTIONS.length-1) ? "Ավարտել" : "Հաջորդը";
+
+    q.options.forEach(function(optText, oi){
+      var btn = document.createElement("button");
+      btn.className = "opt";
+      btn.type = "button";
+      var mark = document.createElement("span");
+      mark.className = "mark";
+      mark.textContent = String.fromCharCode(65+oi);
+      var label = document.createElement("span");
+      label.textContent = optText;
+      btn.appendChild(mark);
+      btn.appendChild(label);
+      btn.addEventListener("click", function(){ selectOption(oi); });
+      elOpts.appendChild(btn);
+    });
+
+    elProgFill.style.width = ((i+1)/QUESTIONS.length*100) + "%";
+    elProgLabel.textContent = "Հարց " + (i+1) + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+  }
+
+  function selectOption(oi){
+    if(state.answered[state.idx]) return;
+    var q = QUESTIONS[state.idx];
+    state.answered[state.idx] = true;
+    var isCorrect = (oi === q.correct);
+    state.correctFlags[state.idx] = isCorrect;
+
+    var btns = elOpts.querySelectorAll(".opt");
+    btns.forEach(function(b, bi){
+      b.classList.add("locked");
+      if(bi === q.correct) b.classList.add("correct");
+      if(bi === oi && !isCorrect) b.classList.add("wrong");
+    });
+
+    elExplain.style.display = "block";
+    var strong = document.createElement("b");
+    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Ոչ ճիշտ։ ";
+    elExplain.appendChild(strong);
+    elExplain.appendChild(document.createTextNode(q.explain));
+
+    elNext.disabled = false;
+    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+  }
+
+  function renderResults(){
+    quizView.hidden = true;
+    resultsView.hidden = false;
+    var score = scoreSoFar();
+    document.getElementById("finalScore").textContent = score + " / " + QUESTIONS.length;
+    var msg;
+    if(score === QUESTIONS.length) msg = "Գերազանց։ Նյութը հիանալի ես տիրապետում։";
+    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է․ կրկնի՛ր միայն սխալված հարցերը։";
+    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ յուրացված է․ արժե վերանայել տեսությունը։";
+    else msg = "Արժե կրկին կարդալ պարագրաֆի տեսությունը և նորից փորձել։";
+    document.getElementById("finalMsg").textContent = msg;
+
+    var recap = document.getElementById("recap");
+    recap.innerHTML = "";
+    QUESTIONS.forEach(function(q, i){
+      var row = document.createElement("div");
+      row.className = "recap-item";
+      var icon = document.createElement("span");
+      icon.className = "icon " + (state.correctFlags[i] ? "ok" : "bad");
+      icon.textContent = state.correctFlags[i] ? "✓" : "✕";
+      var txt = document.createElement("span");
+      txt.textContent = (i+1) + ") " + q.q + " — Ճիշտ պատասխան. " + q.options[q.correct];
+      row.appendChild(icon);
+      row.appendChild(txt);
+      recap.appendChild(row);
+    });
+  }
+
+  elNext.addEventListener("click", function(){
+    if(state.idx < QUESTIONS.length-1){
+      state.idx++;
+      renderQuestion();
+    } else {
+      renderResults();
+    }
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", function(){
+    state = { idx:0, answered:[], correctFlags:[] };
+    resultsView.hidden = true;
+    quizView.hidden = false;
+    renderQuestion();
+  });
+
+  renderQuestion();
+})();
+</script>
+
+</body>
+</html>

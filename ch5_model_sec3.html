@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Որքա՞ն է ցրված միջինի շուրջ</title>
+<style>
+/* Layout: intro -> two side-by-side (stacking on phone) comparison panels, each with its own scenario picker, number-line + bar chart, and stats; investigation card below. House palette shared with the chapter's other models. */
+:root{
+  --bg:#F7F6FB; --surface:#FFFFFF; --ink:#211F2E; --ink-soft:#5B5870;
+  --accent:#3A3878; --accent-2:#1F6E63; --green:#2F8F5B; --yellow:#C98A12;
+  --line:#E4E1EE; --shadow:0 1px 2px rgba(33,31,46,.06), 0 6px 20px rgba(33,31,46,.06);
+  --font-display:"Noto Serif Armenian", Georgia, serif;
+  --font-body:"Noto Sans Armenian", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+    --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --yellow:#E8B646;
+    --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1B1A24; --surface:#242231; --ink:#EFEDF7; --ink-soft:#AFA9C7;
+  --accent:#9E97E8; --accent-2:#6FD0C0; --green:#6FCB8E; --yellow:#E8B646;
+  --line:#38354A; --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--font-body); padding:24px 16px 40px; max-width:900px; margin:0 auto}
+h1{font-family:var(--font-display); font-weight:700; font-size:clamp(22px,5vw,30px); margin:4px 0 6px; text-wrap:balance; color:var(--accent)}
+.lede{color:var(--ink-soft); line-height:1.65; margin:0 0 20px; font-size:15px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px 18px 20px; margin-bottom:18px; box-shadow:var(--shadow)}
+.card h2{font-family:var(--font-display); font-size:17px; margin:0 0 12px; color:var(--ink); display:flex; align-items:center; gap:8px}
+.card h2 .n{font-family:var(--font-body); font-size:12px; font-weight:700; color:var(--surface); background:var(--accent-2); border-radius:7px; min-width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; padding:0 5px}
+.panels{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+@media (max-width:620px){ .panels{grid-template-columns:1fr} }
+.panel{border:1.5px solid var(--line); border-radius:13px; padding:14px}
+.panel.L{border-left:3px solid var(--accent)}
+.panel.R{border-left:3px solid var(--accent-2)}
+.panel select{
+  width:100%; padding:9px 10px; border-radius:9px; border:1.5px solid var(--line);
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:14px;
+  margin-bottom:10px; font-weight:600;
+}
+.customRow{display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap}
+.customRow label{flex:1; min-width:70px; font-size:11.5px; color:var(--ink-soft)}
+.customRow input[type=number]{
+  width:100%; padding:7px 8px; border-radius:8px; border:1.5px solid var(--line);
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:13.5px;
+  font-variant-numeric:tabular-nums; margin-top:3px;
+}
+.sliderRow{margin-bottom:6px}
+.sliderRow label{display:flex; justify-content:space-between; font-size:12px; color:var(--ink-soft); margin-bottom:3px}
+.sliderRow input[type=range]{width:100%}
+.svgwrap{overflow-x:auto; margin:10px 0 6px}
+svg{display:block; width:100%; height:auto; overflow:visible}
+.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+.stat{background:var(--bg); border-radius:9px; padding:8px 6px; text-align:center}
+.stat .lbl{font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em}
+.stat .val{font-family:var(--font-display); font-size:17px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; margin-top:2px}
+.panel.R .stat .val{color:var(--accent-2)}
+.quest{border-top:1px dashed var(--line); padding:16px 0}
+.quest:first-of-type{border-top:none; padding-top:4px}
+.quest p.q{font-weight:600; margin:0 0 8px; line-height:1.5}
+.quest textarea{
+  width:100%; min-height:56px; resize:vertical; border:1.5px solid var(--line);
+  border-radius:10px; padding:9px 11px; font-family:var(--font-body); font-size:14px;
+  background:var(--bg); color:var(--ink); margin-bottom:8px;
+}
+details.reveal summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"💡 "}
+details.reveal .ans{margin-top:8px; padding:10px 12px; background:color-mix(in srgb, var(--accent-2) 10%, transparent); border-radius:9px; font-size:13.5px; line-height:1.55; color:var(--ink)}
+footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.6}
+</style>
+</head>
+<body>
+<h1>Որքա՞ն է ցրված միջինի շուրջ</h1>
+<p class="lede">Համեմատի՛ր երկու բաշխում կողք կողքի. փոփոխի՛ր պատրաստի սցենարները կամ կազմի՛ր սեփականը, և տե՛ս, թե ինչպես է E(X)-ը («ծանրության կենտրոնը») մնում նույնը, մինչդեռ D(X)-ը և σ(X)-ը ցույց են տալիս, թե որքանով են արժեքները ցրված այդ կենտրոնի շուրջ։</p>
+
+<div class="card">
+  <h2><span class="n">1</span>Համեմատիր երկու բաշխում</h2>
+  <div class="panels">
+    <div class="panel L">
+      <select id="selL"></select>
+      <div id="customL" hidden></div>
+      <div class="svgwrap"><svg id="svgL" viewBox="0 0 320 170"></svg></div>
+      <div class="stats">
+        <div class="stat"><div class="lbl">E(X)</div><div class="val" id="eL">—</div></div>
+        <div class="stat"><div class="lbl">D(X)</div><div class="val" id="dL">—</div></div>
+        <div class="stat"><div class="lbl">σ(X)</div><div class="val" id="sL">—</div></div>
+      </div>
+    </div>
+    <div class="panel R">
+      <select id="selR"></select>
+      <div id="customR" hidden></div>
+      <div class="svgwrap"><svg id="svgR" viewBox="0 0 320 170"></svg></div>
+      <div class="stats">
+        <div class="stat"><div class="lbl">E(X)</div><div class="val" id="eR">—</div></div>
+        <div class="stat"><div class="lbl">D(X)</div><div class="val" id="dR">—</div></div>
+        <div class="stat"><div class="lbl">σ(X)</div><div class="val" id="sR">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="n">2</span>Հետազոտական մաս</h2>
+
+  <div class="quest">
+    <p class="q">1) Ընտրի՛ր ձախում՝ «Հաստոց Ա», աջում՝ «Հաստոց Բ» (§3-ի Օրինակ 3)։ Համեմատի՛ր E(X)-երը և D(X)-երը։ Ինչո՞ւ կարելի է ասել, որ Հաստոց Ա-ն ավելի ճշգրիտ է, թեև երկուսի միջին արդյունքն էլ նույնն է։</p>
+    <textarea data-key="ev-q1" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Երկուսի E(X)-ն էլ 50 մմ է, բայց Հաստոց Ա-ի D(X) = 0,5-ը զգալիորեն փոքր է Հաստոց Բ-ի D(X) = 4,5-ից, ինչը նշանակում է, որ Ա-ի դետալները շատ ավելի քիչ են շեղվում անվանական չափից։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">2) Հիմա ընտրի՛ր «Խաղացող Ա» և «Խաղացող Բ» (§3-ի Օրինակ 4)։ Ո՞ր խաղացողին կընտրեիր որոշիչ, «հանգիստ» խաղի համար, և ո՞ր խաղացողին՝ եթե հարկավոր է ռիսկի դիմել մեծ արդյունքի հույսով։</p>
+    <textarea data-key="ev-q2" placeholder="Գրի՛ր քո պատասխանը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Խաղացող Ա-ն (D=2, σ≈1,41) ավելի կանխատեսելի է՝ հարմար հանգիստ խաղի համար։ Խաղացող Բ-ն (D=50, σ≈7,07) ավելի անկանխատեսելի է, բայց կարող է տալ ավելի տպավորիչ արդյունք՝ եթե անհրաժեշտ է ռիսկի դիմել։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">3) Ընտրի՛ր «Իմ բաշխումը» երկու վահանակներում էլ։ Կառուցի՛ր երկու բաշխում՝ միևնույն E(X)-ով, բայց հնարավորինս տարբեր D(X)-ով (մեկը՝ շատ կայուն, մյուսը՝ շատ ցրված)։ Ի՞նչ փոխեցիր՝ հասնելու համար այս էֆեկտին։</p>
+    <textarea data-key="ev-q3" placeholder="Նկարագրի՛ր, թե ինչ կարգավորումներ օգտագործեցիր..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Եթե x-երի միջին կետը թողնես նույնը, բայց «ծայրային» x₁ և x₃ արժեքները հեռացնես կենտրոնական x₂-ից (մեծացնես նրանց հեռավորությունը), D(X)-ը կաճի, մինչդեռ E(X)-ը կարող է մնալ նույնը, եթե p-երը սիմետրիկ պահես։</div></details>
+  </div>
+
+  <div class="quest">
+    <p class="q">4) Քննադատական մտածողություն. «Իմ բաշխումը» ռեժիմում փորձի՛ր հասնել D(X) = 0-ի (կամ հնարավորինս մոտ 0-ի)։ Ի՞նչ ես նկատում p-երի արժեքների մասին, երբ դա քեզ հաջողվում է։</p>
+    <textarea data-key="ev-q4" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">D(X) = 0 հնարավոր է միայն այն դեպքում, երբ ամբողջ հավանականությունը (p = 1) կենտրոնացած է մեկ միայն x արժեքի վրա, իսկ մնացած p-երը՝ 0 են. այսինքն՝ X-ը փաստացի դառնում է հաստատուն։</div></details>
+  </div>
+</div>
+
+<footer>Փոքրիկ ինտերակտիվ գործիք՝ §3-ի («Մաթեմատիկական սպասում և դիսպերսիա») ուսումնասիրության համար։</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var SCENARIOS = {
+    die:     { label:"Զառի մեկ նետում",   xs:[1,2,3,4,5,6], ps:[1/6,1/6,1/6,1/6,1/6,1/6] },
+    factA:   { label:"Հաստոց Ա",          xs:[49,50,51],    ps:[0.25,0.5,0.25] },
+    factB:   { label:"Հաստոց Բ",          xs:[47,50,53],    ps:[0.25,0.5,0.25] },
+    playA:   { label:"Խաղացող Ա",         xs:[18,20,22],    ps:[0.25,0.5,0.25] },
+    playB:   { label:"Խաղացող Բ",         xs:[10,20,30],    ps:[0.25,0.5,0.25] },
+    custom:  { label:"Իմ բաշխումը (3 արժեք)", custom:true }
+  };
+  var ORDER = ["die","factA","factB","playA","playB","custom"];
+
+  var customState = {
+    L: { xs:[10,20,30], p1:0.25, p2:0.5 },
+    R: { xs:[10,20,30], p1:0.25, p2:0.5 }
+  };
+
+  function fmt(x, d){
+    d = d===undefined ? 2 : d;
+    var r = Math.round(x*Math.pow(10,d))/Math.pow(10,d);
+    var s = r.toFixed(d);
+    return s.replace(".", ",").replace("-", "−");
+  }
+
+  function getModel(side){
+    var key = document.getElementById("sel"+side).value;
+    if(key === "custom"){
+      var c = customState[side];
+      var p3 = 1 - c.p1 - c.p2;
+      if(p3 < 0) p3 = 0;
+      return { xs: c.xs.slice(), ps: [c.p1, c.p2, p3], label: SCENARIOS.custom.label };
+    }
+    var s = SCENARIOS[key];
+    return { xs: s.xs.slice(), ps: s.ps.slice(), label: s.label };
+  }
+
+  function stats(m){
+    var E = 0;
+    for(var i=0;i<m.xs.length;i++) E += m.xs[i]*m.ps[i];
+    var E2 = 0;
+    for(var j=0;j<m.xs.length;j++) E2 += m.xs[j]*m.xs[j]*m.ps[j];
+    var D = E2 - E*E;
+    if(D < 0) D = 0;
+    var sigma = Math.sqrt(D);
+    return { E:E, D:D, sigma:sigma };
+  }
+
+  function svgEl(tag, attrs){
+    var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for(var k in attrs){ el.setAttribute(k, attrs[k]); }
+    return el;
+  }
+  function cssVar(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  function drawPanel(side, m, st){
+    var svg = document.getElementById("svg"+side);
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var W=320, H=170, padL=28, padR=28, axisY=120;
+    var accentVar = side === "L" ? "--accent" : "--accent-2";
+    var accent = cssVar(accentVar), ink = cssVar("--ink"), inkSoft = cssVar("--ink-soft"), line = cssVar("--line");
+
+    var lo = Math.min.apply(null, m.xs), hi = Math.max.apply(null, m.xs);
+    var lo2 = Math.min(lo, st.E - st.sigma), hi2 = Math.max(hi, st.E + st.sigma);
+    var span = Math.max(hi2 - lo2, 1);
+    var domainLo = lo2 - span*0.18, domainHi = hi2 + span*0.18;
+    function xScale(x){ return padL + (x-domainLo)/(domainHi-domainLo) * (W-padL-padR); }
+
+    svg.appendChild(svgEl("line", {x1:padL-6, y1:axisY, x2:W-padR+6, y2:axisY, stroke:line, "stroke-width":1.5}));
+
+    // sigma bracket
+    var xLeft = xScale(st.E-st.sigma), xRight = xScale(st.E+st.sigma), xMid = xScale(st.E);
+    var bracketY = axisY - 34;
+    svg.appendChild(svgEl("line", {x1:xLeft, y1:bracketY, x2:xRight, y2:bracketY, stroke:accent, "stroke-width":1.5, "stroke-dasharray":"3,3"}));
+    svg.appendChild(svgEl("line", {x1:xLeft, y1:bracketY-5, x2:xLeft, y2:bracketY+5, stroke:accent, "stroke-width":1.5}));
+    svg.appendChild(svgEl("line", {x1:xRight, y1:bracketY-5, x2:xRight, y2:bracketY+5, stroke:accent, "stroke-width":1.5}));
+    svg.appendChild(svgEl("text", {x:xMid, y:bracketY-9, "text-anchor":"middle", "font-size":11, fill:accent, "font-weight":700})).textContent = "σ = " + fmt(st.sigma);
+
+    // bubbles sized by probability
+    var maxP = Math.max.apply(null, m.ps);
+    for(var i=0;i<m.xs.length;i++){
+      var cx = xScale(m.xs[i]);
+      var r = 7 + 17 * Math.sqrt(Math.max(m.ps[i],0)/Math.max(maxP,0.0001));
+      svg.appendChild(svgEl("circle", {cx:cx, cy:axisY, r:r, fill:accent, "fill-opacity":0.8}));
+      svg.appendChild(svgEl("text", {x:cx, y:axisY-r-7, "text-anchor":"middle", "font-size":11, fill:ink, "font-weight":700})).textContent = m.xs[i];
+      svg.appendChild(svgEl("text", {x:cx, y:axisY+r+16, "text-anchor":"middle", "font-size":10, fill:inkSoft})).textContent = fmt(m.ps[i],2);
+    }
+
+    // fulcrum for E(X)
+    var ex = xScale(st.E);
+    var tri = svgEl("polygon", {points: (ex-8)+","+(axisY+22)+" "+(ex+8)+","+(axisY+22)+" "+ex+","+(axisY+8), fill:ink});
+    svg.appendChild(tri);
+    svg.appendChild(svgEl("text", {x:ex, y:axisY+38, "text-anchor":"middle", "font-size":11, fill:ink, "font-weight":700})).textContent = "E(X)=" + fmt(st.E);
+  }
+
+  function buildCustomControls(side){
+    var wrap = document.getElementById("custom"+side);
+    wrap.innerHTML = "";
+    var c = customState[side];
+
+    var row = document.createElement("div");
+    row.className = "customRow";
+    ["x₁","x₂","x₃"].forEach(function(lab, i){
+      var l = document.createElement("label");
+      l.textContent = lab;
+      var inp = document.createElement("input");
+      inp.type = "number";
+      inp.value = c.xs[i];
+      inp.step = "1";
+      inp.addEventListener("input", function(){
+        var v = parseFloat(inp.value);
+        c.xs[i] = isFinite(v) ? v : c.xs[i];
+        render();
+      });
+      l.appendChild(inp);
+      row.appendChild(l);
+    });
+    wrap.appendChild(row);
+
+    function sliderRow(labelText, getVal, setVal){
+      var sr = document.createElement("div");
+      sr.className = "sliderRow";
+      var lab = document.createElement("label");
+      var span1 = document.createElement("span"); span1.textContent = labelText;
+      var span2 = document.createElement("span");
+      lab.appendChild(span1); lab.appendChild(span2);
+      var input = document.createElement("input");
+      input.type = "range"; input.min = "0"; input.max = "1"; input.step = "0.01";
+      input.value = getVal();
+      function updateLabel(){ span2.textContent = fmt(parseFloat(input.value),2); }
+      updateLabel();
+      input.addEventListener("input", function(){
+        setVal(parseFloat(input.value));
+        updateLabel();
+        render();
+      });
+      sr.appendChild(lab); sr.appendChild(input);
+      wrap.appendChild(sr);
+    }
+    sliderRow("p₁", function(){return c.p1;}, function(v){
+      c.p1 = v;
+      if(c.p1 + c.p2 > 1) c.p2 = Math.max(0, 1-c.p1);
+    });
+    sliderRow("p₂", function(){return c.p2;}, function(v){
+      c.p2 = v;
+      if(c.p1 + c.p2 > 1) c.p1 = Math.max(0, 1-c.p2);
+    });
+    var note = document.createElement("div");
+    note.style.fontSize = "11px";
+    note.style.color = "var(--ink-soft)";
+    note.style.marginTop = "2px";
+    note.textContent = "p₃ = 1 − p₁ − p₂ (ավտոմատ)";
+    wrap.appendChild(note);
+  }
+
+  function renderSide(side){
+    var key = document.getElementById("sel"+side).value;
+    var customBox = document.getElementById("custom"+side);
+    if(key === "custom"){
+      customBox.hidden = false;
+      if(!customBox.firstChild) buildCustomControls(side);
+    } else {
+      customBox.hidden = true;
+    }
+    var m = getModel(side);
+    var st = stats(m);
+    drawPanel(side, m, st);
+    document.getElementById("e"+side).textContent = fmt(st.E);
+    document.getElementById("d"+side).textContent = fmt(st.D);
+    document.getElementById("s"+side).textContent = fmt(st.sigma);
+  }
+
+  function render(){ renderSide("L"); renderSide("R"); }
+
+  ["L","R"].forEach(function(side){
+    var sel = document.getElementById("sel"+side);
+    ORDER.forEach(function(key){
+      var opt = document.createElement("option");
+      opt.value = key;
+      opt.textContent = SCENARIOS[key].label;
+      sel.appendChild(opt);
+    });
+    sel.value = side === "L" ? "factA" : "factB";
+    sel.addEventListener("change", function(){ renderSide(side); });
+  });
+
+  document.querySelectorAll(".quest textarea[data-key]").forEach(function(ta){
+    var key = "expectation-variance-" + ta.getAttribute("data-key");
+    try{
+      var saved = localStorage.getItem(key);
+      if(saved) ta.value = saved;
+    }catch(e){}
+    ta.addEventListener("input", function(){
+      try{ localStorage.setItem(key, ta.value); }catch(e){}
+    });
+  });
+
+  render();
+})();
+</script>
+
+</body>
+</html>
