@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}*{box-sizing:border-box}</style>
+<title>Մոդելավորման լաբորատորիա</title>
+
+<style>
+[hidden]{display:none!important}
+/* Layout: graph left, controls + live property sheet right; stacks on phones. Palette = textbook chapter palette. */
+:root{
+  --bg:#ffffff; --panel:#F6F5FB; --ink:#1B1B22; --soft:#55525F; --line:#DCD9E8;
+  --purple:#3A3878; --teal:#1F6E63; --teal-bd:#5B9487; --teal-bg:#E5F5F4;
+  --pink:#E4287C; --pink-bg:#FBEAF3; --grid:#ECEAF3; --axis:#1B1B22; --cmp:#3A3878;
+  --font:'Noto Sans Armenian',Arial,'DejaVu Sans',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15141C; --panel:#1F1E29; --ink:#ECEAF3; --soft:#A9A6B8; --line:#34324A;
+  --purple:#B7B4F0; --teal:#6FCFBF; --teal-bd:#5B9487; --teal-bg:#173330;
+  --pink:#FF5EA3; --pink-bg:#3A1B2C; --grid:#25232F; --axis:#CFCCE0; --cmp:#A9A6F2; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header .eyebrow{color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+h1{color:var(--purple);font-size:clamp(20px,3vw,27px);margin:4px 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--soft);max-width:68ch}
+header{border-bottom:3px solid var(--pink);padding-bottom:12px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.plot{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px}
+canvas{width:100%;aspect-ratio:1/1;display:block;max-width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;padding:6px 6px 2px;color:var(--soft)}
+.legend span::before{content:"";display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;background:var(--c);border-top:var(--dash,0)}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--panel);border-radius:10px;padding:14px 16px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--purple)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin-bottom:10px}
+.ctrl label{font-weight:600;font-style:italic}
+.seg{display:flex;gap:6px;margin:4px 0 12px}.seg button{font:inherit;font-size:16px;font-weight:700;min-width:2.6em;padding:5px 10px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.seg button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.ctrl output{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pink);text-align:right}
+input[type=range]{width:100%;accent-color:var(--pink)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;margin-bottom:8px}
+.check input{accent-color:var(--purple);width:16px;height:16px}
+.parity{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px;background:var(--pink-bg);color:var(--pink)}
+.parity.even{background:var(--teal-bg);color:var(--teal)}
+dl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px 12px;margin:0;font-size:14px}
+dt{color:var(--soft)} dd{margin:0;font-weight:600}
+.m{font-style:italic}
+.readout{font-variant-numeric:tabular-nums;font-size:14px;border-left:3px solid var(--teal-bd);padding:6px 10px;background:var(--teal-bg);border-radius:0 8px 8px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ---- research section ---- */
+.research{margin-top:26px;border-top:3px solid var(--teal);padding-top:14px}
+.research>h2{color:var(--teal);font-size:clamp(19px,2.6vw,23px);margin:0 0 4px}
+.research>.lead{color:var(--soft);margin:0 0 14px;max-width:75ch}
+.prog{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:var(--soft)}
+.bar{flex:1;max-width:280px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}
+.task{border:1.5px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--bg);display:flex;flex-direction:column;gap:8px;min-width:0}
+.task.done{border-color:var(--teal)}
+.task h3{margin:0;font-size:15px;color:var(--purple);display:flex;gap:8px;align-items:baseline}
+.task h3 .no{color:var(--pink);font-variant-numeric:tabular-nums}
+.task p{margin:0;font-size:14.5px}
+.row2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:13.5px;padding:6px 11px;border-radius:7px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--purple)}
+.btn.main{background:var(--purple);border-color:var(--purple);color:var(--bg);font-weight:700}
+.task input[type=text]{flex:1 1 200px;min-width:0;font:inherit;font-size:14.5px;padding:7px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.task textarea{width:100%;min-height:84px;font:inherit;font-size:14.5px;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}
+.fb{font-size:13.5px;border-radius:6px;padding:5px 10px}
+.fb.ok{background:var(--teal-bg);color:var(--teal)} .fb.bad{background:var(--pink-bg);color:var(--pink)}
+.hint{font-size:13px;color:var(--soft)}
+.tbl{overflow-x:auto} table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;min-width:100%}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:right} th{background:var(--panel);color:var(--purple)}
+td.cmp{text-align:center;font-weight:700;color:var(--pink)}
+label.opt{display:flex;gap:8px;align-items:center;font-size:14.5px}
+label.opt input{accent-color:var(--purple)}
+select{font:inherit;font-size:14.5px;padding:6px 8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+
+#cv{aspect-ratio:4/3}
+select{font:inherit;font-size:15px;padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+
+.tbl table{font-size:13px}
+.ab{display:flex;gap:8px;margin-bottom:10px;align-items:center}.ab input{font:inherit;width:5.5em;padding:5px 8px;border-radius:7px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+
+#line{width:100%;aspect-ratio:900/150;display:block}
+#gr{width:100%;aspect-ratio:900/560;display:block}
+
+#cv{aspect-ratio:1/1}
+
+#cv{aspect-ratio:4/3}
+.pin{font:inherit;font-size:17px;width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.steps{font-size:14px;line-height:1.8}
+.steps .rule{color:var(--soft);font-size:12.5px}
+
+.frac2{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 8px;align-items:center}
+.sgn{display:flex;flex-wrap:wrap;gap:0;margin-top:8px;font-size:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sgn div{flex:1 1 0;min-width:70px;text-align:center;padding:6px 4px;border-right:1px solid var(--line)}
+.sgn div:last-child{border-right:0}.sgn .p{background:var(--teal-bg);color:var(--teal)}.sgn .m{background:var(--pink-bg);color:var(--pink)}.sgn b{display:block;font-size:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Գլուխ 5 · §4</div>
+  <h1>Մոդելավորման լաբորատորիա</h1>
+  <p>Գրի՛ր տվյալները կամ ընտրի՛ր պատրաստի հավաքածու։ Մոդելը կհաշվի m միջինը և s ստանդարտ շեղումը, կկառուցի հիստոգրամը և N(m; s) կորը։ Կստուգի 68–95 կանոնը։ [a; b] հատվածի համար կհամեմատի մոդելի հավանականությունը տվյալների հաճախականության հետ։</p>
+</header>
+<div class="grid">
+  <div class="plot"><canvas id="cv" width="800" height="600" aria-label="հիստոգրամ և նորմալ կոր"></canvas><div class="legend"><span style="--c:var(--teal)">հիստոգրամ</span><span style="--c:var(--pink)">N(m; s) մոդել</span></div></div>
+  <div class="side">
+    <div class="card"><h2>Տվյալներ</h2>
+      <div class="row2"><button class="btn" data-pre="eggs">Ձվեր (10)</button><button class="btn" data-pre="h">Հասակներ (40)</button><button class="btn" data-pre="inc">Եկամուտներ (20)</button></div>
+      <textarea id="data" aria-label="տվյալներ" style="margin-top:8px;min-height:90px;width:100%"></textarea>
+      <div class="steps" id="stat"></div>
+    </div>
+    <div class="card"><h2>Կանխատեսում</h2>
+      <div class="frac2"><label for="a">a</label><input class="pin" id="a" value=""><label for="b">b</label><input class="pin" id="b" value=""></div>
+      <div class="steps" id="pred"></div>
+    </div>
+  </div>
+</div>
+<section class="research" aria-labelledby="resH">
+  <h2 id="resH">Հետազոտական աշխատանք</h2>
+  <p class="lead">Օգտվի՛ր մոդելից։ Պատասխանը գրի՛ր տասնորդականով՝ 0,25 (ստորակետով կամ կետով)։</p>
+  <div class="prog"><span id="progT">Կատարված է՝ 0 / 6</span><div class="bar"><i id="progB"></i></div></div>
+  <div class="tasks">
+    <div class="task" id="t1"><h3><span class="no">1.</span> Միջին</h3><p>Ընտրի՛ր «Ձվեր» հավաքածուն։ Գտի՛ր m միջինը։</p><div class="row2"><button class="btn" data-set="eggs||">Դնել</button></div><div class="row2"><input type="text" id="a1" style="flex:1 1 100px"><button class="btn main" data-check="1">Ստուգել</button></div><div class="fb" id="f1" hidden></div></div>
+    <div class="task" id="t2"><h3><span class="no">2.</span> Ստանդարտ շեղում</h3><p>Նույն տվյալների համար գտի՛ր s-ը։ Ստուգի՛ր այն նաև ձեռքով (2) բանաձևով։</p><div class="row2"><button class="btn" data-set="eggs||">Դնել</button></div><div class="row2"><input type="text" id="a2" style="flex:1 1 100px"><button class="btn main" data-check="2">Ստուգել</button></div><div class="fb" id="f2" hidden></div></div>
+    <div class="task" id="t3"><h3><span class="no">3.</span> Մոդելի ստուգում</h3><p>Ընտրի՛ր «Հասակներ»։ Տվյալների ո՞ր մասն է [m − s; m + s]-ում։ Մոտ է՞ արդյոք 0,68-ին։</p><div class="row2"><button class="btn" data-set="h||">Դնել</button></div><div class="row2"><input type="text" id="a3" style="flex:1 1 100px"><button class="btn main" data-check="3">Ստուգել</button></div><div class="fb" id="f3" hidden></div></div>
+    <div class="task" id="t4"><h3><span class="no">4.</span> Կանխատեսում</h3><p>Հասակների մոդելով գտի՛ր P(X ≥ 180)-ը (0,001 ճշտությամբ)։ Համեմատի՛ր տվյալների հաճախականության հետ։</p><div class="row2"><button class="btn" data-set="h|180|">Դնել</button></div><div class="row2"><input type="text" id="a4" style="flex:1 1 100px"><button class="btn main" data-check="4">Ստուգել</button></div><div class="fb" id="f4" hidden></div></div>
+    <div class="task" id="t5"><h3><span class="no">5.</span> Անհարմար մոդել</h3><p>Ընտրի՛ր «Եկամուտներ» (հազ. դրամ)։ Նորմալ մոդելով գտի՛ր P(X ≤ 0)-ն (0,01 ճշտությամբ)։</p><div class="row2"><button class="btn" data-set="inc||0">Դնել</button></div><div class="row2"><input type="text" id="a5" style="flex:1 1 100px"><button class="btn main" data-check="5">Ստուգել</button></div><div class="fb" id="f5" hidden></div></div>
+    <div class="task" id="t6"><h3><span class="no">6.</span> Եզրակացություն</h3><p>Համեմատի՛ր երեք հավաքածուների հիստոգրամները։ Ընտրի՛ր ճիշտ պնդումը.</p>
+      <label class="opt"><input type="radio" name="q6" value="a"> Նորմալ մոդելը հարմար է բոլոր երեք հավաքածուների համար</label>
+      <label class="opt"><input type="radio" name="q6" value="b"> Եկամուտների համար նորմալ մոդելը հարմար չէ. բաշխումը անհամաչափ է</label>
+      <label class="opt"><input type="radio" name="q6" value="c"> Հասակների համար նորմալ մոդելը հարմար չէ</label>
+      <p>Բացատրի՛ր քո ընտրությունը։</p><textarea id="a6t"></textarea>
+      <div class="row2"><button class="btn main" data-check="6">Ստուգել</button><button class="btn" id="show6">Ցույց տալ նմուշ</button></div><div class="fb" id="f6" hidden></div></div>
+  </div>
+</section>
+</div>
+<script>
+(function(){
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),$=id=>document.getElementById(id);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fm=(v,d=3)=>(Math.round(v*10**d)/10**d).toString().replace('.',',').replace('-','−');
+const num=s=>{s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');return s===''?NaN:(/^-?\d*\.?\d+$/.test(s)?+s:NaN);};
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));};
+const Phi=z=>0.5*(1+erf(z/Math.SQRT2));
+const PRE={eggs:'59 63 57 61 65 57 61 55 63 59',
+ h:'170 180 179 166 168 166 174 170 175 157 181 169 175 169 167 173 176 169 169 175 164 159 173 165 157 164 167 162 160 170 176 168 165 173 175 168 174 177 169 164',
+ inc:'120 150 180 200 220 250 250 280 300 320 350 380 400 450 500 600 700 900 1200 1600'};
+const parse=t=>t.replace(/,\s+/g,' ').split(/[\s;]+/).filter(Boolean).map(num).filter(isFinite);
+window.MODEL={set(pre,a,b){$('data').value=PRE[pre];$('a').value=a;$('b').value=b;draw();},m:NaN,s:NaN};
+function draw(){
+  const d=parse($('data').value),n=d.length,W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  if(n<2){$('stat').innerHTML='Գրի՛ր առնվազն 2 թիվ՝ բացատով կամ «;»-ով բաժանված';$('pred').innerHTML='';return;}
+  const m=d.reduce((a,b)=>a+b,0)/n,s=Math.sqrt(d.reduce((a,x)=>a+(x-m)**2,0)/n);window.MODEL.m=m;window.MODEL.s=s;
+  const in1=d.filter(x=>Math.abs(x-m)<=s+1e-9).length/n,in2=d.filter(x=>Math.abs(x-m)<=2*s+1e-9).length/n;
+  $('stat').innerHTML=`n = ${n}<br>m = ${fm(m)}, s = <b>${fm(s)}</b><br>[m − s; m + s]-ում՝ <b>${fm(in1)}</b> (կանոն՝ 0,68)<br>[m − 2s; m + 2s]-ում՝ <b>${fm(in2)}</b> (կանոն՝ 0,95)`;
+  const a=num($('a').value),b=num($('b').value),hasA=isFinite(a),hasB=isFinite(b);
+  if(s>0&&(hasA||hasB)){const lo=hasA?a:-Infinity,hi=hasB?b:Infinity,L=Math.min(lo,hi),R=Math.max(lo,hi);
+    const pm=(isFinite(R)?Phi((R-m)/s):1)-(isFinite(L)?Phi((L-m)/s):0),pd=d.filter(x=>x>=L&&x<=R).length/n;
+    const lab=hasA&&hasB?`P(${fm(L)} ≤ X ≤ ${fm(R)})`:hasA?`P(X ≥ ${fm(a)})`:`P(X ≤ ${fm(b)})`;
+    $('pred').innerHTML=`մոդել՝ ${lab} ≈ <b>${fm(pm,4)}</b><br>տվյալներ՝ հաճախականություն = ${fm(pd)}`;}
+  else $('pred').innerHTML='Գրի՛ր a-ն և/կամ b-ն';
+  const mn=Math.min(...d,m-3.2*s),mx=Math.max(...d,m+3.2*s),k=Math.max(5,Math.min(14,Math.round(Math.sqrt(n))+2)),bw=(Math.max(...d)-Math.min(...d)||1)/k,x0=Math.min(...d);
+  const cnt=new Array(k).fill(0);d.forEach(x=>{cnt[Math.min(k-1,Math.floor((x-x0)/bw))]++;});
+  const dens=cnt.map(c=>c/n/bw),peak=s>0?1/(s*Math.sqrt(2*Math.PI)):0,Y1=Math.max(...dens,peak)*1.15;
+  const X=x=>40+(x-mn)/(mx-mn)*(W-70),Y=y=>H-60-y/Y1*(H-90);
+  ctx.fillStyle=css('--teal');ctx.globalAlpha=.35;cnt.forEach((c,i)=>{const h=dens[i];ctx.fillRect(X(x0+i*bw)+1,Y(h),X(x0+(i+1)*bw)-X(x0+i*bw)-2,Y(0)-Y(h));});ctx.globalAlpha=1;
+  ctx.strokeStyle=css('--teal');ctx.lineWidth=1.5;cnt.forEach((c,i)=>{const h=dens[i];ctx.strokeRect(X(x0+i*bw)+1,Y(h),X(x0+(i+1)*bw)-X(x0+i*bw)-2,Y(0)-Y(h));});
+  ctx.strokeStyle=css('--axis');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(mn),Y(0));ctx.lineTo(X(mx),Y(0));ctx.stroke();
+  if(s>0){const f=x=>Math.exp(-((x-m)**2)/(2*s*s))*peak;
+    if(hasA||hasB){const L=Math.max(mn,Math.min(hasA?a:-1e18,hasB?b:1e18)),R=Math.min(mx,Math.max(hasA?a:-1e18,hasB?b:1e18));const lo=hasA&&hasB?L:hasA?Math.max(mn,a):mn,hi=hasA&&hasB?R:hasB?Math.min(mx,b):mx;
+      if(hi>lo){ctx.fillStyle=css('--pink');ctx.globalAlpha=.25;ctx.beginPath();ctx.moveTo(X(lo),Y(0));for(let i=0;i<=200;i++){const x=lo+(hi-lo)*i/200;ctx.lineTo(X(x),Y(f(x)));}ctx.lineTo(X(hi),Y(0));ctx.closePath();ctx.fill();ctx.globalAlpha=1;}}
+    ctx.strokeStyle=css('--pink');ctx.lineWidth=4;ctx.beginPath();for(let i=0;i<=600;i++){const x=mn+(mx-mn)*i/600;i?ctx.lineTo(X(x),Y(f(x))):ctx.moveTo(X(x),Y(f(x)));}ctx.stroke();
+    ctx.font='16px '+css('--font');ctx.textAlign='center';
+    for(let j=-2;j<=2;j++){const x=m+j*s;ctx.strokeStyle=css('--purple');ctx.lineWidth=1;ctx.setLineDash(j?[5,5]:[]);ctx.beginPath();ctx.moveTo(X(x),Y(0));ctx.lineTo(X(x),Y(Y1*0.95));ctx.stroke();ctx.setLineDash([]);ctx.fillStyle=css('--purple');ctx.fillText(j===0?'m':(j>0?'m + ':'m − ')+(Math.abs(j)>1?Math.abs(j):'')+'s',X(x),Y(0)+40);}
+    ctx.fillStyle=css('--soft');[mn,(mn+mx)/2,mx].forEach(v=>ctx.fillText(fm(v,1),X(v),Y(0)+20));
+    if(m-3*s<0&&Math.min(...d)>=0){ctx.fillStyle=css('--pink');ctx.textAlign='left';ctx.font='bold 17px '+css('--font');ctx.fillText('մոդելը տալիս է բացասական արժեքներ',50,30);}
+  }
+}
+document.querySelectorAll('[data-pre]').forEach(b=>b.addEventListener('click',()=>{$('data').value=PRE[b.dataset.pre];draw();}));
+['data','a','b'].forEach(id=>$(id).addEventListener('input',draw));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+$('data').value=PRE.eggs;if(document.fonts)document.fonts.ready.then(draw);draw();
+})();
+</script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),M=window.MODEL,done=new Set();
+function prog(){$('progT').textContent=`Կատարված է՝ ${done.size} / 6`;$('progB').style.width=(done.size/6*100)+'%';}
+function mark(i,ok,msg){const fb=$('f'+i);fb.hidden=false;fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=msg;$('t'+i).classList.toggle('done',ok);ok?done.add(i):done.delete(i);prog();}
+document.querySelectorAll('[data-set]').forEach(b=>b.addEventListener('click',()=>{const [p,a,bb]=b.dataset.set.split('|');M.set(p,a,bb);document.querySelector('.grid').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}));
+const num=s=>{s=s.replace(/\s/g,'').replace(',','.').replace('−','-');const m=s.match(/^(-?\d+(?:\.\d+)?)(?:[\/:](\d+(?:\.\d+)?))?$/);return m?(m[2]?+m[1]/+m[2]:+m[1]):NaN;};
+const near=(i,a,t=0.003)=>Math.abs(num($('a'+i).value)-a)<t;
+const checks={
+  1:()=>near(1,60,0.01)?[1,'Ճիշտ է. 600 : 10 = 60 գ։']:[0,'Դեռ ոչ։ Գումարի՛ր բոլոր արժեքները և բաժանի՛ր 10-ի։'],
+  2:()=>near(2,3,0.01)?[1,'Ճիշտ է. քառակուսիների գումարը 90 է, s = √(90 : 10) = 3։']:[0,'Դեռ ոչ։ Նայի՛ր «Տվյալներ» քարտին կամ հաշվի՛ր (2) բանաձևով։'],
+  3:()=>near(3,0.725,0.006)?[1,'Ճիշտ է. 40-ից 29-ը՝ 0,725։ Սա մոտ է 0,68-ին. մոդելը հարմար է։']:[0,'Դեռ ոչ։ Նայի՛ր «[m − s; m + s]-ում» տողը։'],
+  4:()=>near(4,0.0383,0.0012)?[1,'Ճիշտ է. z = (180 − 169,45) : 5,95 ≈ 1,77, 1 − Φ(1,77) ≈ 0,038։ Տվյալներում՝ 2 : 40 = 0,05։']:[0,'Դեռ ոչ։ a դաշտում գրի՛ր 180, իսկ b-ն թող դատարկ։'],
+  5:()=>near(5,0.10,0.006)?[1,'Ճիշտ է. մոդելը ≈ 10 % հավանականություն է տալիս բացասական եկամտի։ Դա անհնար է. մոդելը հարմար չէ։']:[0,'Դեռ ոչ։ b դաշտում գրի՛ր 0, իսկ a-ն թող դատարկ։'],
+  6:()=>{const r=document.querySelector('input[name=q6]:checked');if(!r)return[0,'Ընտրի՛ր պնդումներից մեկը։'];if(r.value!=='b')return[0,'Դեռ ոչ։ Համեմատի՛ր հիստոգրամների ձևը և 68–95 կանոնի արդյունքները։'];return $('a6t').value.trim().length<20?[0,'Պնդումը ճիշտ է։ Հիմա գրի՛ր նաև բացատրությունը։']:[1,'Ճիշտ է։ Համեմատի՛ր նմուշի հետ։'];}
+};
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.check;const [ok,msg]=checks[i]();mark(i,!!ok,msg);}));
+$('show6').addEventListener('click',()=>{const fb=$('f6');fb.hidden=false;fb.className='fb ok';fb.innerHTML='<b>Նմուշ.</b> Հասակների հիստոգրամը զանգակաձև է, և [m − s; m + s]-ում է 72,5 %-ը, [m − 2s; m + 2s]-ում՝ 95 %-ը։ Մոդելը լավ է։ Եկամուտների հիստոգրամը անհամաչափ է. շատ ընտանիքներ ունեն փոքր եկամուտ, քչերը՝ շատ մեծ։ [m − s; m + s]-ում է 85 %-ը, ոչ թե 68 %-ը։ Մոդելը նաև բացասական եկամուտներ է «կանխատեսում»։ Ուրեմն այստեղ նորմալ մոդելը հարմար չէ։';});
+})();
+</script>
+</body>
+</html>
