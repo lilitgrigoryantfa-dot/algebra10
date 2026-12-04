@@ -1,104 +1,30 @@
-<!DOCTYPE html>
-<html lang="hy">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Գլուխ 4 · Նյութեր</title>
+<!doctype html>
+<html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Հանրահաշիվ · Նյութեր</title>
 <style>
-:root{
-  --purple:#2E3192; --teal:#2CA6CD; --pink:#D6336C; --ink:#1B1B22;
-  --line:#E5E2EC; --bg:#F5F6FA;
-}
-*{box-sizing:border-box;}
-body{
-  font-family:Arial, "Noto Sans Armenian", sans-serif; color:var(--ink);
-  background:var(--bg); margin:0; padding:30px 14px 60px;
-}
-.wrap{max-width:900px; margin:0 auto;}
-h1{color:var(--purple); font-size:26px; margin:0 0 22px;}
-.grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
-.sec-card{
-  background:#fff; border:1px solid var(--line); border-radius:16px;
-  padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,.05);
-}
-.sec-tag{color:var(--purple); font-weight:bold; font-size:14px; margin-bottom:4px;}
-.sec-title{color:var(--purple); font-size:18px; font-weight:bold; margin-bottom:14px; line-height:1.3;}
-.btn{
-  display:block; text-align:center; text-decoration:none; font-family:Arial, sans-serif;
-  font-size:14.5px; font-weight:bold; color:#fff; padding:12px 10px; border-radius:10px;
-  margin-bottom:10px; transition:filter .15s;
-}
-.btn:hover{filter:brightness(1.08);}
-.btn-self{background:var(--teal);}
-.btnrow{display:flex; gap:10px; margin-bottom:0;}
-.btnrow .btn{flex:1; margin-bottom:0;}
-.btn-test{background:var(--purple);}
-.btn-model{background:var(--pink);}
-@media (max-width:620px){
-  .grid{grid-template-columns:1fr;}
-}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <h1>Գլուխ 4</h1>
-  <div class="grid">
-
-    <div class="sec-card">
-      <div class="sec-tag">§1</div>
-      <div class="sec-title">Սինուսը և կոսինուսը</div>
-      <a class="btn btn-self" href="ch4-s1-selfcheck.html">⭐ Ինքնաստուգում</a>
-      <div class="btnrow">
-        <a class="btn btn-test" href="ch4-s1-test.html">📝 Թեստ</a>
-        <a class="btn btn-model" href="ch4-s1-model.html">🧮 Մոդել</a>
-      </div>
-    </div>
-    <div class="sec-card">
-      <div class="sec-tag">§2</div>
-      <div class="sec-title">Տանգենսը և կոտանգենսը</div>
-      <a class="btn btn-self" href="ch4-s2-selfcheck.html">⭐ Ինքնաստուգում</a>
-      <div class="btnrow">
-        <a class="btn btn-test" href="ch4-s2-test.html">📝 Թեստ</a>
-        <a class="btn btn-model" href="ch4-s2-model.html">🧮 Մոդել</a>
-      </div>
-    </div>
-    <div class="sec-card">
-      <div class="sec-tag">§3</div>
-      <div class="sec-title">Արկսինուս և արկկոսինուս</div>
-      <a class="btn btn-self" href="ch4-s3-selfcheck.html">⭐ Ինքնաստուգում</a>
-      <div class="btnrow">
-        <a class="btn btn-test" href="ch4-s3-test.html">📝 Թեստ</a>
-        <a class="btn btn-model" href="ch4-s3-model.html">🧮 Մոդել</a>
-      </div>
-    </div>
-    <div class="sec-card">
-      <div class="sec-tag">§4</div>
-      <div class="sec-title">Արկտանգենս և արկկոտանգենս</div>
-      <a class="btn btn-self" href="ch4-s4-selfcheck.html">⭐ Ինքնաստուգում</a>
-      <div class="btnrow">
-        <a class="btn btn-test" href="ch4-s4-test.html">📝 Թեստ</a>
-        <a class="btn btn-model" href="ch4-s4-model.html">🧮 Մոդել</a>
-      </div>
-    </div>
-    <div class="sec-card">
-      <div class="sec-tag">§5</div>
-      <div class="sec-title">Պարզագույն եռանկյունաչափական հավասարումներ</div>
-      <a class="btn btn-self" href="ch4-s5-selfcheck.html">⭐ Ինքնաստուգում</a>
-      <div class="btnrow">
-        <a class="btn btn-test" href="ch4-s5-test.html">📝 Թեստ</a>
-        <a class="btn btn-model" href="ch4-s5-model.html">🧮 Մոդել</a>
-      </div>
-    </div>
-    <div class="sec-card">
-      <div class="sec-tag">§6</div>
-      <div class="sec-title">a sin x + b cos x = c</div>
-      <a class="btn btn-self" href="ch4-s6-selfcheck.html">⭐ Ինքնաստուգում</a>
-      <div class="btnrow">
-        <a class="btn btn-test" href="ch4-s6-test.html">📝 Թեստ</a>
-        <a class="btn btn-model" href="ch4-s6-model.html">🧮 Մոդել</a>
-      </div>
-    </div>
-  </div>
+:root{--navy:#2E3192;--teal:#2CA6A4;--pink:#D6336C;--gray:#333;--bg:#F7F8FC;--card:#fff;--border:#E1E3F0;}
+@media (prefers-color-scheme: dark){:root{--bg:#14162a;--card:#1d2040;--border:#2c2f55;--gray:#e7e8f5;}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--gray);font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,var(--navy),#4a4fc0);color:#fff;padding:44px 16px 54px;text-align:center}
+header h1{margin:0 0 8px;font-size:1.7rem}
+header p{margin:0;opacity:.9;font-size:1rem}
+.grades{max-width:960px;margin:-28px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.g{display:block;text-decoration:none;color:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 4px 16px rgba(46,49,146,.18);transition:transform .15s}
+.g:hover{transform:translateY(-3px)}
+.g .big{font-size:3rem;font-weight:bold;line-height:1}
+.g .t{font-size:1.1rem;margin-top:6px;font-weight:bold}
+.g .s{font-size:.9rem;opacity:.92;margin-top:4px}
+.g.a{background:linear-gradient(135deg,#2E3192,#4a4fc0)} .g.b{background:linear-gradient(135deg,#1f8a88,#2CA6A4)} .g.c{background:linear-gradient(135deg,#b32456,#D6336C)}
+.g.soon{filter:saturate(.6);opacity:.88}
+.badge{display:inline-block;background:rgba(255,255,255,.25);border-radius:999px;padding:2px 10px;font-size:.8rem;margin-top:10px}
+footer{text-align:center;font-size:.85rem;opacity:.65;padding:0 16px 28px}
+</style></head><body>
+<header><h1>Հանրահաշիվ</h1><p>Ինքնաստուգում, թեստեր և դինամիկ մոդելներ՝ ըստ դասարանի</p></header>
+<div class="grades">
+<a class="g a" href="grade10.html"><div class="big">10</div><div class="t">10-րդ դասարան</div><div class="s">Գլուխ 1–5</div><span class="badge">Հասանելի է</span></a>
+<a class="g b soon" href="grade11.html"><div class="big">11</div><div class="t">11-րդ դասարան</div><div class="s">Նյութերը՝ շուտով</div><span class="badge">Շուտով</span></a>
+<a class="g c soon" href="grade12.html"><div class="big">12</div><div class="t">12-րդ դասարան</div><div class="s">Նյութերը՝ շուտով</div><span class="badge">Շուտով</span></a>
 </div>
-</body>
-</html>
+<footer>Պատասխաններն աշխատում են միայն քո սարքում և ոչ մի տեղ չեն պահվում։</footer>
+</body></html>
