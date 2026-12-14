@@ -300,12 +300,13 @@
     const samples = 500;
     if (p.kind === 'func'){
       let started = false;
+      ctx.beginPath();
       for (let i = 0; i <= samples; i++){
         const x = -R + (2*R) * (i / samples);
         const y = p.f(x);
         if (!isFinite(y) || Math.abs(y) > R * 1.4){ started = false; continue; }
         const [cx, cy] = worldToCanvas(x, y, R, W, H);
-        if (!started){ ctx.beginPath(); ctx.moveTo(cx, cy); started = true; }
+        if (!started){ ctx.moveTo(cx, cy); started = true; }
         else ctx.lineTo(cx, cy);
       }
       ctx.stroke();
@@ -320,12 +321,13 @@
       ctx.stroke();
     } else if (p.kind === 'sidewaysParabola'){
       let started = false;
+      ctx.beginPath();
       for (let i = 0; i <= samples; i++){
         const t = -R + (2*R) * (i / samples);
         const x = t*t, y = t;
         if (x > R*1.4){ started = false; continue; }
         const [cx, cy] = worldToCanvas(x, y, R, W, H);
-        if (!started){ ctx.beginPath(); ctx.moveTo(cx, cy); started = true; }
+        if (!started){ ctx.moveTo(cx, cy); started = true; }
         else ctx.lineTo(cx, cy);
       }
       ctx.stroke();

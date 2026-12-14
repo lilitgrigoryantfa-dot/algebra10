@@ -346,13 +346,14 @@
     ctx.lineCap = 'round';
     const samples = 600;
     let started = false;
+    ctx.beginPath();
     for (let i = 0; i <= samples; i++){
       const x = -R*1.5 + (R*3) * (i/samples);
       if (exclude(x)){ started = false; continue; }
       const y = fn(x);
       if (!isFinite(y) || Math.abs(y) > R*1.6){ started = false; continue; }
       const [cx, cy] = worldToCanvas(x, y, R, W, H);
-      if (!started){ ctx.beginPath(); ctx.moveTo(cx, cy); started = true; }
+      if (!started){ ctx.moveTo(cx, cy); started = true; }
       else ctx.lineTo(cx, cy);
     }
     ctx.stroke();

@@ -270,12 +270,13 @@
     if (dashed) ctx.setLineDash([6,6]);
     const samples = 500;
     let started = false;
+    ctx.beginPath();
     for (let i = 0; i <= samples; i++){
       const x = -R*1.6 + (R*3.2) * (i / samples);
       const y = fn(x);
       if (!isFinite(y) || Math.abs(y) > R * 1.6){ started = false; continue; }
       const [cx, cy] = worldToCanvas(x, y, R, W, H);
-      if (!started){ ctx.beginPath(); ctx.moveTo(cx, cy); started = true; }
+      if (!started){ ctx.moveTo(cx, cy); started = true; }
       else ctx.lineTo(cx, cy);
     }
     ctx.stroke();
