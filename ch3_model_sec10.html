@@ -314,7 +314,7 @@
     document.getElementById('stepZeros').innerHTML = p.zerosText;
     document.getElementById('stepAsym').innerHTML = p.asymText;
     document.getElementById('stepMono').innerHTML = p.mono + (p.extrema.length ? '<br>' + p.extrema.map(e => {
-      const label = e.kind === 'max' ? 'տեղային մաքսիմում' : 'տեղային մինիմում';
+      const label = e.kind === 'max' ? 'մաքսիմում' : 'մինիմում';
       return `<b>${label}</b>՝ x = ${e.x}, f(${e.x}) = ${e.y}`;
     }).join('; ') + '։' : ' Ծայրահեղումներ չկան։');
     document.getElementById('stepRange').innerHTML = p.range;
