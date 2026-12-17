@@ -145,7 +145,7 @@
       </div>
 
       <div class="info-block">
-        <div class="lab">Ծայրահեղումներ</div>
+        <div class="lab">Էքստրեմումներ</div>
         <div class="content" id="extremaContent"></div>
       </div>
 
@@ -341,7 +341,7 @@
     document.getElementById('monoContent').textContent = p.mono;
 
     if (p.extrema.length === 0){
-      document.getElementById('extremaContent').textContent = 'Ծայրահեղումներ չկան։';
+      document.getElementById('extremaContent').textContent = 'Էքստրեմումներ չկան։';
     } else {
       document.getElementById('extremaContent').innerHTML = p.extrema.map(e => {
         const val = p.f(e.x);
@@ -390,7 +390,7 @@
     } else {
       badge.classList.remove('up','down');
       arrow.textContent = '→';
-      val.textContent = 'Ծայրահեղման մոտ (ածանցյալը ≈ 0)';
+      val.textContent = 'Էքստրեմումի մոտ (ածանցյալը ≈ 0)';
     }
   }
 
