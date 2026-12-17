@@ -1,5 +1,5 @@
 <title>Կոտորակագծային ֆունկցիա</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ y = (ax + b)/(cx + d) կոտորակագծային ֆունկցիայի ասիմպտոտները և գրաֆիկը ուսումնասիրելու համար">
+<meta name="description" content="Ինտերակտիվ մոդել՝ y = (ax + b)/(cx + d) կոտորակագծային ֆունկցիայի գրաֆիկը, որոշման և արժեքների տիրույթները ուսումնասիրելու համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -103,10 +103,48 @@
   .hint-panel li{ margin-bottom:4px; }
 
   footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+
+  .practical{ margin-top:36px; padding-top:26px; border-top:1.5px solid var(--line); }
+  .practical h2{
+    font-family:'Sora',sans-serif; font-weight:700; color:var(--purple);
+    font-size:clamp(19px,3.2vw,23px); margin:0 0 6px; text-wrap:balance;
+  }
+  .practical .lead{ color:var(--ink-soft); font-size:14px; line-height:1.6; max-width:72ch; margin:0 0 20px; }
+
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:none; }
+  .step{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 16px 14px; margin-bottom:14px;
+  }
+  .step-num{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    background:var(--purple); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-family:'Sora',sans-serif; font-size:14px; margin-top:1px;
+  }
+  .step.final .step-num{ background:var(--pink); }
+  .step-body{ flex:1 1 auto; min-width:0; }
+  .step-body h3{ margin:0 0 6px; font-size:15px; font-family:'Sora',sans-serif; font-weight:600; color:var(--ink); }
+  .step-body p{ margin:0 0 10px; font-size:13.5px; line-height:1.65; color:var(--ink); }
+  .step-body p:last-of-type{ margin-bottom:10px; }
+  .step-body textarea, .step-body input[type="text"]{
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:9px 11px;
+    font-family:'Inter',sans-serif; font-size:13px; background:var(--bg); color:var(--ink);
+    resize:vertical;
+  }
+  .step-body textarea{ min-height:52px; }
+  .step-body textarea:focus, .step-body input[type="text"]:focus{ outline:2px solid var(--purple); outline-offset:1px; }
+  .step-tip{
+    font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:8px;
+    padding-top:8px; border-top:1px dashed var(--line);
+  }
+  .step-fields{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:4px; }
+  @media (max-width:600px){ .step-fields{ grid-template-columns:1fr; } }
+  .step-fields label{ display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; }
 </style>
 
 <h1>Կոտորակագծային ֆունկցիա</h1>
-<p class="subtitle">Կարգավորիր a, b, c, d գործակիցները՝ տեսնելու, թե ինչպես է y = (ax + b) / (cx + d) գրաֆիկը (հիպերբոլը) կախված ասիմպտոտներից։</p>
+<p class="subtitle">Կարգավորիր a, b, c, d գործակիցները՝ տեսնելու, թե ինչպես է y = (ax + b) / (cx + d) գրաֆիկը (հիպերբոլը) կախված գործակիցներից։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -115,7 +153,7 @@
     <canvas id="graph" width="640" height="640"></canvas>
     <div class="legend">
       <span><i class="dot" style="background:var(--teal)"></i>գրաֆիկ</span>
-      <span><i class="dash"></i>ասիմպտոտներ</span>
+      <span><i class="dash"></i>x = −d/c և y = a/c ուղիղներ</span>
     </div>
   </div>
 
@@ -143,10 +181,10 @@
         </div>
       </div>
 
-      <p class="field-title">Ասիմպտոտներ և տիրույթներ</p>
+      <p class="field-title">Օժանդակ ուղիղներ և տիրույթներ</p>
       <div class="dr-grid">
-        <div class="dr-item"><div class="k">Ուղղահայաց ասիմպտոտ</div><div class="v" id="vAsym"></div></div>
-        <div class="dr-item"><div class="k">Հորիզոնական ասիմպտոտ</div><div class="v" id="hAsym"></div></div>
+        <div class="dr-item"><div class="k">Ուղղահայաց ուղիղ (x-ի չթույլատրվող արժեք)</div><div class="v" id="vAsym"></div></div>
+        <div class="dr-item"><div class="k">Հորիզոնական ուղիղ (y-ի չընդունվող արժեք)</div><div class="v" id="hAsym"></div></div>
         <div class="dr-item"><div class="k">D(f)</div><div class="v" id="domF"></div></div>
         <div class="dr-item"><div class="k">E(f)</div><div class="v" id="ranF"></div></div>
       </div>
@@ -156,13 +194,13 @@
 
     <div class="card">
       <button class="hint-btn" id="hintBtn" aria-expanded="false">
-        <span>💡 Հուշում՝ ինչպես գտնել ասիմպտոտները</span>
+        <span>💡 Հուշում՝ ինչպես գտնել չթույլատրվող և չընդունվող արժեքները</span>
         <span class="hint-chevron">▾</span>
       </button>
       <div class="hint-panel" id="hintPanel" hidden>
         <ul>
-          <li><b>Ուղղահայաց ասիմպտոտ</b>. հայտարարը հավասարեցրու 0-ի. cx + d = 0 ⟹ x = −d / c։</li>
-          <li><b>Հորիզոնական ասիմպտոտ</b>. երբ x-ն ձգտում է ±∞, հարաբերությունը ձգտում է a/c-ի (առաջատար գործակիցների հարաբերությունը)։</li>
+          <li><b>Ուղղահայաց ուղիղ</b>. հայտարարը հավասարեցրու 0-ի. cx + d = 0 ⟹ x = −d / c։ Այս x-ի դեպքում ֆունկցիան որոշված չէ։</li>
+          <li><b>Հորիզոնական ուղիղ</b>. y = a/c (առաջատար գործակիցների հարաբերությունը)։ Ֆունկցիան այդ y արժեքը երբեք չի ընդունում (եթե ad ≠ bc)։</li>
           <li><b>D(f) = R \\ {−d/c}</b>, <b>E(f) = R \\ {a/c}</b> (երբ ad ≠ bc)։</li>
           <li>Եթե <b>ad = bc</b>, ֆունկցիան այլասերվում է հաստատունի, և իրական հիպերբոլ չի ստացվում. փորձիր դա տեսնել՝ սողնակները կարգավորելով։</li>
         </ul>
@@ -171,7 +209,69 @@
   </div>
 </div>
 
-<footer>Փորձիր փոխել միայն c-ն կամ միայն d-ն՝ տեսնելու, թե դրանցից յուրաքանչյուրն ինչպես է առանձին ազդում ասիմպտոտների վրա։</footer>
+<section class="practical">
+  <h2>Գործնական աշխատանք դինամիկ մոդելով</h2>
+  <p class="lead">Աշխատիր վերևի մոդելի հետ՝ կարգավորելով a, b, c, d գործակիցները։ Դիտարկիր, թե ինչպես են դրանք որոշում x-ի այն արժեքը, որի դեպքում ֆունկցիան որոշված չէ, և y-ի այն արժեքը, որը ֆունկցիան երբեք չի ընդունում։</p>
+
+  <ol class="steps">
+    <li class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Ստուգիր ամենապարզ դեպքը</h3>
+        <p>Ընտրիր <b>«y = 1 / x»</b> ներդիրը։ Ստուգիր, որ ֆունկցիան որոշված չէ x = 0-ում և երբեք չի ընդունում y = 0 արժեքը։ Հետո d սողնակը դարձրու 3 (a = 0, b = 1, c = 1, d = 3)։ Ինչպե՞ս փոխվեց x-ի այն արժեքը, որի դեպքում ֆունկցիան որոշված չէ։</p>
+        <textarea placeholder="Իմ դիտարկումը..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>a-ի ազդեցությունը</h3>
+        <p>Ընտրիր <b>«y = (x − 1) / (x + 2)»</b> ներդիրը (a = 1, b = −1, c = 1, d = 2)։ Փոխիր միայն a-ն՝ դարձնելով 2։ Ինչպե՞ս փոխվեց y-ի չընդունվող արժեքը, և ինչու՞ (մտածիր a/c հարաբերության մասին)։</p>
+        <textarea placeholder="Իմ բացատրությունը..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Հաշվիր ինքդ և ստուգիր</h3>
+        <p>Ընտրիր <b>«y = (2x + 3) / (x − 1)»</b> ներդիրը։ Առանց մոդելի պատասխանին նայելու՝ թղթի վրա հաշվիր, x-ի ո՞ր արժեքի դեպքում ֆունկցիան որոշված չէ և y-ի ո՞ր արժեքը չի ընդունվում։ Հետո ստուգիր մոդելով։</p>
+        <div class="step-fields">
+          <div><label>x-ի արժեքը, որտեղ որոշված չէ =</label><input type="text" placeholder=""></div>
+          <div><label>y-ի չընդունվող արժեքը =</label><input type="text" placeholder=""></div>
+        </div>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Գտիր այլասերված (ad = bc) դեպքը</h3>
+        <p>Փորձարկելով a, b, c, d արժեքները՝ գտիր համակցություն, որի դեպքում մոդելը ցույց է տալիս «այլասերված» նախազգուշացումը (օրինակ՝ a = 2, b = 4, c = 1, d = 2)։ Բացատրիր՝ ինչու՞ է հենց ad = bc պայմանի դեպքում ֆունկցիան դառնում հաստատուն, այլ ոչ թե իրական հիպերբոլ։</p>
+        <textarea placeholder="Իմ բացատրությունը..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>Կառուցիր տրված արժեքներով ֆունկցիա</h3>
+        <p>Սողնակների օգնությամբ գտիր a, b, c, d գործակիցների այնպիսի համակցություն, որի դեպքում ֆունկցիան որոշված չէ x = 3-ում և երբեք չի ընդունում y = −2 արժեքը։ Գրիր քո գտած արժեքները և ստացված ֆունկցիայի բանաձևը։</p>
+        <div class="step-fields">
+          <div><label>a, b, c, d =</label><input type="text" placeholder="օր.՝ 1, 0, 1, −3"></div>
+          <div><label>Ֆունկցիայի բանաձևը</label><input type="text" placeholder="y = ..."></div>
+        </div>
+      </div>
+    </li>
+    <li class="step final">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <h3>Ձևակերպիր ընդհանուր կանոն (*ավելի բարդ)</h3>
+        <p>Հիմնվելով բոլոր դիտարկումների վրա՝ գրավոր ձևակերպիր կանոն, որով a, b, c, d գործակիցներից կարելի է արագ որոշել D(f)-ը և E(f)-ը՝ առանց հաշվարկների։</p>
+        <textarea placeholder="Իմ կանոնը..." style="min-height:80px;"></textarea>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<footer>Փորձիր փոխել միայն c-ն կամ միայն d-ն՝ տեսնելու, թե դրանցից յուրաքանչյուրն ինչպես է առանձին ազդում այս ուղիղների դիրքի վրա։</footer>
 
 <script>
 (function(){
@@ -321,7 +421,7 @@
 
     const purple = cssVar('--purple'), teal = cssVar('--teal');
 
-    // asymptotes
+    // auxiliary lines
     ctx.save();
     ctx.strokeStyle = purple;
     ctx.lineWidth = 1.6;

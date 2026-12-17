@@ -127,6 +127,44 @@
   }
 
   footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+
+  .practical{ margin-top:36px; padding-top:26px; border-top:1.5px solid var(--line); }
+  .practical h2{
+    font-family:'Sora',sans-serif; font-weight:700; color:var(--purple);
+    font-size:clamp(19px,3.2vw,23px); margin:0 0 6px; text-wrap:balance;
+  }
+  .practical .lead{ color:var(--ink-soft); font-size:14px; line-height:1.6; max-width:72ch; margin:0 0 20px; }
+
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:none; }
+  .step{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 16px 14px; margin-bottom:14px;
+  }
+  .step-num{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    background:var(--purple); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-family:'Sora',sans-serif; font-size:14px; margin-top:1px;
+  }
+  .step.final .step-num{ background:var(--pink); }
+  .step-body{ flex:1 1 auto; min-width:0; }
+  .step-body h3{ margin:0 0 6px; font-size:15px; font-family:'Sora',sans-serif; font-weight:600; color:var(--ink); }
+  .step-body p{ margin:0 0 10px; font-size:13.5px; line-height:1.65; color:var(--ink); }
+  .step-body p:last-of-type{ margin-bottom:10px; }
+  .step-body textarea, .step-body input[type="text"]{
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:9px 11px;
+    font-family:'Inter',sans-serif; font-size:13px; background:var(--bg); color:var(--ink);
+    resize:vertical;
+  }
+  .step-body textarea{ min-height:52px; }
+  .step-body textarea:focus, .step-body input[type="text"]:focus{ outline:2px solid var(--purple); outline-offset:1px; }
+  .step-tip{
+    font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:8px;
+    padding-top:8px; border-top:1px dashed var(--line);
+  }
+  .step-fields{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:4px; }
+  @media (max-width:600px){ .step-fields{ grid-template-columns:1fr; } }
+  .step-fields label{ display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; }
 </style>
 
 <h1>Գործողություններ ֆունկցիաների հետ</h1>
@@ -187,6 +225,66 @@
     </div>
   </div>
 </div>
+
+<section class="practical">
+  <h2>Գործնական աշխատանք դինամիկ մոդելով</h2>
+  <p class="lead">Աշխատիր վերևի մոդելի հետ՝ ընտրելով ֆունկցիաների զույգ և գործողություն, ապա տեղափոխելով x₀ սողնակը։ Պատասխաններդ գրիր համապատասխան դաշտերում։</p>
+
+  <ol class="steps">
+    <li class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Ստուգիր գումարը</h3>
+        <p>Ընտրիր <b>«Գծային զույգ»</b> (f(x) = x + 1, g(x) = x − 2) և <b>f + g</b> գործողությունը։ Սողնակը տեղափոխիր մինչև x₀ = 3։ Հաշվիր f(3)-ը և g(3)-ը, գումարիր և համեմատիր մոդելի ցույց տված արդյունքի հետ։</p>
+        <div class="step-fields">
+          <div><label>f(3) =</label><input type="text" placeholder=""></div>
+          <div><label>g(3) =</label><input type="text" placeholder=""></div>
+          <div><label>f(3) + g(3) =</label><input type="text" placeholder=""></div>
+        </div>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Քանորդը՝ երբ g(x) = 0</h3>
+        <p>Նույն զույգի համար ընտրիր <b>f / g</b> գործողությունը և սողնակը տեղափոխիր x₀ = 2-ի մոտ։ Նկարագրիր՝ ինչ է կատարվում «Արդյունք» դաշտում, և բացատրիր՝ ինչու՞ x = 2 կետում քանորդը որոշված չէ։</p>
+        <textarea placeholder="Նկարագրություն և բացատրություն..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Տարբերությունը և արտադրյալը</h3>
+        <p>Ընտրիր <b>«Քառակուսային և գծային»</b> զույգը (f(x) = x² − 1, g(x) = x + 3)։ Հերթով ընտրիր <b>f − g</b> և <b>f · g</b>։ Գտիր x₀ արժեք, որի դեպքում f(x₀) = g(x₀), և ստուգիր, որ այդ կետում (f − g)(x₀) = 0։ Ի՞նչ արժեք ունի (f · g)(x₀) այդ նույն կետում, և ինչպե՞ս է այն կապված f(x₀)-ի հետ։</p>
+        <div class="step-fields">
+          <div><label>x₀ =</label><input type="text" placeholder=""></div>
+          <div><label>(f · g)(x₀) =</label><input type="text" placeholder=""></div>
+        </div>
+        <textarea placeholder="Կապը f(x₀)-ի հետ..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Երկու ընդհատման կետ</h3>
+        <p>Ընտրիր <b>«Գծային և քառակուսային»</b> զույգը (f(x) = 2x, g(x) = x² − 4) և <b>f / g</b> գործողությունը։ Գրաֆիկն այս անգամ ունի երկու ընդհատման կետ։ Գտիր դրանք և բացատրիր՝ ինչու՞ հենց այս երկու x-երի դեպքում g(x) = 0։</p>
+        <div class="step-fields">
+          <div><label>x₁ =</label><input type="text" placeholder=""></div>
+          <div><label>x₂ =</label><input type="text" placeholder=""></div>
+        </div>
+        <textarea placeholder="Բացատրություն..."></textarea>
+      </div>
+    </li>
+    <li class="step final">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>Կանխատեսիր, ապա ստուգիր</h3>
+        <p>Առանց մոդելին նայելու՝ գտիր f / g ֆունկցիայի որոշման տիրույթը «Քառակուսային և գծային» զույգի համար (f(x) = x² − 1, g(x) = x + 3)։ Հետո ստուգիր մոդելով՝ սողնակը շարժելով այն արժեքի շուրջ, որտեղ g(x) = 0։</p>
+        <textarea placeholder="Իմ պատասխանը և ստուգման արդյունքը..." style="min-height:80px;"></textarea>
+      </div>
+    </li>
+  </ol>
+</section>
 
 <footer>Փորձիր գտնել այն x₀ կետը, որտեղ f(x₀) = g(x₀). այդ կետում (f − g)(x₀) = 0, իսկ (f · g)(x₀) = f(x₀)²։</footer>
 

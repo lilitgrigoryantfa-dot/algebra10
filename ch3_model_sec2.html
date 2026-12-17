@@ -113,6 +113,44 @@
   }
 
   footer{ margin-top:22px; font-size:12px; color:var(--ink-soft); text-align:center; }
+
+  .practical{ margin-top:36px; padding-top:26px; border-top:1.5px solid var(--line); }
+  .practical h2{
+    font-family:'Sora',sans-serif; font-weight:700; color:var(--purple);
+    font-size:clamp(19px,3.2vw,23px); margin:0 0 6px; text-wrap:balance;
+  }
+  .practical .lead{ color:var(--ink-soft); font-size:14px; line-height:1.6; max-width:72ch; margin:0 0 20px; }
+
+  .steps{ list-style:none; margin:0; padding:0; counter-reset:none; }
+  .step{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 16px 14px; margin-bottom:14px;
+  }
+  .step-num{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    background:var(--purple); color:#fff; display:flex; align-items:center; justify-content:center;
+    font-weight:700; font-family:'Sora',sans-serif; font-size:14px; margin-top:1px;
+  }
+  .step.final .step-num{ background:var(--pink); }
+  .step-body{ flex:1 1 auto; min-width:0; }
+  .step-body h3{ margin:0 0 6px; font-size:15px; font-family:'Sora',sans-serif; font-weight:600; color:var(--ink); }
+  .step-body p{ margin:0 0 10px; font-size:13.5px; line-height:1.65; color:var(--ink); }
+  .step-body p:last-of-type{ margin-bottom:10px; }
+  .step-body textarea, .step-body input[type="text"]{
+    width:100%; border:1px solid var(--line); border-radius:9px; padding:9px 11px;
+    font-family:'Inter',sans-serif; font-size:13px; background:var(--bg); color:var(--ink);
+    resize:vertical;
+  }
+  .step-body textarea{ min-height:52px; }
+  .step-body textarea:focus, .step-body input[type="text"]:focus{ outline:2px solid var(--purple); outline-offset:1px; }
+  .step-tip{
+    font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-top:8px;
+    padding-top:8px; border-top:1px dashed var(--line);
+  }
+  .step-fields{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:4px; }
+  @media (max-width:600px){ .step-fields{ grid-template-columns:1fr; } }
+  .step-fields label{ display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; }
 </style>
 
 <h1>Ֆունկցիայի գրաֆիկը և ուղղահայաց գծի թեստը</h1>
@@ -161,6 +199,54 @@
     </div>
   </div>
 </div>
+
+<section class="practical">
+  <h2>Գործնական աշխատանք դինամիկ մոդելով</h2>
+  <p class="lead">Աշխատիր վերևի մոդելի հետ՝ ուղղահայաց գիծը տեղափոխելով տարբեր դիրքերում և հաշվելով հատման կետերը։ Պատասխաններդ գրիր համապատասխան դաշտերում։</p>
+
+  <ol class="steps">
+    <li class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h3>Ստուգիր «Պարաբոլ» կորը</h3>
+        <p>Ընտրիր <b>«Պարաբոլ»</b> ներդիրը (y = x² − 1)։ Ուղղահայաց գիծը տեղափոխիր առնվազն 6 տարբեր դիրքերում (բացասական և դրական x₀) և յուրաքանչյուր անգամ գրիր՝ քանի՞ հատման կետ կա։ Ի՞նչ եզրակացության ես գալիս՝ այս կորը ֆունկցիայի գրաֆիկ է, թե՞ ոչ։</p>
+        <textarea placeholder="Հատման կետերի քանակը յուրաքանչյուր դիրքում, եզրակացություն..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h3>Գտիր հակափաստարկ «Շրջանագիծ» օրինակում</h3>
+        <p>Անցիր <b>«Շրջանագիծ»</b> ներդիրին (x² + y² = 9)։ Ուղղահայաց գիծը տեղափոխիր x₀ = 0-ի շուրջ։ Գրիր՝ քանի՞ հատման կետ գտար, և ինչու՞ է այս փաստը բավարար՝ պնդելու, որ շրջանագիծը ֆունկցիայի գրաֆիկ չէ։</p>
+        <textarea placeholder="Իմ պատասխանը..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h3>Համեմատիր երկու պարաբոլ</h3>
+        <p>Անցիր <b>«Կողքի շրջված պարաբոլ»</b> ներդիրին (x = y²) և համեմատիր այն <b>«Պարաբոլ»</b> ներդիրի հետ։ Երկուսն էլ պարաբոլներ են, բայց միայն մեկն է ֆունկցիայի գրաֆիկ։ Բացատրիր՝ որն է տարբերությունը։</p>
+        <textarea placeholder="Իմ բացատրությունը..."></textarea>
+      </div>
+    </li>
+    <li class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h3>Ստուգիր «Խորանարդային» կորը</h3>
+        <p>Անցիր <b>«Խորանարդային»</b> ներդիրին (y = x³ − 3x)։ Կորը մի քանի անգամ բարձրանում և իջնում է։ Ուղղահայաց գիծը տեղափոխիր հատկապես այն հատվածներում, որտեղ կորը «ալիքաձև» է։ Ստուգիր՝ հատումների թիվը երբևէ դառնու՞մ է 2 կամ ավելի։</p>
+        <textarea placeholder="Իմ դիտարկումը..."></textarea>
+      </div>
+    </li>
+    <li class="step final">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <h3>Եզրակացություն</h3>
+        <p>Բացատրիր՝ ինչու՞ «ալիքաձև» տեսքն ինքնին բավարար պատճառ չէ կասկածելու, որ կորը ֆունկցիայի գրաֆիկ չէ, և ինչպե՞ս է աշխատում ուղղահայաց գծի թեստը։</p>
+        <textarea placeholder="Իմ եզրակացությունը..." style="min-height:80px;"></textarea>
+      </div>
+    </li>
+  </ol>
+</section>
 
 <footer>Տեղափոխիր սողնակը կորի ողջ երկարությամբ և փորձիր գտնել այն x₀, որտեղ հատումների թիվը փոխվում է։</footer>
 
