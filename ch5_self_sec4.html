@@ -60,17 +60,17 @@ h1{color:var(--purple); font-size:21px; margin:0 0 4px;}
 <body>
 <div class="wrap">
   <h1>Գլուխ 5 · §4 · Ինքնաստուգում</h1>
-  <p class="subtitle">Դիսկրետ հավասարաչափ բաշխում և դրա պարզեցված բանաձևերը</p>
+  <p class="subtitle">Մաթեմատիկական սպասում, դիսպերսիա և դիսկրետ հավասարաչափ բաշխում</p>
   <p class="instructions">Գնահատի՛ր ինքներդ ձեզ՝ ազնվորեն։ Յուրաքանչյուր պնդման համար ընտրի՛ր ձեր մակարդակը։</p>
 
   <div class="progress-wrap">
     <div class="progress-bar"><div class="progress-fill" id="pf"></div></div>
-    <div class="progress-label" id="pl">0 / 3 գնահատված</div>
+    <div class="progress-label" id="pl">0 / 4 գնահատված</div>
   </div>
 
   <div id="items">
     <div class="item">
-      <p class="item-text">Ես կարողանում եմ՝ <b>ճանաչել դիսկրետ հավասարաչափ բաշխման իրավիճակները</b></p>
+      <p class="item-text">Ես կարողանում եմ՝ <b>հաշվարկել դիսկրետ պատահական մեծության մաթեմատիկական սպասումը E(X)</b></p>
       <div class="btnrow">
         <button class="ratebtn" id="b0-good" onclick="rate(0,'good')"><span class="emo">✅</span>Կարողանում եմ</button>
         <button class="ratebtn" id="b0-mid" onclick="rate(0,'mid')"><span class="emo">🤔</span>Մասամբ</button>
@@ -78,7 +78,7 @@ h1{color:var(--purple); font-size:21px; margin:0 0 4px;}
       </div>
     </div>
     <div class="item">
-      <p class="item-text">Ես կարողանում եմ՝ <b>կիրառել E(X) = (n+1)/2 և D(X) = (n²-1)/12 պարզեցված բանաձևերը</b></p>
+      <p class="item-text">Ես կարողանում եմ՝ <b>հաշվարկել դիսպերսիան D(X) և ստանդարտ շեղումը σ(X)</b></p>
       <div class="btnrow">
         <button class="ratebtn" id="b1-good" onclick="rate(1,'good')"><span class="emo">✅</span>Կարողանում եմ</button>
         <button class="ratebtn" id="b1-mid" onclick="rate(1,'mid')"><span class="emo">🤔</span>Մասամբ</button>
@@ -86,11 +86,19 @@ h1{color:var(--purple); font-size:21px; margin:0 0 4px;}
       </div>
     </div>
     <div class="item">
-      <p class="item-text">Ես կարողանում եմ՝ <b>տարբերակել հավասարաչափ և ոչ հավասարաչափ բաշխումները կոնկրետ օրինակներում</b></p>
+      <p class="item-text">Ես կարողանում եմ՝ <b>մեկնաբանել E(X) և D(X) իմաստը՝ համեմատելով երկու տարբերակներ</b></p>
       <div class="btnrow">
         <button class="ratebtn" id="b2-good" onclick="rate(2,'good')"><span class="emo">✅</span>Կարողանում եմ</button>
         <button class="ratebtn" id="b2-mid" onclick="rate(2,'mid')"><span class="emo">🤔</span>Մասամբ</button>
         <button class="ratebtn" id="b2-bad" onclick="rate(2,'bad')"><span class="emo">❌</span>Դեռ ոչ</button>
+      </div>
+    </div>
+    <div class="item">
+      <p class="item-text">Ես կարողանում եմ՝ <b>կիրառել հավասարաչափ բաշխման բանաձևերը E(X) = (n+1)/2 և D(X) = (n²−1)/12</b></p>
+      <div class="btnrow">
+        <button class="ratebtn" id="b3-good" onclick="rate(3,'good')"><span class="emo">✅</span>Կարողանում եմ</button>
+        <button class="ratebtn" id="b3-mid" onclick="rate(3,'mid')"><span class="emo">🤔</span>Մասամբ</button>
+        <button class="ratebtn" id="b3-bad" onclick="rate(3,'bad')"><span class="emo">❌</span>Դեռ ոչ</button>
       </div>
     </div>
   </div>
@@ -104,7 +112,7 @@ h1{color:var(--purple); font-size:21px; margin:0 0 4px;}
 
 <script>
 const KEY = "ch5_selfcheck_s4";
-const TOTAL = 3;
+const TOTAL = 4;
 
 function loadState(){
   try {
