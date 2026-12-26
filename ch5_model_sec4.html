@@ -59,7 +59,7 @@ h1{font-family:var(--font-display); font-weight:700; font-size:clamp(22px,5vw,30
 svg{display:block; width:100%; height:auto; overflow:visible}
 .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
 .stat{background:var(--bg); border-radius:9px; padding:8px 6px; text-align:center}
-.stat .lbl{font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em}
+.stat .lbl{font-size:10.5px; color:var(--ink-soft); letter-spacing:.03em}
 .stat .val{font-family:var(--font-display); font-size:17px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; margin-top:2px}
 .panel.R .stat .val{color:var(--accent-2)}
 .quest{border-top:1px dashed var(--line); padding:16px 0}
@@ -81,7 +81,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 .formulaGrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px}
 @media (max-width:480px){ .formulaGrid{grid-template-columns:1fr} }
 .fbox{background:var(--bg); border-radius:11px; padding:12px 14px}
-.fbox .ftitle{font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px}
+.fbox .ftitle{font-size:12px; color:var(--ink-soft); letter-spacing:.03em; margin-bottom:6px}
 .fbox .frow{display:flex; justify-content:space-between; font-size:14px; padding:3px 0; font-variant-numeric:tabular-nums}
 .fbox .frow span:first-child{color:var(--ink-soft)}
 .fbox .frow span:last-child{font-weight:700; color:var(--ink)}
@@ -91,16 +91,17 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 </style>
 </head>
 <body>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Որքա՞ն է ցրված միջինի շուրջ</h1>
-<p class="lede">Համեմատի՛ր երկու բաշխում կողք կողքի. փոփոխի՛ր պատրաստի սցենարները կամ կազմի՛ր սեփականը, և տե՛ս, թե ինչպես է E(X)-ը («ծանրության կենտրոնը») մնում նույնը, մինչդեռ D(X)-ը և σ(X)-ը ցույց են տալիս, թե որքանով են արժեքները ցրված այդ կենտրոնի շուրջ։</p>
+<p class="lede">Համեմատի՛ր երկու բաշխում. ընտրի՛ր պատրաստի օրինակներից կամ կազմի՛ր քոնը։ Կտեսնես, որ E(X)-ը («ծանրության կենտրոնը») կարող է նույնը լինել, մինչդեռ D(X)-ը և σ(X)-ը տարբեր են։ Դրանք ցույց են տալիս, թե որքան են արժեքները ցրված այդ կենտրոնի շուրջ։</p>
 
 <div class="card">
-  <h2><span class="n">1</span>Համեմատիր երկու բաշխում</h2>
+  <h2><span class="n">1</span>Համեմատի՛ր երկու բաշխում</h2>
   <div class="panels">
     <div class="panel L">
       <select id="selL"></select>
       <div id="customL" hidden></div>
-      <div class="svgwrap"><svg id="svgL" viewBox="0 0 320 170"></svg></div>
+      <div class="svgwrap"><svg id="svgL" viewBox="0 0 320 205"></svg></div>
       <div class="stats">
         <div class="stat"><div class="lbl">E(X)</div><div class="val" id="eL">—</div></div>
         <div class="stat"><div class="lbl">D(X)</div><div class="val" id="dL">—</div></div>
@@ -110,7 +111,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     <div class="panel R">
       <select id="selR"></select>
       <div id="customR" hidden></div>
-      <div class="svgwrap"><svg id="svgR" viewBox="0 0 320 170"></svg></div>
+      <div class="svgwrap"><svg id="svgR" viewBox="0 0 320 205"></svg></div>
       <div class="stats">
         <div class="stat"><div class="lbl">E(X)</div><div class="val" id="eR">—</div></div>
         <div class="stat"><div class="lbl">D(X)</div><div class="val" id="dR">—</div></div>
@@ -125,60 +126,60 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
   <div class="sliderRow"><label>n (հնարավոր արժեքների թիվը) <b id="uN">6</b></label><input type="range" id="uNS" min="2" max="30" step="1" value="6"></div>
   <div class="formulaGrid">
     <div class="fbox">
-      <div class="ftitle">Ուղիղ հաշվարկ (ընդհանուր բանաձև)</div>
+      <div class="ftitle">Ընդհանուր բանաձևով</div>
       <div class="frow"><span>E(X) = x&#8321;p&#8321;+...+x&#8345;p&#8345;</span><span id="uEg">—</span></div>
       <div class="frow"><span>D(X) = E(X&sup2;) − (E(X))&sup2;</span><span id="uDg">—</span></div>
     </div>
     <div class="fbox">
-      <div class="ftitle">Պարզեցված (միայն n-ով)</div>
-      <div class="frow"><span>E(X) = (n+1)/2</span><span id="uEs">—</span></div>
-      <div class="frow"><span>D(X) = (n&sup2;−1)/12</span><span id="uDs">—</span></div>
+      <div class="ftitle">Պարզեցված բանաձևով</div>
+      <div class="frow"><span>E(X) = (n + 1)/2</span><span id="uEs">—</span></div>
+      <div class="frow"><span>D(X) = (n&sup2; − 1)/12</span><span id="uDs">—</span></div>
     </div>
   </div>
-  <span class="matchBadge ok" id="uBadge">✓ Երկու մոտեցումներն էլ տալիս են նույն արդյունքը</span>
+  <span class="matchBadge ok" id="uBadge">✓ Երկու բանաձևերն էլ տալիս են նույն արդյունքը</span>
 </div>
 
 <div class="card">
   <h2><span class="n">3</span>Հետազոտական մաս</h2>
 
   <div class="quest">
-    <p class="q">1) Ընտրի՛ր ձախում՝ «Հաստոց Ա», աջում՝ «Հաստոց Բ» (§4-ի Օրինակ 3)։ Համեմատի՛ր E(X)-երը և D(X)-երը։ Ինչո՞ւ կարելի է ասել, որ Հաստոց Ա-ն ավելի ճշգրիտ է, թեև երկուսի միջին արդյունքն էլ նույնն է։</p>
+    <p class="q">1) Առաջին վահանակում ընտրի՛ր «Հաստոց Ա», երկրորդում՝ «Հաստոց Բ» (§4-ի Օրինակ 3)։ Համեմատի՛ր E(X)-երը և D(X)-երը։ Ինչո՞ւ կարելի է ասել, որ Հաստոց Ա-ն ավելի ճշգրիտ է, թեև երկուսի միջին արդյունքն էլ նույնն է։</p>
     <textarea data-key="ev-q1" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
     <details class="reveal"><summary>Հուշում</summary><div class="ans">Երկուսի E(X)-ն էլ 50 մմ է, բայց Հաստոց Ա-ի D(X) = 0,5-ը զգալիորեն փոքր է Հաստոց Բ-ի D(X) = 4,5-ից, ինչը նշանակում է, որ Ա-ի դետալները շատ ավելի քիչ են շեղվում անվանական չափից։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">2) Հիմա ընտրի՛ր «Խաղացող Ա» և «Խաղացող Բ» (§4-ի Օրինակ 4)։ Ո՞ր խաղացողին կընտրեիր որոշիչ, «հանգիստ» խաղի համար, և ո՞ր խաղացողին՝ եթե հարկավոր է ռիսկի դիմել մեծ արդյունքի հույսով։</p>
+    <p class="q">2) Հիմա ընտրի՛ր «Խաղացող Ա» և «Խաղացող Բ» (§4-ի Օրինակ 4)։ Ո՞ր խաղացողին կընտրեիր, եթե պետք է կայուն արդյունք, և ո՞ր խաղացողին, եթե պատրաստ ես ռիսկի դիմել՝ մեծ արդյունքի հույսով։</p>
     <textarea data-key="ev-q2" placeholder="Գրի՛ր քո պատասխանը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Խաղացող Ա-ն (D=2, σ≈1,41) ավելի կանխատեսելի է՝ հարմար հանգիստ խաղի համար։ Խաղացող Բ-ն (D=50, σ≈7,07) ավելի անկանխատեսելի է, բայց կարող է տալ ավելի տպավորիչ արդյունք՝ եթե անհրաժեշտ է ռիսկի դիմել։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Խաղացող Ա-ի (D = 2, σ ≈ 1,41) արդյունքներն ավելի կայուն են։ Խաղացող Բ-ի (D = 50, σ ≈ 7,07) արդյունքն ավելի դժվար է կանխատեսել, բայց նա կարող է նաև շատ ավելի մեծ միավոր հավաքել։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">3) Ընտրի՛ր «Իմ բաշխումը» երկու վահանակներում էլ։ Կառուցի՛ր երկու բաշխում՝ միևնույն E(X)-ով, բայց հնարավորինս տարբեր D(X)-ով (մեկը՝ շատ կայուն, մյուսը՝ շատ ցրված)։ Ի՞նչ փոխեցիր՝ հասնելու համար այս էֆեկտին։</p>
-    <textarea data-key="ev-q3" placeholder="Նկարագրի՛ր, թե ինչ կարգավորումներ օգտագործեցիր..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Եթե x-երի միջին կետը թողնես նույնը, բայց «ծայրային» x₁ և x₃ արժեքները հեռացնես կենտրոնական x₂-ից (մեծացնես նրանց հեռավորությունը), D(X)-ը կաճի, մինչդեռ E(X)-ը կարող է մնալ նույնը, եթե p-երը սիմետրիկ պահես։</div></details>
+    <p class="q">3) Երկու վահանակում էլ ընտրի՛ր «Իմ բաշխումը»։ Կազմի՛ր երկու բաշխում, որոնց E(X)-ը նույնն է, իսկ D(X)-ը՝ հնարավորինս տարբեր (մեկի արժեքները մոտ են միջինին, մյուսինը՝ շատ ցրված)։ Ի՞նչ փոխեցիր դրա համար։</p>
+    <textarea data-key="ev-q3" placeholder="Գրի՛ր, թե ինչ արժեքներ ընտրեցիր..."></textarea>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">x₂-ը թո՛ղ նույնը, իսկ x₁-ը և x₃-ը հավասար չափով հեռացրո՛ւ նրանից, և թող p₁ = p₃ լինի։ Այդ դեպքում E(X)-ը չի փոխվի, իսկ D(X)-ը կմեծանա։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">4) Քննադատական մտածողություն. «Իմ բաշխումը» ռեժիմում փորձի՛ր հասնել D(X) = 0-ի (կամ հնարավորինս մոտ 0-ի)։ Ի՞նչ ես նկատում p-երի արժեքների մասին, երբ դա քեզ հաջողվում է։</p>
+    <p class="q">4) Քննադատական մտածողություն. «Իմ բաշխումը» ռեժիմում փորձի՛ր հասնել D(X) = 0-ի (կամ հնարավորինս մոտ 0-ի)։ Ինչպիսի՞ն են այդ դեպքում p₁, p₂, p₃ հավանականությունները։</p>
     <textarea data-key="ev-q4" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">D(X) = 0 հնարավոր է միայն այն դեպքում, երբ ամբողջ հավանականությունը (p = 1) կենտրոնացած է մեկ միայն x արժեքի վրա, իսկ մնացած p-երը՝ 0 են. այսինքն՝ X-ը փաստացի դառնում է հաստատուն։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Եթե x₁, x₂, x₃ արժեքները տարբեր են, ապա D(X) = 0 միայն այն դեպքում, երբ դրանցից մեկի հավանականությունը 1 է, իսկ մյուսներինը՝ 0։ Այդ դեպքում X-ը միշտ նույն արժեքն է ընդունում, այսինքն՝ հաստատուն է։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">5) Մեծացրո՛ւ n-ը 2-ից մինչև 30։ Ինչպե՞ս են փոխվում E(X)-ը և D(X)-ը։ Երկու մոտեցումներն էլ տալի՞ս են նույն արժեքները։</p>
+    <p class="q">5) Մեծացրո՛ւ n-ը 2-ից մինչև 30։ Ինչպե՞ս են փոխվում E(X)-ը և D(X)-ը։ Երկու բանաձևերն էլ նույն արժե՞քն են տալիս։</p>
     <textarea data-key="ev-q5" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Երկուսն էլ մեծանում են. E(X) = (n+1)/2 գծորեն, D(X) = (n²−1)/12՝ ավելի արագ։ Երկու եղանակներն էլ տալիս են նույն արժեքները, քանի որ պարզեցված բանաձևը ստացվում է ընդհանուրից հավասարաչափ դեպքի համար։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Երկուսն էլ մեծանում են. E(X) = (n+1)/2 գծորեն, D(X) = (n²−1)/12՝ ավելի արագ։ Երկու բանաձևերն էլ տալիս են նույն արժեքները, քանի որ պարզեցվածը ստացվում է ընդհանուրից, երբ բաշխումը հավասարաչափ է։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">6) Ինչու՞ երկու զառի գումարը հավասարաչափ բաշխում չէ, թեև արժեքների թիվը վերջավոր է (2-ից 12)։</p>
+    <p class="q">6) Ինչո՞ւ երկու զառի գումարը հավասարաչափ բաշխում չէ, թեև արժեքների թիվը վերջավոր է (2-ից 12)։</p>
     <textarea data-key="ev-q6" placeholder="Գրի՛ր քո բացատրությունը..."></textarea>
     <details class="reveal"><summary>Հուշում</summary><div class="ans">X = 7-ը ստացվում է 6 տարբեր զույգով, իսկ X = 2-ը և X = 12-ը՝ միայն մեկական զույգով։ Հավասարաչափ բաշխման դեպքում բոլոր արժեքները պետք է հավասարահավանական լինեն։</div></details>
   </div>
 </div>
 
-<footer>Փոքրիկ ինտերակտիվ գործիք՝ §4-ի («Մաթեմատիկական սպասում, դիսպերսիա և հավասարաչափ բաշխում») ուսումնասիրության համար։</footer>
+<footer>Դինամիկ մոդել · Գլուխ 5 · §4. Մաթեմատիկական սպասում, դիսպերսիա և հավասարաչափ բաշխում</footer>
 
 <script>
 (function(){
@@ -203,6 +204,8 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     d = d===undefined ? 2 : d;
     var r = Math.round(x*Math.pow(10,d))/Math.pow(10,d);
     var s = r.toFixed(d);
+    if(d) s = s.replace(/\.?0+$/, "");
+    if(s === "-0") s = "0";
     return s.replace(".", ",").replace("-", "−");
   }
 
@@ -239,7 +242,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
   function drawPanel(side, m, st){
     var svg = document.getElementById("svg"+side);
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    var W=320, H=170, padL=28, padR=28, axisY=120;
+    var W=320, H=205, padL=28, padR=28, axisY=118;
     var accentVar = side === "L" ? "--accent" : "--accent-2";
     var accent = cssVar(accentVar), ink = cssVar("--ink"), inkSoft = cssVar("--ink-soft"), line = cssVar("--line");
 
@@ -253,7 +256,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     // sigma bracket
     var xLeft = xScale(st.E-st.sigma), xRight = xScale(st.E+st.sigma), xMid = xScale(st.E);
-    var bracketY = axisY - 34;
+    var bracketY = axisY - 58;
     svg.appendChild(svgEl("line", {x1:xLeft, y1:bracketY, x2:xRight, y2:bracketY, stroke:accent, "stroke-width":1.5, "stroke-dasharray":"3,3"}));
     svg.appendChild(svgEl("line", {x1:xLeft, y1:bracketY-5, x2:xLeft, y2:bracketY+5, stroke:accent, "stroke-width":1.5}));
     svg.appendChild(svgEl("line", {x1:xRight, y1:bracketY-5, x2:xRight, y2:bracketY+5, stroke:accent, "stroke-width":1.5}));
@@ -265,15 +268,15 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       var cx = xScale(m.xs[i]);
       var r = 7 + 17 * Math.sqrt(Math.max(m.ps[i],0)/Math.max(maxP,0.0001));
       svg.appendChild(svgEl("circle", {cx:cx, cy:axisY, r:r, fill:accent, "fill-opacity":0.8}));
-      svg.appendChild(svgEl("text", {x:cx, y:axisY-r-7, "text-anchor":"middle", "font-size":11, fill:ink, "font-weight":700})).textContent = m.xs[i];
+      svg.appendChild(svgEl("text", {x:cx, y:axisY-r-7, "text-anchor":"middle", "font-size":11, fill:ink, "font-weight":700})).textContent = fmt(m.xs[i]);
       svg.appendChild(svgEl("text", {x:cx, y:axisY+r+16, "text-anchor":"middle", "font-size":10, fill:inkSoft})).textContent = fmt(m.ps[i],2);
     }
 
     // fulcrum for E(X)
     var ex = xScale(st.E);
-    var tri = svgEl("polygon", {points: (ex-8)+","+(axisY+22)+" "+(ex+8)+","+(axisY+22)+" "+ex+","+(axisY+8), fill:ink});
+    var tri = svgEl("polygon", {points: (ex-8)+","+(axisY+61)+" "+(ex+8)+","+(axisY+61)+" "+ex+","+(axisY+47), fill:ink});
     svg.appendChild(tri);
-    svg.appendChild(svgEl("text", {x:ex, y:axisY+38, "text-anchor":"middle", "font-size":11, fill:ink, "font-weight":700})).textContent = "E(X)=" + fmt(st.E);
+    svg.appendChild(svgEl("text", {x:ex, y:axisY+77, "text-anchor":"middle", "font-size":11, fill:ink, "font-weight":700})).textContent = "E(X) = " + fmt(st.E);
   }
 
   function buildCustomControls(side){
@@ -393,7 +396,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     document.getElementById("uEg").textContent=fmt(E); document.getElementById("uDg").textContent=fmt(D);
     document.getElementById("uEs").textContent=fmt(Es); document.getElementById("uDs").textContent=fmt(Ds);
     var ok=Math.abs(E-Es)<1e-6&&Math.abs(D-Ds)<1e-6, b=document.getElementById("uBadge");
-    b.className="matchBadge "+(ok?"ok":"bad"); b.textContent=ok?"✓ Երկու մոտեցումներն էլ տալիս են նույն արդյունքը":"⚠ Անհամապատասխանություն";
+    b.className="matchBadge "+(ok?"ok":"bad"); b.textContent=ok?"✓ Երկու բանաձևերն էլ տալիս են նույն արդյունքը":"⚠ Անհամապատասխանություն";
   }
   s.addEventListener("input",upd); upd();
 })();

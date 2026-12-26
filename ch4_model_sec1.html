@@ -31,27 +31,33 @@ button.secondary{background:#fff; color:var(--purple); border:1.5px solid var(--
 .pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:120px; text-align:center;}
 .pill b{display:block; font-size:18px; color:var(--purple); margin-top:2px;}
 svg text{font-family:Arial, sans-serif;}
-.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-left:4px solid var(--teal);}
 .investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
 .investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
-.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate ol{margin:0; padding-left:22px; padding-right:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
 .investigate li{margin-bottom:4px;}
+svg{display:block; height:auto;}
+@media (max-width:600px){
+  .card{padding:12px 10px;}
+  #graphSvg text{font-size:21px;}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Դինամիկ մոդել — §1</h1>
 <p class="subtitle">Սինուսը և կոսինուսը միավոր շրջանագծի վրա</p>
 <div class="layout">
   <div class="card col-circle">
-    <svg id="circleSvg" viewBox="0 0 320 320" width="100%" height="320"></svg>
+    <svg id="circleSvg" viewBox="0 0 320 320" width="100%"></svg>
     <div class="controls">
       <label>Անկյունը (θ) &mdash; <span id="angleLabel">30°</span></label>
       <input type="range" id="angleSlider" min="0" max="360" step="1" value="30">
     </div>
     <div class="btnrow">
       <button id="playBtn">▶ Անիմացիա</button>
-      <button class="secondary" id="resetBtn">Վերագրել</button>
+      <button class="secondary" id="resetBtn">Սկսել սկզբից</button>
     </div>
     <div class="readout">
       <div class="pill">θ (ռադիան)<b id="radVal">0</b></div>
@@ -60,17 +66,17 @@ svg text{font-family:Arial, sans-serif;}
     </div>
   </div>
   <div class="card col-graph">
-    <svg id="graphSvg" viewBox="0 0 560 320" width="100%" height="320"></svg>
-    <div class="note">Կանաչագույն և վարդագույն կետերը ցույց են տալիս նույն θ անկյանը համապատասխան sin և cos գրաֆիկների կետերը:</div>
+    <svg id="graphSvg" viewBox="0 0 560 320" width="100%"></svg>
+    <div class="note">Կանաչ և վարդագույն կետերը ցույց են տալիս նույն θ անկյանը համապատասխան կոսինուսի և սինուսի գրաֆիկների կետերը։</div>
   </div>
 </div>
 <div class="investigate">
   <h3>🔍 Հետազոտի՛ր ինքդ</h3>
   <ol>
-    <li>Շարժիր սահիկը և գտիր՝ ո՞ր անկյան դեպքում sin θ = cos θ: Քանի՞ այդպիսի անկյուն կա [0°; 360°) միջակայքում:</li>
-    <li>Գտիր երկու տարբեր անկյուն, որոնց համար sin θ-ի արժեքը նույնն է, բայց cos θ-ինը՝ տարբեր: Ի՞նչ կապ կա այդ երկու անկյունների միջև:</li>
-    <li>Օգտագործելով «Անիմացիա» կոճակը՝ հետևիր, թե երբ է sin θ-ն ամենամեծը, և երբ է ամենափոքրը: Նույնը ստուգիր cos θ-ի համար:</li>
-    <li>Գտիր մի անկյուն, որի դեպքում և° sin θ-ն, և° cos θ-ն բացասական են: Ո՞ր քառորդում է այդ անկյունը:</li>
+    <li>Շարժի՛ր սողնակը և գտի՛ր՝ ո՞ր անկյան դեպքում sin θ = cos θ։ Քանի՞ այդպիսի անկյուն կա [0°; 360°) միջակայքում։</li>
+    <li>Գտի՛ր երկու տարբեր անկյուն, որոնց համար sin θ-ի արժեքը նույնն է, բայց cos θ-ինը՝ տարբեր։ Ի՞նչ կապ կա այդ երկու անկյունների միջև։</li>
+    <li>Օգտագործելով «Անիմացիա» կոճակը՝ հետևի՛ր, թե երբ է sin θ-ն ամենամեծը, և երբ է ամենափոքրը։ Նույնը ստուգի՛ր cos θ-ի համար։</li>
+    <li>Գտի՛ր մի անկյուն, որի դեպքում և՛ sin θ-ն, և՛ cos θ-ն բացասական են։ Ո՞ր քառորդում է այդ անկյունը։</li>
   </ol>
 </div>
 </div>
@@ -120,7 +126,7 @@ function buildGraphStatic(){
     const t = pair[0], label = pair[1];
     const px = xToPix(t);
     graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
-    const txt = el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); txt.textContent=label;
+    const txt = el('text',{'text-anchor':'middle',x:px,y:GY0+24,'font-size':12, fill:'#55525F'}); txt.textContent=label;
     graphSvg.appendChild(txt);
   });
   let dSin = '', dCos = '';
@@ -134,8 +140,8 @@ function buildGraphStatic(){
   }
   graphSvg.appendChild(el('path',{d:dSin, fill:'none', stroke:'#C74A96','stroke-width':2}));
   graphSvg.appendChild(el('path',{d:dCos, fill:'none', stroke:'#1F6E63','stroke-width':2}));
-  const lg1 = el('text',{x:GX0+GW-60,y:GY0-GH+4,'font-size':13,fill:'#C74A96','font-weight':'bold'}); lg1.textContent='y=sin x';
-  const lg2 = el('text',{x:GX0+GW-60,y:GY0-GH-14,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lg2.textContent='y=cos x';
+  const lg1 = el('text',{x:GX0+GW/2,y:GY0-GH+12,'font-size':13,fill:'#C74A96','font-weight':'bold'}); lg1.textContent='y = sin x';
+  const lg2 = el('text',{x:GX0+GW/2,y:GY0-GH-14,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lg2.textContent='y = cos x';
   graphSvg.appendChild(lg1); graphSvg.appendChild(lg2);
 }
 buildGraphStatic();
@@ -153,7 +159,7 @@ const radVal = document.getElementById('radVal');
 const sinVal = document.getElementById('sinVal');
 const cosVal = document.getElementById('cosVal');
 
-function fmt(n){ return (Math.round(n*1000)/1000).toString(); }
+function fmt(n){ return (Math.round(n*1000)/1000 || 0).toString().replace('.', ',').replace('-', '−'); }
 
 function update(){
   const deg = parseFloat(slider.value);
@@ -180,13 +186,14 @@ function update(){
   sinLbl.setAttribute('y', CY + (py-CY)/2);
 
   const arcR = 26;
-  const largeArc = (rad%(2*Math.PI)) > Math.PI ? 1 : 0;
+  const largeArc = deg > 180 ? 1 : 0;
   const ax = CX + arcR, ay = CY;
   const bx = CX + Math.cos(rad)*arcR, by = CY - Math.sin(rad)*arcR;
-  const sweep = s>=0 ? 0 : 1;
-  angleArc.setAttribute('d', 'M ' + ax + ' ' + ay + ' A ' + arcR + ' ' + arcR + ' 0 ' + largeArc + ' ' + sweep + ' ' + bx + ' ' + by);
+  angleArc.setAttribute('d', deg >= 360
+    ? 'M ' + ax + ' ' + ay + ' A ' + arcR + ' ' + arcR + ' 0 1 0 ' + (CX-arcR) + ' ' + CY + ' A ' + arcR + ' ' + arcR + ' 0 1 0 ' + ax + ' ' + ay
+    : 'M ' + ax + ' ' + ay + ' A ' + arcR + ' ' + arcR + ' 0 ' + largeArc + ' 0 ' + bx + ' ' + by);
 
-  const tMod = ((rad % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI);
+  const tMod = rad;
   const gx = xToPix(tMod);
   const gySin = GY0 - s*GH;
   const gyCos = GY0 - c*GH;

@@ -25,27 +25,33 @@ input[type=range]{width:100%; accent-color:var(--purple);}
 .pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:120px; text-align:center;}
 .pill b{display:block; font-size:18px; color:var(--purple); margin-top:2px;}
 svg text{font-family:Arial, sans-serif;}
-.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-left:4px solid var(--teal);}
 .investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
 .investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
-.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate ol{margin:0; padding-left:22px; padding-right:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
 .investigate li{margin-bottom:4px;}
 .tabs{display:flex; gap:8px; margin-bottom:12px;}
 .tab{padding:7px 14px; border-radius:8px; font-size:13.5px; font-weight:bold; cursor:pointer; border:1.5px solid var(--line); color:var(--ink-soft); background:#fff;}
 .tab.active{border-color:var(--purple); color:var(--purple); background:var(--lav);}
+svg{display:block; height:auto;}
+@media (max-width:600px){
+  .card{padding:12px 10px;}
+  #graphSvg text{font-size:21px;}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Դինամիկ մոդել — §4</h1>
-<p class="subtitle">Թվի արկտանգենսը և արկկոտանգենսը՝ տանգենսային շոշափողի միջոցով</p>
+<p class="subtitle">Թվի արկտանգենսը և արկկոտանգենսը՝ շոշափող ուղղի միջոցով</p>
 <div class="layout">
   <div class="card col-circle">
     <div class="tabs">
       <div class="tab active" id="tabAtg">arctg x</div>
       <div class="tab" id="tabActg">arcctg x</div>
     </div>
-    <svg id="circleSvg" viewBox="0 0 320 320" width="100%" height="320"></svg>
+    <svg id="circleSvg" viewBox="0 0 320 320" width="100%"></svg>
     <div class="controls">
       <label>x &mdash; <span id="xLabel">1</span></label>
       <input type="range" id="xSlider" min="-500" max="500" step="1" value="100">
@@ -56,17 +62,17 @@ svg text{font-family:Arial, sans-serif;}
     </div>
   </div>
   <div class="card col-graph">
-    <svg id="graphSvg" viewBox="0 0 560 320" width="100%" height="320"></svg>
-    <div class="note">Ձախ կողմում x-ը նշված է շոշափող ուղղի վրա. կենտրոնից անցնող ճառագայթի և շրջանագծի հատման անկյունը arctg x-ն է (կամ arcctg x-ն): Աջ կողմում` նույն կետը սահմանափակված գրաֆիկի վրա:</div>
+    <svg id="graphSvg" viewBox="0 0 560 320" width="100%"></svg>
+    <div class="note">Շրջանագծի նկարում x-ը նշված է շոշափող ուղղի վրա։ Կենտրոնից այդ կետով տարված ճառագայթի և Ox առանցքի կազմած անկյունը arctg x-ն է (կամ arcctg x-ն)։ Երբ |x|-ը մեծ է, շոշափողի կետը նկարից դուրս է մնում։ Մյուս նկարում նույն x-ը և նույն անկյունը պատկերված են գրաֆիկի վրա։</div>
   </div>
 </div>
 <div class="investigate">
   <h3>🔍 Հետազոտի՛ր ինքդ</h3>
   <ol>
-    <li>Մեծացրու x-ը մինչև ամենամեծ հնարավոր արժեքը: Ինչի՞ է մոտենում arctg x-ը: Իսկ ամենափոքր (ամենաբացասական) x-ի դեպքում:</li>
-    <li>Համեմատիր arctg(1)-ը և arcctg(1)-ը: Ինչո՞ւ են հավասար:</li>
-    <li>Ցանկացած x-ի համար գրիր arctg x-ի և arcctg x-ի արժեքները և գումարիր դրանք: Արդյո՞ք գումարը կախված է x-ից:</li>
-    <li>Ստուգիր՝ arctg(−x) = −arctg x հավասարությունը x-ի մի քանի արժեքների համար:</li>
+    <li>Մեծացրո՛ւ x-ը մինչև ամենամեծ հնարավոր արժեքը։ Ինչի՞ է մոտենում arctg x-ը։ Իսկ ամենափոքր x-ի դեպքում։</li>
+    <li>Համեմատի՛ր arctg(1)-ը և arcctg(1)-ը։ Ինչո՞ւ են հավասար։</li>
+    <li>Ցանկացած x-ի համար գրի՛ր arctg x-ի և arcctg x-ի արժեքները և գումարի՛ր դրանք։ Արդյո՞ք գումարը կախված է x-ից։</li>
+    <li>Ստուգի՛ր՝ arctg(−x) = −arctg x հավասարությունը x-ի մի քանի արժեքների համար։</li>
   </ol>
 </div>
 </div>
@@ -77,8 +83,8 @@ function el(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k i
 let mode = 'atg';
 
 const circleSvg = document.getElementById('circleSvg');
-const CX=160, CY=160, R=100;
-const TAN_CLIP = 90; // max pixel offset shown on tangent line (clips huge values)
+const CX=160, CY=160, R=65;
+const TAN_CLIP = 150; // շոշափողի տեսանելի մասը
 
 function buildCircleStatic(){
   circleSvg.innerHTML='';
@@ -93,9 +99,11 @@ function buildCircleStatic(){
 }
 
 const radiusLine = el('line',{stroke:'#3A3878','stroke-width':2});
+const rayExt = el('line',{stroke:'#3A3878','stroke-width':1.5,'stroke-dasharray':'3,3'});
+const tanSeg = el('line',{stroke:'#C74A96','stroke-width':3});
 const pointDot = el('circle',{r:6, fill:'#3A3878'});
 const tanPtDot = el('circle',{r:5, fill:'#C74A96'});
-function layoutCircleDynamic(){ circleSvg.appendChild(radiusLine); circleSvg.appendChild(pointDot); circleSvg.appendChild(tanPtDot); }
+function layoutCircleDynamic(){ circleSvg.appendChild(rayExt); circleSvg.appendChild(tanSeg); circleSvg.appendChild(radiusLine); circleSvg.appendChild(pointDot); circleSvg.appendChild(tanPtDot); }
 
 const graphSvg = document.getElementById('graphSvg');
 const GX0=40, GW=480, GY0=160, GH=90;
@@ -108,11 +116,11 @@ function buildGraphStatic(){
   graphSvg.appendChild(el('line',{x1:GX0,y1:GY0,x2:GX0+GW,y2:GY0, stroke:'#CFCBE0','stroke-width':1}));
   graphSvg.appendChild(el('line',{x1:GX0,y1:20,x2:GX0,y2:300, stroke:'#CFCBE0','stroke-width':1}));
   if (mode==='atg'){
-    const ticks=[[-Math.PI/2,'-π/2'],[0,'0'],[Math.PI/2,'π/2']];
+    const ticks=[[-Math.PI/2,'−π/2'],[0,'0'],[Math.PI/2,'π/2']];
     ticks.forEach(function(pair){
       const px=xToPixAtg(pair[0]);
       graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
-      const t=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
+      const t=el('text',{'text-anchor':'middle',x:px,y:GY0+24,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
       graphSvg.appendChild(t);
     });
     let d='';
@@ -124,14 +132,14 @@ function buildGraphStatic(){
       d+=(i===0?'M':'L')+px.toFixed(1)+','+pyClamped.toFixed(1)+' ';
     }
     graphSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#1F6E63','stroke-width':2.5}));
-    const lbl=el('text',{x:GX0+GW-80,y:40,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = tg x (սահմ.)';
+    const lbl=el('text',{x:GX0+30,y:40,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = tg x';
     graphSvg.appendChild(lbl);
   } else {
     const ticks=[[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']];
     ticks.forEach(function(pair){
       const px=xToPixActg(pair[0]);
       graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
-      const t=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
+      const t=el('text',{'text-anchor':'middle',x:px,y:GY0+24,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
       graphSvg.appendChild(t);
     });
     let d='';
@@ -143,7 +151,7 @@ function buildGraphStatic(){
       d+=(i===0?'M':'L')+px.toFixed(1)+','+pyClamped.toFixed(1)+' ';
     }
     graphSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#1F6E63','stroke-width':2.5}));
-    const lbl=el('text',{x:GX0+GW-80,y:40,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = ctg x (սահմ.)';
+    const lbl=el('text',{x:GX0+GW-80,y:40,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = ctg x';
     graphSvg.appendChild(lbl);
   }
 }
@@ -159,11 +167,17 @@ const actgVal=document.getElementById('actgVal');
 const pillAtg=document.getElementById('pillAtg');
 const pillActg=document.getElementById('pillActg');
 
-function fmt(n){ return (Math.round(n*1000)/1000).toString(); }
+function fmt(n){ return (Math.round(n*1000)/1000 || 0).toString().replace('.', ',').replace('-', '−'); }
+
+function setTan(px, py, x0, y0){      // (px; py)՝ շոշափողի վրա x-ին համապատասխանող կետը
+  tanPtDot.setAttribute('cx', px); tanPtDot.setAttribute('cy', py);
+  rayExt.setAttribute('x1',CX); rayExt.setAttribute('y1',CY); rayExt.setAttribute('x2',px); rayExt.setAttribute('y2',py);
+  tanSeg.setAttribute('x1',x0); tanSeg.setAttribute('y1',y0); tanSeg.setAttribute('x2',px); tanSeg.setAttribute('y2',py);
+}
 
 function update(){
   const x = parseFloat(slider.value)/100;
-  xLabel.textContent = fmt(x).replace('.', ',');
+  xLabel.textContent = fmt(x);
   const angAtg = Math.atan(x);
   const angActg = Math.PI/2 - Math.atan(x); // arcctg x = pi/2 - arctan x
   atgVal.textContent = fmt(angAtg);
@@ -176,11 +190,9 @@ function update(){
   pointDot.setAttribute('cx',cx); pointDot.setAttribute('cy',cy);
 
   if (mode==='atg'){
-    const py = CY - Math.max(-TAN_CLIP, Math.min(TAN_CLIP, x*20));
-    tanPtDot.setAttribute('cx', CX+R); tanPtDot.setAttribute('cy', py);
+    setTan(CX+R, CY - x*R, CX+R, CY);
   } else {
-    const px = CX + Math.max(-TAN_CLIP, Math.min(TAN_CLIP, x*20));
-    tanPtDot.setAttribute('cx', px); tanPtDot.setAttribute('cy', CY-R);
+    setTan(CX + x*R, CY-R, CX, CY-R);
   }
 
   const gx = mode==='atg' ? xToPixAtg(ang) : xToPixActg(ang);

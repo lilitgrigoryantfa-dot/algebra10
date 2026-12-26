@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Թեստ. Ծառաձև դիագրամներ</title>
+<title>Ինքնաստուգման թեստ §2 · Գլուխ 5</title>
 <style>
 /* Layout: single quiz card, one question at a time, progress bar above, results screen replaces it at the end. House palette shared with the chapter's other interactive models. */
 :root{
@@ -39,7 +39,7 @@ h1{font-family:var(--font-display); font-weight:700; font-size:clamp(21px,5vw,27
 .progress-label{font-size:12.5px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums}
 .score-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; font-size:13.5px; font-weight:700; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow)}
-.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px}
+.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; margin:0 0 8px}
 .qtext{font-family:var(--font-display); font-size:17px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
 details.hint{margin-bottom:16px}
 details.hint summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
@@ -74,8 +74,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 </style>
 </head>
 <body>
-<h1>Թեստ. Ծառաձև դիագրամներ</h1>
-<p class="lede">Տասը հարց՝ ծառաձև դիագրամի կառուցման և հավանականությունների հաշվարկի շուրջ։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ · §2. Ծառաձև դիագրամներ</h1>
+<p class="lede">Տասը հարց՝ ծառաձև դիագրամի կառուցման և հավանականությունների հաշվարկի մասին։</p>
 
 <div id="quizView">
   <div class="topbar">
@@ -83,7 +84,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       <div class="progress-track"><div class="progress-fill" id="progFill" style="width:10%"></div></div>
       <div class="progress-label" id="progLabel">Հարց 1 / 10</div>
     </div>
-    <span class="score-badge" id="scoreBadge">Միավոր 0 / 10</span>
+    <span class="score-badge" id="scoreBadge">Ճիշտ պատասխան՝ 0 / 10</span>
   </div>
 
   <div class="card">
@@ -104,15 +105,136 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
   <div class="score-big" id="finalScore">0 / 10</div>
   <p class="score-sub" id="finalMsg"></p>
   <div class="recap" id="recap"></div>
-  <button class="btn secondary" id="restartBtn">Նորից փորձել</button>
+  <button class="btn secondary" id="restartBtn">Կրկին փորձել</button>
 </div>
 
-<footer>Ինքնաստուգիչ թեստ՝ §2-ի ուսումնասիրության ամրապնդման համար։</footer>
+<footer>Գլուխ 5 · §2. Ծառաձև դիագրամներ</footer>
 
 <script>
 (function(){
   "use strict";
-  var QUESTIONS = [{"q": "Ծառաձև դիագրամում ճյուղերի երկայնքով հավանականությունները...", "hint": "Մեկ ճանապարհը սկսվում է արմատից և ավարտվում ծայրակետում։", "options": ["գումարում ենք", "բազմապատկում ենք", "հանում ենք", "բաժանում ենք"], "correct": 1, "explain": "Ճյուղերի երկայնքով հավանականությունները բազմապատկում ենք. արդյունքը ճանապարհի (ելքի) հավանականությունն է։"}, {"q": "Ճյուղից ճյուղ անցնելիս, այսինքն՝ տարբեր ճանապարհներ միավորելիս, հավանականությունները...", "hint": "Երբ պատահույթը կարող է իրականանալ մի քանի ճանապարհով։", "options": ["բազմապատկում ենք", "համեմատում ենք", "գումարում ենք", "թողնում ենք անփոփոխ"], "correct": 2, "explain": "Եթե պատահույթն իրականանում է մի քանի ճանապարհով, այդ ճանապարհների հավանականությունները գումարում ենք։"}, {"q": "Նույն կետից դուրս եկող ճյուղերի հավանականությունների գումարը հավասար է...", "hint": "Այդ ճյուղերը ներկայացնում են բոլոր հնարավոր ելքերը։", "options": ["0,5", "1", "2", "ճյուղերի թվին"], "correct": 1, "explain": "Բոլոր հնարավոր ելքերի հավանականությունների գումարը 1 է, ուստի մեկ կետից դուրս եկող ճյուղերինը ևս 1 է։"}, {"q": "Մետաղադրամը նետում են երկու անգամ։ Որքա՞ն է «թիվ, թիվ» ելքի հավանականությունը։", "hint": "Բազմապատկի՛ր ճյուղերի հավանականությունները՝ 0,5 · 0,5։", "options": ["0,5", "0,25", "1", "0,75"], "correct": 1, "explain": "0,5 · 0,5 = 0,25։"}, {"q": "Մետաղադրամը նետում են երկու անգամ։ Որքա՞ն է հավանականությունը, որ մեկ նետումը կլինի թիվ, մյուսը՝ զինանշան (կամ ցանկացած կարգով)։", "hint": "Երկու ճանապարհ կա՝ «թիվ, զինանշան» և «զինանշան, թիվ»։", "options": ["0,25", "0,5", "0,75", "1"], "correct": 1, "explain": "Երկու ճանապարհներից յուրաքանչյուրի հավանականությունը 0,25 է։ Դրանք գումարում ենք՝ 0,25 + 0,25 = 0,5։"}, {"q": "Ծառաձև դիագրամի բոլոր ծայրակետերի (ելքերի) հավանականությունների գումարը պետք է լինի...", "hint": "Սա ճշտության ստուգման միջոց է։", "options": ["0", "0,5", "1", "կախված է ճյուղերի թվից"], "correct": 2, "explain": "Բոլոր ելքերի հավանականությունների գումարը միշտ 1 է. եթե ստացվեց այլ թիվ, ապա կառուցման կամ հաշվարկի մեջ սխալ կա։"}, {"q": "Աշոտի՝ մարզիչ լինելու հավանականությունը 0,6 է։ Որքա՞ն է Գոռի՝ մարզիչ լինելու հավանականությունը։", "hint": "Առաջին մակարդակի ճյուղերի գումարը 1 է։", "options": ["0,6", "0,5", "0,4", "0,3"], "correct": 2, "explain": "1 − 0,6 = 0,4։"}, {"q": "Աշոտի դեպքում դարպասապահ լինելու հավանականությունը 0,5 է։ Որքա՞ն է «Աշոտ — Այո» ճանապարհի հավանականությունը, եթե P(Աշոտ) = 0,6։", "hint": "Բազմապատկի՛ր երկու ճյուղերի հավանականությունները։", "options": ["1,1", "0,3", "0,1", "0,5"], "correct": 1, "explain": "0,6 · 0,5 = 0,3։"}, {"q": "P(Աշոտ) = 0,6, P(Այո | Աշոտ) = 0,5, P(Այո | Գոռ) = 0,3։ Որքա՞ն է դարպասապահ լինելու ընդհանուր հավանականությունը։", "hint": "«Այո» ճանապարհները երկուսն են։ Գտի՛ր դրանցից յուրաքանչյուրը, ապա գումարի՛ր։", "options": ["0,30", "0,12", "0,42", "0,80"], "correct": 2, "explain": "Աշոտ — Այո՝ 0,6 · 0,5 = 0,3։ Գոռ — Այո՝ 0,4 · 0,3 = 0,12։ Գումարը՝ 0,3 + 0,12 = 0,42։"}, {"q": "Աշակերտը չորս ճանապարհների հավանականությունների համար ստացել է 0,3, 0,3, 0,12 և 0,25։ Ի՞նչ կարող ենք ասել։", "hint": "Հաշվի՛ր գումարը և համեմատի՛ր 1-ի հետ։", "options": ["Ամեն ինչ ճիշտ է, գումարը 1 է", "Գումարը 0,97 է, ուստի սխալ կա", "Գումարը 1,2 է, ուստի ճիշտ է", "Գումարը կարևոր չէ"], "correct": 1, "explain": "0,3 + 0,3 + 0,12 + 0,25 = 0,97 ≠ 1։ Ուրեմն ինչ-որ հավանականություն սխալ է հաշվարկված։"}];
+  var QUESTIONS = [
+ {
+  "q": "Ծառաձև դիագրամում ճյուղերի երկայնքով հավանականությունները...",
+  "hint": "Մեկ ճանապարհը սկսվում է արմատից և ավարտվում ծայրակետում։",
+  "options": [
+   "գումարում ենք",
+   "բազմապատկում ենք",
+   "հանում ենք",
+   "բաժանում ենք"
+  ],
+  "correct": 1,
+  "explain": "Ճյուղերի երկայնքով հավանականությունները բազմապատկում ենք. արդյունքը ճանապարհի (ելքի) հավանականությունն է։"
+ },
+ {
+  "q": "Եթե պատահույթը կարող է իրականանալ տարբեր ճանապարհներով, այդ ճանապարհների հավանականությունները...",
+  "hint": "Երբ պատահույթը կարող է իրականանալ մի քանի ճանապարհով։",
+  "options": [
+   "բազմապատկում ենք",
+   "համեմատում ենք",
+   "գումարում ենք",
+   "թողնում ենք անփոփոխ"
+  ],
+  "correct": 2,
+  "explain": "Եթե պատահույթն իրականանում է մի քանի ճանապարհով, այդ ճանապարհների հավանականությունները գումարում ենք։"
+ },
+ {
+  "q": "Նույն կետից դուրս եկող ճյուղերի հավանականությունների գումարը հավասար է...",
+  "hint": "Այդ ճյուղերը ներկայացնում են բոլոր հնարավոր ելքերը։",
+  "options": [
+   "0,5",
+   "1",
+   "2",
+   "ճյուղերի թվին"
+  ],
+  "correct": 1,
+  "explain": "Բոլոր հնարավոր ելքերի հավանականությունների գումարը 1 է, ուստի մեկ կետից դուրս եկող ճյուղերինը ևս 1 է։"
+ },
+ {
+  "q": "Մետաղադրամը նետում են երկու անգամ։ Որքա՞ն է «թիվ, թիվ» ելքի հավանականությունը։",
+  "hint": "Բազմապատկի՛ր ճյուղերի հավանականությունները՝ 0,5 · 0,5։",
+  "options": [
+   "0,5",
+   "0,25",
+   "1",
+   "0,75"
+  ],
+  "correct": 1,
+  "explain": "0,5 · 0,5 = 0,25։"
+ },
+ {
+  "q": "Մետաղադրամը նետում են երկու անգամ։ Որքա՞ն է հավանականությունը, որ մի նետումը կլինի թիվ, իսկ մյուսը՝ զինանշան (հերթականությունը կարևոր չէ)։",
+  "hint": "Երկու ճանապարհ կա՝ «թիվ, զինանշան» և «զինանշան, թիվ»։",
+  "options": [
+   "0,25",
+   "0,5",
+   "0,75",
+   "1"
+  ],
+  "correct": 1,
+  "explain": "Երկու ճանապարհներից յուրաքանչյուրի հավանականությունը 0,25 է։ Դրանք գումարում ենք՝ 0,25 + 0,25 = 0,5։"
+ },
+ {
+  "q": "Ծառաձև դիագրամի բոլոր ծայրակետերի (ելքերի) հավանականությունների գումարը պետք է լինի...",
+  "hint": "Սա ճշտության ստուգման միջոց է։",
+  "options": [
+   "0",
+   "0,5",
+   "1",
+   "կախված է ճյուղերի թվից"
+  ],
+  "correct": 2,
+  "explain": "Բոլոր ելքերի հավանականությունների գումարը միշտ 1 է. եթե ստացվեց այլ թիվ, ապա կառուցման կամ հաշվարկի մեջ սխալ կա։"
+ },
+ {
+  "q": "Աշոտի՝ մարզիչ լինելու հավանականությունը 0,6 է։ Որքա՞ն է Գոռի՝ մարզիչ լինելու հավանականությունը։",
+  "hint": "Առաջին մակարդակի ճյուղերի գումարը 1 է։",
+  "options": [
+   "0,6",
+   "0,5",
+   "0,4",
+   "0,3"
+  ],
+  "correct": 2,
+  "explain": "1 − 0,6 = 0,4։"
+ },
+ {
+  "q": "Աշոտի դեպքում դարպասապահ լինելու հավանականությունը 0,5 է։ Որքա՞ն է «Աշոտ — Այո» ճանապարհի հավանականությունը, եթե P(Աշոտ) = 0,6։",
+  "hint": "Բազմապատկի՛ր երկու ճյուղերի հավանականությունները։",
+  "options": [
+   "1,1",
+   "0,3",
+   "0,1",
+   "0,5"
+  ],
+  "correct": 1,
+  "explain": "0,6 · 0,5 = 0,3։"
+ },
+ {
+  "q": "P(Աշոտ) = 0,6, P(Այո | Աշոտ) = 0,5, P(Այո | Գոռ) = 0,3։ Որքա՞ն է դարպասապահ լինելու ընդհանուր հավանականությունը։",
+  "hint": "«Այո» ճանապարհները երկուսն են։ Գտի՛ր դրանցից յուրաքանչյուրը, ապա գումարի՛ր։",
+  "options": [
+   "0,3",
+   "0,12",
+   "0,42",
+   "0,8"
+  ],
+  "correct": 2,
+  "explain": "Աշոտ — Այո՝ 0,6 · 0,5 = 0,3։ Գոռ — Այո՝ 0,4 · 0,3 = 0,12։ Գումարը՝ 0,3 + 0,12 = 0,42։"
+ },
+ {
+  "q": "Աշակերտը չորս ճանապարհների հավանականությունների համար ստացել է 0,3, 0,3, 0,12 և 0,25։ Ի՞նչ կարող ենք ասել։",
+  "hint": "Հաշվի՛ր գումարը և համեմատի՛ր 1-ի հետ։",
+  "options": [
+   "Ամեն ինչ ճիշտ է, գումարը 1 է",
+   "Գումարը 0,97 է, ուստի սխալ կա",
+   "Գումարը 1,2 է, ուստի ճիշտ է",
+   "Գումարը կարևոր չէ"
+  ],
+  "correct": 1,
+  "explain": "0,3 + 0,3 + 0,12 + 0,25 = 0,97 ≠ 1։ Ուրեմն ինչ-որ հավանականություն սխալ է հաշվարկված։"
+ }
+];
 
   var state = { idx:0, answered:[], correctFlags:[] };
 
@@ -154,7 +276,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       btn.type = "button";
       var mark = document.createElement("span");
       mark.className = "mark";
-      mark.textContent = String.fromCharCode(65+oi);
+      mark.textContent = "աբգդ"[oi];
       var label = document.createElement("span");
       label.textContent = optText;
       btn.appendChild(mark);
@@ -165,7 +287,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elProgFill.style.width = ((i+1)/QUESTIONS.length*100) + "%";
     elProgLabel.textContent = "Հարց " + (i+1) + " / " + QUESTIONS.length;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function selectOption(oi){
@@ -184,12 +306,12 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elExplain.style.display = "block";
     var strong = document.createElement("b");
-    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Ոչ ճիշտ։ ";
+    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Սխալ է։ ";
     elExplain.appendChild(strong);
     elExplain.appendChild(document.createTextNode(q.explain));
 
     elNext.disabled = false;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function renderResults(){
@@ -198,9 +320,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     var score = scoreSoFar();
     document.getElementById("finalScore").textContent = score + " / " + QUESTIONS.length;
     var msg;
-    if(score === QUESTIONS.length) msg = "Գերազանց։ Նյութը հիանալի ես տիրապետում։";
-    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է․ կրկնի՛ր միայն սխալված հարցերը։";
-    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ յուրացված է․ արժե վերանայել տեսությունը։";
+    if(score === QUESTIONS.length) msg = "Գերազանց է։ Նյութին հիանալի տիրապետում ես։";
+    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է. կրկնի՛ր այն հարցերը, որոնցում սխալվել ես։";
+    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ ես յուրացրել. արժե կրկնել տեսությունը։";
     else msg = "Արժե կրկին կարդալ պարագրաֆի տեսությունը և նորից փորձել։";
     document.getElementById("finalMsg").textContent = msg;
 
@@ -213,7 +335,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       icon.className = "icon " + (state.correctFlags[i] ? "ok" : "bad");
       icon.textContent = state.correctFlags[i] ? "✓" : "✕";
       var txt = document.createElement("span");
-      txt.textContent = (i+1) + ") " + q.q + " — Ճիշտ պատասխան. " + q.options[q.correct];
+      txt.textContent = (i+1) + ") " + q.q + " Ճիշտ պատասխանը՝ " + q.options[q.correct];
       row.appendChild(icon);
       row.appendChild(txt);
       recap.appendChild(row);

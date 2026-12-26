@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Թեստ. Դիսկրետ պատահական մեծություններ</title>
+<title>Ինքնաստուգման թեստ §3 · Գլուխ 5</title>
 <style>
 /* Layout: single quiz card, one question at a time, progress bar above, results screen replaces it at the end. House palette shared with the chapter's other interactive models. */
 :root{
@@ -39,7 +39,7 @@ h1{font-family:var(--font-display); font-weight:700; font-size:clamp(21px,5vw,27
 .progress-label{font-size:12.5px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums}
 .score-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; font-size:13.5px; font-weight:700; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow)}
-.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px}
+.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; margin:0 0 8px}
 .qtext{font-family:var(--font-display); font-size:17px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
 details.hint{margin-bottom:16px}
 details.hint summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
@@ -74,8 +74,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 </style>
 </head>
 <body>
-<h1>Թեստ. Դիսկրետ պատահական մեծություններ</h1>
-<p class="lede">Տասը հարց՝ դիսկրետ պատահական մեծության, բաշխման օրենքի և բաշխման ֆունկցիայի շուրջ։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ · §3. Դիսկրետ պատահական մեծություններ</h1>
+<p class="lede">Տասը հարց՝ դիսկրետ պատահական մեծության, բաշխման օրենքի և բաշխման ֆունկցիայի մասին։</p>
 
 <div id="quizView">
   <div class="topbar">
@@ -83,7 +84,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       <div class="progress-track"><div class="progress-fill" id="progFill" style="width:10%"></div></div>
       <div class="progress-label" id="progLabel">Հարց 1 / 10</div>
     </div>
-    <span class="score-badge" id="scoreBadge">Միավոր 0 / 10</span>
+    <span class="score-badge" id="scoreBadge">Ճիշտ պատասխան՝ 0 / 10</span>
   </div>
 
   <div class="card">
@@ -104,15 +105,136 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
   <div class="score-big" id="finalScore">0 / 10</div>
   <p class="score-sub" id="finalMsg"></p>
   <div class="recap" id="recap"></div>
-  <button class="btn secondary" id="restartBtn">Նորից փորձել</button>
+  <button class="btn secondary" id="restartBtn">Կրկին փորձել</button>
 </div>
 
-<footer>Ինքնաստուգիչ թեստ՝ §3-ի ուսումնասիրության ամրապնդման համար։</footer>
+<footer>Գլուխ 5 · §3. Դիսկրետ պատահական մեծություններ</footer>
 
 <script>
 (function(){
   "use strict";
-  var QUESTIONS = [{"q": "Պատահական մեծությունը կոչվում է դիսկրետ, եթե նրա հնարավոր արժեքները կազմում են...", "hint": "Հիշի՛ր §3-ի սահմանումը։", "options": ["Վերջավոր կամ հաշվելի բազմություն", "Ցանկացած իրական թվերի բազմություն", "Միայն դրական թվեր", "Միայն ամբողջ թվեր 0-ից 1"], "correct": 0, "explain": "Դիսկրետ պատահական մեծության հնարավոր արժեքները կարելի է համարակալել՝ դրանք կազմում են վերջավոր կամ հաշվելի բազմություն։"}, {"q": "Բաշխման օրենքում p₁ = 0,2, p₂ = 0,3, p₃ = ?, իսկ արժեքներն ընդամենը երեքն են։ Որքա՞ն է p₃-ը։", "hint": "Հիշի՛ր՝ հավանականությունների գումարը պետք է լինի 1։", "options": ["0,5", "0,4", "0,3", "1"], "correct": 0, "explain": "p₃ = 1 − p₁ − p₂ = 1 − 0,2 − 0,3 = 0,5։"}, {"q": "Երկու մետաղադրամ նետելիս X-ը զինանշանների քանակն է։ Որքա՞ն է P(X=1)-ը։", "hint": "Հիշի՛ր Օրինակ 1-ի աղյուսակը՝ X = 0, 1, 2։", "options": ["0,25", "0,5", "0,75", "0,1"], "correct": 1, "explain": "X=1-ը ստացվում է երկու ելքով (Զինանշան-Թիվ և Թիվ-Զինանշան) 4-ից, ուստի P(X=1) = 2/4 = 0,5։"}, {"q": "Ցանկացած դիսկրետ պատահական մեծության բաշխման օրենքում p₁+p₂+...+pₙ հավասար է...", "hint": "Սա ստուգիչ հատկություն է, որը միշտ պետք է ճշտել։", "options": ["0", "1", "n", "Կախված է X-ից"], "correct": 1, "explain": "Քանի որ X = x₁, ..., X = xₙ պատահույթները կազմում են լրիվ խումբ, նրանց հավանականությունների գումարը միշտ հավասար է 1-ի։"}, {"q": "Երկու զառ նետելիս X-ը ցուցանիշների գումարն է։ Ո՞ր արժեքն է ամենահավանականը։", "hint": "Հաշվի՛ր, թե քանի զույգով է ստացվում յուրաքանչյուր գումար։", "options": ["2", "7", "12", "6"], "correct": 1, "explain": "X=7-ը ստացվում է 6 տարբեր զույգով (ավելի շատ, քան որևէ այլ արժեք), ուստի այն ամենահավանականն է։"}, {"q": "Բաշխման ֆունկցիան F(x) սահմանվում է որպես...", "hint": "Ուշադրություն՝ խիստ անհավասարություն է, ոչ թե ≤։", "options": ["P(X = x)", "P(X < x)", "P(X > x)", "P(X ≤ x) − 1"], "correct": 1, "explain": "F(x) = P(X < x), այսինքն՝ հավանականությունը, որ X-ը կընդունի x-ից խիստ փոքր արժեք։"}, {"q": "Դիսկրետ պատահական մեծության F(x) ֆունկցիան...", "hint": "Նայի՛ր, թե ինչպես է այն փոխվում՝ x-ի մեծացումով։", "options": ["Կարող է նաև նվազել", "Միշտ ոչ նվազող է", "Միշտ աճող է, երբեք հաստատուն չէ", "Միշտ հաստատուն է"], "correct": 1, "explain": "F(x)-ը միշտ ոչ նվազող է. այն հաստատուն մնում է միջակայքերում և թռիչքաձև աճում է xᵢ կետերում։"}, {"q": "3 երեխա ունեցող ընտանիքում (յուրաքանչյուրը՝ 0,5 հավանականությամբ աղջիկ/տղա, անկախ) X-ը աղջիկների թիվն է։ Որքա՞ն է P(X=0)-ը։", "hint": "Ութ հավասարահավանական ելքից միայն մեկն է ՏՏՏ (0 աղջիկ)։", "options": ["0,125", "0,375", "0,25", "0,5"], "correct": 0, "explain": "X=0-ն ստացվում է միայն ՏՏՏ հաջորդականությամբ՝ 8 ելքից մեկով, ուստի P(X=0) = 1/8 = 0,125։"}, {"q": "x → +∞ ուղղությամբ F(x)-ը ձգտում է...", "hint": "F(x)-ը հավանականություն է, և ի վերջո բոլոր հնարավոր արժեքները «ներառված» են։", "options": ["0", "0,5", "1", "∞"], "correct": 2, "explain": "Երբ x-ը մեծանում է X-ի բոլոր հնարավոր արժեքներից, F(x) = P(X < x) ձգտում է 1-ի։"}, {"q": "Քննադատական մտածողություն. կարո՞ղ է բաշխման օրենքում pᵢ-ն լինել բացասական թիվ։", "hint": "Հիշի՛ր §3-ի «Ուշադրություն» տուփի երկու պայմանը։", "options": ["Այո, եթե գումարը դեռ հավասար է 1-ի", "Ոչ, pᵢ ≥ 0 միշտ պարտադիր է", "Այո, եթե X-ը բացասական արժեք ունի", "Կախված է X-ի տեսակից"], "correct": 1, "explain": "Բաշխման օրենք կարող են ծառայել միայն այն թվերը, որոնք բավարարում են pᵢ ≥ 0 և գումարը = 1 պայմաններին. բացասական հավանականություն գոյություն չունի։"}];
+  var QUESTIONS = [
+ {
+  "q": "Պատահական մեծությունը կոչվում է դիսկրետ, եթե նրա հնարավոր արժեքները կազմում են...",
+  "hint": "Հիշի՛ր §3-ի սահմանումը։",
+  "options": [
+   "Վերջավոր կամ հաշվելի բազմություն",
+   "Ցանկացած իրական թվերի բազմություն",
+   "Միայն դրական թվեր",
+   "Միայն ամբողջ թվեր 0-ից 1"
+  ],
+  "correct": 0,
+  "explain": "Դիսկրետ պատահական մեծության հնարավոր արժեքները կարելի է համարակալել՝ դրանք կազմում են վերջավոր կամ հաշվելի բազմություն։"
+ },
+ {
+  "q": "Բաշխման օրենքում p₁ = 0,2, p₂ = 0,3, p₃ = ?, իսկ արժեքներն ընդամենը երեքն են։ Որքա՞ն է p₃-ը։",
+  "hint": "Հիշի՛ր՝ հավանականությունների գումարը պետք է լինի 1։",
+  "options": [
+   "0,5",
+   "0,4",
+   "0,3",
+   "1"
+  ],
+  "correct": 0,
+  "explain": "p₃ = 1 − p₁ − p₂ = 1 − 0,2 − 0,3 = 0,5։"
+ },
+ {
+  "q": "Երկու մետաղադրամ նետելիս X-ը զինանշանների քանակն է։ Որքա՞ն է P(X=1)-ը։",
+  "hint": "Հիշի՛ր §3-ի Օրինակ 1-ի աղյուսակը՝ X = 0, 1, 2։",
+  "options": [
+   "0,25",
+   "0,5",
+   "0,75",
+   "0,1"
+  ],
+  "correct": 1,
+  "explain": "X=1-ը ստացվում է երկու ելքով (Զինանշան-Թիվ և Թիվ-Զինանշան) 4-ից, ուստի P(X=1) = 2/4 = 0,5։"
+ },
+ {
+  "q": "Ցանկացած դիսկրետ պատահական մեծության բաշխման օրենքում p₁+p₂+...+pₙ հավասար է...",
+  "hint": "Այս հատկությամբ ենք ստուգում՝ ճի՞շտ է կազմված աղյուսակը։",
+  "options": [
+   "0",
+   "1",
+   "n",
+   "Կախված է X-ից"
+  ],
+  "correct": 1,
+  "explain": "X = x₁, ..., X = xₙ պատահույթներից փորձի ժամանակ անպայման կատարվում է մեկը և միայն մեկը, ուստի նրանց հավանականությունների գումարը միշտ 1 է։"
+ },
+ {
+  "q": "Երկու զառ նետելիս X-ը ցուցանիշների գումարն է։ Ո՞ր արժեքն է ամենահավանականը։",
+  "hint": "Հաշվի՛ր, թե ցուցանիշների քանի զույգից է ստացվում յուրաքանչյուր գումարը։",
+  "options": [
+   "2",
+   "7",
+   "12",
+   "6"
+  ],
+  "correct": 1,
+  "explain": "X=7-ը ստացվում է 6 տարբեր զույգով (ավելի շատ, քան որևէ այլ արժեք), ուստի այն ամենահավանականն է։"
+ },
+ {
+  "q": "Ի՞նչ բանաձևով է սահմանվում F(x) բաշխման ֆունկցիան։",
+  "hint": "F(x)-ը ցույց է տալիս հավանականությունը, որ X-ը մեծ չէ x-ից։",
+  "options": [
+   "P(X = x)",
+   "P(X ≤ x)",
+   "P(X > x)",
+   "P(X ≥ x)"
+  ],
+  "correct": 1,
+  "explain": "F(x) = P(X ≤ x), այսինքն՝ հավանականությունը, որ X-ը կընդունի x-ից ոչ մեծ արժեք։"
+ },
+ {
+  "q": "Դիսկրետ պատահական մեծության F(x) ֆունկցիան...",
+  "hint": "Մտածի՛ր, թե ինչպես է փոխվում F(x)-ը, երբ x-ը մեծանում է։",
+  "options": [
+   "Կարող է նաև նվազել",
+   "Միշտ ոչ նվազող է",
+   "Միշտ աճող է, երբեք հաստատուն չէ",
+   "Միշտ հաստատուն է"
+  ],
+  "correct": 1,
+  "explain": "F(x)-ը միշտ ոչ նվազող է. X-ի արժեքների միջև այն հաստատուն է, իսկ xᵢ կետերում թռիչքով աճում է։"
+ },
+ {
+  "q": "3 երեխա ունեցող ընտանիքում (յուրաքանչյուրը՝ 0,5 հավանականությամբ աղջիկ/տղա, անկախ) X-ը աղջիկների թիվն է։ Որքա՞ն է P(X=0)-ը։",
+  "hint": "Ութ հավասարահավանական ելքից միայն մեկն է ՏՏՏ (0 աղջիկ)։",
+  "options": [
+   "0,125",
+   "0,375",
+   "0,25",
+   "0,5"
+  ],
+  "correct": 0,
+  "explain": "X=0-ն ստացվում է միայն ՏՏՏ հաջորդականությամբ՝ 8 ելքից մեկով, ուստի P(X=0) = 1/8 = 0,125։"
+ },
+ {
+  "q": "Ինչի՞ է հավասար F(x)-ը, երբ x-ը մեծ է X-ի բոլոր հնարավոր արժեքներից։",
+  "hint": "F(x) = P(X ≤ x)։ X-ի ո՞ր արժեքներն են այս դեպքում x-ից փոքր։",
+  "options": [
+   "0",
+   "0,5",
+   "1",
+   "Անսահման մեծ է"
+  ],
+  "correct": 2,
+  "explain": "X-ի բոլոր արժեքները x-ից փոքր են, ուստի գումարվում են բոլոր հավանականությունները՝ F(x) = P(X ≤ x) = 1։"
+ },
+ {
+  "q": "Քննադատական մտածողություն. կարո՞ղ է բաշխման օրենքում pᵢ-ն լինել բացասական թիվ։",
+  "hint": "Հիշի՛ր §3-ի «Ուշադրություն» վանդակի երկու պայմանը։",
+  "options": [
+   "Այո, եթե գումարը դեռ հավասար է 1-ի",
+   "Ոչ, pᵢ ≥ 0 միշտ պարտադիր է",
+   "Այո, եթե X-ը բացասական արժեք ունի",
+   "Կախված է X-ի տեսակից"
+  ],
+  "correct": 1,
+  "explain": "Բաշխման օրենք կարող են կազմել միայն այն թվերը, որոնց համար pᵢ ≥ 0, և գումարը 1 է։ Բացասական հավանականություն չի լինում։"
+ }
+];
 
   var state = { idx:0, answered:[], correctFlags:[] };
 
@@ -154,7 +276,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       btn.type = "button";
       var mark = document.createElement("span");
       mark.className = "mark";
-      mark.textContent = String.fromCharCode(65+oi);
+      mark.textContent = "աբգդ"[oi];
       var label = document.createElement("span");
       label.textContent = optText;
       btn.appendChild(mark);
@@ -165,7 +287,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elProgFill.style.width = ((i+1)/QUESTIONS.length*100) + "%";
     elProgLabel.textContent = "Հարց " + (i+1) + " / " + QUESTIONS.length;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function selectOption(oi){
@@ -184,12 +306,12 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elExplain.style.display = "block";
     var strong = document.createElement("b");
-    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Ոչ ճիշտ։ ";
+    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Սխալ է։ ";
     elExplain.appendChild(strong);
     elExplain.appendChild(document.createTextNode(q.explain));
 
     elNext.disabled = false;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function renderResults(){
@@ -198,9 +320,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     var score = scoreSoFar();
     document.getElementById("finalScore").textContent = score + " / " + QUESTIONS.length;
     var msg;
-    if(score === QUESTIONS.length) msg = "Գերազանց։ Նյութը հիանալի ես տիրապետում։";
-    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է․ կրկնի՛ր միայն սխալված հարցերը։";
-    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ յուրացված է․ արժե վերանայել տեսությունը։";
+    if(score === QUESTIONS.length) msg = "Գերազանց է։ Նյութին հիանալի տիրապետում ես։";
+    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է. կրկնի՛ր այն հարցերը, որոնցում սխալվել ես։";
+    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ ես յուրացրել. արժե կրկնել տեսությունը։";
     else msg = "Արժե կրկին կարդալ պարագրաֆի տեսությունը և նորից փորձել։";
     document.getElementById("finalMsg").textContent = msg;
 
@@ -213,7 +335,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       icon.className = "icon " + (state.correctFlags[i] ? "ok" : "bad");
       icon.textContent = state.correctFlags[i] ? "✓" : "✕";
       var txt = document.createElement("span");
-      txt.textContent = (i+1) + ") " + q.q + " — Ճիշտ պատասխան. " + q.options[q.correct];
+      txt.textContent = (i+1) + ") " + q.q + " Ճիշտ պատասխանը՝ " + q.options[q.correct];
       row.appendChild(icon);
       row.appendChild(txt);
       recap.appendChild(row);

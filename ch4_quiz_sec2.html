@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ինքնաստուգում §2</title>
+<title>Ինքնաստուգման թեստ §2</title>
 <style>
 :root{
   --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
@@ -29,10 +29,9 @@ h1{color:var(--purple); font-size:22px; margin:0 0 4px;}
 .progress-label{font-size:13px; color:var(--ink-soft); margin-top:6px;}
 .qtext{font-size:17px; font-weight:bold; color:var(--purple); margin:0 0 16px; line-height:1.5;}
 .opt{
-  display:block; width:100%; text-align:right; padding:12px 16px; margin-bottom:10px;
+  display:block; width:100%; text-align:left; padding:12px 16px; margin-bottom:10px;
   border:1.5px solid var(--line); border-radius:10px; background:#fff; cursor:pointer;
   font-family:Arial, sans-serif; font-size:15.5px; color:var(--ink); transition:.15s;
-  direction:rtl; unicode-bidi:plaintext;
 }
 .opt:hover{border-color:var(--teal); background:var(--callout-bg);}
 .opt.selected{border-color:var(--purple); background:var(--lav); font-weight:bold;}
@@ -40,7 +39,7 @@ h1{color:var(--purple); font-size:22px; margin:0 0 4px;}
 .opt.incorrect{border-color:var(--bad); background:#FBEAEA; font-weight:bold;}
 .explain{
   margin-top:14px; padding:12px 16px; border-radius:10px; background:var(--callout-bg);
-  border-right:4px solid var(--teal); font-size:14.5px; color:var(--ink-soft); display:none;
+  border-left:4px solid var(--teal); font-size:14.5px; color:var(--ink-soft); display:none;
 }
 .btnrow{display:flex; justify-content:flex-end; gap:10px; margin-top:20px;}
 button.nav{
@@ -62,14 +61,126 @@ button.nav.secondary{background:#fff; color:var(--purple); border:1.5px solid va
 <body>
 <div class="wrap">
 
-<h1>📝 Ինքնաստուգման թեսթ— §2</h1>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>📝 Ինքնաստուգման թեստ · §2</h1>
 <p class="subtitle">Տանգենսը և կոտանգենսը</p>
-<p style="color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;">Ստուգիր քո գիտելիքները՝ պատասխանելով 10 հարցի։</p>
+<p style="color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;">Ստուգի՛ր գիտելիքներդ՝ պատասխանելով 10 հարցի։</p>
 <div class="card">
   <div id="quizArea"></div>
 </div>
 <script>
-const QUESTIONS = [{"q": "Ինչպիսի՞ն է y = tg x ֆունկցիայի որոշման տիրույթը:", "options": ["Բոլոր իրական թվերը", "R \\ {π/2 + πk, k ∈ Z}", "R \\ {πk, k ∈ Z}", "[−1; 1]"], "correct": 1, "explain": "tg x = sin x / cos x, ուստի տիրույթից բացառվում են այն կետերը, որտեղ cos x = 0, այսինքն՝ x = π/2 + πk:"}, {"q": "Ինչպիսի՞ն է y = ctg x ֆունկցիայի որոշման տիրույթը:", "options": ["R \\ {πk, k ∈ Z}", "R \\ {π/2 + πk, k ∈ Z}", "Բոլոր իրական թվերը", "[−1; 1]"], "correct": 0, "explain": "ctg x = cos x / sin x, ուստի բացառվում են sin x = 0 կետերը, այսինքն՝ x = πk:"}, {"q": "Որքա՞ն է tg x և ctg x ֆունկցիաների ամենափոքր դրական պարբերությունը:", "options": ["2π", "π", "π/2", "4π"], "correct": 1, "explain": "tg(x + π) = tg x և ctg(x + π) = ctg x, ուստի պարբերությունը π է (ի տարբերություն sin/cos-ի 2π պարբերության):"}, {"q": "tg(−x)-ը հավասար է՝", "options": ["tg x", "−tg x", "ctg x", "−ctg x"], "correct": 1, "explain": "tg x-ը կենտ ֆունկցիա է, ուստի tg(−x) = −tg x:"}, {"q": "tg(π/4) = ?", "options": ["0", "1", "√3", "√3/3"], "correct": 1, "explain": "tg(π/4) = sin(π/4)/cos(π/4) = (√2/2)/(√2/2) = 1:"}, {"q": "ctg(π/3) = ?", "options": ["√3", "1", "√3/3", "2"], "correct": 2, "explain": "ctg(π/3) = cos(π/3)/sin(π/3) = (1/2)/(√3/2) = 1/√3 = √3/3:"}, {"q": "Ցանկացած թույլատրելի x-ի համար tg x · ctg x = ?", "options": ["0", "1", "−1", "tg²x"], "correct": 1, "explain": "tg x · ctg x = (sin x/cos x) · (cos x/sin x) = 1, երբ երկուսն էլ որոշված են:"}, {"q": "y = tg x ֆունկցիան (−π/2; π/2) միջակայքում՝", "options": ["Աճում է", "Նվազում է", "Հաստատուն է", "Նախ աճում, ապա նվազում է"], "correct": 0, "explain": "(−π/2; π/2) միջակայքում tg x-ը մոնոտոն աճում է −∞-ից մինչև +∞:"}, {"q": "Ո՞ր ուղիղների մոտ է y = tg x ֆունկցիայի գրաֆիկն անվերջ հեռանում վերև կամ ներքև:", "options": ["x = πk", "x = π/2 + πk", "x = 2πk", "y = 0"], "correct": 1, "explain": "Քանի որ tg x-ը որոշված չէ x = π/2 + πk կետերում, հենց այդ կետերի մոտ է ֆունկցիայի գրաֆիկն անվերջ հեռանում:"}, {"q": "f(x) = tg(x − π/4) ֆունկցիայի որոշման տիրույթից բացառվող կետերն են՝", "options": ["x = π/4 + πk", "x = 3π/4 + πk", "x = −π/4 + πk", "x = πk"], "correct": 1, "explain": "x − π/4 = π/2 + πk ⇒ x = 3π/4 + πk:"}];
+const QUESTIONS = [
+ {
+  "q": "Ո՞րն է y = tg x ֆունկցիայի որոշման տիրույթը։",
+  "options": [
+   "Բոլոր իրական թվերը",
+   "R \\ {π/2 + πk, k ∈ Z}",
+   "R \\ {πk, k ∈ Z}",
+   "[−1; 1]"
+  ],
+  "correct": 1,
+  "explain": "tg x = sin x / cos x, ուստի տիրույթից բացառվում են այն կետերը, որտեղ cos x = 0, այսինքն՝ x = π/2 + πk։"
+ },
+ {
+  "q": "Ո՞րն է y = ctg x ֆունկցիայի որոշման տիրույթը։",
+  "options": [
+   "R \\ {πk, k ∈ Z}",
+   "R \\ {π/2 + πk, k ∈ Z}",
+   "Բոլոր իրական թվերը",
+   "[−1; 1]"
+  ],
+  "correct": 0,
+  "explain": "ctg x = cos x / sin x, ուստի բացառվում են sin x = 0 կետերը, այսինքն՝ x = πk։"
+ },
+ {
+  "q": "Որքա՞ն է tg x և ctg x ֆունկցիաների ամենափոքր դրական պարբերությունը։",
+  "options": [
+   "2π",
+   "π",
+   "π/2",
+   "4π"
+  ],
+  "correct": 1,
+  "explain": "tg(x + π) = tg x և ctg(x + π) = ctg x, ուստի պարբերությունը π է (ի տարբերություն sin/cos-ի 2π պարբերության)։"
+ },
+ {
+  "q": "tg(−x)-ը հավասար է՝",
+  "options": [
+   "tg x",
+   "−tg x",
+   "ctg x",
+   "−ctg x"
+  ],
+  "correct": 1,
+  "explain": "tg x-ը կենտ ֆունկցիա է, ուստի tg(−x) = −tg x։"
+ },
+ {
+  "q": "tg(π/4) = ?",
+  "options": [
+   "0",
+   "1",
+   "√3",
+   "√3/3"
+  ],
+  "correct": 1,
+  "explain": "tg(π/4) = sin(π/4)/cos(π/4) = (√2/2)/(√2/2) = 1։"
+ },
+ {
+  "q": "ctg(π/3) = ?",
+  "options": [
+   "√3",
+   "1",
+   "√3/3",
+   "2"
+  ],
+  "correct": 2,
+  "explain": "ctg(π/3) = cos(π/3)/sin(π/3) = (1/2)/(√3/2) = 1/√3 = √3/3։"
+ },
+ {
+  "q": "Ցանկացած թույլատրելի x-ի համար tg x · ctg x = ?",
+  "options": [
+   "0",
+   "1",
+   "−1",
+   "tg²x"
+  ],
+  "correct": 1,
+  "explain": "tg x · ctg x = (sin x/cos x) · (cos x/sin x) = 1, երբ երկուսն էլ որոշված են։"
+ },
+ {
+  "q": "y = tg x ֆունկցիան (−π/2; π/2) միջակայքում՝",
+  "options": [
+   "Աճում է",
+   "Նվազում է",
+   "Հաստատուն է",
+   "Նախ աճում, ապա նվազում է"
+  ],
+  "correct": 0,
+  "explain": "(−π/2; π/2) միջակայքում tg x-ը աճում է և ընդունում է բոլոր իրական արժեքները։"
+ },
+ {
+  "q": "Ո՞ր ուղիղներին մոտենալիս է y = tg x ֆունկցիայի գրաֆիկն անսահմանափակ բարձրանում կամ իջնում։",
+  "options": [
+   "x = πk",
+   "x = π/2 + πk",
+   "x = 2πk",
+   "y = 0"
+  ],
+  "correct": 1,
+  "explain": "tg x-ը որոշված չէ x = π/2 + πk կետերում, և հենց այդ կետերի մոտ է գրաֆիկն անսահմանափակ բարձրանում կամ իջնում։"
+ },
+ {
+  "q": "f(x) = tg(x − π/4) ֆունկցիայի որոշման տիրույթից բացառվող կետերն են՝",
+  "options": [
+   "x = π/4 + πk",
+   "x = 3π/4 + πk",
+   "x = −π/4 + πk",
+   "x = πk"
+  ],
+  "correct": 1,
+  "explain": "x − π/4 = π/2 + πk ⇒ x = 3π/4 + πk։"
+ }
+];
 let current = 0;
 let answers = new Array(QUESTIONS.length).fill(null);
 let answered = new Array(QUESTIONS.length).fill(false);
@@ -127,9 +238,9 @@ function renderResult(area) {
     const userAns = answers[i] === null ? '—' : q.options[answers[i]];
     reviewHtml += `
       <div class="review-item">
-        <div class="review-q">${i+1}. ${q.q} <span class="review-tag ${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'չիշտ' : 'սխալ'}</span></div>
-        <div class="review-ans">Ծեր պատասխանը։ ${userAns}</div>
-        ${!ok ? ('<div class="review-ans">Շիջտ պատասխանը։ ' + q.options[q.correct] + '</div>') : ''}
+        <div class="review-q">${i+1}. ${q.q} <span class="review-tag ${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'ճիշտ' : 'սխալ'}</span></div>
+        <div class="review-ans">Քո պատասխանը՝ ${userAns}</div>
+        ${!ok ? ('<div class="review-ans">Ճիշտ պատասխանը՝ ' + q.options[q.correct] + '</div>') : ''}
         <div class="review-ans" style="color:var(--ink-soft); font-style:italic;">${q.explain}</div>
       </div>
     `;
@@ -138,7 +249,7 @@ function renderResult(area) {
     <div class="result-score">${score} / ${QUESTIONS.length}</div>
     <div class="result-sub">Արդյունքը</div>
     <div class="btnrow" style="justify-content:center; margin-bottom:10px;">
-      <button class="nav secondary" onclick="restart()">Տեստը կրկին</button>
+      <button class="nav secondary" onclick="restart()">Կրկին փորձել</button>
     </div>
     ${reviewHtml}
   `;

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ինքնաստուգում §5</title>
+<title>Ինքնաստուգման թեստ §5</title>
 <style>
 :root{
   --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
@@ -29,10 +29,9 @@ h1{color:var(--purple); font-size:22px; margin:0 0 4px;}
 .progress-label{font-size:13px; color:var(--ink-soft); margin-top:6px;}
 .qtext{font-size:17px; font-weight:bold; color:var(--purple); margin:0 0 16px; line-height:1.5;}
 .opt{
-  display:block; width:100%; text-align:right; padding:12px 16px; margin-bottom:10px;
+  display:block; width:100%; text-align:left; padding:12px 16px; margin-bottom:10px;
   border:1.5px solid var(--line); border-radius:10px; background:#fff; cursor:pointer;
   font-family:Arial, sans-serif; font-size:15.5px; color:var(--ink); transition:.15s;
-  direction:rtl; unicode-bidi:plaintext;
 }
 .opt:hover{border-color:var(--teal); background:var(--callout-bg);}
 .opt.selected{border-color:var(--purple); background:var(--lav); font-weight:bold;}
@@ -40,7 +39,7 @@ h1{color:var(--purple); font-size:22px; margin:0 0 4px;}
 .opt.incorrect{border-color:var(--bad); background:#FBEAEA; font-weight:bold;}
 .explain{
   margin-top:14px; padding:12px 16px; border-radius:10px; background:var(--callout-bg);
-  border-right:4px solid var(--teal); font-size:14.5px; color:var(--ink-soft); display:none;
+  border-left:4px solid var(--teal); font-size:14.5px; color:var(--ink-soft); display:none;
 }
 .btnrow{display:flex; justify-content:flex-end; gap:10px; margin-top:20px;}
 button.nav{
@@ -62,14 +61,126 @@ button.nav.secondary{background:#fff; color:var(--purple); border:1.5px solid va
 <body>
 <div class="wrap">
 
-<h1>📝 Ինքնաստուգման թեսթ— §5</h1>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>📝 Ինքնաստուգման թեստ · §5</h1>
 <p class="subtitle">Պարզագույն եռանկյունաչափական հավասարումներ</p>
-<p style="color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;">Ստուգիր քո գիտելիքները՝ պատասխանելով 10 հարցի։</p>
+<p style="color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;">Ստուգի՛ր գիտելիքներդ՝ պատասխանելով 10 հարցի։</p>
 <div class="card">
   <div id="quizArea"></div>
 </div>
 <script>
-const QUESTIONS = [{"q": "sin x = a հավասարումն ունի լուծում, եթե՝", "options": ["a ∈ [−1; 1]", "a ∈ R", "a ∈ [0; 1]", "a ≠ 0"], "correct": 0, "explain": "sin x-ի արժեքների բազմությունը [−1; 1] է, ուստի հավասարումն ունի լուծում միայն այդ միջակայքի a-երի համար:"}, {"q": "cos x = a հավասարման ընդհանուր լուծումն է՝", "options": ["x = arccos a + 2πk", "x = ±arccos a + 2πk, k ∈ Z", "x = (−1)ⁿ arccos a + πn", "x = arccos a + πk"], "correct": 1, "explain": "cos x-ը զույգ ֆունկցիա է, ուստի լուծումը ներկայացվում է x = ±arccos a + 2πk, k ∈ Z տեսքով:"}, {"q": "tg x = a հավասարումն ունի լուծում՝", "options": ["Միայն a ∈ [−1; 1] համար", "Ցանկացած իրական a-ի համար", "Միայն a > 0 համար", "Երբեք"], "correct": 1, "explain": "tg x-ի արժեքների բազմությունը բոլոր իրական թվերն են, ուստի tg x = a-ն ունի լուծում ցանկացած a-ի համար:"}, {"q": "sin x = 0 հավասարման ընդհանուր լուծումն է՝", "options": ["x = πn, n ∈ Z", "x = π/2 + πn", "x = 2πn", "x = πn/2"], "correct": 0, "explain": "sin x-ը զրո է ճշգրիտ x = πn կետերում, n ∈ Z:"}, {"q": "sin x = 1 հավասարման ընդհանուր լուծումն է՝", "options": ["x = π/2 + πk", "x = π/2 + 2πk", "x = πk", "x = −π/2 + 2πk"], "correct": 1, "explain": "sin x = 1-ի մասնավոր դեպքում ընդհանուր բանաձևից x = (−1)ⁿ·π/2 + πn պարզեցվում է x = π/2 + 2πk-ի:"}, {"q": "Լուծել՝ cos x = 1/2:", "options": ["x = ±π/3 + 2πk", "x = ±π/6 + 2πk", "x = π/3 + πk", "x = ±π/4 + 2πk"], "correct": 0, "explain": "arccos(1/2) = π/3, ուստի x = ±π/3 + 2πk, k ∈ Z:"}, {"q": "Լուծել՝ tg x = −1:", "options": ["x = −π/4 + πk", "x = 3π/4 + 2πk", "x = −π/4 + 2πk", "x = π/4 + πk"], "correct": 0, "explain": "arctg(−1) = −π/4, ուստի ընդհանուր լուծումն է x = −π/4 + πk, k ∈ Z:"}, {"q": "ctg x = 0 հավասարման ընդհանուր լուծումն է՝", "options": ["x = πk", "x = π/2 + πk", "x = 2πk", "Լուծում չունի"], "correct": 1, "explain": "ctg x = cos x / sin x = 0, երբ cos x = 0 (և sin x ≠ 0), այսինքն՝ x = π/2 + πk:"}, {"q": "2sin x − 1 = 0 հավասարումը բերվում է հետևյալ տեսքի՝", "options": ["sin x = 2", "sin x = 1/2", "sin x = −1/2", "sin x = 0"], "correct": 1, "explain": "2sin x = 1 ⇒ sin x = 1/2:"}, {"q": "cos(2x) = 0 հավասարման ընդհանուր լուծումն է՝", "options": ["x = π/4 + πk/2", "x = π/4 + πk", "x = π/2 + πk", "x = πk/2"], "correct": 0, "explain": "2x = π/2 + πk ⇒ x = π/4 + πk/2, k ∈ Z:"}];
+const QUESTIONS = [
+ {
+  "q": "sin x = a հավասարումն ունի լուծում, եթե՝",
+  "options": [
+   "a ∈ [−1; 1]",
+   "a ∈ R",
+   "a ∈ [0; 1]",
+   "a ≠ 0"
+  ],
+  "correct": 0,
+  "explain": "sin x-ի արժեքների բազմությունը [−1; 1] է, ուստի հավասարումը լուծում ունի միայն այն դեպքում, երբ a-ն այդ հատվածից է։"
+ },
+ {
+  "q": "cos x = a հավասարման ընդհանուր լուծումն է՝",
+  "options": [
+   "x = arccos a + 2πk",
+   "x = ±arccos a + 2πk, k ∈ Z",
+   "x = (−1)ⁿ arccos a + πn",
+   "x = arccos a + πk"
+  ],
+  "correct": 1,
+  "explain": "cos x-ը զույգ ֆունկցիա է, ուստի լուծումը ներկայացվում է x = ±arccos a + 2πk, k ∈ Z տեսքով։"
+ },
+ {
+  "q": "tg x = a հավասարումն ունի լուծում՝",
+  "options": [
+   "միայն a ∈ [−1; 1] դեպքում",
+   "ցանկացած իրական a-ի դեպքում",
+   "միայն a > 0 դեպքում",
+   "երբեք"
+  ],
+  "correct": 1,
+  "explain": "tg x-ի արժեքների բազմությունը բոլոր իրական թվերն են, ուստի tg x = a-ն ունի լուծում ցանկացած a-ի համար։"
+ },
+ {
+  "q": "sin x = 0 հավասարման ընդհանուր լուծումն է՝",
+  "options": [
+   "x = πn, n ∈ Z",
+   "x = π/2 + πn",
+   "x = 2πn",
+   "x = πn/2"
+  ],
+  "correct": 0,
+  "explain": "sin x-ը զրո է ճշգրիտ x = πn կետերում, n ∈ Z։"
+ },
+ {
+  "q": "sin x = 1 հավասարման ընդհանուր լուծումն է՝",
+  "options": [
+   "x = π/2 + πk",
+   "x = π/2 + 2πk",
+   "x = πk",
+   "x = −π/2 + 2πk"
+  ],
+  "correct": 1,
+  "explain": "sin x = 1 միայն միավոր շրջանագծի ամենավերին կետում, ուստի x = π/2 + 2πk, k ∈ Z։"
+ },
+ {
+  "q": "Լուծի՛ր հավասարումը՝ cos x = 1/2։",
+  "options": [
+   "x = ±π/3 + 2πk",
+   "x = ±π/6 + 2πk",
+   "x = π/3 + πk",
+   "x = ±π/4 + 2πk"
+  ],
+  "correct": 0,
+  "explain": "arccos(1/2) = π/3, ուստի x = ±π/3 + 2πk, k ∈ Z։"
+ },
+ {
+  "q": "Լուծի՛ր հավասարումը՝ tg x = −1։",
+  "options": [
+   "x = −π/4 + πk",
+   "x = 3π/4 + 2πk",
+   "x = −π/4 + 2πk",
+   "x = π/4 + πk"
+  ],
+  "correct": 0,
+  "explain": "arctg(−1) = −π/4, ուստի ընդհանուր լուծումն է x = −π/4 + πk, k ∈ Z։"
+ },
+ {
+  "q": "ctg x = 0 հավասարման ընդհանուր լուծումն է՝",
+  "options": [
+   "x = πk",
+   "x = π/2 + πk",
+   "x = 2πk",
+   "Լուծում չունի"
+  ],
+  "correct": 1,
+  "explain": "ctg x = cos x / sin x = 0, երբ cos x = 0 (և sin x ≠ 0), այսինքն՝ x = π/2 + πk։"
+ },
+ {
+  "q": "2sin x − 1 = 0 հավասարումը բերվում է հետևյալ տեսքի՝",
+  "options": [
+   "sin x = 2",
+   "sin x = 1/2",
+   "sin x = −1/2",
+   "sin x = 0"
+  ],
+  "correct": 1,
+  "explain": "2sin x = 1 ⇒ sin x = 1/2։"
+ },
+ {
+  "q": "cos(2x) = 0 հավասարման ընդհանուր լուծումն է՝",
+  "options": [
+   "x = π/4 + πk/2",
+   "x = π/4 + πk",
+   "x = π/2 + πk",
+   "x = πk/2"
+  ],
+  "correct": 0,
+  "explain": "2x = π/2 + πk ⇒ x = π/4 + πk/2, k ∈ Z։"
+ }
+];
 let current = 0;
 let answers = new Array(QUESTIONS.length).fill(null);
 let answered = new Array(QUESTIONS.length).fill(false);
@@ -127,9 +238,9 @@ function renderResult(area) {
     const userAns = answers[i] === null ? '—' : q.options[answers[i]];
     reviewHtml += `
       <div class="review-item">
-        <div class="review-q">${i+1}. ${q.q} <span class="review-tag ${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'չիշտ' : 'սխալ'}</span></div>
-        <div class="review-ans">Ծեր պատասխանը։ ${userAns}</div>
-        ${!ok ? ('<div class="review-ans">Շիջտ պատասխանը։ ' + q.options[q.correct] + '</div>') : ''}
+        <div class="review-q">${i+1}. ${q.q} <span class="review-tag ${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'ճիշտ' : 'սխալ'}</span></div>
+        <div class="review-ans">Քո պատասխանը՝ ${userAns}</div>
+        ${!ok ? ('<div class="review-ans">Ճիշտ պատասխանը՝ ' + q.options[q.correct] + '</div>') : ''}
         <div class="review-ans" style="color:var(--ink-soft); font-style:italic;">${q.explain}</div>
       </div>
     `;
@@ -138,7 +249,7 @@ function renderResult(area) {
     <div class="result-score">${score} / ${QUESTIONS.length}</div>
     <div class="result-sub">Արդյունքը</div>
     <div class="btnrow" style="justify-content:center; margin-bottom:10px;">
-      <button class="nav secondary" onclick="restart()">Տեստը կրկին</button>
+      <button class="nav secondary" onclick="restart()">Կրկին փորձել</button>
     </div>
     ${reviewHtml}
   `;

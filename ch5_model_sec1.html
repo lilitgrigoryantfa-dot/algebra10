@@ -56,7 +56,7 @@ svg{width:100%;height:auto;display:block}
 .branch{stroke:var(--line);stroke-width:2}
 table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}
-th{color:var(--ink-soft);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.04em}
+th{color:var(--ink-soft);font-weight:600;font-size:12.5px;letter-spacing:.04em}
 td.num{text-align:right;font-weight:600}
 tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;padding-top:12px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px}
@@ -73,13 +73,21 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
 .reveal[open] summary::before{content:"↓ "}
 .reveal .ans{margin-top:8px;font-size:13.5px;color:var(--ink-soft);line-height:1.55;background:var(--bg);border-radius:10px;padding:10px 12px}
 .foot{color:var(--ink-soft);font-size:12.5px;text-align:center;margin-top:8px;line-height:1.6}
-@media (max-width:480px){.row{gap:12px}}
+@media (max-width:600px){
+.row{gap:12px}
+.card{padding:14px 12px}
+.tlabel,.tleaf{font-size:21px}
+.tprob{font-size:21px}
+th,td{padding:8px 4px;font-size:12.5px}
+th{font-size:11.5px;letter-spacing:0}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Անկախ թե՞ կախյալ</h1>
-  <p class="sub">Տոպրակում կան կանաչ և դեղին գնդակներ։ Հանում ենք երկու գնդակ իրար հետևից։ Փոխի՛ր գնդակների քանակը և ընտրի՛ր՝ հետ ես դնում, թե ոչ, և դիտի՛ր, թե ինչպես է փոխվում ծառաձև դիագրամը։</p>
+  <a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Անկախ թե՞ կախյալ</h1>
+  <p class="sub">Տոպրակում կան կանաչ և դեղին գնդակներ։ Հանում ենք երկու գնդակ իրար հետևից։ Փոխի՛ր գնդակների քանակը և ընտրի՛ր՝ հետ ես դնում հանված գնդակը, թե ոչ, և դիտի՛ր, թե ինչպես է փոխվում ծառաձև դիագրամը։</p>
 
   <div class="card">
     <h2>Կարգավորումներ</h2>
@@ -102,7 +110,7 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
       </div>
     </div>
     <div class="field" style="margin-top:16px">
-      <label>Հանված գնդակը հետ ենք դնում տոպրակի մեջ՞</label>
+      <label>Հանված գնդակը հետ դնո՞ւմ ենք տոպրակի մեջ</label>
       <div class="toggle" role="group">
         <button type="button" id="btnWith" class="on">Այո՝ վերադարձով</button>
         <button type="button" id="btnWithout">Ոչ՝ առանց վերադարձի</button>
@@ -113,7 +121,7 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
 
   <div class="card">
     <h2>Ծառաձև դիագրամ</h2>
-    <svg id="tree" viewBox="0 0 680 360" xmlns="http://www.w3.org/2000/svg" aria-label="Հավանականությունների ծառաձև դիագրամ"></svg>
+    <svg id="tree" viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" aria-label="Հավանականությունների ծառաձև դիագրամ"></svg>
   </div>
 
   <div class="card">
@@ -127,7 +135,7 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
 
   <div class="card">
     <h2>Հետազոտական մաս</h2>
-    <p class="sub" style="margin-bottom:18px">Չորս փոքրիկ խնդիր՝ մոդելի հետ փորձարկելու և եզրակացություն անելու համար։ Գրի՛ր քո դիտարկումը յուրաքանչյուր հարցի տակ, հետո բացի՛ր հուշումը՝ ստուգելու համար։</p>
+    <p class="sub" style="margin-bottom:18px">Չորս հարց, որոնց կպատասխանես մոդելի օգնությամբ։ Յուրաքանչյուր հարցի տակ գրի՛ր քո դիտարկումը, հետո բացի՛ր հուշումը և ստուգի՛ր քեզ։</p>
 
     <div class="quest">
       <p><span class="n">1.</span>Դի՛ր 3 կանաչ, 2 դեղին, ռեժիմը՝ <b>վերադարձով</b>։ Համեմատի՛ր առաջին հանման P(կանաչ)-ը երկրորդ հանման P(կանաչ | առաջինը կանաչ էր) հետ։ Հավասա՞ր են։</p>
@@ -136,7 +144,7 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
     </div>
 
     <div class="quest">
-      <p><span class="n">2.</span>Հիմա փոխի՛ր ռեժիմը <b>առանց վերադարձի</b>-ի (նույն 3 կանաչ, 2 դեղին)։ Ի՞նչ եղավ P(կանաչ | առաջինը կանաչ էր) արժեքի հետ՝ համեմատած 1-ին հարցի հետ։</p>
+      <p><span class="n">2.</span>Հիմա ընտրի՛ր <b>առանց վերադարձի</b> ռեժիմը (նույն 3 կանաչ, 2 դեղին)։ Ինչպե՞ս փոխվեց P(կանաչ | առաջինը կանաչ էր) արժեքը 1-ին հարցի համեմատ։</p>
       <textarea placeholder="Գրի՛ր քո դիտարկումը..." data-key="q2"></textarea>
       <details class="reveal"><summary>Հուշում</summary><div class="ans">Այն փոքրացավ (դարձավ 2/4)։ Քանի որ առաջին կանաչ գնդակը տոպրակում չի մնում, մնացած գնդակների բաղադրությունն արդեն այլ է. երկրորդ հանումը այժմ կախված է առաջինից։</div></details>
     </div>
@@ -144,17 +152,17 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
     <div class="quest">
       <p><span class="n">3.</span>Փորձի՛ր շատ մեծ թվեր՝ օրինակ 300 կանաչ և 200 դեղին, ռեժիմը՝ <b>առանց վերադարձի</b>։ Համեմատի՛ր P(կանաչ | առաջինը կանաչ էր)-ը 1-ին հարցի «վերադարձով» արժեքի հետ (3/5 = 0,6)։ Ի՞նչ ես նկատում։</p>
       <textarea placeholder="Գրի՛ր քո դիտարկումը..." data-key="q3"></textarea>
-      <details class="reveal"><summary>Հուշում</summary><div class="ans">Արժեքները գրեթե հավասարվում են (299/499 ≈ 0,599, շատ մոտ 0,6-ի)։ Մեկ գնդակի հեռացումը գրեթե չի ազդում հսկայական տոպրակի բաղադրության վրա։</div></details>
+      <details class="reveal"><summary>Հուշում</summary><div class="ans">Արժեքները գրեթե հավասարվում են (299/499 ≈ 0,599, շատ մոտ 0,6-ի)։ Երբ գնդակները շատ են, մեկ գնդակ հանելը գրեթե չի փոխում տոպրակի բաղադրությունը։</div></details>
     </div>
 
     <div class="quest">
-      <p><span class="n">4.</span>Ելնելով 3-րդ հարցից՝ բացատրի՛ր սեփական բառերով, թե ինչու մեծ բնակչությունից (օրինակ՝ ամբողջ երկրի բնակչությունից) առանց վերադարձի ընտրանք կազմելը գործնականում կարելի է համարել մոտավորապես անկախ պատահույթների շարք։</p>
+      <p><span class="n">4.</span>Ելնելով 3-րդ հարցից՝ քո բառերով բացատրի՛ր, թե ինչու շատ մեծ խմբից (օրինակ՝ մի ամբողջ երկրի բնակչությունից) մարդկանց առանց վերադարձի ընտրելիս պատահույթները կարելի է մոտավորապես անկախ համարել։</p>
       <textarea placeholder="Գրի՛ր բացատրությունդ..." data-key="q4"></textarea>
-      <details class="reveal"><summary>Հուշում</summary><div class="ans">Երբ ընդհանուր բազմությունը շատ մեծ է, մեկ կամ մի քանի տարրի հեռացումը չնչին չափով է փոխում մնացածի համամասնությունը, ուստի հաջորդ ընտրության հավանականությունները գործնականում չեն փոխվում. կախվածությունը դառնում է աննկատելի, թեև տեսականորեն շարունակում է գոյություն ունենալ։</div></details>
+      <details class="reveal"><summary>Հուշում</summary><div class="ans">Երբ խումբը շատ մեծ է, մեկ կամ մի քանի հոգու ընտրելուց հետո մնացածների կազմը գրեթե չի փոխվում։ Ուստի հաջորդ ընտրության հավանականությունները գործնականում նույնն են մնում. կախվածություն կա, բայց այն այնքան փոքր է, որ կարելի է անտեսել։</div></details>
     </div>
   </div>
 
-  <p class="foot">Մոդելը կառուցված է §1 «Անկախ և կախյալ պատահույթներ» նյութի համար։<br>Քո գրառումները պահվում են միայն այս զննարկիչում։</p>
+  <p class="foot">Դինամիկ մոդել · Գլուխ 5 · §1. Անկախ և կախյալ պատահույթներ<br>Քո գրառումները պահվում են միայն այս զննարկիչում։</p>
 </div>
 
 <script>
@@ -166,7 +174,7 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
   var greenInput = $("greenCount"), yellowInput = $("yellowCount");
   var btnWith = $("btnWith"), btnWithout = $("btnWithout");
 
-  function clamp(n){ n = Math.round(n); if (isNaN(n)) n = 1; return Math.max(1, Math.min(50, n)); }
+  function clamp(n){ n = Math.round(n); if (isNaN(n)) n = 1; return Math.max(1, Math.min(500, n)); }
 
   function fmt(x){
     // Armenian decimal comma, trimmed to 3 significant decimals
@@ -205,8 +213,8 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
   function drawTree(c){
     var svg = $("tree");
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    var rootX=50, rootY=180, l1X=300, l2X=600;
-    var l1Y=[90,270], l2Y=[[40,140],[220,320]];
+    var rootX=50, rootY=195, l1X=245, l2X=440;
+    var l1Y=[110,280], l2Y=[[60,155],[235,330]];
     var ink = getComputedStyle(document.body).getPropertyValue("--ink").trim();
     var green = getComputedStyle(document.body).getPropertyValue("--green").trim();
     var yellow = getComputedStyle(document.body).getPropertyValue("--yellow").trim();
@@ -221,7 +229,7 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
     }
 
     node(rootX, rootY, ink);
-    label(rootX-14, rootY+26, "Սկիզբ", "tlabel", null, "middle");
+    label(rootX+4, rootY+32, "Սկիզբ", "tlabel", null, "middle");
 
     // level 1 branches
     branch(rootX, rootY, l1X, l1Y[0]);
@@ -229,8 +237,9 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
     node(l1X, l1Y[0], green); node(l1X, l1Y[1], yellow);
     label((rootX+l1X)/2, (rootY+l1Y[0])/2-10, fmt(c.pG1), "tprob", green);
     label((rootX+l1X)/2, (rootY+l1Y[1])/2+20, fmt(c.pY1), "tprob", yellow);
-    label(l1X+14, l1Y[0]+5, "1-ին՝ կանաչ", "tlabel");
-    label(l1X+14, l1Y[1]+5, "1-ին՝ դեղին", "tlabel");
+    label(l1X, l1Y[0]-16, "կանաչ", "tlabel", null, "middle");
+    label(l1X, 22, "1-ին հանում", "tlabel", null, "middle"); label(l2X+60, 22, "2-րդ հանում", "tlabel", null, "middle");
+    label(l1X, l1Y[1]+30, "դեղին", "tlabel", null, "middle");
 
     // level 2 from green
     branch(l1X, l1Y[0], l2X, l2Y[0][0]);
@@ -238,8 +247,8 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
     node(l2X, l2Y[0][0], green); node(l2X, l2Y[0][1], yellow);
     label((l1X+l2X)/2, (l1Y[0]+l2Y[0][0])/2-10, fmt(c.pG2_G1), "tprob", green);
     label((l1X+l2X)/2, (l1Y[0]+l2Y[0][1])/2+18, fmt(c.pY2_G1), "tprob", yellow);
-    label(l2X+14, l2Y[0][0]+4, "2-րդ՝ կանաչ  (" + fmt(c.GG) + ")", "tleaf");
-    label(l2X+14, l2Y[0][1]+4, "2-րդ՝ դեղին  (" + fmt(c.GY) + ")", "tleaf");
+    label(l2X+14, l2Y[0][0]+4, "կանաչ (" + fmt(c.GG) + ")", "tleaf");
+    label(l2X+14, l2Y[0][1]+4, "դեղին (" + fmt(c.GY) + ")", "tleaf");
 
     // level 2 from yellow
     branch(l1X, l1Y[1], l2X, l2Y[1][0]);
@@ -247,8 +256,8 @@ tfoot td{border-bottom:none;border-top:2px solid var(--line);font-weight:700;pad
     node(l2X, l2Y[1][0], green); node(l2X, l2Y[1][1], yellow);
     label((l1X+l2X)/2, (l1Y[1]+l2Y[1][0])/2-6, fmt(c.pG2_Y1), "tprob", green);
     label((l1X+l2X)/2, (l1Y[1]+l2Y[1][1])/2+20, fmt(c.pY2_Y1), "tprob", yellow);
-    label(l2X+14, l2Y[1][0]+4, "2-րդ՝ կանաչ  (" + fmt(c.YG) + ")", "tleaf");
-    label(l2X+14, l2Y[1][1]+4, "2-րդ՝ դեղին  (" + fmt(c.YY) + ")", "tleaf");
+    label(l2X+14, l2Y[1][0]+4, "կանաչ (" + fmt(c.YG) + ")", "tleaf");
+    label(l2X+14, l2Y[1][1]+4, "դեղին (" + fmt(c.YY) + ")", "tleaf");
   }
 
   function drawTable(c){

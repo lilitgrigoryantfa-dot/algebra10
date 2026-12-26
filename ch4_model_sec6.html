@@ -24,37 +24,43 @@ input[type=range]{width:100%; accent-color:var(--purple);}
 .pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:150px; text-align:center;}
 .pill b{display:block; font-size:16px; color:var(--purple); margin-top:2px;}
 svg text{font-family:Arial, sans-serif;}
-.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-left:4px solid var(--teal);}
 .investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
 .investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
-.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate ol{margin:0; padding-left:22px; padding-right:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
 .investigate li{margin-bottom:4px;}
+svg{display:block; height:auto;}
+@media (max-width:600px){
+  .card{padding:12px 10px;}
+  #graphSvg text{font-size:21px;}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Դինամիկ մոդել — §6</h1>
 <p class="subtitle">a sinx + b cosx = c հավասարումը՝ A = √(a²+b²) մեծության միջոցով</p>
 <div class="card">
-  <svg id="graphSvg" viewBox="0 0 680 320" width="100%" height="320"></svg>
+  <svg id="graphSvg" viewBox="0 0 680 320" width="100%"></svg>
   <div class="sliders">
     <div class="sl"><label>a = <b id="aLabel">1</b></label><input type="range" id="aSlider" min="-500" max="500" value="100"></div>
     <div class="sl"><label>b = <b id="bLabel">1</b></label><input type="range" id="bSlider" min="-500" max="500" value="100"></div>
-    <div class="sl"><label>c = <b id="cLabel">1</b></label><input type="range" id="cSlider" min="-500" max="500" value="100"></div>
+    <div class="sl"><label>c = <b id="cLabel">1</b></label><input type="range" id="cSlider" min="-800" max="800" value="100"></div>
   </div>
   <div class="readout">
     <div class="pill">A = √(a²+b²)<b id="aVal">—</b></div>
     <div class="pill">Պայման |c| ≤ A<b id="condVal">—</b></div>
     <div class="pill">Լուծումներ [0; 2π)-ում<b id="solVal">—</b></div>
   </div>
-  <div class="note">Կանաչ կորը y = a sinx + b cosx ֆունկցիան է, վարդագույն ուղիղը՝ y = c: Նրանց հատման կետերը հավասարման լուծումներն են: Եթե |c| > A, ուղիղը չի հատում կորը, և հավասարումը լուծում չունի:</div>
+  <div class="note">Կանաչ կորը y = a sinx + b cosx ֆունկցիան է, վարդագույն ուղիղը՝ y = c։ Նրանց հատման կետերը հավասարման լուծումներն են։ Եթե |c| > A, ուղիղը չի հատում կորը, և հավասարումը լուծում չունի։</div>
   <div class="investigate">
     <h3>🔍 Հետազոտի՛ր ինքդ</h3>
     <ol>
-      <li>Սահմանիր a = 3, b = 4: Ինչի՞ է հավասար A = √(a²+b²): Հիմա փորձիր գտնել c-ի ամենամեծ արժեքը, որի դեպքում հավասարումը դեռ ունի լուծում:</li>
-      <li>Համեմատիր այդ c-ի արժեքը A-ի հետ: Ի՞նչ ես նկատում:</li>
-      <li>Սահմանիր c-ն մի փոքր ավելի մեծ, քան A-ն, և դիտիր՝ ինչ է պատահում գրաֆիկի և ուղղի հետ, և ինչպես է փոխվում «Պայման» դաշտը:</li>
-      <li>Փորձիր a = 0 (կամ b = 0): Ի՞նչ տեսքի հավասարման ես հանգում, և արդյոք արդեն գիտես լուծել այն:</li>
+      <li>Ընտրի՛ր a = 3, b = 4։ Ինչի՞ է հավասար A = √(a²+b²)։ Հիմա փորձի՛ր գտնել c-ի ամենամեծ արժեքը, որի դեպքում հավասարումը դեռ ունի լուծում։</li>
+      <li>Համեմատի՛ր այդ c-ի արժեքը A-ի հետ։ Ի՞նչ ես նկատում։</li>
+      <li>Ընտրի՛ր c-ն մի փոքր ավելի մեծ, քան A-ն, և դիտի՛ր՝ ինչ դիրք ունեն գրաֆիկն ու ուղիղը, և ինչպես է փոխվում «Պայման» դաշտը։</li>
+      <li>Փորձի՛ր a = 0 (կամ b = 0)։ Ի՞նչ տեսքի հավասարում ես ստանում, և արդյոք արդեն գիտես լուծել այն։</li>
     </ol>
   </div>
 </div>
@@ -67,7 +73,7 @@ const graphSvg = document.getElementById('graphSvg');
 const GX0=40, GW=600, GY0=160;
 function xToPix(t){ return GX0 + (t/(2*Math.PI))*GW; }
 
-let curveEl, lineEl, dotsGroup, bandEl;
+let curveEl, lineEl, dotsGroup, bandEl, topLbl, botLbl;
 
 function buildStatic(){
   graphSvg.innerHTML='';
@@ -79,13 +85,15 @@ function buildStatic(){
   ticks.forEach(function(pair){
     const px=xToPix(pair[0]);
     graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
-    const t=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
+    const t=el('text',{'text-anchor':'middle',x:px,y:GY0+24,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
     graphSvg.appendChild(t);
   });
   curveEl = el('path',{fill:'none', stroke:'#1F6E63','stroke-width':2.5});
   graphSvg.appendChild(curveEl);
   lineEl = el('line',{x1:GX0,x2:GX0+GW, stroke:'#C74A96','stroke-width':2});
   graphSvg.appendChild(lineEl);
+  topLbl = el('text',{x:GX0-6,'text-anchor':'end','font-size':13,fill:'#55525F'}); topLbl.textContent='A'; graphSvg.appendChild(topLbl);
+  botLbl = el('text',{x:GX0-6,'text-anchor':'end','font-size':13,fill:'#55525F'}); botLbl.textContent='−A'; graphSvg.appendChild(botLbl);
   dotsGroup = el('g',{});
   graphSvg.appendChild(dotsGroup);
 }
@@ -101,7 +109,7 @@ const aVal=document.getElementById('aVal');
 const condVal=document.getElementById('condVal');
 const solVal=document.getElementById('solVal');
 
-function fmt(n){ return (Math.round(n*100)/100).toString().replace('.', ','); }
+function fmt(n){ return (Math.round(n*100)/100 || 0).toString().replace('.', ',').replace('-', '−'); }
 
 function fval(t,a,b){ return a*Math.sin(t)+b*Math.cos(t); }
 
@@ -156,9 +164,12 @@ function update(){
   const ok = Math.abs(c) <= A + 1e-9;
   condVal.textContent = ok ? '✓ այո' : '✗ ոչ';
 
-  const scale = 60; // px per unit
+  const scale = Math.min(60, 130 / Math.max(A, Math.abs(c), 1)); // մասշտաբը հարմարվում է A-ին և c-ին
   bandEl.setAttribute('y', GY0 - A*scale);
   bandEl.setAttribute('height', Math.max(0, A*scale*2));
+
+  topLbl.setAttribute('y', GY0 - A*scale + 5); botLbl.setAttribute('y', GY0 + A*scale + 5);
+  topLbl.setAttribute('visibility', A > 0.3 ? 'visible' : 'hidden'); botLbl.setAttribute('visibility', A > 0.3 ? 'visible' : 'hidden');
 
   let d='', started=false;
   for(let i=0;i<=600;i++){
@@ -176,7 +187,7 @@ function update(){
 
   dotsGroup.innerHTML='';
   if (A > 1e-6){
-    const sols = solveInPeriod(a,b,c);
+    const sols = ok ? solveInPeriod(a,b,c) : [];
     sols.forEach(function(t){
       const px=xToPix(t);
       dotsGroup.appendChild(el('circle',{cx:px, cy:cpy, r:5.5, fill:'#3A3878'}));

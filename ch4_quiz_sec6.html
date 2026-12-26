@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ինքնաստուգում §6</title>
+<title>Ինքնաստուգման թեստ §6</title>
 <style>
 :root{
   --purple:#3A3878; --teal:#1F6E63; --ink:#1B1B22; --ink-soft:#55525F;
@@ -29,10 +29,9 @@ h1{color:var(--purple); font-size:22px; margin:0 0 4px;}
 .progress-label{font-size:13px; color:var(--ink-soft); margin-top:6px;}
 .qtext{font-size:17px; font-weight:bold; color:var(--purple); margin:0 0 16px; line-height:1.5;}
 .opt{
-  display:block; width:100%; text-align:right; padding:12px 16px; margin-bottom:10px;
+  display:block; width:100%; text-align:left; padding:12px 16px; margin-bottom:10px;
   border:1.5px solid var(--line); border-radius:10px; background:#fff; cursor:pointer;
   font-family:Arial, sans-serif; font-size:15.5px; color:var(--ink); transition:.15s;
-  direction:rtl; unicode-bidi:plaintext;
 }
 .opt:hover{border-color:var(--teal); background:var(--callout-bg);}
 .opt.selected{border-color:var(--purple); background:var(--lav); font-weight:bold;}
@@ -40,7 +39,7 @@ h1{color:var(--purple); font-size:22px; margin:0 0 4px;}
 .opt.incorrect{border-color:var(--bad); background:#FBEAEA; font-weight:bold;}
 .explain{
   margin-top:14px; padding:12px 16px; border-radius:10px; background:var(--callout-bg);
-  border-right:4px solid var(--teal); font-size:14.5px; color:var(--ink-soft); display:none;
+  border-left:4px solid var(--teal); font-size:14.5px; color:var(--ink-soft); display:none;
 }
 .btnrow{display:flex; justify-content:flex-end; gap:10px; margin-top:20px;}
 button.nav{
@@ -62,14 +61,126 @@ button.nav.secondary{background:#fff; color:var(--purple); border:1.5px solid va
 <body>
 <div class="wrap">
 
-<h1>📝 Ինքնաստուգման թեսթ— §6</h1>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>📝 Ինքնաստուգման թեստ · §6</h1>
 <p class="subtitle">Եռանկյունաչափական հավասարումների լուծման եղանակները</p>
-<p style="color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;">Ստուգիր քո գիտելիքները՝ պատասխանելով 10 հարցի։</p>
+<p style="color:var(--ink-soft); font-size:14.5px; margin-bottom:22px;">Ստուգի՛ր գիտելիքներդ՝ պատասխանելով 10 հարցի։</p>
 <div class="card">
   <div id="quizArea"></div>
 </div>
 <script>
-const QUESTIONS = [{"q": "sin2x = 2sinx cosx նույնությունն օգտագործվում է, որպեսզի հավասարումը բերվի՝", "options": ["Արտադրիչների վերլուծության տեսքի", "Համասեռ գծայինի", "Նոր անհայտով փոխարինման", "A = √(a²+b²) մեթոդ"], "correct": 0, "explain": "sin2x-ը 2sinx cosx-ով փոխարինելով՝ հաճախ հնարավոր է լինում ընդհանուր արտադրիչ առանձնացնել և հավասարումը վերլուծել արտադրիչների:"}, {"q": "a sinx + b cosx = 0 տեսքի հավասարումը (երբ ab ≠ 0) լուծվում է՝", "options": ["Երկու մասերը cosx-ի վրա բաժանելով և tgx-ի հավասարման բերելով", "Նոր անհայտով փոխարինելով", "Քառակուսի հավասարման բերելով", "Միայն գրաֆիկորեն"], "correct": 0, "explain": "Համասեռ գծային հավասարումը (cosx ≠ 0, քանի որ հակառակ դեպքում sinx-ն էլ պիտի լինի 0) բաժանվում է cosx-ի վրա՝ ստանալով tgx = −b/a:"}, {"q": "A sin²x + B sinx cosx + C cos²x = 0 տեսքի հավասարումը (AC ≠ 0) կոչվում է՝", "options": ["Համասեռ գծային", "Համասեռ քառակուսային", "A = √(a²+b²) հավասարում", "Պարզագույն եռանկյունաչափական"], "correct": 1, "explain": "Սա համասեռ (երկրորդ աստիճանի) քառակուսային հավասարումն է, որը բաժանելով cos²x-ի վրա՝ բերվում է tgx-ի նկատմամբ քառակուսային հավասարման:"}, {"q": "a sinx + b cosx = c տեսքի հավասարումը լուծելու A = √(a²+b²) եղանակում՝ սկզբում հաշվարկվում է՝", "options": ["A = a + b", "A = √(a² + b²)", "A = ab", "A = a² − b²"], "correct": 1, "explain": "A = √(a² + b²) արտահայտությունը թույլ է տալիս a sinx + b cosx-ը ներկայացնել A sin(x + φ) տեսքով:"}, {"q": "a sinx + b cosx = c հավասարումն ունի լուծում, եթե՝", "options": ["c² ≤ a² + b²", "c ≤ a + b", "c² ≥ a² + b²", "Միշտ ունի լուծում"], "correct": 0, "explain": "Քանի որ a sinx + b cosx-ի ամպլիտուդը A = √(a²+b²) է, հավասարումն ունի լուծում միայն |c| ≤ A, այսինքն՝ c² ≤ a² + b² պայմանի դեպքում:"}, {"q": "cos2x = 2cos²x − 1 նույնությունը որ եղանակում է հաճախ կիրառվում:", "options": ["Արտադրիչների վերլուծության", "Նոր անհայտով փոխարինման (տեղադրման)", "Համասեռ գծայինի", "A = √(a²+b²) մեթոդ"], "correct": 1, "explain": "Այս նույնությունը թույլ է տալիս cos2x-ը արտահայտել cosx-ով, ինչից հետո հարմար է տեղադրել t = cosx և ստանալ քառակուսային հավասարում t-ի նկատմամբ:"}, {"q": "2sin²x − sinx = 0 հավասարումը լուծելու համար առաջին քայլն է՝", "options": ["Բաժանել sinx-ի վրա", "Առանձնացնել ընդհանուր sinx արտադրիչը", "Տեղադրել t = cosx", "Օգտագործել A = √(a²+b²) մեթոդը"], "correct": 1, "explain": "sinx(2sinx − 1) = 0 տեսքով արտադրիչների վերլուծությունից հետո ստացվում են երկու պարզ հավասարումներ՝ sinx = 0 և sinx = 1/2: Երբեք չպետք է բաժանել sinx-ի վրա, քանի որ դա կարող է կորցնել լուծումներ:"}, {"q": "sinx − cosx = 0 հավասարումը (համասեռ գծային, a=1, b=−1) համարժեք է՝", "options": ["tgx = 1", "tgx = −1", "ctgx = 1", "sinx = cosx = 0"], "correct": 0, "explain": "Բաժանելով cosx-ի վրա (cosx ≠ 0)՝ ստանում ենք tgx − 1 = 0, այսինքն tgx = 1:"}, {"q": "2cos²x − 5cosx + 2 = 0 հավասարումը լուծելու լավագույն եղանակն է՝", "options": ["Արտադրիչների վերլուծություն", "Տեղադրել t = cosx և լուծել քառակուսային հավասարումը", "A = √(a²+b²) մեթոդ", "Համասեռ քառակուսային"], "correct": 1, "explain": "t = cosx տեղադրումով ստացվում է 2t² − 5t + 2 = 0 քառակուսային հավասարումը, որի արմատներից ընդունելի է միայն |t| ≤ 1 բավարարողը:"}, {"q": "sin²x − 3sinx cosx + 2cos²x = 0 հավասարման (A=1, B=−3, C=2, AC≠0) լուծման քայլն է՝", "options": ["Բաժանել cos²x-ի վրա և ստանալ tg²x − 3tgx + 2 = 0", "Տեղադրել t = sinx", "Օգտագործել A = √(a²+b²) մեթոդը", "Բաժանել sin²x-ի վրա"], "correct": 0, "explain": "Համասեռ քառակուսային հավասարումը (cosx ≠ 0, քանի որ հակառակ դեպքում sinx-ն էլ 0 կլիներ) բաժանվում է cos²x-ի վրա՝ ստանալով քառակուսային հավասարում tgx-ի նկատմամբ:"}];
+const QUESTIONS = [
+ {
+  "q": "sin2x + cosx = 0 հավասարման մեջ sin2x-ը փոխարինում ենք 2sinx cosx-ով։ Ինչի՞ համար։",
+  "options": [
+   "արտադրիչների վերլուծելու համար",
+   "համասեռ հավասարում ստանալու համար",
+   "նոր անհայտ ներմուծելու համար",
+   "օժանդակ անկյուն ներմուծելու համար"
+  ],
+  "correct": 0,
+  "explain": "Ստանում ենք 2sinx cosx + cosx = 0, որտեղ cosx-ը ընդհանուր արտադրիչ է՝ cosx(2sinx + 1) = 0։"
+ },
+ {
+  "q": "a sinx + b cosx = 0 տեսքի հավասարումը (երբ ab ≠ 0) լուծվում է՝",
+  "options": [
+   "երկու կողմը cosx-ի վրա բաժանելով և tgx-ի նկատմամբ հավասարում ստանալով",
+   "նոր անհայտ ներմուծելով",
+   "քառակուսային հավասարման բերելով",
+   "միայն գրաֆիկորեն"
+  ],
+  "correct": 0,
+  "explain": "Այստեղ cosx ≠ 0, քանի որ հակառակ դեպքում sinx-ն էլ պետք է լիներ 0, իսկ դա հնարավոր չէ։ Երկու կողմը բաժանում ենք cosx-ի վրա և ստանում tgx = −b/a։"
+ },
+ {
+  "q": "A sin²x + B sinx cosx + C cos²x = 0 տեսքի հավասարումը (AC ≠ 0) կոչվում է՝",
+  "options": [
+   "համասեռ գծային",
+   "համասեռ քառակուսային",
+   "օժանդակ անկյունով լուծվող",
+   "պարզագույն եռանկյունաչափական"
+  ],
+  "correct": 1,
+  "explain": "Սա երկրորդ աստիճանի համասեռ հավասարում է։ Երկու կողմը բաժանելով cos²x-ի վրա՝ ստանում ենք քառակուսային հավասարում tgx-ի նկատմամբ։"
+ },
+ {
+  "q": "Ո՞ր թվի վրա ենք բաժանում a sinx + b cosx = c հավասարման երկու կողմը օժանդակ անկյան եղանակում։",
+  "options": [
+   "a + b",
+   "√(a² + b²)",
+   "ab",
+   "a² − b²"
+  ],
+  "correct": 1,
+  "explain": "Բաժանում ենք A = √(a² + b²) թվի վրա։ Այդ դեպքում a sinx + b cosx-ը կարող ենք գրել A sin(x + φ) տեսքով։"
+ },
+ {
+  "q": "a sinx + b cosx = c հավասարումն ունի լուծում, եթե՝",
+  "options": [
+   "c² ≤ a² + b²",
+   "c ≤ a + b",
+   "c² ≥ a² + b²",
+   "ցանկացած a, b, c դեպքում"
+  ],
+  "correct": 0,
+  "explain": "a sinx + b cosx-ի լայնույթը A = √(a² + b²) է, ուստի հավասարումը լուծում ունի միայն |c| ≤ A, այսինքն՝ c² ≤ a² + b² դեպքում։"
+ },
+ {
+  "q": "Ո՞ր եղանակում է հաճախ օգտագործվում cos2x = 2cos²x − 1 նույնությունը։",
+  "options": [
+   "արտադրիչների վերլուծության",
+   "նոր անհայտի տեղադրման",
+   "համասեռ գծային հավասարման",
+   "օժանդակ անկյան"
+  ],
+  "correct": 1,
+  "explain": "Այս նույնությամբ cos2x-ը արտահայտում ենք cosx-ով, ապա տեղադրում t = cosx և ստանում քառակուսային հավասարում t-ի նկատմամբ։"
+ },
+ {
+  "q": "Ո՞րն է 2sin²x − sinx = 0 հավասարումը լուծելու առաջին քայլը։",
+  "options": [
+   "բաժանել sinx-ի վրա",
+   "ընդհանուր sinx արտադրիչը դուրս բերել փակագծից",
+   "տեղադրել t = cosx",
+   "կիրառել օժանդակ անկյան եղանակը"
+  ],
+  "correct": 1,
+  "explain": "Ստանում ենք sinx(2sinx − 1) = 0, այսինքն՝ sinx = 0 կամ sinx = 1/2։ sinx-ի վրա բաժանել չի կարելի, քանի որ կկորցնենք sinx = 0 հավասարման լուծումները։"
+ },
+ {
+  "q": "Հետևյալներից ո՞րն է համարժեք sinx − cosx = 0 հավասարմանը։",
+  "options": [
+   "tgx = 1",
+   "tgx = −1",
+   "ctgx = −1",
+   "sinx = cosx = 0"
+  ],
+  "correct": 0,
+  "explain": "Երկու կողմը բաժանելով cosx-ի վրա (cosx ≠ 0)՝ ստանում ենք tgx − 1 = 0, այսինքն՝ tgx = 1։"
+ },
+ {
+  "q": "Ինչպե՞ս է ամենահարմարը լուծել 2cos²x − 5cosx + 2 = 0 հավասարումը։",
+  "options": [
+   "վերլուծել արտադրիչների sin2x-ի բանաձևով",
+   "տեղադրել t = cosx և լուծել քառակուսային հավասարումը",
+   "կիրառել օժանդակ անկյան եղանակը",
+   "բաժանել cos²x-ի վրա"
+  ],
+  "correct": 1,
+  "explain": "t = cosx տեղադրումով ստանում ենք 2t² − 5t + 2 = 0, որի արմատներն են t = 2 և t = 1/2։ Պիտանի է միայն t = 1/2-ը, քանի որ |cosx| ≤ 1։"
+ },
+ {
+  "q": "Ո՞րն է sin²x − 3sinx cosx + 2cos²x = 0 հավասարման լուծման առաջին քայլը։",
+  "options": [
+   "բաժանել cos²x-ի վրա և ստանալ tg²x − 3tgx + 2 = 0",
+   "տեղադրել t = sinx",
+   "կիրառել օժանդակ անկյան եղանակը",
+   "բաժանել sinx + cosx-ի վրա"
+  ],
+  "correct": 0,
+  "explain": "Հավասարումը համասեռ է։ Այստեղ cosx ≠ 0, քանի որ հակառակ դեպքում sinx-ն էլ 0 կլիներ։ Երկու կողմը բաժանում ենք cos²x-ի վրա և ստանում քառակուսային հավասարում tgx-ի նկատմամբ։"
+ }
+];
 let current = 0;
 let answers = new Array(QUESTIONS.length).fill(null);
 let answered = new Array(QUESTIONS.length).fill(false);
@@ -127,9 +238,9 @@ function renderResult(area) {
     const userAns = answers[i] === null ? '—' : q.options[answers[i]];
     reviewHtml += `
       <div class="review-item">
-        <div class="review-q">${i+1}. ${q.q} <span class="review-tag ${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'չիշտ' : 'սխալ'}</span></div>
-        <div class="review-ans">Ծեր պատասխանը։ ${userAns}</div>
-        ${!ok ? ('<div class="review-ans">Շիջտ պատասխանը։ ' + q.options[q.correct] + '</div>') : ''}
+        <div class="review-q">${i+1}. ${q.q} <span class="review-tag ${ok ? 'tag-ok' : 'tag-bad'}">${ok ? 'ճիշտ' : 'սխալ'}</span></div>
+        <div class="review-ans">Քո պատասխանը՝ ${userAns}</div>
+        ${!ok ? ('<div class="review-ans">Ճիշտ պատասխանը՝ ' + q.options[q.correct] + '</div>') : ''}
         <div class="review-ans" style="color:var(--ink-soft); font-style:italic;">${q.explain}</div>
       </div>
     `;
@@ -138,7 +249,7 @@ function renderResult(area) {
     <div class="result-score">${score} / ${QUESTIONS.length}</div>
     <div class="result-sub">Արդյունքը</div>
     <div class="btnrow" style="justify-content:center; margin-bottom:10px;">
-      <button class="nav secondary" onclick="restart()">Տեստը կրկին</button>
+      <button class="nav secondary" onclick="restart()">Կրկին փորձել</button>
     </div>
     ${reviewHtml}
   `;

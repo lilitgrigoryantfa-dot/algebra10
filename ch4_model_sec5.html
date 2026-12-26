@@ -25,15 +25,21 @@ input[type=range]{width:100%; accent-color:var(--purple);}
 .pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:160px; text-align:center;}
 .pill b{display:block; font-size:16px; color:var(--purple); margin-top:2px;}
 svg text{font-family:Arial, sans-serif;}
-.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-left:4px solid var(--teal);}
 .investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
 .investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
-.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate ol{margin:0; padding-left:22px; padding-right:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
 .investigate li{margin-bottom:4px;}
+svg{display:block; height:auto;}
+@media (max-width:600px){
+  .card{padding:12px 10px;}
+  #graphSvg text{font-size:21px;}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Դինամիկ մոդել — §5</h1>
 <p class="subtitle">y = a ուղիղը հատում է եռանկյունաչափական ֆունկցիայի գրաֆիկը</p>
 <div class="card">
@@ -43,23 +49,23 @@ svg text{font-family:Arial, sans-serif;}
     <div class="tab" data-f="tg">tg x = a</div>
     <div class="tab" data-f="ctg">ctg x = a</div>
   </div>
-  <svg id="graphSvg" viewBox="0 0 680 320" width="100%" height="320"></svg>
+  <svg id="graphSvg" viewBox="0 0 680 320" width="100%"></svg>
   <div class="controls">
     <label>a &mdash; <span id="aLabel">0,5</span></label>
-    <input type="range" id="aSlider" min="-100" max="100" step="1" value="50">
+    <input type="range" id="aSlider" min="-150" max="150" step="1" value="50">
   </div>
   <div class="readout">
     <div class="pill">Լուծումներ [0; 2π)-ում<b id="solVal">—</b></div>
     <div class="pill">Ընդհանուր լուծում<b id="genVal">—</b></div>
   </div>
-  <div class="note" id="noteBox">Շարժիր սահիկը և տես, թե ինչպես է փոխվում հատման կետերի քանակն ու դիրքը [0; 2π) միջակայքում:</div>
+  <div class="note" id="noteBox">Շարժի՛ր սողնակը և տե՛ս, թե ինչպես է փոխվում հատման կետերի քանակն ու դիրքը [0; 2π) միջակայքում։</div>
   <div class="investigate">
     <h3>🔍 Հետազոտի՛ր ինքդ</h3>
     <ol>
-      <li>«sin x = a» ներդիրում գտիր a-ի մի արժեք, որի դեպքում ուղիղ 2 լուծում կա [0; 2π)-ում, և մի արժեք, որի դեպքում ընդամենը 1 լուծում կա:</li>
-      <li>Անցիր «tg x = a» ներդիրին: Քանի՞ լուծում կա [0; 2π)-ում ցանկացած a-ի համար: Ինչո՞վ է դա տարբերվում sin-ից:</li>
-      <li>«cos x = a» ներդիրում գտիր a-ի այնպիսի արժեք, որի դեպքում հավասարումը լուծում չունի: Ինչո՞ւ:</li>
-      <li>«ctg x = a» ներդիրում a = 0-ի դեպքում գտիր բոլոր լուծումները [0; 2π)-ում:</li>
+      <li>«sin x = a» ներդիրում գտի՛ր a-ի մի արժեք, որի դեպքում ուղիղ 2 լուծում կա [0; 2π)-ում, և մի արժեք, որի դեպքում ընդամենը 1 լուծում կա։</li>
+      <li>Անցի՛ր «tg x = a» ներդիրին։ Քանի՞ լուծում կա [0; 2π)-ում ցանկացած a-ի համար։ Ինչո՞վ է դա տարբերվում sin-ից։</li>
+      <li>«cos x = a» ներդիրում գտի՛ր a-ի այնպիսի արժեք, որի դեպքում հավասարումը լուծում չունի։ Ինչո՞ւ։</li>
+      <li>«ctg x = a» ներդիրում a = 0-ի դեպքում գտի՛ր բոլոր լուծումները [0; 2π)-ում։</li>
     </ol>
   </div>
 </div>
@@ -70,7 +76,7 @@ function el(tag, attrs){ const e=document.createElementNS(NS,tag); for(const k i
 
 let fn = 'sin';
 const graphSvg = document.getElementById('graphSvg');
-const GX0=40, GW=600, GY0=160, GH=110;
+const GX0=40, GW=600, GY0=160, GH=92;
 function xToPix(t){ return GX0 + (t/(2*Math.PI))*GW; }
 
 function fval(t){
@@ -96,7 +102,7 @@ function buildStatic(){
   ticks.forEach(function(pair){
     const px=xToPix(pair[0]);
     graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
-    const t=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
+    const t=el('text',{'text-anchor':'middle',x:px,y:GY0+24,'font-size':12, fill:'#55525F'}); t.textContent=pair[1];
     graphSvg.appendChild(t);
   });
   // asymptotes for tg/ctg
@@ -113,7 +119,7 @@ function buildStatic(){
   }
   // curve
   let d='', started=false;
-  const clip = (fn==='tg'||fn==='ctg') ? 4 : 1.3;
+  const clip = (fn==='tg'||fn==='ctg') ? 6 : 1.3;
   const scale = (fn==='tg'||fn==='ctg') ? 22 : GH;
   for(let i=0;i<=600;i++){
     const t=(i/600)*2*Math.PI;
@@ -133,7 +139,7 @@ function buildStatic(){
   dotsGroup = el('g',{});
   graphSvg.appendChild(dotsGroup);
 
-  const lbl=el('text',{x:GX0+GW-90,y:40,'font-size':13,fill:'#1F6E63','font-weight':'bold'});
+  const lbl=el('text',{x:GX0+GW/2-40,y:26,'font-size':13,fill:'#1F6E63','font-weight':'bold'});
   lbl.textContent = 'y = ' + fn + ' x';
   graphSvg.appendChild(lbl);
 }
@@ -143,7 +149,7 @@ const aLabel=document.getElementById('aLabel');
 const solVal=document.getElementById('solVal');
 const genVal=document.getElementById('genVal');
 
-function fmt(n){ return (Math.round(n*1000)/1000).toString().replace('.', ','); }
+function fmt(n){ return (Math.round(n*1000)/1000 || 0).toString().replace('.', ',').replace('-', '−'); }
 
 function solveInPeriod(a){
   // find x in [0, 2pi) with fval(x) ~ a, sampling + refine
@@ -191,8 +197,8 @@ function solveInPeriod(a){
 }
 
 function genFormula(a){
-  const scale = (fn==='tg'||fn==='ctg') ? 4 : 1.3;
-  if (Math.abs(a) > scale + 0.001 && (fn==='sin'||fn==='cos')) return 'Լուծում չկա (|a| > 1)';
+  const scale = 1;
+  if (Math.abs(a) > scale + 0.0001 && (fn==='sin'||fn==='cos')) return 'Լուծում չկա (|a| > 1)';
   if (fn==='sin') return 'x = (−1)ⁿ arcsin(' + fmt(a) + ') + πn';
   if (fn==='cos') return 'x = ± arccos(' + fmt(a) + ') + 2πk';
   if (fn==='tg') return 'x = arctg(' + fmt(a) + ') + πk';
@@ -228,6 +234,8 @@ document.querySelectorAll('.tab').forEach(function(tab){
     document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');});
     tab.classList.add('active');
     fn = tab.getAttribute('data-f');
+    const lim = (fn==='tg'||fn==='ctg') ? 400 : 150;
+    slider.min = -lim; slider.max = lim;
     buildStatic(); update();
   });
 });

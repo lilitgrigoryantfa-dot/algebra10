@@ -50,7 +50,7 @@ svg{display:block; width:100%; height:auto; overflow:visible}
 .formulaGrid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:4px}
 @media (max-width:480px){ .formulaGrid{grid-template-columns:1fr} }
 .fbox{background:var(--bg); border-radius:11px; padding:12px 14px}
-.fbox .ftitle{font-size:12px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.03em; margin-bottom:6px}
+.fbox .ftitle{font-size:12px; color:var(--ink-soft); letter-spacing:.03em; margin-bottom:6px}
 .fbox .frow{display:flex; justify-content:space-between; font-size:14px; padding:3px 0; font-variant-numeric:tabular-nums}
 .fbox .frow span:first-child{color:var(--ink-soft)}
 .fbox .frow span:last-child{font-weight:700; color:var(--ink)}
@@ -82,12 +82,14 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 table.paths{width:100%; border-collapse:collapse; font-size:14px; margin-top:4px; font-variant-numeric:tabular-nums}
 table.paths th,table.paths td{border:1px solid var(--line); padding:7px 9px; text-align:center}
 table.paths th{background:color-mix(in srgb, var(--accent) 10%, transparent); color:var(--accent)}
+@media (max-width:600px){ .card{padding:14px 12px 16px} table.paths{font-size:12px} table.paths th,table.paths td{padding:6px 3px} }
 table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transparent)}
 </style>
 </head>
 <body>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Ծառաձև դիագրամ. Աշոտ և Գոռ</h1>
-<p class="lede">Դու ուզում ես դարպասապահ լինել, բայց դա կախված է նրանից, թե ով է այդ օրը մարզիչը։ Փոխի՛ր հավանականությունները սահիչներով և քայլ առ քայլ կառուցի՛ր ծառաձև դիագրամը՝ ճյուղերի երկայնքով բազմապատկելով և ճյուղից ճյուղ անցնելիս գումարելով։</p>
+<p class="lede">Դու ուզում ես դարպասապահ լինել, բայց դա կախված է նրանից, թե ով է այդ օրը մարզիչը։ Փոխի՛ր հավանականությունները սահիչներով և քայլ առ քայլ կառուցի՛ր ծառաձև դիագրամը։ Ճյուղերի երկայնքով հավանականությունները բազմապատկում ենք, իսկ տարբեր ճանապարհներինը՝ գումարում։</p>
 
 <div class="card">
   <h2><span class="n">1</span>Կառուցի՛ր ծառը</h2>
@@ -121,33 +123,34 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
     <details class="reveal"><summary>Հուշում</summary><div class="ans">«Այո» ավարտվող երկու ճանապարհներն են՝ Աշոտ — Այո (0,6 · 0,5 = 0,3) և Գոռ — Այո (0,4 · 0,3 = 0,12)։ Դրանք իրար բացառող տարբեր ճանապարհներ են, ուստի գումարում ենք՝ 0,3 + 0,12 = 0,42։</div></details>
   </div>
   <div class="quest">
-    <p class="q">2) Առաջին սահիչը դի՛ր 1 (Աշոտը միշտ մարզիչ է)։ Ինչ է լինում Գոռի ճյուղի հետ, և ինչի է հավասար դարպասապահ լինելու հավանականությունը։</p>
+    <p class="q">2) Առաջին սահիչը դի՛ր 1 (Աշոտը միշտ մարզիչ է)։ Ի՞նչ է լինում Գոռի ճյուղի հետ, և ինչի՞ է հավասար դարպասապահ լինելու հավանականությունը։</p>
     <textarea data-key="tree-q2" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
     <details class="reveal"><summary>Հուշում</summary><div class="ans">Գոռի ճյուղի հավանականությունը դառնում է 0, ուստի նրա ճանապարհները 0 են։ Դարպասապահ լինելու հավանականությունը հավասար է երկրորդ սահիչի արժեքին՝ P(դարպասապահ | Աշոտ)-ին։</div></details>
   </div>
   <div class="quest">
-    <p class="q">3) Երկրորդ և երրորդ սահիչները դի՛ր նույն արժեքին։ Փոխի՛ր առաջին սահիչը։ Ի՞նչ ես նկատում դարպասապահ լինելու հավանականության մեջ։</p>
+    <p class="q">3) Երկրորդ և երրորդ սահիչներին տո՛ւր նույն արժեքը։ Փոխի՛ր առաջին սահիչը։ Փոխվո՞ւմ է արդյոք դարպասապահ լինելու հավանականությունը։</p>
     <textarea data-key="tree-q3" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
     <details class="reveal"><summary>Հուշում</summary><div class="ans">Հավանականությունը չի փոխվում և հավասար է այդ ընդհանուր արժեքին։ Իրոք, p · a + (1 − p) · a = a. մարզիչը չի ազդում դարպասապահ լինելու վրա։</div></details>
   </div>
   <div class="quest">
-    <p class="q">4) Ինչո՞ւ ենք ճյուղերի երկայնքով բազմապատկում, իսկ ճյուղից ճյուղ անցնելիս՝ գումարում։ Բացատրի՛ր քո բառերով։</p>
+    <p class="q">4) Ինչո՞ւ ենք ճյուղերի երկայնքով բազմապատկում, իսկ տարբեր ճանապարհների հավանականությունները՝ գումարում։ Բացատրի՛ր քո բառերով։</p>
     <textarea data-key="tree-q4" placeholder="Գրի՛ր քո բացատրությունը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Մեկ ճանապարհի վրա երկու քայլն էլ պետք է կատարվեն (օրինակ՝ Աշոտը լինի մարզիչ և թույլ տա դարպասապահ լինել), այդ պատճառով հավանականությունները բազմապատկում ենք։ Եթե ցանկալի ելքը կարող է ստացվել տարբեր ճանապարհներով, դրանցից ցանկացածը մեզ հարմար է, ուստի հավանականությունները գումարում ենք։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Մեկ ճանապարհի վրա երկու քայլն էլ պետք է կատարվեն (օրինակ՝ Աշոտը լինի մարզիչ և քեզ դարպասապահ նշանակի), այդ պատճառով հավանականությունները բազմապատկում ենք։ Եթե ցանկալի ելքը կարող է ստացվել տարբեր ճանապարհներով, բավական է, որ իրականանա դրանցից մեկը, ուստի հավանականությունները գումարում ենք։</div></details>
   </div>
 </div>
 
-<footer>Փոքրիկ ինտերակտիվ գործիք՝ §2-ի («Ծառաձև դիագրամներ») ուսումնասիրության համար։</footer>
+<footer>Դինամիկ մոդել · Գլուխ 5 · §2. Ծառաձև դիագրամներ</footer>
 
 <script>
 (function(){
   "use strict";
   var NAVY="#243B8F", ORG="#F29C50", PNK="#EE5FA7", CYAN="#1AA6E0";
   var step=3;
+  var K = window.innerWidth < 600 ? 1.55 : 1;   // հեռախոսի վրա նկարի գրությունները խոշորացվում են
   var LABS=["Քայլ 1. առաջին մակարդակ","Քայլ 2. երկրորդ մակարդակ","Քայլ 3. արտադրյալները ճյուղերի երկայնքով","Քայլ 4. գումարը"];
   function fmt(x){ var r=Math.round(x*10000)/10000; return String(r).replace(".",","); }
   function el(tag,at){ var e=document.createElementNS("http://www.w3.org/2000/svg",tag); for(var k in at) e.setAttribute(k,at[k]); return e; }
-  function T(svg,x,y,t,c,sz,w,anchor){ var e=el("text",{x:x,y:y,fill:c,"font-size":sz,"font-weight":w||400,"text-anchor":anchor||"start","dominant-baseline":"middle"}); e.textContent=t; svg.appendChild(e); }
+  function T(svg,x,y,t,c,sz,w,anchor){ var e=el("text",{x:x,y:y,fill:c,"font-size":sz*K,"font-weight":w||400,"text-anchor":anchor||"start","dominant-baseline":"middle"}); e.textContent=t; svg.appendChild(e); }
   function arrow(svg,x1,y1,x2,y2,c,w){
     svg.appendChild(el("line",{x1:x1,y1:y1,x2:x2,y2:y2,stroke:c,"stroke-width":w||2}));
     var a=Math.atan2(y2-y1,x2-x1), L=9;
@@ -167,14 +170,14 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
     var L=[[400,32],[400,108],[400,192],[400,268]];
     svg.appendChild(el("circle",{cx:R[0],cy:R[1],r:7,fill:"none",stroke:"#1E7FD6","stroke-width":2.5}));
     arrow(svg,R[0]+6,R[1]-3,A[0]-8,A[1]+8,NAVY); arrow(svg,R[0]+6,R[1]+3,G[0]-8,G[1]-8,NAVY);
-    T(svg,98,92,fmt(v.p),NAVY,15,700,"middle"); T(svg,98,212,fmt(v.q),NAVY,15,700,"middle");
-    T(svg,A[0]+4,A[1]-14,"Աշոտ",NAVY,16,400); T(svg,G[0]+4,G[1]+16,"Գոռ",NAVY,16,400);
+    T(svg,K>1?86:98,K>1?86:92,fmt(v.p),NAVY,15,700,"middle"); T(svg,K>1?86:98,K>1?216:212,fmt(v.q),NAVY,15,700,"middle");
+    T(svg,A[0]+4,A[1]-16,"Աշոտ",NAVY,16,400); T(svg,G[0]+4,G[1]+16,"Գոռ",NAVY,16,400);
     if(step>=1){
       var pr=[v.a,v.na,v.b,v.nb], lab=["Այո","Ո՛չ","Այո","Ո՛չ"], src=[A,A,G,G];
       for(var i=0;i<4;i++){
         var s=src[i], up=(i%2===0);
         arrow(svg,s[0]+60,s[1]+(up?-4:4),L[i][0]-8,L[i][1],NAVY);
-        T(svg,(s[0]+60+L[i][0])/2,(s[1]+L[i][1])/2+(up?-14:14),fmt(pr[i]),up?PNK:ORG,14,700,"middle");
+        T(svg,(s[0]+60+L[i][0])/2,(s[1]+L[i][1])/2+(up?-14:14)*K,fmt(pr[i]),up?PNK:ORG,14,700,"middle");
         T(svg,L[i][0]+6,L[i][1],lab[i],NAVY,15,400);
       }
     }
@@ -182,11 +185,11 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
       var prod=[v.p*v.a,v.p*v.na,v.q*v.b,v.q*v.nb], f=[[v.p,v.a],[v.p,v.na],[v.q,v.b],[v.q,v.nb]];
       for(var j=0;j<4;j++){
         svg.appendChild(el("line",{x1:450,y1:L[j][1],x2:490,y2:L[j][1],stroke:NAVY,"stroke-width":1.2,"stroke-dasharray":"2,4"}));
-        T(svg,496,L[j][1],fmt(f[j][0])+" × "+fmt(f[j][1])+" = "+fmt(prod[j]),NAVY,13,700);
+        T(svg,496,L[j][1],(K>1 ? "" : fmt(f[j][0])+" · "+fmt(f[j][1])+" = ")+fmt(prod[j]),NAVY,13,700);
       }
     }
     if(step>=3){
-      arrow(svg,655,16,655,150,CYAN,2.2); T(svg,655,162,"գումարը",NAVY,11,400,"middle");
+      arrow(svg,655,16,655,150,CYAN,2.2); T(svg,K>1?632:655,162,"գումարը",NAVY,11,400,"middle");
       arrow(svg,655,174,655,262,CYAN,2.2); T(svg,655,282,"1",NAVY,14,700,"middle");
     }
     document.getElementById("stepLab").textContent=LABS[step];

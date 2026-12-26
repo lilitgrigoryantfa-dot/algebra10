@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Թեստ. Մաթեմատիկական սպասում, դիսպերսիա և հավասարաչափ բաշխում</title>
+<title>Ինքնաստուգման թեստ §4 · Գլուխ 5</title>
 <style>
 /* Layout: single quiz card, one question at a time, progress bar above, results screen replaces it at the end. House palette shared with the chapter's other interactive models. */
 :root{
@@ -39,7 +39,7 @@ h1{font-family:var(--font-display); font-weight:700; font-size:clamp(21px,5vw,27
 .progress-label{font-size:12.5px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums}
 .score-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; font-size:13.5px; font-weight:700; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow)}
-.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px}
+.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; margin:0 0 8px}
 .qtext{font-family:var(--font-display); font-size:17px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
 details.hint{margin-bottom:16px}
 details.hint summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
@@ -74,8 +74,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 </style>
 </head>
 <body>
-<h1>Թեստ. Մաթեմատիկական սպասում, դիսպերսիա և հավասարաչափ բաշխում</h1>
-<p class="lede">Տասը հարց՝ E(X), D(X), σ(X) և հավասարաչափ բաշխման պարզեցված բանաձևերի շուրջ։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ · §4. Մաթեմատիկական սպասում, դիսպերսիա և հավասարաչափ բաշխում</h1>
+<p class="lede">Տասը հարց՝ E(X), D(X), σ(X) և հավասարաչափ բաշխման բանաձևերի մասին։</p>
 
 <div id="quizView">
   <div class="topbar">
@@ -83,7 +84,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       <div class="progress-track"><div class="progress-fill" id="progFill" style="width:10%"></div></div>
       <div class="progress-label" id="progLabel">Հարց 1 / 10</div>
     </div>
-    <span class="score-badge" id="scoreBadge">Միավոր 0 / 10</span>
+    <span class="score-badge" id="scoreBadge">Ճիշտ պատասխան՝ 0 / 10</span>
   </div>
 
   <div class="card">
@@ -104,15 +105,136 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
   <div class="score-big" id="finalScore">0 / 10</div>
   <p class="score-sub" id="finalMsg"></p>
   <div class="recap" id="recap"></div>
-  <button class="btn secondary" id="restartBtn">Նորից փորձել</button>
+  <button class="btn secondary" id="restartBtn">Կրկին փորձել</button>
 </div>
 
-<footer>Ինքնաստուգիչ թեստ՝ §4-ի ուսումնասիրության ամրապնդման համար։</footer>
+<footer>Գլուխ 5 · §4. Մաթեմատիկական սպասում, դիսպերսիա և հավասարաչափ բաշխում</footer>
 
 <script>
 (function(){
   "use strict";
-  var QUESTIONS = [{"q": "E(X) մաթեմատիկական սպասման բանաձևն է...", "hint": "Հիշի՛ր §4-ի սահմանումը։", "options": ["x₁+x₂+...+xₙ", "x₁p₁+x₂p₂+...+xₙpₙ", "(x₁+x₂+...+xₙ)/n", "p₁+p₂+...+pₙ"], "correct": 1, "explain": "E(X) = x₁p₁ + x₂p₂ + ... + xₙpₙ, այսինքն՝ արժեքների և իրենց հավանականությունների արտադրյալների գումարը։"}, {"q": "Զառը մեկ անգամ նետելիս որքա՞ն է E(X)-ը։", "hint": "Բոլոր վեց արժեքները հավասարահավանական են, մեկ վեցերորդ հավանականությամբ։", "options": ["3", "3,5", "4", "6"], "correct": 1, "explain": "E(X) = (1+2+3+4+5+6)/6 = 21/6 = 3,5։"}, {"q": "D(X)-ի հարմար (այլընտրանքային) հաշվարկային բանաձևն է...", "hint": "Այն ստացվում է, եթե բացենք (X−E(X))² փակագծերը։", "options": ["E(X²) − (E(X))²", "(E(X))² − E(X²)", "E(X) − E(X²)", "E(X²) + (E(X))²"], "correct": 0, "explain": "D(X) = E(X²) − (E(X))², ինչը հաճախ ավելի հարմար է հաշվարկելու համար, քան ուղիղ սահմանումը։"}, {"q": "σ(X) ստանդարտ շեղումը սահմանվում է որպես...", "hint": "Նշանակումը ցույց է տալիս մեկ գործողություն D(X)-ի վրա։", "options": ["D(X)²", "√D(X) (D(X)-ի քառակուսի արմատը)", "D(X)/E(X)", "E(X) − D(X)"], "correct": 1, "explain": "σ(X)-ը D(X)-ի քառակուսի արմատն է, ինչը թույլ է տալիս արտահայտել ցրվածությունը X-ի հետ նույն չափման միավորով։"}, {"q": "Երկու հաստոց արտադրում են 50 մմ անվանական երկարությամբ դետալ՝ նույն E(X) = 50 մմ-ով, բայց Հաստոց Ա-ի D(X) = 0,5, իսկ Հաստոց Բ-ի՝ D(Y) = 4,5։ Ո՞ր հաստոցն է ավելի կայուն/ճշգրիտ։", "hint": "Փոքր դիսպերսիան նշանակում է ավելի քիչ ցրվածություն միջինի շուրջ։", "options": ["Հաստոց Ա (փոքր D)", "Հաստոց Բ (մեծ D)", "Երկուսն էլ հավասարապես կայուն են", "Հնարավոր չէ որոշել միայն D-ով"], "correct": 0, "explain": "Ավելի փոքր դիսպերսիան (0,5 ընդդեմ 4,5) ցույց է տալիս, որ Հաստոց Ա-ի դետալների չափերը շատ ավելի մոտ են անվանական արժեքին, հետևաբար այն ավելի ճշգրիտ է։"}, {"q": "Խաղացող Ա-ի միավորների D(Ա) = 2, Խաղացող Բ-ի՝ D(Բ) = 50, երկուսի E(X)-ն էլ՝ 20 միավոր։ Ո՞ր խաղացողն է ավելի անկանխատեսելի։", "hint": "Համեմատի՛ր ստանդարտ շեղումները՝ σ(Ա) ≈ 1,41, σ(Բ) ≈ 7,07։", "options": ["Խաղացող Ա", "Խաղացող Բ", "Երկուսն էլ հավասարապես անկանխատեսելի են", "E(X)-ը հավասար է, ուստի տարբերություն չկա"], "correct": 1, "explain": "Խաղացող Բ-ի մեծ դիսպերսիան (50 ընդդեմ 2-ի) նշանակում է, որ նրա արդյունքները շատ ավելի ցրված են խաղ առ խաղ, հետևաբար նա ավելի անկանխատեսելի է։"}, {"q": "Դիսկրետ պատահական մեծությունը հավասարաչափ բաշխված է, եթե...", "hint": "Հիշի՛ր §4-ի սահմանումը։", "options": ["Նրա արժեքներից մեկը շատ ավելի հավանական է, քան մյուսները", "Նրա բոլոր n հնարավոր արժեքները հավասարահավանական են", "Նրա E(X)-ը հավասար է 0-ի", "Նրա արժեքները միշտ 1-ից n են"], "correct": 1, "explain": "Հավասարաչափ բաշխման դեպքում բոլոր n հնարավոր արժեքներն ունեն նույն հավանականությունը՝ 1/n։"}, {"q": "Խաղարկության անիվի վրա 1-ից 10 թվերը հավասարահավանական են։ Որքա՞ն է E(X)-ը։", "hint": "X ∈ {1,...,n} դեպքի համար E(X) = (n+1)/2, n=10-ով։", "options": ["5", "5,5", "10", "11"], "correct": 1, "explain": "E(X) = (n+1)/2 = (10+1)/2 = 5,5։"}, {"q": "n=6-ի համար ստուգելիս, թե պարզեցված բանաձևերը համընկնում են ընդհանուր բանաձևով ուղղակի հաշվարկի հետ. ի՞նչ արժեք է ստացվում E(X)-ի համար։", "hint": "Համեմատի՛ր զառի օրինակի արդյունքի հետ։", "options": ["3", "3,5", "4", "6"], "correct": 1, "explain": "Երկու մոտեցումներով էլ ստացվում է նույն E(X) = 3,5, ինչը հաստատում է, որ պարզեցված բանաձևը ճիշտ է հավասարաչափ դեպքի համար։"}, {"q": "Քննադատական մտածողություն. բեր օրինակ դիսկրետ պատահական մեծության, որը ունի վերջավոր թիվ արժեքներ, բայց ՉԻ հավասարաչափ բաշխված։", "hint": "Հիշի՛ր §2-ի երկու զառի գումարի օրինակը։", "options": ["Երկու զառի ցուցանիշների գումարը (X=2-ից 12, արժեքներն անհավասարահավանական են)", "Մեկ զառի ցուցանիշը (1-ից 6, հավասարահավանական)", "Վիճակախաղի տոմսի համարը (1-ից 100, հավասարահավանական)", "Ամսվա ցանկացած օր պատահականորեն ընտրելը"], "correct": 0, "explain": "Երկու զառի գումարի դեպքում X=7-ը շատ ավելի հավանական է, քան X=2-ը կամ X=12-ը, ուստի արժեքներն անհավասարահավանական են և բաշխումը հավասարաչափ չէ, թեև արժեքների թիվը վերջավոր է։"}];
+  var QUESTIONS = [
+ {
+  "q": "Ո՞րն է E(X) մաթեմատիկական սպասման բանաձևը։",
+  "hint": "Հիշի՛ր §4-ի սահմանումը։",
+  "options": [
+   "x₁+x₂+...+xₙ",
+   "x₁p₁+x₂p₂+...+xₙpₙ",
+   "(x₁+x₂+...+xₙ)/n",
+   "p₁+p₂+...+pₙ"
+  ],
+  "correct": 1,
+  "explain": "E(X) = x₁p₁ + x₂p₂ + ... + xₙpₙ, այսինքն՝ արժեքների և դրանց հավանականությունների արտադրյալների գումարը։"
+ },
+ {
+  "q": "Զառը մեկ անգամ նետելիս որքա՞ն է E(X)-ը։",
+  "hint": "Բոլոր վեց արժեքները հավասարահավանական են. յուրաքանչյուրի հավանականությունը 1/6 է։",
+  "options": [
+   "3",
+   "3,5",
+   "4",
+   "6"
+  ],
+  "correct": 1,
+  "explain": "E(X) = (1+2+3+4+5+6)/6 = 21/6 = 3,5։"
+ },
+ {
+  "q": "Ո՞ր բանաձևով է ավելի հարմար հաշվել D(X)-ը։",
+  "hint": "Այն ստացվում է, եթե բացենք (X−E(X))² փակագծերը։",
+  "options": [
+   "E(X²) − (E(X))²",
+   "(E(X))² − E(X²)",
+   "E(X) − E(X²)",
+   "E(X²) + (E(X))²"
+  ],
+  "correct": 0,
+  "explain": "D(X) = E(X²) − (E(X))² բանաձևով հաշվելը հաճախ ավելի հարմար է, քան սահմանումով։"
+ },
+ {
+  "q": "Ինչպե՞ս է սահմանվում σ(X) ստանդարտ շեղումը։",
+  "hint": "Մտածի՛ր, թե ինչ գործողությամբ է σ(X)-ը ստացվում D(X)-ից։",
+  "options": [
+   "(D(X))²",
+   "√D(X)",
+   "D(X)/E(X)",
+   "E(X) − D(X)"
+  ],
+  "correct": 1,
+  "explain": "σ(X) = √D(X)։ Այն ունի նույն չափման միավորը, ինչ X-ը, ուստի ցրվածությունը մեկնաբանելն ավելի հեշտ է։"
+ },
+ {
+  "q": "Երկու հաստոց արտադրում են 50 մմ անվանական երկարությամբ դետալներ։ Երկուսի դեպքում էլ միջին երկարությունը 50 մմ է, բայց Հաստոց Ա-ի դիսպերսիան 0,5 է, իսկ Հաստոց Բ-ինը՝ 4,5։ Ո՞ր հաստոցն է ավելի ճշգրիտ։",
+  "hint": "Փոքր դիսպերսիան նշանակում է ավելի քիչ ցրվածություն միջինի շուրջ։",
+  "options": [
+   "Հաստոց Ա",
+   "Հաստոց Բ",
+   "Երկուսն էլ հավասարապես ճշգրիտ են",
+   "Հնարավոր չէ որոշել"
+  ],
+  "correct": 0,
+  "explain": "Հաստոց Ա-ի դիսպերսիան շատ ավելի փոքր է, այսինքն՝ դրա դետալների երկարությունները շատ ավելի մոտ են 50 մմ-ին։"
+ },
+ {
+  "q": "Խաղացող Ա-ի միավորների դիսպերսիան 2 է, Խաղացող Բ-ինը՝ 50։ Երկուսի միջին արդյունքն էլ 20 միավոր է։ Ո՞ր խաղացողի արդյունքն է ավելի դժվար կանխատեսել։",
+  "hint": "Համեմատի՛ր ստանդարտ շեղումները՝ σ(Ա) ≈ 1,41, σ(Բ) ≈ 7,07։",
+  "options": [
+   "Խաղացող Ա",
+   "Խաղացող Բ",
+   "Երկուսինն էլ՝ հավասարապես",
+   "E(X)-ը հավասար է, ուստի տարբերություն չկա"
+  ],
+  "correct": 1,
+  "explain": "Խաղացող Բ-ի դիսպերսիան շատ ավելի մեծ է, այսինքն՝ նրա արդյունքները խաղից խաղ շատ են տարբերվում միջինից, ուստի դրանք ավելի դժվար է կանխատեսել։"
+ },
+ {
+  "q": "Դիսկրետ պատահական մեծությունը հավասարաչափ բաշխված է, եթե...",
+  "hint": "Հիշի՛ր §4-ի սահմանումը։",
+  "options": [
+   "Նրա արժեքներից մեկը շատ ավելի հավանական է, քան մյուսները",
+   "Նրա բոլոր n հնարավոր արժեքները հավասարահավանական են",
+   "Նրա E(X)-ը հավասար է 0-ի",
+   "Նրա արժեքները միշտ 1-ից n են"
+  ],
+  "correct": 1,
+  "explain": "Հավասարաչափ բաշխման դեպքում բոլոր n հնարավոր արժեքներն ունեն նույն հավանականությունը՝ 1/n։"
+ },
+ {
+  "q": "Խաղարկության անիվի վրա 1-ից 10 թվերը հավասարահավանական են։ Որքա՞ն է E(X)-ը։",
+  "hint": "Եթե X-ը հավասարաչափ ընդունում է 1, 2, ..., n արժեքները, ապա E(X) = (n+1)/2։ Այստեղ n = 10։",
+  "options": [
+   "5",
+   "5,5",
+   "10",
+   "11"
+  ],
+  "correct": 1,
+  "explain": "E(X) = (n+1)/2 = (10+1)/2 = 5,5։"
+ },
+ {
+  "q": "X-ը հավասարաչափ ընդունում է 1, 2, ..., 6 արժեքները։ Ի՞նչ E(X) է ստացվում, եթե այն հաշվենք և՛ ընդհանուր, և՛ պարզեցված բանաձևով։",
+  "hint": "Համեմատի՛ր զառի օրինակի արդյունքի հետ։",
+  "options": [
+   "3",
+   "3,5",
+   "4",
+   "6"
+  ],
+  "correct": 1,
+  "explain": "Ընդհանուր բանաձևով՝ (1+2+3+4+5+6)/6 = 3,5, պարզեցվածով՝ (6+1)/2 = 3,5։ Արդյունքները նույնն են։"
+ },
+ {
+  "q": "Քննադատական մտածողություն. այս պատահական մեծություններից ո՞րն ունի վերջավոր թվով արժեքներ, բայց հավասարաչափ բաշխված չէ։",
+  "hint": "Հիշի՛ր §3-ի Օրինակ 2-ը՝ երկու զառի ցուցանիշների գումարի մասին։",
+  "options": [
+   "Երկու զառի ցուցանիշների գումարը",
+   "Մեկ զառի ցուցանիշը",
+   "Պատահական ընտրված տոմսի համարը, եթե տոմսերը համարակալված են 1-ից 100",
+   "Պատահական ընտրված օրվա համարը 30 օր ունեցող ամսում"
+  ],
+  "correct": 0,
+  "explain": "Երկու զառի ցուցանիշների գումարը 7 լինելն ավելի հավանական է, քան 2 կամ 12, ուստի արժեքները հավասարահավանական չեն։ Մյուս օրինակներում բոլոր արժեքներն ունեն նույն հավանականությունը։"
+ }
+];
 
   var state = { idx:0, answered:[], correctFlags:[] };
 
@@ -154,7 +276,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       btn.type = "button";
       var mark = document.createElement("span");
       mark.className = "mark";
-      mark.textContent = String.fromCharCode(65+oi);
+      mark.textContent = "աբգդ"[oi];
       var label = document.createElement("span");
       label.textContent = optText;
       btn.appendChild(mark);
@@ -165,7 +287,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elProgFill.style.width = ((i+1)/QUESTIONS.length*100) + "%";
     elProgLabel.textContent = "Հարց " + (i+1) + " / " + QUESTIONS.length;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function selectOption(oi){
@@ -184,12 +306,12 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elExplain.style.display = "block";
     var strong = document.createElement("b");
-    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Ոչ ճիշտ։ ";
+    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Սխալ է։ ";
     elExplain.appendChild(strong);
     elExplain.appendChild(document.createTextNode(q.explain));
 
     elNext.disabled = false;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function renderResults(){
@@ -198,9 +320,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     var score = scoreSoFar();
     document.getElementById("finalScore").textContent = score + " / " + QUESTIONS.length;
     var msg;
-    if(score === QUESTIONS.length) msg = "Գերազանց։ Նյութը հիանալի ես տիրապետում։";
-    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է․ կրկնի՛ր միայն սխալված հարցերը։";
-    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ յուրացված է․ արժե վերանայել տեսությունը։";
+    if(score === QUESTIONS.length) msg = "Գերազանց է։ Նյութին հիանալի տիրապետում ես։";
+    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է. կրկնի՛ր այն հարցերը, որոնցում սխալվել ես։";
+    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ ես յուրացրել. արժե կրկնել տեսությունը։";
     else msg = "Արժե կրկին կարդալ պարագրաֆի տեսությունը և նորից փորձել։";
     document.getElementById("finalMsg").textContent = msg;
 
@@ -213,7 +335,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       icon.className = "icon " + (state.correctFlags[i] ? "ok" : "bad");
       icon.textContent = state.correctFlags[i] ? "✓" : "✕";
       var txt = document.createElement("span");
-      txt.textContent = (i+1) + ") " + q.q + " — Ճիշտ պատասխան. " + q.options[q.correct];
+      txt.textContent = (i+1) + ") " + q.q + " Ճիշտ պատասխանը՝ " + q.options[q.correct];
       row.appendChild(icon);
       row.appendChild(txt);
       recap.appendChild(row);

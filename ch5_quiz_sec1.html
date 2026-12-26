@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Թեստ. Անկախ և կախյալ պատահույթներ</title>
+<title>Ինքնաստուգման թեստ §1 · Գլուխ 5</title>
 <style>
 /* Layout: single quiz card, one question at a time, progress bar above, results screen replaces it at the end. House palette shared with the chapter's other interactive models. */
 :root{
@@ -39,7 +39,7 @@ h1{font-family:var(--font-display); font-weight:700; font-size:clamp(21px,5vw,27
 .progress-label{font-size:12.5px; color:var(--ink-soft); margin-top:5px; font-variant-numeric:tabular-nums}
 .score-badge{display:inline-flex; align-items:center; gap:6px; padding:6px 13px; border-radius:999px; font-size:13.5px; font-weight:700; background:color-mix(in srgb, var(--accent) 12%, transparent); color:var(--accent); font-variant-numeric:tabular-nums; white-space:nowrap}
 .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:20px 20px 22px; box-shadow:var(--shadow)}
-.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; text-transform:uppercase; margin:0 0 8px}
+.qnum{font-size:12.5px; font-weight:700; color:var(--accent-2); letter-spacing:.04em; margin:0 0 8px}
 .qtext{font-family:var(--font-display); font-size:17px; line-height:1.5; margin:0 0 14px; color:var(--ink)}
 details.hint{margin-bottom:16px}
 details.hint summary{cursor:pointer; color:var(--accent-2); font-weight:600; font-size:13.5px; list-style:none}
@@ -74,8 +74,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 </style>
 </head>
 <body>
-<h1>Թեստ. Անկախ և կախյալ պատահույթներ</h1>
-<p class="lede">Տասը հարց՝ անկախ և կախյալ պատահույթների, պայմանական հավանականության և հատման բանաձևերի շուրջ։ Յուրաքանչյուր հարցի կարող ես նախապես նայել հուշումը։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ · §1. Անկախ և կախյալ պատահույթներ</h1>
+<p class="lede">Տասը հարց՝ անկախ և կախյալ պատահույթների, պայմանական հավանականության և պատահույթների հատման բանաձևերի մասին։ Եթե դժվարանում ես, բացի՛ր հուշումը։</p>
 
 <div id="quizView">
   <div class="topbar">
@@ -83,7 +84,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       <div class="progress-track"><div class="progress-fill" id="progFill" style="width:10%"></div></div>
       <div class="progress-label" id="progLabel">Հարց 1 / 10</div>
     </div>
-    <span class="score-badge" id="scoreBadge">Միավոր 0 / 10</span>
+    <span class="score-badge" id="scoreBadge">Ճիշտ պատասխան՝ 0 / 10</span>
   </div>
 
   <div class="card">
@@ -104,15 +105,136 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
   <div class="score-big" id="finalScore">0 / 10</div>
   <p class="score-sub" id="finalMsg"></p>
   <div class="recap" id="recap"></div>
-  <button class="btn secondary" id="restartBtn">Նորից փորձել</button>
+  <button class="btn secondary" id="restartBtn">Կրկին փորձել</button>
 </div>
 
-<footer>Ինքնաստուգիչ թեստ՝ §1-ի ուսումնասիրության ամրապնդման համար։</footer>
+<footer>Գլուխ 5 · §1. Անկախ և կախյալ պատահույթներ</footer>
 
 <script>
 (function(){
   "use strict";
-  var QUESTIONS = [{"q": "A∩B նշանակումն ինչ է ցույց տալիս։", "hint": "Հիշի՛ր §1-ի հիշեցումը՝ հատման մասին։", "options": ["Միայն A պատահույթը", "Միայն B պատահույթը", "A-ն և B-ն երկուսն էլ կատարվում են", "Ոչ A-ն, ոչ B-ն չեն կատարվում"], "correct": 2, "explain": "A∩B («A հատում B») նշանակում է այն պատահույթը, որ A-ն և B-ն երկուսն էլ տեղի են ունենում։"}, {"q": "Եթե P(A) = 0,3, ապա որքա՞ն է P(Ā)-ն։", "hint": "Օգտվի՛ր P(A) + P(Ā) = 1 բանաձևից։", "options": ["0,3", "0,09", "0,7", "1"], "correct": 2, "explain": "P(Ā) = 1 − P(A) = 1 − 0,3 = 0,7։"}, {"q": "A և B պատահույթներն անկախ են, եթե...", "hint": "Սա հենց §1-ի անկախության սահմանումն է։", "options": ["P(A∩B) = P(A) + P(B)", "P(A∩B) = P(A) · P(B)", "P(A∩B) = P(A) − P(B)", "P(A∩B) = 1"], "correct": 1, "explain": "Անկախ պատահույթների հատման հավանականությունը հավասար է նրանց հավանականությունների արտադրյալին. P(A∩B) = P(A)·P(B)։"}, {"q": "Զառը նետում ենք երկու անգամ։ A = {առաջին նետումից 6}, B = {երկրորդ նետումից զույգ թիվ}։ Այս երկու պատահույթներն են...", "hint": "Նետումները կատարվում են առանձին, իրարից անկախ։", "options": ["Կախյալ, քանի որ երկուսն էլ կապված են զառի հետ", "Անկախ, քանի որ երկու նետումներն իրարից անկախ են", "Հնարավոր չէ որոշել", "Անհամատեղելի"], "correct": 1, "explain": "Առանձին նետումները չեն ազդում միմյանց վրա, հետևաբար A-ն և B-ն անկախ են։"}, {"q": "Եթե A և B կախյալ են, ապա P(A∩B)-ն հաշվարկվում է ինչ բանաձևով։", "hint": "Օգտվի՛ր պայմանական հավանականության սահմանումից։", "options": ["P(A) · P(B∣A)", "P(A) + P(B)", "P(A) − P(B∣A)", "P(A∣B) + P(B∣A)"], "correct": 0, "explain": "Ընդհանուր դեպքում P(A∩B) = P(A) · P(B∣A), որտեղ P(B∣A)-ն B-ի պայմանական հավանականությունն է A-ի կատարման պայմանով։"}, {"q": "Տուփում կա 3 սպիտակ և 2 սև գնդիկ։ Առանց վերադարձի հանում ենք 2 գնդիկ։ A = {առաջինը սպիտակ է} և B = {երկրորդը սպիտակ է} պատահույթները...", "hint": "Առանց վերադարձի ընտրանքի դեպքում տուփի բաղադրությունը փոխվում է հանումից հետո։", "options": ["Անկախ են, քանի որ գնդիկները նույն տուփից են", "Կախյալ են, քանի որ առաջին հանումը փոխում է տուփի բաղադրությունը", "Անհամատեղելի են", "Հավասարահավանական են"], "correct": 1, "explain": "Առաջին գնդիկը հանելուց հետո տուփում մնացած գնդիկների հարաբերակցությունը փոխվում է, ուստի B-ի հավանականությունը կախված է A-ից։"}, {"q": "Նույն տուփում (3 սպիտակ, 2 սև), եթե առաջինը սպիտակ է հանվել, որքա՞ն է հավանականությունը, որ երկրորդը նույնպես սպիտակ լինի։", "hint": "Առաջինից հետո տուփում մնում է 2 սպիտակ + 2 սև = 4 գնդիկ։", "options": ["0,6", "0,5", "0,75", "0,4"], "correct": 1, "explain": "Առաջին սպիտակը հանելուց հետո մնում է 2 սպիտակ 4-ից, ուստի P(B∣A) = 2/4 = 0,5։"}, {"q": "Երկու հրաձիգ, անկախ, կրակում են մեկական կրակոց՝ 0,8 և 0,9 հավանականությամբ խոցելու շանսով։ Որքա՞ն է հավանականությունը, որ ճիշտ մեկը խոցի։", "hint": "Գումարիր երկու անհամատեղելի դեպքի հավանականությունները՝ միայն առաջինը, կամ միայն երկրորդը խոցի։", "options": ["0,72", "0,98", "0,26", "0,08"], "correct": 2, "explain": "0,8·(1−0,9) + (1−0,8)·0,9 = 0,08 + 0,18 = 0,26։"}, {"q": "Անկախ պատահույթների ծառաձև դիագրամում երկրորդ մակարդակի ճյուղերի հավանականությունները...", "hint": "Համեմատի՛ր Նկ. 1-ը (անկախ) և Նկ. 2-ը (կախյալ)։", "options": ["Միշտ տարբերվում են ըստ առաջին քայլի ընտրության", "Նույնն են՝ անկախ առաջին քայլից", "Հավասար են 1-ի", "Հավասար են 0-ի"], "correct": 1, "explain": "Անկախության դեպքում երկրորդ մակարդակի հավանականությունները չեն փոխվում՝ անկախ նրանից, թե որ ճյուղով ենք անցել առաջին քայլում. սա հենց կախյալությունից տարբերող գլխավոր հատկանիշն է։"}, {"q": "Քննադատական մտածողություն. եթե P(A) = 0,4, P(B) = 0,5 և A, B անկախ են, որքա՞ն է P(A∪B)-ն (այն, որ A-ն կամ B-ն կատարվի)։", "hint": "Օգտվի՛ր P(A∪B) = P(A) + P(B) − P(A∩B) բանաձևից, որտեղ անկախության դեպքում P(A∩B) = P(A)·P(B)։", "options": ["0,9", "1,0", "0,2", "0,7"], "correct": 3, "explain": "P(A∪B) = 0,4 + 0,5 − 0,4·0,5 = 0,9 − 0,2 = 0,7։"}];
+  var QUESTIONS = [
+ {
+  "q": "Ի՞նչ է ցույց տալիս A∩B նշանակումը։",
+  "hint": "Հիշի՛ր §1-ի հիշեցումը՝ հատման մասին։",
+  "options": [
+   "Միայն A պատահույթը",
+   "Միայն B պատահույթը",
+   "A-ն և B-ն երկուսն էլ կատարվում են",
+   "Ո՛չ A-ն է կատարվում, ո՛չ B-ն"
+  ],
+  "correct": 2,
+  "explain": "A∩B («A հատում B») նշանակում է այն պատահույթը, որ A-ն և B-ն երկուսն էլ տեղի են ունենում։"
+ },
+ {
+  "q": "Եթե P(A) = 0,3, ապա որքա՞ն է P(Ā)-ն։",
+  "hint": "Օգտվի՛ր P(A) + P(Ā) = 1 բանաձևից։",
+  "options": [
+   "0,3",
+   "0,09",
+   "0,7",
+   "1"
+  ],
+  "correct": 2,
+  "explain": "P(Ā) = 1 − P(A) = 1 − 0,3 = 0,7։"
+ },
+ {
+  "q": "A և B պատահույթներն անկախ են, եթե...",
+  "hint": "Սա հենց §1-ի անկախության սահմանումն է։",
+  "options": [
+   "P(A∩B) = P(A) + P(B)",
+   "P(A∩B) = P(A) · P(B)",
+   "P(A∩B) = P(A) − P(B)",
+   "P(A∩B) = 1"
+  ],
+  "correct": 1,
+  "explain": "Անկախ պատահույթների հատման հավանականությունը հավասար է նրանց հավանականությունների արտադրյալին. P(A∩B) = P(A)·P(B)։"
+ },
+ {
+  "q": "Զառը նետում ենք երկու անգամ։ A = {առաջին նետումից 6}, B = {երկրորդ նետումից զույգ թիվ}։ Այս երկու պատահույթներն են...",
+  "hint": "Նետումները կատարվում են առանձին, իրարից անկախ։",
+  "options": [
+   "Կախյալ, քանի որ երկուսն էլ կապված են զառի հետ",
+   "Անկախ, քանի որ երկու նետումներն իրարից անկախ են",
+   "Հնարավոր չէ որոշել",
+   "Անհամատեղելի"
+  ],
+  "correct": 1,
+  "explain": "Առանձին նետումները չեն ազդում միմյանց վրա, հետևաբար A-ն և B-ն անկախ են։"
+ },
+ {
+  "q": "Ո՞ր բանաձևով ենք հաշվում P(A∩B)-ն, եթե A-ն և B-ն կախյալ են։",
+  "hint": "Օգտվի՛ր պայմանական հավանականության սահմանումից։",
+  "options": [
+   "P(A) · P(B∣A)",
+   "P(A) + P(B)",
+   "P(A) − P(B∣A)",
+   "P(A∣B) + P(B∣A)"
+  ],
+  "correct": 0,
+  "explain": "Ընդհանուր դեպքում P(A∩B) = P(A) · P(B∣A), որտեղ P(B∣A)-ն B-ի պայմանական հավանականությունն է A-ի կատարման պայմանով։"
+ },
+ {
+  "q": "Տուփում կա 3 սպիտակ և 2 սև գնդիկ։ Առանց վերադարձի հանում ենք 2 գնդիկ։ A = {առաջինը սպիտակ է} և B = {երկրորդը սպիտակ է} պատահույթները...",
+  "hint": "Մտածի՛ր, թե ինչ է մնում տուփում առաջին գնդիկը հանելուց հետո։",
+  "options": [
+   "Անկախ են, քանի որ գնդիկները նույն տուփից են",
+   "Կախյալ են, քանի որ առաջին հանումը փոխում է տուփի բաղադրությունը",
+   "Անհամատեղելի են",
+   "Հակադիր են"
+  ],
+  "correct": 1,
+  "explain": "Առաջին գնդիկը հանելուց հետո տուփում մնացած սպիտակ և սև գնդիկների հարաբերությունը փոխվում է, ուստի B-ի հավանականությունը կախված է A-ից։"
+ },
+ {
+  "q": "Նույն տուփում (3 սպիտակ, 2 սև), եթե առաջինը սպիտակ է հանվել, որքա՞ն է հավանականությունը, որ երկրորդը նույնպես սպիտակ լինի։",
+  "hint": "Առաջինից հետո տուփում մնում է 2 սպիտակ + 2 սև = 4 գնդիկ։",
+  "options": [
+   "0,6",
+   "0,5",
+   "0,75",
+   "0,4"
+  ],
+  "correct": 1,
+  "explain": "Առաջին սպիտակը հանելուց հետո մնում է 2 սպիտակ 4-ից, ուստի P(B∣A) = 2/4 = 0,5։"
+ },
+ {
+  "q": "Երկու հրաձիգ իրարից անկախ կրակում են մեկական անգամ։ Թիրախը խոցելու հավանականությունները 0,8 և 0,9 են։ Որքա՞ն է հավանականությունը, որ նրանցից միայն մեկը կխոցի թիրախը։",
+  "hint": "Գումարի՛ր երկու անհամատեղելի դեպքի հավանականությունները՝ խոցում է միայն առաջինը կամ միայն երկրորդը։",
+  "options": [
+   "0,72",
+   "0,98",
+   "0,26",
+   "0,08"
+  ],
+  "correct": 2,
+  "explain": "0,8·(1−0,9) + (1−0,8)·0,9 = 0,08 + 0,18 = 0,26։"
+ },
+ {
+  "q": "Անկախ պատահույթների ծառաձև դիագրամում երկրորդ մակարդակի ճյուղերի հավանականությունները...",
+  "hint": "Համեմատի՛ր §1-ի երկու ծառաձև դիագրամները՝ անկախ և կախյալ պատահույթների համար։",
+  "options": [
+   "Միշտ տարբեր են՝ կախված առաջին քայլից",
+   "Նույնն են՝ անկախ առաջին քայլից",
+   "Հավասար են 1-ի",
+   "Հավասար են 0-ի"
+  ],
+  "correct": 1,
+  "explain": "Եթե պատահույթներն անկախ են, երկրորդ մակարդակի հավանականությունները նույնն են, որ ճյուղով էլ անցնենք առաջին քայլում։ Հենց սրանով են անկախ պատահույթները տարբերվում կախյալներից։"
+ },
+ {
+  "q": "Քննադատական մտածողություն. P(A) = 0,4, P(B) = 0,5, A-ն և B-ն անկախ են։ Որքա՞ն է P(A∪B)-ն, այսինքն՝ հավանականությունը, որ կկատարվի A-ն կամ B-ն։",
+  "hint": "Օգտվի՛ր P(A∪B) = P(A) + P(B) − P(A∩B) բանաձևից, որտեղ անկախության դեպքում P(A∩B) = P(A)·P(B)։",
+  "options": [
+   "0,9",
+   "1",
+   "0,2",
+   "0,7"
+  ],
+  "correct": 3,
+  "explain": "P(A∪B) = 0,4 + 0,5 − 0,4·0,5 = 0,9 − 0,2 = 0,7։"
+ }
+];
 
   var state = { idx:0, answered:[], correctFlags:[] };
 
@@ -154,7 +276,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       btn.type = "button";
       var mark = document.createElement("span");
       mark.className = "mark";
-      mark.textContent = String.fromCharCode(65+oi);
+      mark.textContent = "աբգդ"[oi];
       var label = document.createElement("span");
       label.textContent = optText;
       btn.appendChild(mark);
@@ -165,7 +287,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elProgFill.style.width = ((i+1)/QUESTIONS.length*100) + "%";
     elProgLabel.textContent = "Հարց " + (i+1) + " / " + QUESTIONS.length;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function selectOption(oi){
@@ -184,12 +306,12 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
 
     elExplain.style.display = "block";
     var strong = document.createElement("b");
-    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Ոչ ճիշտ։ ";
+    strong.textContent = isCorrect ? "Ճիշտ է։ " : "Սխալ է։ ";
     elExplain.appendChild(strong);
     elExplain.appendChild(document.createTextNode(q.explain));
 
     elNext.disabled = false;
-    elScoreBadge.textContent = "Միավոր " + scoreSoFar() + " / " + QUESTIONS.length;
+    elScoreBadge.textContent = "Ճիշտ պատասխան՝ " + scoreSoFar() + " / " + QUESTIONS.length;
   }
 
   function renderResults(){
@@ -198,9 +320,9 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     var score = scoreSoFar();
     document.getElementById("finalScore").textContent = score + " / " + QUESTIONS.length;
     var msg;
-    if(score === QUESTIONS.length) msg = "Գերազանց։ Նյութը հիանալի ես տիրապետում։";
-    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է․ կրկնի՛ր միայն սխալված հարցերը։";
-    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ յուրացված է․ արժե վերանայել տեսությունը։";
+    if(score === QUESTIONS.length) msg = "Գերազանց է։ Նյութին հիանալի տիրապետում ես։";
+    else if(score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է. կրկնի՛ր այն հարցերը, որոնցում սխալվել ես։";
+    else if(score >= QUESTIONS.length*0.4) msg = "Նյութը մասամբ ես յուրացրել. արժե կրկնել տեսությունը։";
     else msg = "Արժե կրկին կարդալ պարագրաֆի տեսությունը և նորից փորձել։";
     document.getElementById("finalMsg").textContent = msg;
 
@@ -213,7 +335,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       icon.className = "icon " + (state.correctFlags[i] ? "ok" : "bad");
       icon.textContent = state.correctFlags[i] ? "✓" : "✕";
       var txt = document.createElement("span");
-      txt.textContent = (i+1) + ") " + q.q + " — Ճիշտ պատասխան. " + q.options[q.correct];
+      txt.textContent = (i+1) + ") " + q.q + " Ճիշտ պատասխանը՝ " + q.options[q.correct];
       row.appendChild(icon);
       row.appendChild(txt);
       recap.appendChild(row);

@@ -101,11 +101,14 @@ details.reveal .ans{
   border-radius:9px; font-size:13.5px; line-height:1.55; color:var(--ink);
 }
 footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.6}
+#dice1,#dice2{width:auto; height:auto; padding:8px 14px; font-size:14px; flex:none}
+@media (max-width:600px){ .tabs .tab{padding:10px 4px; font-size:13px} .card{padding:14px 12px 16px} }
 </style>
 </head>
 <body>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Ո՞րն է ավելի հավանական</h1>
-<p class="lede">Ընտրիր փորձ՝ մետաղադրամների նետում կամ զառերի գցում, և տե՛ս, թե ինչպես է կառուցվում դիսկրետ պատահական մեծության բաշխման օրենքը. ո՛ր արժեքներն են հնարավոր, ինչ հավանականությամբ, և ինչպես է այս ամենը կապված §3-ի բաշխման ֆունկցիայի հետ։</p>
+<p class="lede">Ընտրի՛ր փորձը՝ մետաղադրամների կամ զառերի նետում, և տե՛ս, թե ինչպես է կազմվում դիսկրետ պատահական մեծության բաշխման օրենքը, ինչ արժեքներ է այն ընդունում և ինչ հավանականություններով, և ինչ տեսք ունի բաշխման ֆունկցիայի գրաֆիկը։</p>
 
 <div class="card">
   <h2><span class="n">1</span>Ընտրի՛ր փորձը</h2>
@@ -118,14 +121,14 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     <div class="row">
       <span class="lbl">Մետաղադրամների քանակ (n)</span>
       <div class="stepper">
-        <button id="coinMinus" type="button" aria-label="Պակասել">−</button>
+        <button id="coinMinus" type="button" aria-label="Պակասեցնել">−</button>
         <span class="val" id="coinVal">3</span>
         <button id="coinPlus" type="button" aria-label="Ավելացնել">+</button>
       </div>
     </div>
     <div class="row">
       <span class="lbl">X = զինանշանների քանակը</span>
-      <span class="badge ok" id="coinBadge">0 … n</span>
+      <span class="badge ok" id="coinBadge">0 … 3</span>
     </div>
   </div>
 
@@ -153,50 +156,52 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     <tbody><tr id="rowP"></tr></tbody>
   </table>
   <div class="sum-line">
-    <span>Ստուգում. p₁+p₂+...+pₙ =</span>
-    <span class="badge" id="sumBadge">1,000</span>
+    <span>Ստուգում. p₁ + p₂ + ... + pₙ =</span>
+    <span class="badge" id="sumBadge">1</span>
   </div>
 </div>
 
 <div class="card">
-  <h2><span class="n">3</span>Բաշխման ֆունկցիան F(x) = P(X &lt; x)</h2>
+  <h2><span class="n">3</span>Բաշխման ֆունկցիան F(x) = P(X ≤ x)</h2>
   <div class="svgwrap"><svg id="stepfn" viewBox="0 0 680 220"></svg></div>
+  <p style="font-size:13px;color:var(--ink-soft);line-height:1.5;margin:8px 0 0">Լցված կետը ցույց է տալիս F(x)-ի արժեքը թռիչքի կետում, իսկ դատարկ կետը գրաֆիկին չի պատկանում։</p>
 </div>
 
 <div class="card">
   <h2><span class="n">4</span>Հետազոտական մաս</h2>
 
   <div class="quest">
-    <p class="q">1) Մեծացրո՛ւ մետաղադրամների քանակը n-ը 1-ից մինչև 8։ Ինչպես է փոխվում դիագրամի ուրվագիծը. ավելի «սուր ցից» է դառնում, թե՞ ավելի «լայն ու հարթ»։ Ո՞ր X արժեքն է միշտ ամենահավանականը մեծ n-երի դեպքում, և ինչու՞։</p>
+    <p class="q">1) Մեծացրո՛ւ մետաղադրամների քանակը n-ը 1-ից մինչև 8։ Ինչպե՞ս է փոխվում դիագրամի տեսքը. սյունակները կենտրոնանո՞ւմ են մեկ արժեքի վրա, թե՞ դիագրամը դառնում է ավելի լայն ու հարթ։ X-ի ո՞ր արժեքն է ամենահավանականը, և ինչո՞ւ։</p>
     <textarea data-key="rv-q1" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Երբ n-ն աճում է, հավանականությունը «տարածվում» է ավելի շատ արժեքների վրա, և դիագրամն աստիճանաբար ավելի հարթ, զանգաձև տեսք է ստանում՝ կենտրոնացած n/2 արժեքի շուրջ։ n/2-ը (կամ դրան մոտակա ամբողջ թիվը) միշտ ամենահավանականն է, քանի որ ամենաշատ կոմբինացիաները («որ մետաղադրամներից քանիսն ընկան զինանշան») հենվում են հենվում են հենվում են միջին արժեքի շուրջ։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Երբ n-ն աճում է, հավանականությունը բաշխվում է ավելի շատ արժեքների միջև, և դիագրամն աստիճանաբար դառնում է ավելի հարթ ու զանգաձև։ Ամենահավանականը n/2-ն է, իսկ եթե n-ը կենտ է՝ դրան ամենամոտ երկու ամբողջ թվերը, քանի որ ամենաշատ ելքերը ստացվում են հենց միջին արժեքի մոտ։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">2) Անցի՛ր 2 զառի փորձին։ Ինչու՞ է X=7-ը ամենահավանական արժեքը, իսկ X=2-ը և X=12-ը՝ ամենաքիչ հավանական։ Օգտվի՛ր աղյուսակից՝ հաշվելով, թե քանի զույգ (առաջինի, երկրորդի ցուցանիշ) տալիս է յուրաքանչյուր գումար։</p>
+    <p class="q">2) Անցի՛ր 2 զառի փորձին։ Ինչո՞ւ է X=7-ը ամենահավանական արժեքը, իսկ X=2-ը և X=12-ը՝ ամենաքիչ հավանական։ Օգտվի՛ր աղյուսակից՝ հաշվելով, թե ցուցանիշների քանի զույգից է ստացվում յուրաքանչյուր գումարը։</p>
     <textarea data-key="rv-q2" placeholder="Գրի՛ր քո բացատրությունը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">X=7-ը ստացվում է 6 տարբեր զույգով (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), մինչդեռ X=2-ը և X=12-ը՝ ընդամենը մեկական զույգով (1+1 և 6+6)։ Ավելի շատ զույգեր՝ ավելի մեծ հավանականություն, ուստի p₇ > p₂ = p₁₂։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">X=7-ը ստացվում է 6 տարբեր զույգով (1+6, 2+5, 3+4, 4+3, 5+2, 6+1), մինչդեռ X=2-ը և X=12-ը՝ ընդամենը մեկական զույգով (1+1 և 6+6)։ Որքան շատ են զույգերը, այնքան մեծ է հավանականությունը, ուստի P(X = 7) > P(X = 2) = P(X = 12)։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">3) Ներքևի F(x) աստիճանաձև գրաֆիկից որոշի՛ր F(x)-ի արժեքը այն կետում, որտեղ x-ը հենվում է ընթացիկ փորձի X-ի միջին արժեքի վրա (օրինակ՝ 2 մետաղադրամի դեպքում՝ x=1-ում)։ Ի՞նչ հավանականություն է այն փոխանցում բառերով (P(X &lt; ...))։</p>
+    <p class="q">3) Ընտրի՛ր 2 մետաղադրամ և F(x)-ի աստիճանաձև գրաֆիկից որոշի՛ր F(1)-ը, այսինքն՝ F(x)-ի արժեքը, երբ x-ը հավասար է X-ի միջին արժեքին։ Բառերով գրի՛ր, թե ինչ հավանականություն է այն ցույց տալիս։</p>
     <textarea data-key="rv-q3" placeholder="Գրի՛ր քո պատասխանը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">F(x)-ի արժեքը այդ կետում հավասար է X-ի այն արժեքներից փոքր բոլոր արժեքների հավանականությունների գումարին։ Օրինակ՝ F(1) = P(X &lt; 1) = P(X=0), քանի որ 0-ն է միակ X-ի արժեքը, որը խիստ փոքր է 1-ից։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">F(x)-ը հավասար է X-ի՝ x-ից ոչ մեծ բոլոր արժեքների հավանականությունների գումարին։ Ուստի F(1) = P(X ≤ 1) = P(X = 0) + P(X = 1) = 0,25 + 0,5 = 0,75։ Սա հավանականությունն է, որ զինանշան կբացվի ամենաշատը մեկ անգամ։ Գրաֆիկի վրա արժեքը ցույց է տալիս լցված կետը։</div></details>
   </div>
 
   <div class="quest">
-    <p class="q">4) Քննադատական մտածողություն. մտածի՛ր երեք թիվ, որոնք կարող են ծառայել որպես ինչ-որ դիսկրետ պատահական մեծության բաշխման օրենք, բայց որոնք ԵՐԲԵՎ չեն հայտնվի այս էջի «մետաղադրամ» կամ «զառ» փորձերում։ Ստուգի՛ր, որ դրանք բավարարում են §3-ի երկու պայմաններին։</p>
+    <p class="q">4) Քննադատական մտածողություն. ընտրի՛ր երեք թիվ, որոնք կարող են լինել դիսկրետ պատահական մեծության բաշխման օրենք, բայց երբեք չեն ստացվի այս էջի մետաղադրամների կամ զառերի փորձերում։ Ստուգի՛ր, որ դրանք բավարարում են §3-ի երկու պայմաններին։</p>
     <textarea data-key="rv-q4" placeholder="Գրի՛ր քո օրինակը և ստուգումը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Ցանկացած երեք ոչ-բացասական թիվ, որոնց գումարը 1 է, պիտանի են. օրինակ՝ 0,1; 0,1; 0,8 (խիստ ոչ-համասեռ բաշխում, ի տարբերություն մետաղադրամների ու զառերի համեմատաբար համաչափ պատկերից)։ Երկու պայմանը՝ pᵢ ≥ 0 բոլորի համար, և գումարը = 1, ահա ստուգումն է։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Պիտանի են ցանկացած երեք ոչ բացասական թվեր, որոնց գումարը 1 է, օրինակ՝ 0,1; 0,1; 0,8։ Այստեղ հավանականությունները շատ անհավասար են, իսկ այս էջի երկու փորձերում էլ դիագրամը համաչափ է։ Ստուգում. բոլոր թվերը ոչ բացասական են, և 0,1 + 0,1 + 0,8 = 1։</div></details>
   </div>
 </div>
 
-<footer>Փոքրիկ ինտերակտիվ գործիք՝ §3-ի («Դիսկրետ պատահական մեծություններ») ուսումնասիրության համար։</footer>
+<footer>Դինամիկ մոդել · Գլուխ 5 · §3. Դիսկրետ պատահական մեծություններ</footer>
 
 <script>
 (function(){
   "use strict";
 
+  var K = window.innerWidth < 600 ? 1.55 : 1;   // հեռախոսի վրա նկարի գրությունները խոշորացվում են
   var state = { mode: "coins", n: 3, dice: 1 };
 
   function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
@@ -204,6 +209,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     d = d===undefined ? 3 : d;
     var r = Math.round(x*Math.pow(10,d))/Math.pow(10,d);
     var s = r.toFixed(d);
+    if(d) s = s.replace(/\.?0+$/, "");
     return s.replace(".", ",");
   }
   function binom(n,k){
@@ -227,7 +233,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
         var freq = {2:1,3:2,4:3,5:4,6:5,7:6,8:5,9:4,10:3,11:2,12:1};
         var xs2=[], ps2=[], c2=[];
         for(var v=2; v<=12; v++){ xs2.push(v); c2.push(freq[v]); ps2.push(freq[v]/36); }
-        return { xs:xs2, ps:ps2, counts:c2, denom:36, title:"X = երկու զառերի գումարը" };
+        return { xs:xs2, ps:ps2, counts:c2, denom:36, title:"X = երկու զառի ցուցանիշների գումարը" };
       }
     }
   }
@@ -244,7 +250,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
   function drawBars(m){
     var svg = document.getElementById("bars");
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    var W=680, H=280, padL=40, padR=16, padT=20, padB=46;
+    var W=680, H=280, padL=K>1?6:40, padR=K>1?6:16, padT=20*K, padB=46*K;
     var plotW = W-padL-padR, plotH = H-padT-padB;
     var n = m.xs.length;
     var maxP = Math.max.apply(null, m.ps);
@@ -260,16 +266,16 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       var h = (m.ps[i]/maxP) * (plotH-10);
       var y = H-padB-h;
       svg.appendChild(svgEl("rect", {x:x, y:y, width:bw, height:h, rx:5, fill:accent, "fill-opacity":0.85}));
-      svg.appendChild(svgEl("text", {x:x+bw/2, y:y-7, "text-anchor":"middle", "font-size":12, fill:ink, "font-weight":700}, )).textContent = fmt(m.ps[i],3);
-      svg.appendChild(svgEl("text", {x:x+bw/2, y:H-padB+18, "text-anchor":"middle", "font-size":13, fill:inkSoft, "font-weight":600})).textContent = m.xs[i];
+      svg.appendChild(svgEl("text", {x:x+bw/2, y:y-7, "text-anchor":"middle", "font-size":12*(n>7 ? Math.min(K,1.25) : K), fill:ink, "font-weight":700})).textContent = fmt(m.ps[i],3);
+      svg.appendChild(svgEl("text", {x:x+bw/2, y:H-padB+17*K, "text-anchor":"middle", "font-size":13*K, fill:inkSoft, "font-weight":600})).textContent = m.xs[i];
     }
-    svg.appendChild(svgEl("text", {x:W/2, y:H-6, "text-anchor":"middle", "font-size":12.5, fill:inkSoft})).textContent = m.title;
+    svg.appendChild(svgEl("text", {x:W/2, y:H-6, "text-anchor":"middle", "font-size":12.5*K, fill:inkSoft})).textContent = m.title;
   }
 
   function drawStep(m){
     var svg = document.getElementById("stepfn");
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    var W=680, H=220, padL=40, padR=16, padT=18, padB=34;
+    var W=680, H=220, padL=40*K, padR=16, padT=18, padB=36*K;
     var plotW=W-padL-padR, plotH=H-padT-padB;
     var xs=m.xs, n=xs.length;
     var xmin = xs[0]-1, xmax = xs[n-1]+1;
@@ -282,7 +288,7 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     [0,0.5,1].forEach(function(p){
       var y = yScale(p);
       svg.appendChild(svgEl("line", {x1:padL, y1:y, x2:W-padR, y2:y, stroke:line, "stroke-width":1, "stroke-dasharray":"3,4"}));
-      svg.appendChild(svgEl("text", {x:padL-8, y:y+4, "text-anchor":"end", "font-size":11, fill:inkSoft})).textContent = fmt(p,1);
+      svg.appendChild(svgEl("text", {x:padL-8, y:y+4, "text-anchor":"end", "font-size":11*K, fill:inkSoft})).textContent = fmt(p,1);
     });
 
     var cum = 0;
@@ -294,23 +300,21 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
     }
     pts.push([xmax, cum]);
 
-    var d = "";
-    for(var j=0;j<pts.length;j++){
-      var px = xScale(pts[j][0]), py = yScale(pts[j][1]);
-      d += (j===0 ? "M" : "L") + px.toFixed(1) + "," + py.toFixed(1) + " ";
+    for(var q=0;q+1<pts.length;q++){      // հորիզոնական մասերը՝ հոծ, թռիչքները՝ կետագիծ
+      var jump = q % 2 === 1;
+      svg.appendChild(svgEl("line", {x1:xScale(pts[q][0]), y1:yScale(pts[q][1]), x2:xScale(pts[q+1][0]), y2:yScale(pts[q+1][1]), stroke:accent2, "stroke-width":jump?1:2.5, "stroke-dasharray":jump?"3,4":"none"}));
     }
-    svg.appendChild(svgEl("path", {d:d, fill:"none", stroke:accent2, "stroke-width":2.5, "stroke-linejoin":"round"}));
 
     cum = 0;
     for(var k=0;k<n;k++){
       var jx = xScale(xs[k]), jyBefore = yScale(cum);
-      svg.appendChild(svgEl("circle", {cx:jx, cy:jyBefore, r:3.5, fill: cssVar("--surface"), stroke:accent2, "stroke-width":2}));
+      svg.appendChild(svgEl("circle", {cx:jx, cy:jyBefore, r:3.5*K, fill: cssVar("--surface"), stroke:accent2, "stroke-width":2}));
       cum += m.ps[k];
       var jyAfter = yScale(cum);
-      svg.appendChild(svgEl("circle", {cx:jx, cy:jyAfter, r:3.5, fill:accent2}));
-      svg.appendChild(svgEl("text", {x:jx, y:H-padB+16, "text-anchor":"middle", "font-size":11, fill:inkSoft})).textContent = xs[k];
+      svg.appendChild(svgEl("circle", {cx:jx, cy:jyAfter, r:3.5*K, fill:accent2}));
+      svg.appendChild(svgEl("text", {x:jx, y:H-padB+16*K, "text-anchor":"middle", "font-size":11*K, fill:inkSoft})).textContent = xs[k];
     }
-    svg.appendChild(svgEl("text", {x:(padL+W-padR)/2, y:H-6, "text-anchor":"middle", "font-size":12, fill:inkSoft})).textContent = "x";
+    svg.appendChild(svgEl("text", {x:(padL+W-padR)/2, y:H-6, "text-anchor":"middle", "font-size":12*K, fill:inkSoft})).textContent = "x";
   }
 
   function drawTable(m){
@@ -322,6 +326,13 @@ footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26
       var tdX = document.createElement("td"); tdX.className="xcell"; tdX.textContent = m.xs[i];
       var tdP = document.createElement("td"); tdP.textContent = fmt(m.ps[i],3) + (m.counts? " ("+m.counts[i]+"/"+m.denom+")" : "");
       rowX.appendChild(tdX); rowP.appendChild(tdP);
+    }
+    if(K>1){                              // հեռախոսի վրա աղյուսակը դառնում է երկսյունակ
+      var hd = document.querySelector("#distTable thead"), bd = document.querySelector("#distTable tbody");
+      document.querySelectorAll("#distTable .vrow").forEach(function(t){ t.remove(); });
+      rowX.hidden = true; rowP.hidden = true;
+      var h = document.createElement("tr"); h.className = "vrow"; h.innerHTML = "<th>X</th><th>P</th>"; hd.appendChild(h);
+      m.xs.forEach(function(x,i){ var t = document.createElement("tr"); t.className = "vrow"; t.innerHTML = "<td class='xcell'>" + x + "</td><td>" + fmt(m.ps[i],3) + " (" + m.counts[i] + "/" + m.denom + ")</td>"; bd.appendChild(t); });
     }
     var sum = m.ps.reduce(function(a,b){return a+b;}, 0);
     var sb = document.getElementById("sumBadge");

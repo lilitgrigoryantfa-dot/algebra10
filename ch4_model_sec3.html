@@ -25,27 +25,33 @@ input[type=range]{width:100%; accent-color:var(--purple);}
 .pill{background:var(--lav); border-radius:10px; padding:8px 14px; font-size:14px; min-width:120px; text-align:center;}
 .pill b{display:block; font-size:18px; color:var(--purple); margin-top:2px;}
 svg text{font-family:Arial, sans-serif;}
-.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-right:4px solid var(--teal);}
+.note{background:var(--callout-bg); border-radius:10px; padding:12px 14px; font-size:13.5px; color:var(--ink-soft); margin-top:14px; border-left:4px solid var(--teal);}
 .investigate{background:#fff; border:1.5px solid var(--purple); border-radius:10px; padding:12px 14px; margin-top:14px;}
 .investigate h3{margin:0 0 8px; font-size:14.5px; color:var(--purple);}
-.investigate ol{margin:0; padding-right:18px; padding-left:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
+.investigate ol{margin:0; padding-left:22px; padding-right:0; font-size:13.5px; color:var(--ink-soft); line-height:1.6;}
 .investigate li{margin-bottom:4px;}
 .tabs{display:flex; gap:8px; margin-bottom:12px;}
 .tab{padding:7px 14px; border-radius:8px; font-size:13.5px; font-weight:bold; cursor:pointer; border:1.5px solid var(--line); color:var(--ink-soft); background:#fff;}
 .tab.active{border-color:var(--purple); color:var(--purple); background:var(--lav);}
+svg{display:block; height:auto;}
+@media (max-width:600px){
+  .card{padding:12px 10px;}
+  #graphSvg text{font-size:21px;}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Դինամիկ մոդել — §3</h1>
-<p class="subtitle">Թվի արկսինուսը և արկկոսինուսը՝ որպես սահմանափակված հակադարձ ֆունկցիա</p>
+<p class="subtitle">Թվի արկսինուսը և արկկոսինուսը միավոր շրջանագծի և գրաֆիկի վրա</p>
 <div class="layout">
   <div class="card col-circle">
     <div class="tabs">
       <div class="tab active" id="tabAsin">arcsin a</div>
       <div class="tab" id="tabAcos">arccos a</div>
     </div>
-    <svg id="circleSvg" viewBox="0 0 320 320" width="100%" height="320"></svg>
+    <svg id="circleSvg" viewBox="0 0 320 320" width="100%"></svg>
     <div class="controls">
       <label>a &mdash; <span id="aLabel">0,5</span></label>
       <input type="range" id="aSlider" min="-100" max="100" step="1" value="50">
@@ -56,17 +62,17 @@ svg text{font-family:Arial, sans-serif;}
     </div>
   </div>
   <div class="card col-graph">
-    <svg id="graphSvg" viewBox="0 0 560 320" width="100%" height="320"></svg>
-    <div class="note">Գրաֆիկը ցույց է տալիս sin x-ի (կամ cos x-ի) միայն սահմանափակված հատվածը, որի վրա ֆունկցիան հակադարձելի է: Հորիզոնական գիծը y = a է, և նրա հատման կետը կորի հետ տալիս է arcsin a-ն (կամ arccos a-ն):</div>
+    <svg id="graphSvg" viewBox="0 0 560 320" width="100%"></svg>
+    <div class="note">Գրաֆիկը պատկերված է միայն այն հատվածում, որում sin x-ը (կամ cos x-ը) հակադարձելի է։ Հորիզոնական ուղիղը y = a-ն է։ Կորի հետ նրա հատման կետի x կոորդինատը arcsin a-ն է (կամ arccos a-ն)։</div>
   </div>
 </div>
 <div class="investigate">
   <h3>🔍 Հետազոտի՛ր ինքդ</h3>
   <ol>
-    <li>Շարժիր a-ի սահիկը մինչև a = 1: Ինչի՞ է հավասար arcsin(1): Իսկ a = −1-ի դեպքում:</li>
-    <li>a = 0,5-ի դեպքում գրիր arcsin(0,5)-ի և arccos(0,5)-ի արժեքները: Ի՞նչ գումար են կազմում: Փորձիր նաև a-ի այլ արժեքներով. արդյո՞ք գումարը միշտ նույնն է:</li>
-    <li>Փորձիր բացասական a-երով (օրինակ՝ a = −0,7) և° arcsin, և° arccos ներդիրներում: Ինչպե՞ս է փոխվում կետի դիրքը շրջանագծի վրա:</li>
-    <li>Գտիր a-ի այնպիսի արժեք, որի դեպքում arcsin a = 0: Իսկ ո՞ր a-ի դեպքում arccos a = 0:</li>
+    <li>Շարժի՛ր a-ի սողնակը մինչև a = 1։ Ինչի՞ է հավասար arcsin(1)։ Իսկ a = −1-ի դեպքում։</li>
+    <li>a = 0,5-ի դեպքում գրի՛ր arcsin(0,5)-ի և arccos(0,5)-ի արժեքները։ Ի՞նչ գումար են կազմում։ Փորձի՛ր նաև a-ի այլ արժեքներով. արդյո՞ք գումարը միշտ նույնն է։</li>
+    <li>Փորձի՛ր բացասական a-երով (օրինակ՝ a = −0,7) և՛ arcsin, և՛ arccos ներդիրներում։ Ինչպե՞ս է փոխվում կետի դիրքը շրջանագծի վրա։</li>
+    <li>Գտի՛ր a-ի այնպիսի արժեք, որի դեպքում arcsin a = 0։ Իսկ ո՞ր a-ի դեպքում arccos a = 0։</li>
   </ol>
 </div>
 </div>
@@ -90,7 +96,7 @@ function buildCircleStatic(){
   if (mode==='asin'){
     d = 'M ' + (CX) + ' ' + (CY-R) + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX) + ' ' + (CY+R);
   } else {
-    d = 'M ' + (CX+R) + ' ' + (CY) + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX-R) + ' ' + (CY);
+    d = 'M ' + (CX+R) + ' ' + (CY) + ' A ' + R + ' ' + R + ' 0 0 0 ' + (CX-R) + ' ' + (CY);
   }
   circleSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#3A3878','stroke-width':3}));
 }
@@ -118,11 +124,11 @@ function buildGraphStatic(){
   graphSvg.appendChild(el('line',{x1:GX0,y1:GY0,x2:GX0+GW,y2:GY0, stroke:'#CFCBE0','stroke-width':1}));
   graphSvg.appendChild(el('line',{x1:GX0,y1:20,x2:GX0,y2:300, stroke:'#CFCBE0','stroke-width':1}));
   if (mode==='asin'){
-    const ticks=[[-Math.PI/2,'-π/2'],[0,'0'],[Math.PI/2,'π/2']];
+    const ticks=[[-Math.PI/2,'−π/2'],[0,'0'],[Math.PI/2,'π/2']];
     ticks.forEach(function(pair){
       const px=xToPixAsin(pair[0]);
       graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
-      const txt=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); txt.textContent=pair[1];
+      const txt=el('text',{'text-anchor':'middle',x:px,y:GY0+24,'font-size':12, fill:'#55525F'}); txt.textContent=pair[1];
       graphSvg.appendChild(txt);
     });
     let d='';
@@ -132,14 +138,14 @@ function buildGraphStatic(){
       d+=(i===0?'M':'L')+px.toFixed(1)+','+py.toFixed(1)+' ';
     }
     graphSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#1F6E63','stroke-width':2.5}));
-    const lbl=el('text',{x:GX0+GW-70,y:GY0-GH+2,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = sin x';
+    const lbl=el('text',{x:GX0+12,y:40,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = sin x';
     graphSvg.appendChild(lbl);
   } else {
     const ticks=[[0,'0'],[Math.PI/2,'π/2'],[Math.PI,'π']];
     ticks.forEach(function(pair){
       const px=xToPixAcos(pair[0]);
       graphSvg.appendChild(el('line',{x1:px,y1:GY0-4,x2:px,y2:GY0+4, stroke:'#9A96AE','stroke-width':1}));
-      const txt=el('text',{x:px-10,y:GY0+20,'font-size':12, fill:'#55525F'}); txt.textContent=pair[1];
+      const txt=el('text',{'text-anchor':'middle',x:px,y:GY0+24,'font-size':12, fill:'#55525F'}); txt.textContent=pair[1];
       graphSvg.appendChild(txt);
     });
     let d='';
@@ -149,7 +155,7 @@ function buildGraphStatic(){
       d+=(i===0?'M':'L')+px.toFixed(1)+','+py.toFixed(1)+' ';
     }
     graphSvg.appendChild(el('path',{d:d, fill:'none', stroke:'#1F6E63','stroke-width':2.5}));
-    const lbl=el('text',{x:GX0+GW-70,y:GY0-GH+2,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = cos x';
+    const lbl=el('text',{x:GX0+GW-90,y:40,'font-size':13,fill:'#1F6E63','font-weight':'bold'}); lbl.textContent='y = cos x';
     graphSvg.appendChild(lbl);
   }
 }
@@ -166,11 +172,11 @@ const acosVal=document.getElementById('acosVal');
 const pillAsin=document.getElementById('pillAsin');
 const pillAcos=document.getElementById('pillAcos');
 
-function fmt(n){ return (Math.round(n*1000)/1000).toString(); }
+function fmt(n){ return (Math.round(n*1000)/1000 || 0).toString().replace('.', ',').replace('-', '−'); }
 
 function update(){
   const a = parseFloat(slider.value)/100;
-  aLabel.textContent = fmt(a).replace('.', ',');
+  aLabel.textContent = fmt(a);
   const angAsin = Math.asin(a);
   const angAcos = Math.acos(a);
   asinVal.textContent = fmt(angAsin);
@@ -183,10 +189,9 @@ function update(){
     radiusLine.setAttribute('x1',CX); radiusLine.setAttribute('y1',CY);
     radiusLine.setAttribute('x2',cx); radiusLine.setAttribute('y2',cy);
     pointDot.setAttribute('cx',cx); pointDot.setAttribute('cy',cy);
-    hLine.setAttribute('x1',20); hLine.setAttribute('x2',cx);
-    hLine.setAttribute('y1',cy); hLine.setAttribute('y2',cy);
-    vLine.setAttribute('x1',cx); vLine.setAttribute('x2',cx);
-    vLine.setAttribute('y1',cy); vLine.setAttribute('y2',300);
+    hLine.setAttribute('x1',20); hLine.setAttribute('x2',300);
+    hLine.setAttribute('y1',cy); hLine.setAttribute('y2',cy); hLine.setAttribute('visibility','visible');
+    vLine.setAttribute('visibility','hidden');              // arcsin-ի դեպքում a-ն կետի y կոորդինատն է
 
     const gx = xToPixAsin(angAsin);
     const gy = GY0 - a*GH;
@@ -200,10 +205,9 @@ function update(){
     radiusLine.setAttribute('x1',CX); radiusLine.setAttribute('y1',CY);
     radiusLine.setAttribute('x2',cx); radiusLine.setAttribute('y2',cy);
     pointDot.setAttribute('cx',cx); pointDot.setAttribute('cy',cy);
-    hLine.setAttribute('x1',20); hLine.setAttribute('x2',cx);
-    hLine.setAttribute('y1',CY - a*R); hLine.setAttribute('y2',CY - a*R);
+    hLine.setAttribute('visibility','hidden');              // arccos-ի դեպքում a-ն կետի x կոորդինատն է
     vLine.setAttribute('x1',cx); vLine.setAttribute('x2',cx);
-    vLine.setAttribute('y1',cy); vLine.setAttribute('y2',300);
+    vLine.setAttribute('y1',20); vLine.setAttribute('y2',300); vLine.setAttribute('visibility','visible');
 
     const gx = xToPixAcos(angAcos);
     const gy = GY0 - a*GH;
