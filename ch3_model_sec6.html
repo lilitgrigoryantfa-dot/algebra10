@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Սահմանափակություն, մեծագույն և փոքրագույն արժեքներ</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի սահմանափակության, մեծագույն և փոքրագույն արժեքների ուսումնասիրության համար">
+<meta name="description" content="Դինամիկ մոդել՝ ֆունկցիայի սահմանափակության, մեծագույն և փոքրագույն արժեքների ուսումնասիրության համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@
   }
   .badge.yes{ border-color:var(--teal); }
   .badge.no{ border-color:var(--pink); }
-  .badge .lab{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px; }
+  .badge .lab{ font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--ink-soft); margin-bottom:4px; }
   .badge .verdict{ font-family:'Sora',sans-serif; font-weight:700; font-size:15px; }
   .badge.yes .verdict{ color:var(--teal); }
   .badge.no .verdict{ color:var(--pink); }
@@ -93,7 +93,7 @@
     margin-bottom:16px; padding:12px; border-radius:12px; background:var(--bg);
   }
   .readout .box{ text-align:center; padding:8px 14px; border-radius:10px; background:var(--surface); border:1.5px solid var(--line); }
-  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); letter-spacing:.05em; margin-bottom:3px; }
   .readout .box .val{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; color:var(--pink); }
 
   .hint-btn{
@@ -116,8 +116,9 @@
 </head>
 <body>
 
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Սահմանափակություն, մեծագույն և փոքրագույն արժեքներ</h1>
-<p class="subtitle">Ընտրիր ֆունկցիա և տեղափոխիր սողնակը՝ տեսնելու, թե արդյոք ֆունկցիան սահմանափակ է վերևից և/կամ ներքևից, և արդյոք այն ունի ամենամեծ կամ ամենափոքր արժեք։</p>
+<p class="subtitle">Ընտրի՛ր ֆունկցիա և տեղափոխի՛ր սողնակը՝ տեսնելու, թե արդյոք ֆունկցիան սահմանափակ է վերևից կամ ներքևից, և արդյոք այն ունի մեծագույն կամ փոքրագույն արժեք։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -126,7 +127,7 @@
     <canvas id="graph" width="640" height="640"></canvas>
     <div class="legend">
       <span><i class="swatch" style="background:var(--teal)"></i>f(x) գրաֆիկը</span>
-      <span><i class="swatch" style="background:var(--purple); opacity:.7" ></i>մեծագույն/փոքրագույն սահման</span>
+      <span><i class="swatch" style="background:var(--purple); opacity:.7" ></i>վերևից կամ ներքևից սահմանափակող ուղիղ</span>
       <span><i class="dot" style="background:var(--pink)"></i>ընթացիկ կետը</span>
     </div>
   </div>
@@ -174,6 +175,9 @@
 <footer>Ֆունկցիան սահմանափակ է, եթե և՛ վերևից, և՛ ներքևից սահմանափակ է. այս դեպքում նրա բոլոր արժեքները գտնվում են ինչ-որ երկու թվերի միջև։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -186,7 +190,7 @@
       viewR: 9,
       above: false,
       below: true, belowVal: -1, belowAttained: true, belowAt: "x = 0",
-      hint: "x² ≥ 0 ցանկացած x-ի համար, ուստի x² − 1 ≥ −1. ֆունկցիան երբեք չի իջնում −1-ից ցածր (ներքևից սահմանափակ է, նվազագույնը −1 է)։ Սակայն x-ը մեծացնելիս y-ը անսահմանափակ աճում է, ուստի վերևից սահմանափակ չէ։"
+      hint: "x² ≥ 0 ցանկացած x-ի համար, ուստի x² − 1 ≥ −1. ֆունկցիան երբեք չի իջնում −1-ից ցածր (ներքևից սահմանափակ է, փոքրագույն արժեքը −1 է)։ Սակայն x-ը մեծացնելիս y-ը անսահմանափակ աճում է, ուստի վերևից սահմանափակ չէ։"
     },
     {
       name: "y = −x² + 5",
@@ -196,7 +200,7 @@
       viewR: 9,
       above: true, aboveVal: 5, aboveAttained: true, aboveAt: "x = 0",
       below: false,
-      hint: "−x² ≤ 0 ցանկացած x-ի համար, ուստի −x² + 5 ≤ 5. ֆունկցիան երբեք չի բարձրանում 5-ից վեր (վերևից սահմանափակ է, ամենամեծ արժեքը 5 է)։ Սակայն |x|-ը մեծացնելիս y-ն անսահմանափակ նվազում է, ուստի ներքևից սահմանափակ չէ։"
+      hint: "−x² ≤ 0 ցանկացած x-ի համար, ուստի −x² + 5 ≤ 5. ֆունկցիան երբեք չի բարձրանում 5-ից վեր (վերևից սահմանափակ է, մեծագույն արժեքը 5 է)։ Սակայն |x|-ը մեծացնելիս y-ն անսահմանափակ նվազում է, ուստի ներքևից սահմանափակ չէ։"
     },
     {
       name: "y = sin x",
@@ -206,7 +210,7 @@
       viewR: 9,
       above: true, aboveVal: 1, aboveAttained: true, aboveAt: "x = π/2 + 2πk",
       below: true, belowVal: -1, belowAttained: true, belowAt: "x = −π/2 + 2πk",
-      hint: "sin x-ի արժեքների տիրույթը [−1; 1] է. ֆունկցիան երբեք չի դուրս գալիս այս միջակայքից, ուստի և՛ վերևից, և՛ ներքևից սահմանափակ է։ Քանի որ ունի և՛ ամենամեծ (1), և՛ ամենափոքր (−1) արժեք, ֆունկցիան ամբողջությամբ սահմանափակ է։"
+      hint: "sin x-ի արժեքների բազմությունը [−1; 1] է. ֆունկցիան երբեք չի դուրս գալիս այս միջակայքից, ուստի և՛ վերևից, և՛ ներքևից սահմանափակ է։ Քանի որ ունի և՛ մեծագույն (1), և՛ փոքրագույն (−1) արժեք, ֆունկցիան սահմանափակ է։"
     },
     {
       name: "y = x³",
@@ -216,7 +220,7 @@
       viewR: 9,
       above: false,
       below: false,
-      hint: "Երբ x → +∞, x³ → +∞, իսկ երբ x → −∞, x³ → −∞. ֆունկցիան անսահմանափակ աճում և նվազում է երկու ուղղություններով, ուստի ո՛չ վերևից, ո՛չ ներքևից սահմանափակ չէ։"
+      hint: "Երբ x-ը անսահմանափակ մեծանում է, x³-ը անսահմանափակ աճում է, իսկ երբ x-ը անսահմանափակ փոքրանում է, x³-ը անսահմանափակ նվազում է, ուստի ֆունկցիան ո՛չ վերևից է սահմանափակ, ո՛չ ներքևից։"
     },
     {
       name: "y = 1/(x² + 1)",
@@ -226,7 +230,7 @@
       viewR: 6,
       above: true, aboveVal: 1, aboveAttained: true, aboveAt: "x = 0",
       below: true, belowVal: 0, belowAttained: false, belowAt: "x → ±∞ (երբեք չի հասնում 0-ի)",
-      hint: "Քանի որ x² + 1 ≥ 1, ապա 0 < 1/(x² + 1) ≤ 1. ֆունկցիան երբեք բացասական չէ (ներքևից սահմանափակ է 0-ով), բայց երբեք էլ չի հավասարվում 0-ի, ուստի նվազագույն արժեք գոյություն չունի (միայն ինֆիմում է)։ Վերևից սահմանափակ է 1-ով, և այս արժեքը իրապես ընդունվում է x = 0-ում։"
+      hint: "Քանի որ x² + 1 ≥ 1, ապա 0 < 1/(x² + 1) ≤ 1. ֆունկցիան երբեք բացասական չէ (ներքևից սահմանափակ է 0-ով), բայց երբեք էլ չի հավասարվում 0-ի, ուստի փոքրագույն արժեք չունի։ Վերևից սահմանափակ է 1-ով, և այս արժեքն ընդունում է x = 0-ում։"
     }
   ];
 
@@ -244,7 +248,7 @@
     const b = document.createElement('button');
     b.className = 'tab' + (i === 0 ? ' active' : '');
     b.textContent = p.name;
-    b.addEventListener('click', () => { current = i; x0Frac = 0.5; render(); });
+    b.addEventListener('click', () => { current = i; x0Frac = 0.5; slider.value = 0.5; render(); });
     tabsEl.appendChild(b);
   });
 
@@ -297,9 +301,9 @@
     for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
       if (v === 0) continue;
       let [xn] = worldToCanvas(v, 0, R, W, H);
-      ctx.fillText(String(v), xn-6, oy+16);
+      ctx.fillText(N(v, 0), xn-6, oy+16);
       let [,ym] = worldToCanvas(0, v, R, W, H);
-      ctx.fillText(String(v), ox+6, ym+4);
+      ctx.fillText(N(v, 0), ox+6, ym+4);
     }
     ctx.restore();
   }
@@ -345,15 +349,15 @@
     badge.classList.toggle('no', !bounded);
     if (bounded){
       verdict.textContent = 'Այո';
-      const label = kind === 'above' ? 'Ամենամեծ' : 'Ամենափոքր';
+      const label = kind === 'above' ? 'Մեծագույն' : 'Փոքրագույն';
       if (attained){
-        detail.textContent = `${label} արժեքը ${val} է (${at})`;
+        detail.textContent = `${label} արժեքը ${N(val, 2)} է (${at})`;
       } else {
-        detail.textContent = `Սահմանն է ${val}, բայց երբեք չի ընդունվում (${at})`;
+        detail.textContent = `Արժեքները միշտ մեծ են ${N(val, 2)}-ից, բայց փոքրագույն արժեք չկա`;
       }
     } else {
       verdict.textContent = 'Ոչ';
-      detail.textContent = kind === 'above' ? 'x-ը մեծացնելիս y-ն անսահմանափակ աճում է' : 'x-ը փոփոխելիս y-ն անսահմանափակ նվազում է';
+      detail.textContent = kind === 'above' ? 'y-ն կարող է լինել ցանկացած թվից մեծ' : 'y-ն կարող է լինել ցանկացած թվից փոքր';
     }
   }
 
@@ -383,9 +387,9 @@
     const x0 = pxMin + (pxMax - pxMin) * x0Frac;
     const y0 = p.f(x0);
 
-    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
-    document.getElementById('xval').textContent = x0.toFixed(2);
-    document.getElementById('yval').textContent = y0.toFixed(2);
+    document.getElementById('x0valLabel').textContent = N(x0, 2);
+    document.getElementById('xval').textContent = N(x0, 2);
+    document.getElementById('yval').textContent = N(y0, 2);
 
     if (Math.abs(y0) <= R * 1.4){
       const [ax, ay] = worldToCanvas(x0, y0, R, W, H);

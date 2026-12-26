@@ -45,7 +45,7 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Զույգ/կենտ և պարբերականության նույնությունները</h1>
-<p class="sub">Ընտրե՛ք նույնությունը և շարժե՛ք α-ի սահիչը (նաև բացասական)՝ ստուգելու համար այն ցանկացած անկյան համար։</p>
+<p class="sub">Ընտրի՛ր նույնությունը և շարժի՛ր α-ի սահիչը (նաև բացասական)՝ ստուգելու համար այն ցանկացած անկյան համար։</p>
 
 <div class="card">
   <div class="btnrow" id="idRow"></div>
@@ -58,12 +58,17 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 
 <div class="card">
   <div class="formula" id="formulaLine">sin(−α) = −sin α (կենտ ֆունկցիա)</div>
-  <div class="num" id="leftLine">sin(−35°) = −0.574</div>
-  <div class="num" id="rightLine">−sin(35°) = −0.574</div>
+  <div class="num" id="leftLine">sin(−35°) ≈ −0,574</div>
+  <div class="num" id="rightLine">−sin(35°) ≈ −0,574</div>
   <div class="check" id="checkLine">✓ Համընկնում է</div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 const fm=n=>(n<0?'−':'')+Math.abs(n);
 const aSlider = document.getElementById('aSlider');
@@ -85,26 +90,26 @@ function update(){
   if(curId.key==='odd_sin'){
     formula = 'sin(−α) = −sin α (կենտ ֆունկցիա)';
     const left = Math.sin(-rad), right = -s;
-    leftStr = `sin(${fm(-a)}°) = ${left.toFixed(3)}`;
-    rightStr = `−sin(${fm(a)}°) = ${right.toFixed(3)}`;
+    leftStr = `sin(${fm(-a)}°) ${Eq(left)}`;
+    rightStr = `−sin(${fm(a)}°) ${Eq(right)}`;
     ok = Math.abs(left-right)<1e-6;
   } else if(curId.key==='even_cos'){
     formula = 'cos(−α) = cos α (զույգ ֆունկցիա)';
     const left = Math.cos(-rad), right = c;
-    leftStr = `cos(${fm(-a)}°) = ${left.toFixed(3)}`;
-    rightStr = `cos(${fm(a)}°) = ${right.toFixed(3)}`;
+    leftStr = `cos(${fm(-a)}°) ${Eq(left)}`;
+    rightStr = `cos(${fm(a)}°) ${Eq(right)}`;
     ok = Math.abs(left-right)<1e-6;
   } else if(curId.key==='half_sq'){
     formula = 'sin²α = (1 − cos 2α) / 2';
     const left = s*s, right = (1-Math.cos(2*rad))/2;
-    leftStr = `sin²(${fm(a)}°) = ${left.toFixed(3)}`;
-    rightStr = `(1 − cos(${fm(2*a)}°)) / 2 = ${right.toFixed(3)}`;
+    leftStr = `sin²(${fm(a)}°) ${Eq(left)}`;
+    rightStr = `(1 − cos(${fm(2*a)}°)) / 2 ${Eq(right)}`;
     ok = Math.abs(left-right)<1e-6;
   } else {
     formula = 'sin(α + 360°) = sin α (պարբերականություն)';
     const left = Math.sin(rad + 2*Math.PI), right = s;
-    leftStr = `sin(${fm(a+360)}°) = ${left.toFixed(3)}`;
-    rightStr = `sin(${fm(a)}°) = ${right.toFixed(3)}`;
+    leftStr = `sin(${fm(a+360)}°) ${Eq(left)}`;
+    rightStr = `sin(${fm(a)}°) ${Eq(right)}`;
     ok = Math.abs(left-right)<1e-6;
   }
   document.getElementById('formulaLine').textContent = formula;
@@ -130,6 +135,6 @@ aSlider.addEventListener('input', update);
 update();
 
 </script>
-<footer>Գլուխ 2 · §10 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §10 · Դինամիկ մոդել</footer>
 </body>
 </html>

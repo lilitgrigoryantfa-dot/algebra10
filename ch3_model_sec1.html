@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Թվային ֆունկցիա</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի՝ որպես համապատասխանության կանոնի, և նրա որոշման ու արժեքների տիրույթների ուսումնասիրության համար">
+<meta name="description" content="Դինամիկ մոդել՝ ֆունկցիայի՝ որպես համապատասխանության կանոնի, և նրա որոշման տիրույթի և արժեքների բազմության ուսումնասիրության համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -69,7 +73,7 @@
   .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); margin-bottom:14px; }
 
   .field-title{
-    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    font-size:11px; font-weight:700; letter-spacing:.06em;
     color:var(--ink-soft); margin:0 0 10px;
   }
 
@@ -86,7 +90,7 @@
     flex:1 1 auto; text-align:center; padding:10px 6px; border-radius:10px;
     background:var(--surface); border:1.5px solid var(--line);
   }
-  .machine .box .lab{ font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .machine .box .lab{ font-size:10.5px; color:var(--ink-soft); letter-spacing:.05em; margin-bottom:3px; }
   .machine .box .val{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
   .machine .box.x .val{ color:var(--teal); }
   .machine .box.y .val{ color:var(--pink); }
@@ -166,8 +170,9 @@
   .step-fields label{ display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; }
 </style>
 
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Թվային ֆունկցիա</h1>
-<p class="subtitle">Ընտրիր ֆունկցիա և տեղափոխիր սողնակը՝ տեսնելու, թե ինչպես է x արժեքին համապատասխանեցվում ուղիղ մեկ y արժեք։ Հատուկ ուշադրություն դարձրու այն կետերին, որտեղ ֆունկցիան որոշված չէ։</p>
+<p class="subtitle">Ընտրի՛ր ֆունկցիա և տեղափոխի՛ր սողնակը՝ տեսնելու, թե ինչպես է x արժեքին համապատասխանեցվում ուղիղ մեկ y արժեք։ Հատուկ ուշադրություն դարձրո՛ւ այն կետերին, որտեղ ֆունկցիան որոշված չէ։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -213,7 +218,7 @@
       </button>
       <div class="hint-panel" id="hintPanel" hidden>
         <ul>
-          <li>Ֆունկցիան այնպիսի համապատասխանություն է, որ որոշման տիրույթի <b>յուրաքանչյուր x</b>-ի կցում է <b>ուղիղ մեկ</b> y = f(x) արժեք։</li>
+          <li>Ֆունկցիան այնպիսի համապատասխանություն է, որ որոշման տիրույթի <b>յուրաքանչյուր x</b>-ի համապատասխանեցնում է <b>ուղիղ մեկ</b> y = f(x) արժեք։</li>
           <li><b>D(f)</b>-ն այն x արժեքների բազմությունն է, որոնց համար ֆունկցիան որոշված է (հաշվարկելի)։</li>
           <li><b>E(f)</b>-ն այն բոլոր y արժեքների բազմությունն է, որոնք ֆունկցիան իրականում ընդունում է։</li>
           <li>Ֆունկցիան կարող է չլինել որոշված որոշ կետերում՝ եթե, օրինակ, հայտարարը դառնում է 0, կամ արմատի տակ բացասական թիվ է ստացվում։</li>
@@ -226,31 +231,31 @@
 
 <section class="practical">
   <h2>Գործնական աշխատանք դինամիկ մոդելով</h2>
-  <p class="lead">Աշխատիր վերևի մոդելի հետ՝ քայլերով, նշված հերթականությամբ։ Յուրաքանչյուր քայլում փոխիր ներդիրը և/կամ սողնակը, դիտարկիր գրաֆիկն ու «մուտք → ելք» դաշտը, ապա գրիր պատասխանդ համապատասխան դաշտում։</p>
+  <p class="lead">Աշխատի՛ր վերևի մոդելի հետ՝ քայլերով, նշված հերթականությամբ։ Յուրաքանչյուր քայլում փոխի՛ր ներդիրը և/կամ սողնակը, դիտարկի՛ր գրաֆիկն ու «մուտք → ելք» դաշտը, ապա գրի՛ր պատասխանդ համապատասխան դաշտում։</p>
 
   <ol class="steps">
     <li class="step">
       <div class="step-num">1</div>
       <div class="step-body">
         <h3>Մեկ x՝ մեկ y</h3>
-        <p>Ընտրիր <b>«Գծային»</b> ներդիրը (f(x) = x + 2)։ Սողնակը տեղափոխիր հինգ տարբեր դիրքերում և յուրաքանչյուր անգամ գրիր՝ ի՞նչ x ընտրեցիր և ի՞նչ f(x) ստացվեց «մուտք → ելք» դաշտում։</p>
+        <p>Ընտրի՛ր <b>«Գծային»</b> ներդիրը (f(x) = x + 2)։ Սողնակը տեղափոխի՛ր հինգ տարբեր դիրքերում և յուրաքանչյուր անգամ գրի՛ր՝ ի՞նչ x ընտրեցիր և ի՞նչ f(x) ստացվեց «մուտք → ելք» դաշտում։</p>
         <textarea placeholder="x = …, f(x) = …"></textarea>
-        <div class="step-tip">Ստուգիր՝ արդյոք յուրաքանչյուր x-ի համար ստացվում է միայն մեկ y արժեք։</div>
+        <div class="step-tip">Ստուգի՛ր՝ արդյոք յուրաքանչյուր x-ի համար ստացվում է միայն մեկ y արժեք։</div>
       </div>
     </li>
     <li class="step">
       <div class="step-num">2</div>
       <div class="step-body">
         <h3>Երբ x-ը մոտենում է 1-ին</h3>
-        <p>Անցիր <b>«Կոտորակային»</b> ներդիրին (f(x) = 1/(x − 1))։ Դանդաղ մոտեցրու սողնակը x = 1-ին։ Նկարագրիր, թե ինչ է կատարվում «մուտք → ելք» դաշտում և գրաֆիկի վրա։ Բացատրիր՝ ինչու՞ է x = 1 կետը որոշման տիրույթից դուրս։</p>
+        <p>Անցի՛ր <b>«Կոտորակային»</b> ներդիրին (f(x) = 1/(x − 1))։ Դանդաղ մոտեցրո՛ւ սողնակը x = 1-ին։ Նկարագրի՛ր, թե ինչ է կատարվում «մուտք → ելք» դաշտում և գրաֆիկի վրա։ Բացատրի՛ր՝ ինչո՞ւ է x = 1 կետը որոշման տիրույթից դուրս։</p>
         <textarea placeholder="Իմ նկարագրությունը և բացատրությունը..."></textarea>
       </div>
     </li>
     <li class="step">
       <div class="step-num">3</div>
       <div class="step-body">
-        <h3>Լրացրու D(f) և E(f)</h3>
-        <p>Կարդա էկրանից D(f) և E(f) բազմությունները՝ մոդելի բոլոր հինգ ներդիրների համար։</p>
+        <h3>Լրացրո՛ւ D(f) և E(f)</h3>
+        <p>Կարդա՛ էկրանից D(f) և E(f) բազմությունները՝ մոդելի բոլոր հինգ ներդիրների համար։</p>
         <div class="step-fields">
           <div><label>Գծային — D(f) =</label><input type="text" placeholder="օր.՝ R"></div>
           <div><label>Գծային — E(f) =</label><input type="text" placeholder=""></div>
@@ -263,7 +268,7 @@
           <div><label>Խառը (ընդհատվող) — D(f) =</label><input type="text" placeholder=""></div>
           <div><label>Խառը (ընդհատվող) — E(f) =</label><input type="text" placeholder=""></div>
         </div>
-        <p>Ո՞ր ներդիրներում է D(f) = R, և ինչու՞։</p>
+        <p>Ո՞ր ներդիրներում է D(f) = R, և ինչո՞ւ։</p>
         <textarea placeholder="Իմ պատասխանը..."></textarea>
       </div>
     </li>
@@ -271,7 +276,7 @@
       <div class="step-num">4</div>
       <div class="step-body">
         <h3>Երբ ֆունկցիան որոշված չէ (արմատային)</h3>
-        <p><b>«Արմատային»</b> ներդիրում (f(x) = √(x + 3)) սողնակը տեղափոխիր ձախ՝ մինչև վարդագույն ստվերագծված գոտին։ Բացատրիր՝ ինչու՞ x = −3 կետից ձախ ֆունկցիան որոշված չէ։</p>
+        <p><b>«Արմատային»</b> ներդիրում (f(x) = √(x + 3)) սողնակը տեղափոխի՛ր ձախ՝ մինչև վարդագույն ստվերագծված գոտին։ Բացատրի՛ր՝ ինչո՞ւ x = −3 կետից ձախ ֆունկցիան որոշված չէ։</p>
         <textarea placeholder="Բացատրություն..."></textarea>
       </div>
     </li>
@@ -279,7 +284,7 @@
       <div class="step-num">5</div>
       <div class="step-body">
         <h3>Խառը ներդիրի երկու կետերը</h3>
-        <p>Անցիր <b>«Խառը (ընդհատվող)»</b> ներդիրին (f(x) = 1/(x² − 4))։ Գտիր x-ի երկու արժեքները, որոնց դեպքում ֆունկցիան որոշված չէ, և բացատրիր՝ ինչու՞ հենց երկուսն էլ պետք է բացառվեն D(f)-ից։</p>
+        <p>Անցի՛ր <b>«Խառը (ընդհատվող)»</b> ներդիրին (f(x) = 1/(x² − 4))։ Գտի՛ր x-ի երկու արժեքները, որոնց դեպքում ֆունկցիան որոշված չէ, և բացատրի՛ր՝ ինչո՞ւ հենց երկուսն էլ պետք է բացառվեն D(f)-ից։</p>
         <div class="step-fields">
           <div><label>x₁ =</label><input type="text" placeholder=""></div>
           <div><label>x₂ =</label><input type="text" placeholder=""></div>
@@ -291,16 +296,19 @@
       <div class="step-num">6</div>
       <div class="step-body">
         <h3>Եզրակացություն</h3>
-        <p>Հիմնվելով հինգ օրինակների վրա՝ թվարկիր, թե ինչ իրավիճակներում կարող է ֆունկցիան որոշված չլինել որոշակի կետում (առնվազն երկու տարբեր պատճառ)։ Բացատրիր նաև՝ ինչպես ես ստուգում, որ տրված գրաֆիկը ֆունկցիայի գրաֆիկ է։</p>
+        <p>Հիմնվելով հինգ օրինակների վրա՝ թվարկի՛ր, թե ինչ իրավիճակներում կարող է ֆունկցիան որոշված չլինել որոշակի կետում (առնվազն երկու տարբեր պատճառ)։ Բացատրի՛ր նաև՝ ինչպես ես ստուգում, որ տրված գրաֆիկը ֆունկցիայի գրաֆիկ է։</p>
         <textarea placeholder="Իմ եզրակացությունը..." style="min-height:80px;"></textarea>
       </div>
     </li>
   </ol>
 </section>
 
-<footer>Ուղղահայաց գծի թեստ. եթե ցանկացած ուղղահայաց ուղիղ գրաֆիկը հատում է առավելագույնը մեկ կետում, ապա գրաֆիկը իսկապես ներկայացնում է ֆունկցիա։</footer>
+<footer>Ուղղահայաց ուղղի կանոն. եթե ցանկացած ուղղահայաց ուղիղ գրաֆիկը հատում է առավելագույնը մեկ կետում, ապա դա ֆունկցիայի գրաֆիկ է։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -333,7 +341,7 @@
       viewR: 10,
       domF: "R \\ {1}",
       ranF: "R \\ {0}",
-      hint: "x = 1-ի դեպքում հայտարարը դառնում է 0, ուստի ֆունկցիան այնտեղ որոշված չէ։ Փորձիր մոտեցնել սողնակը x = 1-ին և տես, թե ինչպես է y-ը կտրուկ մեծանում կամ փոքրանում։",
+      hint: "x = 1-ի դեպքում հայտարարը դառնում է 0, ուստի ֆունկցիան այնտեղ որոշված չէ։ Փորձի՛ր մոտեցնել սողնակը x = 1-ին և տե՛ս, թե ինչպես է y-ը կտրուկ մեծանում կամ փոքրանում։",
       exclude: x => Math.abs(x - 1) < 0.02,
       band: [0.97, 1.03]
     },
@@ -377,7 +385,7 @@
     const b = document.createElement('button');
     b.className = 'tab' + (i === 0 ? ' active' : '');
     b.textContent = p.name;
-    b.addEventListener('click', () => { current = i; x0Frac = 0.5; render(); });
+    b.addEventListener('click', () => { current = i; x0Frac = 0.5; slider.value = 0.5; render(); });
     tabsEl.appendChild(b);
   });
 
@@ -430,9 +438,9 @@
     for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
       if (v === 0) continue;
       let [xn] = worldToCanvas(v, 0, R, W, H);
-      ctx.fillText(String(v), xn-6, oy+16);
+      ctx.fillText(N(v, 0), xn-6, oy+16);
       let [,ym] = worldToCanvas(0, v, R, W, H);
-      ctx.fillText(String(v), ox+6, ym+4);
+      ctx.fillText(N(v, 0), ox+6, ym+4);
     }
     ctx.restore();
   }
@@ -498,14 +506,14 @@
     const excluded = p.exclude ? p.exclude(x0) : false;
     const defined = isFinite(y0) && !excluded;
 
-    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
-    document.getElementById('xval').textContent = x0.toFixed(2);
+    document.getElementById('x0valLabel').textContent = N(x0, 2);
+    document.getElementById('xval').textContent = N(x0, 2);
 
     if (defined){
-      document.getElementById('yval').textContent = y0.toFixed(2);
+      document.getElementById('yval').textContent = N(y0, 2);
       ybox.classList.remove('undef');
       statusBox.className = 'status ok';
-      statusBox.textContent = `x = ${x0.toFixed(2)}-ը D(f)-ի մեջ է. f(${x0.toFixed(2)}) = ${y0.toFixed(2)}։`;
+      statusBox.textContent = `x = ${N(x0, 2)}-ը D(f)-ի մեջ է. f(${N(x0, 2)}) = ${N(y0, 2)}։`;
 
       const [ax, ay] = worldToCanvas(x0, y0, R, W, H);
       ctx.save();
@@ -517,7 +525,7 @@
       document.getElementById('yval').textContent = 'որոշված չէ';
       ybox.classList.add('undef');
       statusBox.className = 'status bad';
-      statusBox.textContent = `x = ${x0.toFixed(2)}-ը D(f)-ի մեջ չէ, ուստի f(x)-ը այստեղ որոշված չէ։`;
+      statusBox.textContent = `x = ${N(x0, 2)}-ը D(f)-ի մեջ չէ, ուստի f(x)-ը այստեղ որոշված չէ։`;
 
       const [ax] = worldToCanvas(x0, 0, R, W, H);
       const [,oy] = worldToCanvas(0, 0, R, W, H);

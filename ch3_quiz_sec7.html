@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ինքնաստուգիչ թեստ. Ֆունկցիայի պարբերականությունը</title>
-<meta name="description" content="10 հարցից բաղկացած ինքնաստուգիչ թեստ ֆունկցիայի պարբերականության և հիմնական պարբերության թեմայով, ավտոմատ ստուգմամբ։">
+<title>Ինքնաստուգման թեստ. Ֆունկցիայի պարբերականությունը</title>
+<meta name="description" content="10 հարցից բաղկացած ինքնաստուգման թեստ ֆունկցիայի պարբերականության և հիմնական պարբերության թեմայով, ավտոմատ ստուգմամբ։">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
   }
   .card.correct{ border-color:var(--good); }
   .card.wrong{ border-color:var(--bad); }
-  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin:0 0 8px; }
+  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--teal); margin:0 0 8px; }
   .qtext{ font-family:'Sora',sans-serif; font-weight:600; font-size:15.5px; line-height:1.4; margin:0 0 10px; }
   .qhint{ font-size:12.5px; color:var(--ink-soft); margin:-4px 0 10px; }
 
@@ -76,7 +76,7 @@
   .feedback .explain-text{ color:var(--ink-soft); margin-top:5px; }
 
   .submit-bar{
-    position:sticky; bottom:14px; display:flex; justify-content:center; margin-top:10px;
+    display:flex; justify-content:center; margin:16px 0 24px;
   }
   .submit-btn{
     font-family:'Inter',sans-serif; font-weight:700; font-size:15px; color:#fff;
@@ -104,8 +104,9 @@
 </head>
 <body>
 
-<h1>Ինքնաստուգիչ թեստ. Ֆունկցիայի պարբերականությունը</h1>
-<p class="subtitle">Պատասխանիր բոլոր 10 հարցերին և սեղմիր «Ստուգել բոլոր պատասխանները» կոճակը՝ արդյունքը տեսնելու համար։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ. Ֆունկցիայի պարբերականությունը</h1>
+<p class="subtitle">Պատասխանի՛ր բոլոր 10 հարցերին և սեղմի՛ր «Ստուգել բոլոր պատասխանները» կոճակը՝ արդյունքը տեսնելու համար։</p>
 
 <div class="result-card" id="resultCard">
   <div class="qnum">Արդյունք</div>
@@ -124,86 +125,87 @@
 // Each question: q (text), hint (optional small note about format), accept (array of
 // acceptable raw answer strings — comma-separated parts are order-independent), explain.
 const QUESTIONS = [
-  {
-    "q": "Ամենափոքր դրական T թիվը, որի դեպքում ցանկացած x ∈ D(f)-ի համար f(x + T) = f(x), ինչպե՞ս է կոչվում (երկու բառով, հայերեն)։",
-    "hint": "Օրինակ՝ «... պարբերություն»",
-    "accept": [
-      "հիմնական պարբերություն"
-    ],
-    "explain": "Ամենափոքր դրական T-ն, որի համար f(x+T)=f(x) կատարվում է ցանկացած x ∈ D(f)-ի դեպքում, կոչվում է ֆունկցիայի հիմնական պարբերություն։"
-  },
-  {
-    "q": "y = sin x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
-    "hint": "Օգտագործիր π նշանը, օրինակ՝ 2π",
-    "accept": [
-      "2π"
-    ],
-    "explain": "sin x ֆունկցիայի հիմնական պարբերությունը 2π է։"
-  },
-  {
-    "q": "y = sin 3x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
-    "hint": "Օգտագործիր π նշանը, օրինակ՝ 2π/3",
-    "accept": [
-      "2π/3"
-    ],
-    "explain": "Երբ արգումենտը բազմապատկվում է k-ով (sin kx), պարբերությունը k անգամ փոքրանում է. 2π/3 = 2π/3։"
-  },
-  {
-    "q": "y = tg x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
-    "hint": "Օգտագործիր π նշանը",
-    "accept": [
-      "π"
-    ],
-    "explain": "tg x ֆունկցիայի հիմնական պարբերությունը π է։"
-  },
-  {
-    "q": "y = cos 4x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
-    "hint": "Օգտագործիր π նշանը, օրինակ՝ π/2",
-    "accept": [
-      "π/2"
-    ],
-    "explain": "cos x-ի պարբերությունը 2π է, իսկ cos 4x-ի դեպքում արգումենտը 4 անգամ արագ է փոփոխվում, ուստի պարբերությունը 4 անգամ փոքրանում է. 2π/4 = π/2։"
-  },
-  {
-    "q": "y = {x} (x-ի կոտորակային մասը) ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
-    "hint": "Գրիր միայն թիվը",
-    "accept": [
-      "1"
-    ],
-    "explain": "{x}-ի գրաֆիկը ճշգրիտ կրկնվում է ամեն ամբողջ թվից հետո, ուստի հիմնական պարբերությունը 1 է։"
-  },
-  {
-    "q": "y = x² + x ֆունկցիան պարբերակա՞ն է, թե՞ ոչ («այո» կամ «ոչ»)։",
-    "hint": "Պատասխանիր՝ այո կամ ոչ",
-    "accept": [
-      "ոչ"
-    ],
-    "explain": "x² + x ֆունկցիան անսահմանափակ աճում է x-ի մեծացմանը զուգընթաց, ուստի ոչ մի T ≠ 0 չի կարող բավարարել f(x+T)=f(x) պայմանը բոլոր x-երի համար. ֆունկցիան պարբերական չէ։"
-  },
-  {
-    "q": "Եթե T-ն f ֆունկցիայի պարբերությունն է, ապա 2T-ն նույնպե՞ս պարբերություն է, թե՞ ոչ («այո» կամ «ոչ»)։",
-    "hint": "Պատասխանիր՝ այո կամ ոչ",
-    "accept": [
-      "այո"
-    ],
-    "explain": "Եթե T-ն պարբերություն է, ապա ցանկացած ոչ-զրոյական ամբողջ k-ի համար kT-ն նույնպես պարբերություն է. մասնավորապես՝ 2T-ն։"
-  },
-  {
-    "q": "y = |sin x| ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
-    "hint": "Օգտագործիր π նշանը",
-    "accept": [
-      "π"
-    ],
-    "explain": "Բացարձեք արժեքը «շրջում» է sin x-ի բացասական կիսաալիքները վերև, ուստի պարբերությունը 2 անգամ կիսվում է. 2π/2 = π։"
-  },
-  {
-    "q": "Լրացրու բացը՝ եթե T-ն f ֆունկցիայի պարբերությունն է, ապա ցանկացած x ∈ D(f)-ի համար f(x + T) = _____ ։",
-    "hint": "Գրիր f-ի արտահայտությունը x-ով",
-    "accept": [
-      "f(x)"
-    ],
-    "explain": "Ըստ սահմանման՝ պարբերական ֆունկցիայի համար f(x + T) = f(x) ցանկացած x ∈ D(f)-ի դեպքում։"
-  }
+ {
+  "q": "Ինչպե՞ս է կոչվում ամենափոքր դրական T թիվը, որի դեպքում ցանկացած x ∈ D(f)-ի համար f(x + T) = f(x) (երկու բառով)։",
+  "hint": "Երկու բառ",
+  "accept": [
+   "հիմնական պարբերություն"
+  ],
+  "explain": "Ամենափոքր դրական T-ն, որի համար f(x+T)=f(x) կատարվում է ցանկացած x ∈ D(f)-ի դեպքում, կոչվում է ֆունկցիայի հիմնական պարբերություն։"
+ },
+ {
+  "q": "y = sin x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
+  "hint": "π-ի փոխարեն կարող ես գրել pi, օրինակ՝ 5π/7",
+  "accept": [
+   "2π",
+   "2·π"
+  ],
+  "explain": "sin x ֆունկցիայի հիմնական պարբերությունը 2π է։"
+ },
+ {
+  "q": "y = sin 3x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
+  "hint": "π-ի փոխարեն կարող ես գրել pi, օրինակ՝ 5π/7",
+  "accept": [
+   "2π/3"
+  ],
+  "explain": "Երբ արգումենտը բազմապատկվում է k-ով (sin kx, k > 0), պարբերությունը k անգամ փոքրանում է. 2π : 3 = 2π/3։"
+ },
+ {
+  "q": "y = tg x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
+  "hint": "π-ի փոխարեն կարող ես գրել pi, օրինակ՝ 5π/7",
+  "accept": [
+   "π"
+  ],
+  "explain": "tg x ֆունկցիայի հիմնական պարբերությունը π է։"
+ },
+ {
+  "q": "y = cos 4x ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
+  "hint": "π-ի փոխարեն կարող ես գրել pi, օրինակ՝ 5π/7",
+  "accept": [
+   "π/2"
+  ],
+  "explain": "cos x-ի հիմնական պարբերությունը 2π է, իսկ cos 4x-ինը 4 անգամ փոքր է. 2π : 4 = π/2։"
+ },
+ {
+  "q": "y = {x} (x-ի կոտորակային մասը) ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "1"
+  ],
+  "explain": "{x}-ի գրաֆիկը ճշգրիտ կրկնվում է ամեն ամբողջ թվից հետո, ուստի հիմնական պարբերությունը 1 է։"
+ },
+ {
+  "q": "y = x² + x ֆունկցիան պարբերակա՞ն է, թե՞ ոչ («այո» կամ «ոչ»)։",
+  "hint": "Պատասխանի՛ր՝ այո կամ ոչ",
+  "accept": [
+   "ոչ"
+  ],
+  "explain": "Երբ x-ը անսահմանափակ մեծանում է, x² + x-ը նույնպես անսահմանափակ աճում է, ուստի արժեքները չեն կարող պարբերաբար կրկնվել. ֆունկցիան պարբերական չէ։"
+ },
+ {
+  "q": "Եթե T-ն f ֆունկցիայի պարբերությունն է, ապա 2T-ն նույնպե՞ս պարբերություն է, թե՞ ոչ («այո» կամ «ոչ»)։",
+  "hint": "Պատասխանի՛ր՝ այո կամ ոչ",
+  "accept": [
+   "այո"
+  ],
+  "explain": "Եթե T-ն պարբերություն է, ապա ցանկացած ամբողջ k ≠ 0 թվի համար kT-ն նույնպես պարբերություն է, այդ թվում՝ 2T-ն։"
+ },
+ {
+  "q": "y = |sin x| ֆունկցիայի հիմնական պարբերությունն ինչի՞ է հավասար։",
+  "hint": "π-ի փոխարեն կարող ես գրել pi, օրինակ՝ 5π/7",
+  "accept": [
+   "π"
+  ],
+  "explain": "Բացարձակ արժեքը sin x-ի գրաֆիկի՝ Ox առանցքից ներքև գտնվող մասերը տեղափոխում է վերև, ուստի պարբերությունը կիսվում է. 2π : 2 = π։"
+ },
+ {
+  "q": "Լրացրո՛ւ բացը՝ եթե T-ն f ֆունկցիայի պարբերությունն է, ապա ցանկացած x ∈ D(f)-ի համար f(x + T) = _____ ։",
+  "hint": "Գրի՛ր f-ի արտահայտությունը x-ով",
+  "accept": [
+   "f(x)"
+  ],
+  "explain": "Ըստ սահմանման՝ պարբերական ֆունկցիայի համար f(x + T) = f(x) ցանկացած x ∈ D(f)-ի դեպքում։"
+ }
 ];
 
 const quizList = document.getElementById("quizList");
@@ -218,9 +220,11 @@ function normalize(s){
   return s
     .trim()
     .toLowerCase()
-    .replace(/−/g, "-")
+    .replace(/[−–—]/g, "-")
     .replace(/\s+/g, "")
-    .replace(/;/g, ",");
+    .replace(/;/g, ",")
+    .replace(/[։.]$/, "")
+    .replace(/oo|օօ|оо|inf|անվերջ/g, "∞").replace(/pi|պի|пи/g, "π").replace(/х/g, "x").replace(/у/g, "y");
 }
 function canon(s){
   const norm = normalize(s);
@@ -252,8 +256,9 @@ function buildQuiz(){
 
 function gradeAll(){
   const allInputs = QUESTIONS.map((_, idx) => document.getElementById(`input-${idx}`));
-  const anyEmpty = allInputs.some(inp => !inp.value.trim());
-  if (anyEmpty){
+  const empty = allInputs.map((inp, k) => inp.value.trim() ? 0 : k + 1).filter(Boolean);
+  if (empty.length){
+    unansweredNote.textContent = empty.length === 1 ? `Դեռ չես պատասխանել ${empty[0]}${empty[0] === 1 ? "-ին" : "-րդ"} հարցին։` : `Դեռ չես պատասխանել ${empty.join(", ")} հարցերին։`;
     unansweredNote.classList.add("show");
     return;
   }
@@ -281,7 +286,7 @@ function gradeAll(){
   resultScore.textContent = score + " / " + QUESTIONS.length;
   let msg;
   if (score === QUESTIONS.length) msg = "Գերազանց։ Դու հիանալի տիրապետում ես թեմային։";
-  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայիր բացթողումները և կրկնիր դասը։";
+  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայի՛ր բացթողումները և կրկնի՛ր դասը։";
   else msg = "Արժե վերանայել §7 նյութը՝ պարբերականության սահմանումը և հիմնական պարբերության հաշվարկը, ապա նորից փորձել։";
   resultMsg.textContent = msg;
   resultCard.scrollIntoView({ behavior: "smooth", block: "start" });

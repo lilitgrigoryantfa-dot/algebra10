@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ֆունկցիայի գրաֆիկը</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ ուղղահայաց գծի թեստով ստուգելու, թե արդյոք տրված կորը ներկայացնում է ֆունկցիայի գրաֆիկ">
+<meta name="description" content="Դինամիկ մոդել՝ ուղղահայաց ուղղի կանոնով ստուգելու, թե արդյոք տրված կորը ներկայացնում է ֆունկցիայի գրաֆիկ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -70,13 +74,13 @@
   .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); }
   .badge{
     font-family:'Inter',sans-serif; font-weight:700; font-size:11.5px; letter-spacing:.03em;
-    padding:5px 11px; border-radius:999px; text-transform:uppercase;
+    padding:5px 11px; border-radius:999px;
   }
   .badge.yes{ background:#1F6E6320; color:var(--teal); }
   .badge.no{ background:#E4287C20; color:var(--pink); }
 
   .field-title{
-    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    font-size:11px; font-weight:700; letter-spacing:.06em;
     color:var(--ink-soft); margin:0 0 10px;
   }
 
@@ -153,8 +157,9 @@
   .step-fields label{ display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; }
 </style>
 
-<h1>Ֆունկցիայի գրաֆիկը և ուղղահայաց գծի թեստը</h1>
-<p class="subtitle">Ընտրիր կոր և տեղափոխիր ուղղահայաց գիծը հորիզոնական առանցքի երկայնքով։ Հետևիր, թե քանի՞ կետում է գիծը հատում կորը յուրաքանչյուր x-ի համար. դա որոշում է, թե արդյոք կորը իսկապես ներկայացնում է ֆունկցիայի գրաֆիկ։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ֆունկցիայի գրաֆիկը և ուղղահայաց ուղղի կանոնը</h1>
+<p class="subtitle">Ընտրի՛ր կոր և տեղափոխի՛ր ուղղահայաց ուղիղը հորիզոնական առանցքի երկայնքով։ Հետևի՛ր, թե քանի՞ կետում է այն հատում կորը յուրաքանչյուր x-ի համար. դա որոշում է, թե արդյոք կորը իսկապես ներկայացնում է ֆունկցիայի գրաֆիկ։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -164,7 +169,7 @@
     <div class="legend">
       <span><i class="dot" style="background:var(--teal)"></i>կորը</span>
       <span><i class="dot" style="background:var(--pink)"></i>հատման կետ</span>
-      <span><i class="dash"></i>ուղղահայաց գիծ x = x₀</span>
+      <span><i class="dash"></i>ուղղահայաց ուղիղ x = x₀</span>
     </div>
   </div>
 
@@ -176,7 +181,7 @@
       </div>
 
       <div class="slider-row">
-        <label>Ուղղահայաց գծի դիրքը՝ x₀ <span class="val" id="x0val"></span></label>
+        <label>Ուղղահայաց ուղղի դիրքը՝ x₀ <span class="val" id="x0val"></span></label>
         <input type="range" id="x0slider" min="0" max="1" step="0.001" value="0.5">
       </div>
 
@@ -185,14 +190,14 @@
 
     <div class="card">
       <button class="hint-btn" id="hintBtn" aria-expanded="false">
-        <span>💡 Հուշում՝ ուղղահայաց գծի թեստը</span>
+        <span>💡 Հուշում՝ ուղղահայաց ուղղի կանոնը</span>
         <span class="hint-chevron">▾</span>
       </button>
       <div class="hint-panel" id="hintPanel" hidden>
         <ul>
           <li>Եթե <b>ցանկացած</b> ուղղահայաց ուղիղ x = x₀ կորը հատում է <b>ամենաշատը մեկ</b> կետում, ապա կորը ներկայացնում է ֆունկցիայի գրաֆիկ։</li>
-          <li>Եթե գոյություն ունի <b>թեկուզ մեկ</b> x₀, որի համար ուղղահայաց գիծը հատում է կորը <b>երկու կամ ավելի</b> կետերում, ապա կորը ֆունկցիայի գրաֆիկ չէ։</li>
-          <li>Պատճառն այն է, որ ֆունկցիայի սահմանումը պահանջում է, որ ամեն x-ի կցվի <b>ուղիղ մեկ</b> y արժեք։</li>
+          <li>Եթե գոյություն ունի <b>թեկուզ մեկ</b> x₀, որի համար ուղղահայաց ուղիղը հատում է կորը <b>երկու կամ ավելի</b> կետերում, ապա կորը ֆունկցիայի գրաֆիկ չէ։</li>
+          <li>Պատճառն այն է, որ ֆունկցիայի սահմանումը պահանջում է, որ ամեն x-ի համապատասխանի <b>ուղիղ մեկ</b> y արժեք։</li>
         </ul>
         <div class="hint-note" id="hintNote"></div>
       </div>
@@ -202,38 +207,38 @@
 
 <section class="practical">
   <h2>Գործնական աշխատանք դինամիկ մոդելով</h2>
-  <p class="lead">Աշխատիր վերևի մոդելի հետ՝ ուղղահայաց գիծը տեղափոխելով տարբեր դիրքերում և հաշվելով հատման կետերը։ Պատասխաններդ գրիր համապատասխան դաշտերում։</p>
+  <p class="lead">Աշխատի՛ր վերևի մոդելի հետ՝ ուղղահայաց ուղիղը տեղափոխելով տարբեր դիրքերում և հաշվելով հատման կետերը։ Պատասխաններդ գրի՛ր համապատասխան դաշտերում։</p>
 
   <ol class="steps">
     <li class="step">
       <div class="step-num">1</div>
       <div class="step-body">
-        <h3>Ստուգիր «Պարաբոլ» կորը</h3>
-        <p>Ընտրիր <b>«Պարաբոլ»</b> ներդիրը (y = x² − 1)։ Ուղղահայաց գիծը տեղափոխիր առնվազն 6 տարբեր դիրքերում (բացասական և դրական x₀) և յուրաքանչյուր անգամ գրիր՝ քանի՞ հատման կետ կա։ Ի՞նչ եզրակացության ես գալիս՝ այս կորը ֆունկցիայի գրաֆիկ է, թե՞ ոչ։</p>
+        <h3>Ստուգի՛ր «Պարաբոլ» կորը</h3>
+        <p>Ընտրի՛ր <b>«Պարաբոլ»</b> ներդիրը (y = x² − 1)։ Ուղղահայաց ուղիղը տեղափոխի՛ր առնվազն 6 տարբեր դիրքերում (բացասական և դրական x₀) և յուրաքանչյուր անգամ գրի՛ր՝ քանի՞ հատման կետ կա։ Ի՞նչ եզրակացության ես գալիս՝ այս կորը ֆունկցիայի գրաֆիկ է, թե՞ ոչ։</p>
         <textarea placeholder="Հատման կետերի քանակը յուրաքանչյուր դիրքում, եզրակացություն..."></textarea>
       </div>
     </li>
     <li class="step">
       <div class="step-num">2</div>
       <div class="step-body">
-        <h3>Գտիր հակափաստարկ «Շրջանագիծ» օրինակում</h3>
-        <p>Անցիր <b>«Շրջանագիծ»</b> ներդիրին (x² + y² = 9)։ Ուղղահայաց գիծը տեղափոխիր x₀ = 0-ի շուրջ։ Գրիր՝ քանի՞ հատման կետ գտար, և ինչու՞ է այս փաստը բավարար՝ պնդելու, որ շրջանագիծը ֆունկցիայի գրաֆիկ չէ։</p>
+        <h3>Գտի՛ր հակաօրինակ՝ «Շրջանագիծ»</h3>
+        <p>Անցի՛ր <b>«Շրջանագիծ»</b> ներդիրին (x² + y² = 9)։ Ուղղահայաց ուղիղը տեղափոխի՛ր x₀ = 0-ի շուրջ։ Գրի՛ր՝ քանի՞ հատման կետ գտար, և ինչո՞ւ է այս փաստը բավարար՝ պնդելու, որ շրջանագիծը ֆունկցիայի գրաֆիկ չէ։</p>
         <textarea placeholder="Իմ պատասխանը..."></textarea>
       </div>
     </li>
     <li class="step">
       <div class="step-num">3</div>
       <div class="step-body">
-        <h3>Համեմատիր երկու պարաբոլ</h3>
-        <p>Անցիր <b>«Կողքի շրջված պարաբոլ»</b> ներդիրին (x = y²) և համեմատիր այն <b>«Պարաբոլ»</b> ներդիրի հետ։ Երկուսն էլ պարաբոլներ են, բայց միայն մեկն է ֆունկցիայի գրաֆիկ։ Բացատրիր՝ որն է տարբերությունը։</p>
+        <h3>Համեմատի՛ր երկու պարաբոլ</h3>
+        <p>Անցի՛ր <b>«Կողքի պառկած պարաբոլ»</b> ներդիրին (x = y²) և համեմատի՛ր այն <b>«Պարաբոլ»</b> ներդիրի հետ։ Երկուսն էլ պարաբոլներ են, բայց միայն մեկն է ֆունկցիայի գրաֆիկ։ Բացատրի՛ր՝ որն է տարբերությունը։</p>
         <textarea placeholder="Իմ բացատրությունը..."></textarea>
       </div>
     </li>
     <li class="step">
       <div class="step-num">4</div>
       <div class="step-body">
-        <h3>Ստուգիր «Խորանարդային» կորը</h3>
-        <p>Անցիր <b>«Խորանարդային»</b> ներդիրին (y = x³ − 3x)։ Կորը մի քանի անգամ բարձրանում և իջնում է։ Ուղղահայաց գիծը տեղափոխիր հատկապես այն հատվածներում, որտեղ կորը «ալիքաձև» է։ Ստուգիր՝ հատումների թիվը երբևէ դառնու՞մ է 2 կամ ավելի։</p>
+        <h3>Ստուգի՛ր «Խորանարդային» կորը</h3>
+        <p>Անցի՛ր <b>«Խորանարդային»</b> ներդիրին (y = x³ − 3x)։ Կորը մի քանի անգամ բարձրանում և իջնում է։ Ուղղահայաց ուղիղը տեղափոխի՛ր հատկապես այն հատվածներում, որտեղ կորը «ալիքաձև» է։ Ստուգի՛ր՝ հատումների թիվը երբևէ դառնո՞ւմ է 2 կամ ավելի։</p>
         <textarea placeholder="Իմ դիտարկումը..."></textarea>
       </div>
     </li>
@@ -241,16 +246,19 @@
       <div class="step-num">5</div>
       <div class="step-body">
         <h3>Եզրակացություն</h3>
-        <p>Բացատրիր՝ ինչու՞ «ալիքաձև» տեսքն ինքնին բավարար պատճառ չէ կասկածելու, որ կորը ֆունկցիայի գրաֆիկ չէ, և ինչպե՞ս է աշխատում ուղղահայաց գծի թեստը։</p>
+        <p>Բացատրի՛ր՝ ինչո՞ւ «ալիքաձև» տեսքն ինքնին բավարար պատճառ չէ կասկածելու, որ կորը ֆունկցիայի գրաֆիկ չէ, և ինչպե՞ս է աշխատում ուղղահայաց ուղղի կանոնը։</p>
         <textarea placeholder="Իմ եզրակացությունը..." style="min-height:80px;"></textarea>
       </div>
     </li>
   </ol>
 </section>
 
-<footer>Տեղափոխիր սողնակը կորի ողջ երկարությամբ և փորձիր գտնել այն x₀, որտեղ հատումների թիվը փոխվում է։</footer>
+<footer>Տեղափոխի՛ր սողնակը կորի ողջ երկարությամբ և փորձի՛ր գտնել այն x₀, որտեղ հատումների թիվը փոխվում է։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -271,7 +279,7 @@
       f: x => Math.abs(x + 1),
       viewR: 4.5,
       sliderRange: [-4.2, 4.2],
-      hint: "«Ծալված» տեսքով լինելով հանդերձ՝ սա նույնպես ֆունկցիայի գրաֆիկ է, քանի որ ամեն x-ի համար բանաձևը տալիս է միայն մեկ y արժեք։"
+      hint: "Թեև գրաֆիկը «ծալված» է, սա նույնպես ֆունկցիայի գրաֆիկ է, քանի որ ամեն x-ի համար բանաձևը տալիս է միայն մեկ y արժեք։"
     },
     {
       name: "Խորանարդային",
@@ -289,15 +297,15 @@
       r: 3,
       viewR: 4.5,
       sliderRange: [-3.6, 3.6],
-      hint: "Շրջանագիծը ՉԻ ներկայացնում ֆունկցիայի գրաֆիկ, քանի որ, օրինակ, x = 0-ի դեպքում ուղղահայաց ուղիղը հատում է շրջանագիծը երկու կետում՝ y = 3 և y = −3։"
+      hint: "Շրջանագիծը ֆունկցիայի գրաֆիկ չէ, քանի որ, օրինակ, x = 0-ի դեպքում ուղղահայաց ուղիղը հատում է շրջանագիծը երկու կետում՝ y = 3 և y = −3։"
     },
     {
-      name: "Կողքի շրջված պարաբոլ",
+      name: "Կողքի պառկած պարաբոլ",
       eqLabel: "x = y²",
       kind: "sidewaysParabola",
       viewR: 4.5,
       sliderRange: [-0.3, 4.2],
-      hint: "Այս կորը ՉԻ ներկայացնում ֆունկցիայի գրաֆիկ, քանի որ ցանկացած x > 0-ի համար կան երկու y արժեք (դրական և բացասական արմատները), որոնց դեպքում x = y²։"
+      hint: "Այս կորը ֆունկցիայի գրաֆիկ չէ, քանի որ ցանկացած x > 0-ի համար կան երկու y արժեք (դրական և բացասական արմատները), որոնց դեպքում x = y²։"
     }
   ];
 
@@ -317,7 +325,7 @@
     const b = document.createElement('button');
     b.className = 'tab' + (i === 0 ? ' active' : '');
     b.textContent = p.name;
-    b.addEventListener('click', () => { current = i; x0Frac = 0.5; render(); });
+    b.addEventListener('click', () => { current = i; x0Frac = 0.5; slider.value = 0.5; render(); });
     tabsEl.appendChild(b);
   });
 
@@ -370,9 +378,9 @@
     for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
       if (v === 0) continue;
       let [xn] = worldToCanvas(v, 0, R, W, H);
-      ctx.fillText(String(v), xn-6, oy+16);
+      ctx.fillText(N(v, 0), xn-6, oy+16);
       let [,ym] = worldToCanvas(0, v, R, W, H);
-      ctx.fillText(String(v), ox+6, ym+4);
+      ctx.fillText(N(v, 0), ox+6, ym+4);
     }
     ctx.restore();
   }
@@ -475,7 +483,7 @@
 
     const [lo, hi] = p.sliderRange;
     const x0 = lo + (hi - lo) * x0Frac;
-    document.getElementById('x0val').textContent = x0.toFixed(2);
+    document.getElementById('x0val').textContent = N(x0, 2);
 
     const [ox] = worldToCanvas(x0, 0, R, W, H);
     ctx.save();
@@ -497,14 +505,14 @@
 
     if (pts.length === 0){
       statusBox.className = 'status zero';
-      statusBox.textContent = `x₀ = ${x0.toFixed(2)}. Ուղղահայաց գիծը կորը ընդհանրապես չի հատում (0 կետում)։`;
+      statusBox.textContent = `x₀ = ${N(x0, 2)}. Ուղղահայաց ուղիղը կորը ընդհանրապես չի հատում (0 կետում)։`;
     } else if (pts.length === 1){
       statusBox.className = 'status one';
-      statusBox.textContent = `x₀ = ${x0.toFixed(2)}. Ուղղահայաց գիծը կորը հատում է 1 կետում՝ y = ${pts[0].toFixed(2)}։`;
+      statusBox.textContent = `x₀ = ${N(x0, 2)}. Ուղղահայաց ուղիղը կորը հատում է 1 կետում՝ y = ${N(pts[0], 2)}։`;
     } else {
-      const ys = pts.map(y => y.toFixed(2)).join(' և ');
+      const ys = pts.map(y => N(y, 2)).join(' և ');
       statusBox.className = 'status many';
-      statusBox.textContent = `x₀ = ${x0.toFixed(2)}. Ուղղահայաց գիծը կորը հատում է ${pts.length} կետում՝ y = ${ys}։ Սա նշանակում է, որ այս x-ին կցվում է մեկից ավելի y արժեք։`;
+      statusBox.textContent = `x₀ = ${N(x0, 2)}. Ուղղահայաց ուղիղը կորը հատում է ${pts.length} կետում՝ y = ${ys}։ Սա նշանակում է, որ այս x-ին համապատասխանում է մեկից ավելի y արժեք։`;
     }
   }
 

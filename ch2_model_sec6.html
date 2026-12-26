@@ -45,7 +45,7 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>sin(α ± β) բանաձևերը</h1>
-<p class="sub">Ընտրե՛ք գումարում կամ հանում, շարժե՛ք α-ի և β-ի սահիչները՝ համեմատելու համար բանաձևով և ուղղակի հաշվարկով ստացված արժեքները։</p>
+<p class="sub">Ընտրի՛ր գումարում կամ հանում, շարժի՛ր α-ի և β-ի սահիչները՝ համեմատելու համար բանաձևով և անմիջական հաշվարկով ստացված արժեքները։</p>
 
 <div class="card">
   <div class="btnrow" id="modeRow"></div>
@@ -56,7 +56,7 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
   <div class="legend">
     <span class="dot" style="background:#E4287C"></span>α&nbsp;&nbsp;
     <span class="dot" style="background:#1F6E63"></span>β&nbsp;&nbsp;
-    <span class="dot" style="background:#3A3878"></span>արդյունքի անկյուն
+    <span class="dot" style="background:#3A3878"></span><span id="resName">α + β</span> անկյունը
   </div>
 </div>
 
@@ -69,12 +69,17 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 
 <div class="card">
   <div class="formula" id="sinFormula">sin(α + β) = sinα·cosβ + cosα·sinβ</div>
-  <div class="num" id="sinNums">sin(65°) = 0.906</div>
-  <div class="num" id="sinCompute">sin40°cos25° + cos40°sin25° = 0.906</div>
+  <div class="num" id="sinNums">sin(65°) ≈ 0,906  (անմիջական հաշվարկով)</div>
+  <div class="num" id="sinCompute">sin40°·cos25° + cos40°·sin25° ≈ 0,906</div>
   <div class="check" id="sinCheck">✓ Համընկնում է</div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 function normDeg(d){ return ((d%360)+360)%360; }
 function quadrantOf(deg){
@@ -113,7 +118,7 @@ function targetAngle(a,b){ return curMode.key==='sum' ? a+b : a-b; }
 
 function render(){
   const a = +aSlider.value, b = +bSlider.value;
-  const target = normDeg(targetAngle(a,b));
+  const target = targetAngle(a,b);
   const pA = pointFor(normDeg(a),R,CX,CY);
   const pB = pointFor(normDeg(b),R,CX,CY);
   const pT = pointFor(target,R,CX,CY);
@@ -128,31 +133,32 @@ function render(){
   g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
   document.getElementById('dyn').innerHTML = g;
 
-  document.getElementById('aReadout').textContent = normDeg(a).toFixed(0)+'°';
-  document.getElementById('bReadout').textContent = normDeg(b).toFixed(0)+'°';
+  document.getElementById('aReadout').textContent = An(a)+'°';
+  document.getElementById('bReadout').textContent = An(b)+'°';
 
   const radA = a*Math.PI/180, radB = b*Math.PI/180, radT = target*Math.PI/180;
   const sA=Math.sin(radA), cA=Math.cos(radA), sB=Math.sin(radB), cB=Math.cos(radB);
   const sT_direct = Math.sin(radT);
 
-  let formula, computeStr, targetLabel;
+  let formula, computeStr, targetLabel, val;
   if(curMode.key==='sum'){
     formula = 'sin(α + β) = sinα·cosβ + cosα·sinβ';
-    targetLabel = `α+β = ${target.toFixed(0)}°`;
-    computeStr = `sin${a.toFixed(0)}°·cos${b.toFixed(0)}° + cos${a.toFixed(0)}°·sin${b.toFixed(0)}° = ${(sA*cB+cA*sB).toFixed(3)}`;
+    targetLabel = `${a}° + ${b}°`;
+    computeStr = `sin${a.toFixed(0)}°·cos${b.toFixed(0)}° + cos${a.toFixed(0)}°·sin${b.toFixed(0)}° ${Eq(val=sA*cB+cA*sB)}`;
   } else {
     formula = 'sin(α − β) = sinα·cosβ − cosα·sinβ';
-    targetLabel = `α−β = ${target.toFixed(0)}°`;
-    computeStr = `sin${a.toFixed(0)}°·cos${b.toFixed(0)}° − cos${a.toFixed(0)}°·sin${b.toFixed(0)}° = ${(sA*cB-cA*sB).toFixed(3)}`;
+    targetLabel = `${a}° − ${b}°`;
+    computeStr = `sin${a.toFixed(0)}°·cos${b.toFixed(0)}° − cos${a.toFixed(0)}°·sin${b.toFixed(0)}° ${Eq(val=sA*cB-cA*sB)}`;
   }
 
   document.getElementById('sinFormula').textContent = formula;
-  document.getElementById('sinNums').textContent = `sin(${targetLabel}) = ${sT_direct.toFixed(3)}   (ուղղակի հաշվարկով)`;
+  document.getElementById('sinNums').textContent = `sin(${targetLabel}) = sin(${An(target)}°) ${Eq(sT_direct)}  (անմիջական հաշվարկով)`;
   document.getElementById('sinCompute').textContent = computeStr;
 
-  const computedVal = parseFloat(computeStr.split('=').pop());
-  const matches = Math.abs(computedVal - sT_direct) < 0.01;
-  document.getElementById('sinCheck').textContent = matches ? '✓ Համընկնում է ուղղակի հաշվարկի հետ' : '';
+  document.getElementById('resName').textContent = curMode.key==='sum' ? 'α + β' : 'α − β';
+  const computedVal = val;
+  const matches = Math.abs(computedVal - sT_direct) < 1e-6;
+  document.getElementById('sinCheck').textContent = matches ? '✓ Համընկնում է' : '';
 }
 
 buildStatic();
@@ -174,6 +180,6 @@ bSlider.addEventListener('input', render);
 render();
 
 </script>
-<footer>Գլուխ 2 · §6 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §6 · Դինամիկ մոդել</footer>
 </body>
 </html>

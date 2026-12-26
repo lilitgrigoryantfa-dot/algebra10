@@ -45,7 +45,7 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>sin 2α, cos 2α և tg 2α բանաձևերը</h1>
-<p class="sub">Ընտրե՛ք ֆունկցիան և շարժե՛ք α-ի սահիչը՝ համեմատելու համար կրկնակի անկյան բանաձևով և ուղղակի հաշվարկով ստացված արժեքները։</p>
+<p class="sub">Ընտրի՛ր ֆունկցիան և շարժի՛ր α-ի սահիչը՝ համեմատելու համար կրկնակի անկյան բանաձևով և անմիջական հաշվարկով ստացված արժեքները։</p>
 
 <div class="card">
   <svg id="circleSvg" viewBox="0 0 320 320"></svg>
@@ -63,12 +63,17 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 
 <div class="card">
   <div class="formula" id="formulaLine">sin 2α = 2·sinα·cosα</div>
-  <div class="num" id="directLine">sin(80°) = 0.985  (ուղղակի հաշվարկով)</div>
-  <div class="num" id="computeLine">2·sin40°·cos40° = 0.985</div>
+  <div class="num" id="directLine">sin(80°) ≈ 0,985  (անմիջական հաշվարկով)</div>
+  <div class="num" id="computeLine">2·sin40°·cos40° ≈ 0,985</div>
   <div class="check" id="checkLine">✓ Համընկնում է</div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 function normDeg(d){ return ((d%360)+360)%360; }
 function quadrantOf(deg){
@@ -104,7 +109,7 @@ function buildStatic(){
 
 function render(){
   const a = +aSlider.value;
-  const target = normDeg(2*a);
+  const target = 2*a;
   const pA = pointFor(normDeg(a),R,CX,CY);
   const pT = pointFor(target,R,CX,CY);
 
@@ -115,7 +120,7 @@ function render(){
   g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
   document.getElementById('dyn').innerHTML = g;
 
-  document.getElementById('aReadout').textContent = normDeg(a).toFixed(0)+'°';
+  document.getElementById('aReadout').textContent = An(a)+'°';
 
   const rad = a*Math.PI/180, radT = target*Math.PI/180;
   const s=Math.sin(rad), c=Math.cos(rad);
@@ -124,27 +129,27 @@ function render(){
   if(curFn.key==='sin'){
     formula = 'sin 2α = 2·sinα·cosα';
     const d = Math.sin(radT), comp = 2*s*c;
-    direct = `sin(${target.toFixed(0)}°) = ${d.toFixed(3)}  (ուղղակի հաշվարկով)`;
-    compute = `2·sin${a.toFixed(0)}°·cos${a.toFixed(0)}° = ${comp.toFixed(3)}`;
+    direct = `sin(${target.toFixed(0)}°) ${Eq(d)}  (անմիջական հաշվարկով)`;
+    compute = `2·sin${a.toFixed(0)}°·cos${a.toFixed(0)}° ${Eq(comp)}`;
     ok = Math.abs(d-comp)<1e-3;
   } else if(curFn.key==='cos'){
     formula = 'cos 2α = cos²α − sin²α';
     const d = Math.cos(radT), comp = c*c - s*s;
-    direct = `cos(${target.toFixed(0)}°) = ${d.toFixed(3)}  (ուղղակի հաշվարկով)`;
-    compute = `cos²${a.toFixed(0)}° − sin²${a.toFixed(0)}° = ${comp.toFixed(3)}`;
+    direct = `cos(${target.toFixed(0)}°) ${Eq(d)}  (անմիջական հաշվարկով)`;
+    compute = `cos²${a.toFixed(0)}° − sin²${a.toFixed(0)}° ${Eq(comp)}`;
     ok = Math.abs(d-comp)<1e-3;
   } else {
     if(Math.abs(c)<1e-6 || Math.abs(1-Math.tan(rad)*Math.tan(rad))<1e-6){
       formula = 'tg 2α = 2·tgα / (1 − tg²α)';
-      direct = 'tg α կամ tg 2α սահմանված չէ այս անկյան համար';
+      direct = 'Այս անկյան համար tg α-ն կամ tg 2α-ն սահմանված չէ';
       compute = '';
       ok = false;
     } else {
       formula = 'tg 2α = 2·tgα / (1 − tg²α)';
       const t = s/c;
       const d = Math.tan(radT), comp = (2*t)/(1-t*t);
-      direct = `tg(${target.toFixed(0)}°) = ${d.toFixed(3)}  (ուղղակի հաշվարկով)`;
-      compute = `2·tg${a.toFixed(0)}° / (1−tg²${a.toFixed(0)}°) = ${comp.toFixed(3)}`;
+      direct = `tg(${target.toFixed(0)}°) ${Eq(d)}  (անմիջական հաշվարկով)`;
+      compute = `2·tg${a.toFixed(0)}° / (1−tg²${a.toFixed(0)}°) ${Eq(comp)}`;
       ok = Math.abs(d-comp)<1e-2;
     }
   }
@@ -172,6 +177,6 @@ aSlider.addEventListener('input', render);
 render();
 
 </script>
-<footer>Գլուխ 2 · §7 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §7 · Դինամիկ մոդել</footer>
 </body>
 </html>

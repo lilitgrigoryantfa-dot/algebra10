@@ -44,8 +44,8 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 </head>
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
-<h1>cos α, sin α և tg α սահմանումը միավոր շրջանագծով</h1>
-<p class="sub">Շարժե՛ք սահիչը՝ տեսնելու, թե ինչպես են cos α-ն (x կոորդինատը) և sin α-ն (y կոորդինատը) սահմանվում միավոր շրջանագծի վրա։</p>
+<h1>cos α-ի, sin α-ի և tg α-ի սահմանումը միավոր շրջանագծով</h1>
+<p class="sub">Շարժի՛ր սահիչը՝ տեսնելու, թե ինչպես են cos α-ն (x կոորդինատը) և sin α-ն (y կոորդինատը) սահմանվում միավոր շրջանագծի վրա։</p>
 
 <div class="card">
   <svg id="circleSvg" viewBox="0 0 320 320"></svg>
@@ -59,14 +59,19 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 
 <div class="card">
   <div class="row">
-    <div class="pill"><div class="lab">cos α (=x)</div><div class="val" id="cosVal">0.500</div></div>
-    <div class="pill"><div class="lab">sin α (=y)</div><div class="val" id="sinVal">0.866</div></div>
-    <div class="pill"><div class="lab">tg α (=y/x)</div><div class="val" id="tgVal">1.732</div></div>
+    <div class="pill"><div class="lab">cos α = x</div><div class="val" id="cosVal">0,5</div></div>
+    <div class="pill"><div class="lab">sin α = y</div><div class="val" id="sinVal">0,866</div></div>
+    <div class="pill"><div class="lab">tg α = y/x</div><div class="val" id="tgVal">1,732</div></div>
   </div>
-  <div style="text-align:center; margin-top:6px;">Ընթացիկ քառորդ՝ <span class="check" id="quadVal">I</span></div>
+  <div style="text-align:center; margin-top:6px;"><span class="check" id="quadVal">Քառորդ՝ I</span></div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 function normDeg(d){ return ((d%360)+360)%360; }
 function quadrantOf(deg){
@@ -107,11 +112,11 @@ function render(deg){
   g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
   document.getElementById('dynamicG').innerHTML = g;
 
-  document.getElementById('angleReadout').textContent = normDeg(deg).toFixed(0)+'°';
-  document.getElementById('cosVal').textContent = x.toFixed(3);
-  document.getElementById('sinVal').textContent = y.toFixed(3);
-  document.getElementById('tgVal').textContent = Math.abs(x)<1e-6 ? '—' : (y/x).toFixed(3);
-  document.getElementById('quadVal').textContent = quadrantOf(deg);
+  document.getElementById('angleReadout').textContent = An(deg)+'°';
+  document.getElementById('cosVal').textContent = Fx(x);
+  document.getElementById('sinVal').textContent = Fx(y);
+  document.getElementById('tgVal').textContent = Math.abs(x)<1e-6 ? 'սահմանված չէ' : Fx(y/x);
+  document.getElementById('quadVal').textContent = quadrantOf(deg)==='առանցքի վրա' ? 'Կետը առանցքի վրա է' : 'Քառորդ՝ '+quadrantOf(deg);
 }
 
 buildStatic();
@@ -127,6 +132,6 @@ presets.forEach(p=>{
 });
 
 </script>
-<footer>Գլուխ 2 · §2 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §2 · Դինամիկ մոդել</footer>
 </body>
 </html>

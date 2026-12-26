@@ -25,20 +25,20 @@
   .foot{font-size:.8rem;opacity:.6;text-align:center;margin-top:6px;}
 </style>
 </head>
-<body><a href="index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<body><a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
 <div class="wrap">
   <h1>§4 · Ամբողջ ցուցիչով աստիճանի կանոնները</h1>
-  <p class="sub">Ընտրե՛ք կանոնը, մուտքագրե՛ք հիմքն ու ցուցիչները և տեսե՛ք հաշվարկը՝ երկու կողմից, համոզվելով, որ կանոնը ճիշտ է:</p>
+  <p class="sub">Ընտրի՛ր կանոնը, մուտքագրի՛ր հիմքն ու ցուցիչները, համեմատի՛ր հավասարության երկու կողմերի արժեքները և համոզվի՛ր, որ կանոնը ճիշտ է։</p>
 
   <div class="card">
     <div class="grid">
       <div><label>a (հիմք)</label><input type="number" id="a" value="2" step="any"></div>
-      <div><label>m</label><input type="number" id="m" value="3"></div>
-      <div><label>n</label><input type="number" id="n" value="4"></div>
+      <div><label>m</label><input type="number" id="m" value="3" step="1"></div>
+      <div><label>n</label><input type="number" id="n" value="4" step="1"></div>
     </div>
     <div class="rulebtns" id="rules">
       <button class="rule active" data-r="mul">aᵐ · aⁿ = aᵐ⁺ⁿ</button>
-      <button class="rule" data-r="div">aᵐ ÷ aⁿ = aᵐ⁻ⁿ  (a ≠ 0)</button>
+      <button class="rule" data-r="div">aᵐ : aⁿ = aᵐ⁻ⁿ  (a ≠ 0)</button>
       <button class="rule" data-r="pow">(aᵐ)ⁿ = aᵐⁿ</button>
       <button class="rule" data-r="neg">a⁻ⁿ = 1 / aⁿ  (a ≠ 0)</button>
     </div>
@@ -48,52 +48,49 @@
 </div>
 <script>
 function fmt(x){
-  if(!isFinite(x)) return '—';
-  const r = Math.round(x*1e6)/1e6;
-  return r.toString().replace('.',',');
+  if(!isFinite(x)) return 'շատ մեծ թիվ';
+  if(x!==0 && Math.abs(x)<1e-4){ const [c,e]=x.toExponential(4).split('e'); return s(Number(c))+' · 10<sup>'+s(Number(e))+'</sup>'; }
+  if(Math.abs(x)>=1e15){ const [c,e]=x.toExponential(4).split('e'); return s(Number(c))+' · 10<sup>'+Number(e)+'</sup>'; }
+  return s(Math.round(x*1e6)/1e6);
 }
-function pw(a,e){ return Math.pow(a,e); }
+const s  = x => String(x).replace('.',',').replace('-','−');
+const br = x => x<0 ? `(${s(x)})` : s(x);          // բացասական թիվը՝ փակագծերում
+let rule = 'mul';
+const out = document.getElementById('out');
 function compute(){
   const a = parseFloat(document.getElementById('a').value);
-  const m = parseFloat(document.getElementById('m').value);
-  const n = parseFloat(document.getElementById('n').value);
-  const rule = document.querySelector('.rule.active').dataset.r;
-  const out = document.getElementById('out');
-  if(!isFinite(a)||!isFinite(m)||!isFinite(n)){ out.innerHTML='Մուտքագրե՛ք թվեր'; return; }
-  let html='';
+  const m = Number(document.getElementById('m').value||NaN);
+  const n = Number(document.getElementById('n').value||NaN);
+  if(!isFinite(a)||!isFinite(m)||!isFinite(n)){ out.innerHTML='Մուտքագրի՛ր թվերը'; return; }
+  if(!Number.isInteger(m)||!Number.isInteger(n)){ out.innerHTML='m-ը և n-ը պետք է լինեն ամբողջ թվեր'; return; }
+  const B = br(a), P = Math.pow;
+  if(a===0 && (rule==='div'||rule==='neg')){ out.innerHTML='a ≠ 0 պայմանը խախտված է'; return; }
+  if(a===0 && (m<=0||n<=0)){ out.innerHTML='a = 0 դեպքում m-ը և n-ը պետք է լինեն դրական'; return; }
+  let left, right, l, r;
   if(rule==='mul'){
-    const left = pw(a,m)*pw(a,n);
-    const right = pw(a,m+n);
-    html = `${a}<sup>${m}</sup> · ${a}<sup>${n}</sup> = <b>${fmt(left)}</b><br>
-            ${a}<sup>${m}+${n}</sup> = ${a}<sup>${fmt(m+n)}</sup> = <b>${fmt(right)}</b>`;
+    left=P(a,m)*P(a,n); right=P(a,m+n);
+    l=`${B}<sup>${s(m)}</sup> · ${B}<sup>${s(n)}</sup>`;
+    r=`${B}<sup>${s(m)} + ${br(n)}</sup> = ${B}<sup>${s(m+n)}</sup>`;
   } else if(rule==='div'){
-    if(a===0){ html='a ≠ 0 պայմանը խախտված է'; }
-    else{
-      const left = pw(a,m)/pw(a,n);
-      const right = pw(a,m-n);
-      html = `${a}<sup>${m}</sup> ÷ ${a}<sup>${n}</sup> = <b>${fmt(left)}</b><br>
-              ${a}<sup>${m}−${n}</sup> = ${a}<sup>${fmt(m-n)}</sup> = <b>${fmt(right)}</b>`;
-    }
+    left=P(a,m)/P(a,n); right=P(a,m-n);
+    l=`${B}<sup>${s(m)}</sup> : ${B}<sup>${s(n)}</sup>`;
+    r=`${B}<sup>${s(m)} − ${br(n)}</sup> = ${B}<sup>${s(m-n)}</sup>`;
   } else if(rule==='pow'){
-    const left = pw(pw(a,m),n);
-    const right = pw(a,m*n);
-    html = `(${a}<sup>${m}</sup>)<sup>${n}</sup> = <b>${fmt(left)}</b><br>
-            ${a}<sup>${m}·${n}</sup> = ${a}<sup>${fmt(m*n)}</sup> = <b>${fmt(right)}</b>`;
-  } else if(rule==='neg'){
-    if(a===0){ html='a ≠ 0 պայմանը խախտված է'; }
-    else{
-      const left = pw(a,-n);
-      const right = 1/pw(a,n);
-      html = `${a}<sup>−${n}</sup> = <b>${fmt(left)}</b><br>
-              1 / ${a}<sup>${n}</sup> = <b>${fmt(right)}</b>`;
-    }
+    left=P(P(a,m),n); right=P(a,m*n);
+    l=`(${B}<sup>${s(m)}</sup>)<sup>${s(n)}</sup>`;
+    r=`${B}<sup>${s(m)} · ${br(n)}</sup> = ${B}<sup>${s(m*n)}</sup>`;
+  } else {
+    left=P(a,-n); right=1/P(a,n);
+    l=`${B}<sup>−${br(n)}</sup>`;
+    r=`1 / ${B}<sup>${s(n)}</sup>`;
   }
-  out.innerHTML = html;
+  out.innerHTML = `${l} = <b>${fmt(left)}</b><br>${r} = <b>${fmt(right)}</b>`;
 }
 document.querySelectorAll('.rule').forEach(b=>{
   b.addEventListener('click', ()=>{
     document.querySelectorAll('.rule').forEach(x=>x.classList.remove('active'));
     b.classList.add('active');
+    rule = b.dataset.r;
     compute();
   });
 });

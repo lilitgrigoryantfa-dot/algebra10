@@ -45,7 +45,7 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Եռանկյունաչափական ֆունկցիաների նշանները ըստ քառորդների</h1>
-<p class="sub">Շարժե՛ք սահիչը՝ տեսնելու, թե ինչպես են sin α, cos α, tg α ֆունկցիաների նշանները փոփոխվում՝ կախված նրանից, թե որ քառորդում է գտնվում α անկյունը։</p>
+<p class="sub">Շարժի՛ր սահիչը՝ տեսնելու, թե ինչպես են sin α, cos α, tg α ֆունկցիաների նշանները փոփոխվում՝ կախված նրանից, թե որ քառորդում է գտնվում α անկյունը։</p>
 
 <div class="card">
   <svg id="circleSvg" viewBox="0 0 320 320"></svg>
@@ -64,10 +64,15 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
     <tr><td>cos α</td><td id="c_I">+</td><td id="c_II">−</td><td id="c_III">−</td><td id="c_IV">+</td></tr>
     <tr><td>tg α, ctg α</td><td id="t_I">+</td><td id="t_II">−</td><td id="t_III">+</td><td id="t_IV">−</td></tr>
   </table>
-  <div class="formula" id="signLine">sin(140°) = +0.643,  cos(140°) = −0.766</div>
+  <div class="formula" id="signLine">sin(140°) ≈ 0,643,  cos(140°) ≈ −0,766</div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 function normDeg(d){ return ((d%360)+360)%360; }
 function quadrantOf(deg){
@@ -104,9 +109,9 @@ function render(deg){
   g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
   document.getElementById('dynamicG').innerHTML = g;
 
-  document.getElementById('angleReadout').textContent = normDeg(deg).toFixed(0)+'°';
+  document.getElementById('angleReadout').textContent = An(deg)+'°';
   document.getElementById('signLine').textContent =
-    `sin(${deg.toFixed(0)}°) = ${x>=0?'':''}${y.toFixed(3)},  cos(${deg.toFixed(0)}°) = ${x.toFixed(3)}`;
+    `sin(${An(deg)}°) ${Eq(y)};  cos(${An(deg)}°) ${Eq(x)}`;
 
   const q = quadrantOf(deg);
   document.getElementById('quadTag').textContent = q;
@@ -127,6 +132,6 @@ render(140);
 slider.addEventListener('input', e=> render(+e.target.value));
 
 </script>
-<footer>Գլուխ 2 · §3 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §3 · Դինամիկ մոդել</footer>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Ինքնաստուգիչ թեստ §10</title>
+<title>Ինքնաստուգման թեստ §10</title>
 <style>
 :root{
   --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
@@ -26,6 +26,8 @@ h1{font-size:1.08rem; color:var(--purple); margin:0 0 4px; line-height:1.3;}
 .fillInput.wrong{background:#FBEAF3; border-color:var(--bad);}
 .correctAnswerNote{font-size:0.8rem; color:var(--teal); font-weight:700; margin-top:5px; display:none;}
 .correctAnswerNote.show{display:block;}
+.hint{font-size:0.75rem; color:#6d6a78; margin-top:4px;}
+.card.miss{border-color:#E0A100; box-shadow:0 0 0 2px #E0A100;}
 .explain{display:none; font-size:0.82rem; color:#3d3b47; margin-top:6px; padding-top:6px; border-top:1px dashed var(--teal-border);}
 .explain.show{display:block;}
 .btn{border:1px solid var(--teal-border); background:#fff; color:var(--teal); border-radius:8px; padding:10px 14px; font-size:0.88rem; cursor:pointer; width:100%; font-weight:700;}
@@ -36,15 +38,15 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 </head>
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
-<h1>Ինքնաստուգիչ թեստ. Նույնական ձևափոխություններ</h1>
-<p class="sub">Պատասխանե՛ք 10 հարցերին և ստուգե՛ք Ձեր արդյունքը ավտոմատ կերպով։</p>
+<h1>Ինքնաստուգման թեստ. Նույնական ձևափոխություններ</h1>
+<p class="sub">Պատասխանի՛ր 10 հարցին և ստուգի՛ր արդյունքդ։</p>
 <div id="quizRoot"></div>
-<div id="scoreCard">Պատասխանե՛ք բոլոր հարցերին, ապա սեղմե՛ք «Ստուգել»</div>
+<div id="scoreCard">Պատասխանի՛ր բոլոր հարցերին, ապա սեղմի՛ր «Ստուգել»</div>
 <button class="btn" id="checkBtn" style="margin-top:10px;">Ստուգել</button>
 <button class="btn" id="resetBtn" style="margin-top:8px; display:none;">Նորից փորձել</button>
-<footer>Գլուխ 2 · §10 · Ինքնաստուգիչ թեստ</footer>
+<footer>Գլուխ 2 · §10 · Ինքնաստուգման թեստ</footer>
 <script>
-const QUESTIONS = [{"type": "fill", "q": "sin(−α) = ...", "accepted": ["−sinα", "-sinα", "−sin α", "-sin α"], "placeholder": "Ձեր պատասխանը...", "explain": "sin-ը կենտ ֆունկցիա է՝ sin(−α) = −sin α։"}, {"type": "fill", "q": "cos(−α) = ...", "accepted": ["cosα", "cos α"], "placeholder": "Ձեր պատասխանը...", "explain": "cos-ը զույգ ֆունկցիա է՝ cos(−α) = cos α։"}, {"type": "fill", "q": "tg(−α) = ...", "accepted": ["−tgα", "-tgα", "−tg α", "-tg α"], "placeholder": "Ձեր պատասխանը...", "explain": "tg-ը կենտ ֆունկցիա է (որպես sin/cos, կենտ/զույգ)՝ tg(−α)=−tg α։"}, {"type": "fill", "q": "sin(α + 360°) = ...", "accepted": ["sinα", "sin α"], "placeholder": "Ձեր պատասխանը...", "explain": "sin ֆունկցիայի պարբերությունը 360° է, ուստի sin(α+360°) = sin α (ոչ թե −sinα)։"}, {"q": "sin²α-ի պարզեցված տեսքն է...", "options": ["(1−cos2α)/2", "(1+cos2α)/2", "1−cos2α", "2cos2α"], "correct": 0, "explain": "sin²α = (1−cos2α)/2, ստացվում է cos2α=1−2sin²α-ից։"}, {"q": "cos²α-ի պարզեցված տեսքն է...", "options": ["(1−cos2α)/2", "(1+cos2α)/2", "1+cos2α", "2sin2α"], "correct": 1, "explain": "cos²α = (1+cos2α)/2, ստացվում է cos2α=2cos²α−1-ից։"}, {"q": "Ուսանողը գրել է. «sin(α+β) = sinα + sinβ»։ Այս պնդումը...", "options": ["ճիշտ է միշտ", "սխալ է ընդհանուր դեպքում", "ճիշտ է միայն α=0-ի դեպքում", "ոչ մեկը"], "correct": 1, "explain": "Ընդհանուր դեպքում sin(α+β) ≠ sinα+sinβ. ճիշտ բանաձևն է sinα·cosβ+cosα·sinβ։"}, {"type": "fill", "q": "tg ֆունկցիայի պարբերությունն է ...", "accepted": ["180°", "180"], "placeholder": "Ձեր պատասխանը...", "explain": "tg-ի պարբերությունը 180° է (կրկնակի կարճ, քան sin/cos-ինը)։"}, {"q": "Ինչպե՞ս պարզեցնել sin(α+180°)+sin α արտահայտությունը", "options": ["միշտ 0 է", "միշտ 2sinα է", "կախված է α-ից բարդ ձևով", "2cos α"], "correct": 0, "explain": "sin(α+180°) = −sinα, ուստի −sinα+sinα = 0 միշտ։"}, {"q": "Նույնական ձևափոխությունների նպատակն է...", "options": ["արտահայտությունը բերել ավելի պարզ, համարժեք տեսքի", "փոխել արտահայտության արժեքը", "միշտ ստանալ 0", "խրթացնել արտահայտությունը"], "correct": 0, "explain": "Նույնական ձևափոխությունները փոխում են արտահայտության տեսքը՝ առանց փոխելու նրա արժեքը, նպատակ ունենալով պարզեցում։"}];
+const QUESTIONS = [{"type": "fill", "q": "sin(−α) = ...", "accepted": ["−sinα", "-sinα", "−sin α", "-sin α"], "placeholder": "Քո պատասխանը...", "explain": "sin-ը կենտ ֆունկցիա է՝ sin(−α) = −sin α։"}, {"type": "fill", "q": "cos(−α) = ...", "accepted": ["cosα", "cos α"], "placeholder": "Քո պատասխանը...", "explain": "cos-ը զույգ ֆունկցիա է՝ cos(−α) = cos α։"}, {"type": "fill", "q": "tg(−α) = ...", "accepted": ["−tgα", "-tgα", "−tg α", "-tg α"], "placeholder": "Քո պատասխանը...", "explain": "tg-ը կենտ ֆունկցիա է՝ tg(−α) = sin(−α)/cos(−α) = −sin α/cos α = −tg α։"}, {"type": "fill", "q": "sin(α + 360°) = ...", "accepted": ["sinα", "sin α"], "placeholder": "Քո պատասխանը...", "explain": "360°-ը sin ֆունկցիայի պարբերություն է, ուստի sin(α + 360°) = sin α։"}, {"q": "sin²α-ն cos 2α-ով արտահայտված՝ sin²α = ...", "options": ["(1−cos2α)/2", "(1+cos2α)/2", "1−cos2α", "2cos2α"], "correct": 0, "explain": "sin²α = (1 − cos 2α)/2։ Այն ստացվում է cos 2α = 1 − 2sin²α բանաձևից։"}, {"q": "cos²α-ն cos 2α-ով արտահայտված՝ cos²α = ...", "options": ["(1−cos2α)/2", "(1+cos2α)/2", "1+cos2α", "2sin2α"], "correct": 1, "explain": "cos²α = (1 + cos 2α)/2։ Այն ստացվում է cos 2α = 2cos²α − 1 բանաձևից։"}, {"q": "Աշակերտը գրել է. «sin(α + β) = sin α + sin β»։ Այս պնդումը...", "options": ["ճիշտ է միշտ", "սխալ է ընդհանուր դեպքում", "ճիշտ է միայն α=0-ի դեպքում", "ճիշտ է միայն սուր անկյունների համար"], "correct": 1, "explain": "Ընդհանուր դեպքում sin(α+β) ≠ sinα+sinβ. ճիշտ բանաձևն է sinα·cosβ+cosα·sinβ։"}, {"type": "fill", "q": "tg ֆունկցիայի ամենափոքր դրական պարբերությունն է ...", "accepted": ["180°", "180", "π", "pi", "պի"], "placeholder": "Քո պատասխանը...", "explain": "tg-ի ամենափոքր դրական պարբերությունը 180° է, այսինքն՝ երկու անգամ փոքր, քան sin-ինը և cos-ինը։"}, {"q": "Ինչի՞ է հավասար sin(α + 180°) + sin α արտահայտությունը", "options": ["0-ի", "2sin α-ի", "−2sin α-ի", "2cos α-ի"], "correct": 0, "explain": "sin(α + 180°) = −sin α, ուստի −sin α + sin α = 0 ցանկացած α-ի համար։"}, {"q": "Նույնական ձևափոխությունների նպատակն է...", "options": ["արտահայտությունը բերել ավելի պարզ, համարժեք տեսքի", "փոխել արտահայտության արժեքը", "միշտ ստանալ 0", "բարդացնել արտահայտությունը"], "correct": 0, "explain": "Նույնական ձևափոխությունները փոխում են արտահայտության տեսքը, բայց ոչ արժեքը։ Նպատակը արտահայտությունն ավելի պարզ գրելն է։"}];
 const root = document.getElementById('quizRoot');
 function renderQuiz(){
   root.innerHTML = '';
@@ -58,8 +60,15 @@ function renderQuiz(){
       inp.type = 'text';
       inp.className = 'fillInput';
       inp.id = 'fill_'+qi;
-      inp.placeholder = q.placeholder || 'Ձեր պատասխանը...';
+      inp.placeholder = q.placeholder || 'Քո պատասխանը...';
       card.appendChild(inp);
+      if(/[αβ]/.test(q.accepted[0])){
+        const h = document.createElement('div'); h.className = 'hint';
+        const L = [];
+        if(/α/.test(q.accepted[0])) L.push('α-ի փոխարեն՝ a'); if(/β/.test(q.accepted[0])) L.push('β-ի փոխարեն՝ b'); if(/²/.test(q.accepted[0])) L.push('²-ի փոխարեն՝ ^2');
+        h.textContent = 'Կարող ես գրել ' + L.join(', ');
+        card.appendChild(h);
+      }
       const note = document.createElement('div');
       note.className = 'correctAnswerNote';
       note.id = 'note_'+qi;
@@ -85,9 +94,21 @@ function renderQuiz(){
   });
 }
 function normalizeAnswer(s){
-  return s.trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+  return s.trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–—]/g,'-').replace(/[·*×•]/g,'')
+    .replace(/[αаա]/g,'a').replace(/[βբ]/g,'b').replace(/²/g,'^2').replace(/\((a|b)\)/g,'$1');
 }
 function checkAll(){
+  const cards = [...root.children], miss = [];
+  QUESTIONS.forEach((q,qi)=>{
+    const has = q.type==='fill' ? document.getElementById('fill_'+qi).value.trim()!=='' : !!document.querySelector(`input[name="q${qi}"]:checked`);
+    cards[qi].classList.toggle('miss', !has);
+    if(!has) miss.push(qi+1);
+  });
+  if(miss.length){
+    document.getElementById('scoreCard').textContent = miss.length===1 ? `Դեռ չես պատասխանել ${miss[0]}${miss[0]===1?'-ին':'-րդ'} հարցին` : `Դեռ չես պատասխանել ${miss.join(', ')} հարցերին`;
+    cards[miss[0]-1].scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   let score = 0;
   let answeredAll = true;
   QUESTIONS.forEach((q,qi)=>{
@@ -120,23 +141,21 @@ function checkAll(){
       if(chosen===q.correct) score++;
     }
   });
+  document.querySelectorAll('#quizRoot input').forEach(e=>e.disabled=true);
   const scoreCard = document.getElementById('scoreCard');
-  if(!answeredAll){
-    scoreCard.textContent = 'Պատասխանե՛ք բոլոր հարցերին, ապա նորից սեղմե՛ք «Ստուգել»';
-    return;
-  }
-  scoreCard.textContent = `Ձեր արդյունքը՝ ${score} / ${QUESTIONS.length}`;
+  scoreCard.textContent = `Քո արդյունքը՝ ${score} / ${QUESTIONS.length}`;
   document.getElementById('checkBtn').style.display = 'none';
   document.getElementById('resetBtn').style.display = 'block';
 }
 document.getElementById('checkBtn').addEventListener('click', checkAll);
 document.getElementById('resetBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('#quizRoot input').forEach(e=>e.disabled=false);
   document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
   document.querySelectorAll('input.fillInput').forEach(i=>{ i.value=''; i.classList.remove('correct','wrong'); });
   document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
   document.querySelectorAll('.explain').forEach(e=>e.classList.remove('show'));
   document.querySelectorAll('.correctAnswerNote').forEach(e=>e.classList.remove('show'));
-  document.getElementById('scoreCard').textContent = 'Պատասխանե՛ք բոլոր հարցերին, ապա սեղմե՛ք «Ստուգել»';
+  document.getElementById('scoreCard').textContent = 'Պատասխանի՛ր բոլոր հարցերին, ապա սեղմի՛ր «Ստուգել»';
   document.getElementById('checkBtn').style.display = 'block';
   document.getElementById('resetBtn').style.display = 'none';
   window.scrollTo(0,0);

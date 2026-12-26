@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ֆունկցիայի պարբերականությունը</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի պարբերականության և հիմնական պարբերության հասկացության ուսումնասիրության համար">
+<meta name="description" content="Դինամիկ մոդել՝ ֆունկցիայի պարբերականության և հիմնական պարբերության հասկացության ուսումնասիրության համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -89,7 +89,7 @@
     flex-wrap:wrap;
   }
   .readout .box{ text-align:center; padding:8px 14px; border-radius:10px; background:var(--surface); border:1.5px solid var(--line); }
-  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); letter-spacing:.05em; margin-bottom:3px; }
   .readout .box .val{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
   .readout .box.x0 .val{ color:var(--pink); }
   .readout .box.xt .val{ color:var(--orange); }
@@ -125,8 +125,9 @@
 </head>
 <body>
 
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Ֆունկցիայի պարբերականությունը</h1>
-<p class="subtitle">Ընտրիր ֆունկցիա, տեղափոխիր x₀ սողնակը և միացրու «տեղաշարժ T-ով» անջատիչը՝ տեսնելու, թե ինչպես է գրաֆիկը կրկնվում ամեն T քայլով և f(x + T) = f(x)։</p>
+<p class="subtitle">Ընտրի՛ր ֆունկցիա, տեղափոխի՛ր x₀ սողնակը և միացրո՛ւ «Ցույց տալ տեղաշարժը T-ով» կոճակը՝ տեսնելու, թե ինչպես է գրաֆիկը կրկնվում ամեն T քայլով և f(x + T) = f(x)։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -179,6 +180,9 @@
 <footer>f ֆունկցիան կոչվում է պարբերական, եթե գոյություն ունի T ≠ 0 թիվ, որ ցանկացած x ∈ D(f)-ի համար x ± T ∈ D(f) և f(x + T) = f(x)։ Ամենափոքր դրական այդպիսի T-ն կոչվում է հիմնական պարբերություն։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -213,7 +217,7 @@
       Tlabel: "T = π",
       plotRange: [-3*PI/2 + 0.05, 3*PI/2 - 0.05],
       viewR: 9,
-      hint: "tg x ֆունկցիան որոշված չէ π/2-ի կենտ բազմապատիկներում, բայց նույնիսկ այս խզումների միջև նրա գրաֆիկը ճշգրիտ կրկնվում է ամեն π քայլով. tg(x + π) = tg x։"
+      hint: "tg x ֆունկցիան որոշված չէ π/2-ի կենտ բազմապատիկներում, բայց նրա գրաֆիկը կրկնվում է ամեն π քայլով. tg(x + π) = tg x։"
     },
     {
       name: "y = {x} (կոտորակային մաս)",
@@ -223,7 +227,7 @@
       Tlabel: "T = 1",
       plotRange: [-4, 4],
       viewR: 4.5,
-      hint: "{x}-ը x-ի կոտորակային մասն է (0-ից մինչև 1-ը չհասած)։ Սա տրիգոնոմետրիկ չէ, բայց միևնույն է պարբերական է. ամեն ամբողջ թվից հետո նկարը «կտրվում» և կրկնվում է սկզբից՝ հիմնական պարբերությամբ T = 1։",
+      hint: "{x}-ը x-ի կոտորակային մասն է (0-ից մինչև 1-ը չհասած)։ Սա եռանկյունաչափական ֆունկցիա չէ, բայց պարբերական է. ամեն ամբողջ թվից հետո նկարը «կտրվում» և կրկնվում է սկզբից՝ հիմնական պարբերությամբ T = 1։",
       jump: true
     },
     {
@@ -234,7 +238,7 @@
       Tlabel: "T = π",
       plotRange: [-2*PI, 2*PI],
       viewR: 8,
-      hint: "Բացարձեք արժեքը «շրջում» է sin x-ի բացասական կիսաալիքները վերև, ուստի այն, ինչ sin x-ի մոտ կրկնվում էր ամեն 2π-ով, այժմ կրկնվում է 2 անգամ ավելի հաճախ՝ ամեն π-ով։ Հիմնական պարբերությունը կիսվում է 2-ի։"
+      hint: "Բացարձակ արժեքը sin x-ի գրաֆիկի՝ Ox առանցքից ներքև գտնվող մասերը տեղափոխում է վերև, ուստի այն, ինչ sin x-ի մոտ կրկնվում էր ամեն 2π-ով, այժմ կրկնվում է 2 անգամ ավելի հաճախ՝ ամեն π-ով։ Հիմնական պարբերությունը կիսվում է։"
     }
   ];
 
@@ -394,16 +398,16 @@
     if (Math.abs(y0) <= R * 1.4) drawPoint(x0, y0, R, W, H, pink, surface);
     if (Math.abs(yt) <= R * 1.4) drawPoint(xt, yt, R, W, H, orange, surface);
 
-    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
-    document.getElementById('y0val').textContent = isFinite(y0) ? y0.toFixed(3) : '—';
-    document.getElementById('ytval').textContent = isFinite(yt) ? yt.toFixed(3) : '—';
+    document.getElementById('x0valLabel').textContent = N(x0, 2);
+    document.getElementById('y0val').textContent = isFinite(y0) ? N(y0, 3) : '—';
+    document.getElementById('ytval').textContent = isFinite(yt) ? N(yt, 3) : '—';
 
     const matchNote = document.getElementById('matchNote');
     if (isFinite(y0) && isFinite(yt) && Math.abs(y0 - yt) < 1e-6){
       matchNote.textContent = '✓ f(x₀) = f(x₀ + T) — արժեքները ճշգրիտ համընկնում են';
       matchNote.style.color = teal;
     } else {
-      matchNote.textContent = 'x₀-ն ընկել է այն կետի մոտ, որտեղ ֆունկցիան որոշված չէ. շարժիր սողնակը';
+      matchNote.textContent = 'x₀-ն ընկել է այն կետի մոտ, որտեղ ֆունկցիան որոշված չէ. շարժի՛ր սողնակը';
       matchNote.style.color = orange;
     }
   }

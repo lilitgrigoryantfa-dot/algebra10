@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Ինքնաստուգիչ թեստ §6</title>
+<title>Ինքնաստուգման թեստ §6</title>
 <style>
 :root{
   --purple:#3A3878; --teal:#1F6E63; --pink:#E4287C;
@@ -26,6 +26,8 @@ h1{font-size:1.08rem; color:var(--purple); margin:0 0 4px; line-height:1.3;}
 .fillInput.wrong{background:#FBEAF3; border-color:var(--bad);}
 .correctAnswerNote{font-size:0.8rem; color:var(--teal); font-weight:700; margin-top:5px; display:none;}
 .correctAnswerNote.show{display:block;}
+.hint{font-size:0.75rem; color:#6d6a78; margin-top:4px;}
+.card.miss{border-color:#E0A100; box-shadow:0 0 0 2px #E0A100;}
 .explain{display:none; font-size:0.82rem; color:#3d3b47; margin-top:6px; padding-top:6px; border-top:1px dashed var(--teal-border);}
 .explain.show{display:block;}
 .btn{border:1px solid var(--teal-border); background:#fff; color:var(--teal); border-radius:8px; padding:10px 14px; font-size:0.88rem; cursor:pointer; width:100%; font-weight:700;}
@@ -36,15 +38,15 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 </head>
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
-<h1>Ինքնաստուգիչ թեստ. Գումարման և տարբերության բանաձևեր</h1>
-<p class="sub">Պատասխանե՛ք 10 հարցերին և ստուգե՛ք Ձեր արդյունքը ավտոմատ կերպով։</p>
+<h1>Ինքնաստուգման թեստ. Գումարման և տարբերության բանաձևեր</h1>
+<p class="sub">Պատասխանի՛ր 10 հարցին և ստուգի՛ր արդյունքդ։</p>
 <div id="quizRoot"></div>
-<div id="scoreCard">Պատասխանե՛ք բոլոր հարցերին, ապա սեղմե՛ք «Ստուգել»</div>
+<div id="scoreCard">Պատասխանի՛ր բոլոր հարցերին, ապա սեղմի՛ր «Ստուգել»</div>
 <button class="btn" id="checkBtn" style="margin-top:10px;">Ստուգել</button>
 <button class="btn" id="resetBtn" style="margin-top:8px; display:none;">Նորից փորձել</button>
-<footer>Գլուխ 2 · §6 · Ինքնաստուգիչ թեստ</footer>
+<footer>Գլուխ 2 · §6 · Ինքնաստուգման թեստ</footer>
 <script>
-const QUESTIONS = [{"type": "fill", "q": "Օգտագործելով գումարման բանաձևը՝ եթե α=0°, β=90°, ապա sin(α+β) = ...", "accepted": ["1"], "placeholder": "Ձեր պատասխանը...", "explain": "sin(α+β)=sinαcosβ+cosαsinβ = 0·0+1·1 = 1, ինչը համընկնում է sin90°=1-ի հետ։"}, {"q": "cos(α + β) = ...", "options": ["cosα·cosβ + sinα·sinβ", "cosα·cosβ − sinα·sinβ", "sinα·cosβ + cosα·sinβ", "cosα+cosβ"], "correct": 1, "explain": "cos(α+β) = cosα·cosβ − sinα·sinβ։"}, {"q": "cos(α − β) = ...", "options": ["cosα·cosβ + sinα·sinβ", "cosα·cosβ − sinα·sinβ", "sinα·cosβ − cosα·sinβ", "cosα−cosβ"], "correct": 0, "explain": "cos(α−β) = cosα·cosβ + sinα·sinβ։"}, {"q": "sin(α − β) = ...", "options": ["sinα·cosβ + cosα·sinβ", "sinα·cosβ − cosα·sinβ", "cosα·cosβ − sinα·sinβ", "sinα−sinβ"], "correct": 1, "explain": "sin(α−β) = sinα·cosβ − cosα·sinβ։"}, {"q": "tg(α+β) = ...", "options": ["(tgα+tgβ)/(1−tgα·tgβ)", "(tgα+tgβ)/(1+tgα·tgβ)", "tgα+tgβ", "tgα·tgβ"], "correct": 0, "explain": "tg(α+β) = (tgα+tgβ)/(1−tgα·tgβ)։"}, {"type": "fill", "q": "Եթե α=30°, β=60°, ապա sin(α+β) = sin 90° = ...", "accepted": ["1"], "placeholder": "Ձեր պատասխանը...", "explain": "sin(α+β)=sin90°=1, մինչդեռ sinα+sinβ=0,5+0,866=1,366 ≠ 1, ինչը ցույց է տալիս, որ sin(α+β) ≠ sinα+sinβ ընդհանուր դեպքում։"}, {"q": "sin 75° կարելի է հաշվարկել որպես...", "options": ["sin(45°+30°)", "sin(90°−15°)", "և՛ 1, և՛ 2 տարբերակները ճիշտ են", "sin 45° + sin 30°"], "correct": 2, "explain": "75° = 45°+30° = 90°−15°, երկու տարբերակներն էլ վավեր են գումարման/տարբերության բանաձևերով հաշվարկելու համար։"}, {"type": "fill", "q": "Եթե α=60°, β=30°, ապա α − β = ... աստիճան", "accepted": ["30", "30°"], "placeholder": "Ձեր պատասխանը...", "explain": "α−β = 60°−30° = 30°, ուստի cos(α−β)=cos30°։"}, {"type": "fill", "q": "sin(α+β)·sin(α−β) = sin²α − ...", "accepted": ["sin²β"], "placeholder": "Ձեր պատասխանը...", "explain": "Այս նույնությունը հավասար է sin²α − sin²β-ի, որը ստացվում է գումարման/տարբերության բանաձևերի արտադրյալից և պարզեցումից։"}, {"type": "fill", "q": "Եթե tg α = 1 և tg β = 1, ապա tg(α+β) բանաձևի հայտարարը (1−tgα·tgβ) հավասար է ...", "accepted": ["0"], "placeholder": "Ձեր պատասխանը...", "explain": "(1−1·1)=0, ուստի tg(α+β) այս դեպքում սահմանված չէ (հայտարարը 0 է)։"}];
+const QUESTIONS = [{"type": "fill", "q": "Եթե α = 0°, β = 90°, ապա գումարի բանաձևով sin(α + β) = ...", "accepted": ["1"], "placeholder": "Քո պատասխանը...", "explain": "sin(α+β)=sinαcosβ+cosαsinβ = 0·0+1·1 = 1, ինչը համընկնում է sin90°=1-ի հետ։"}, {"q": "cos(α + β) = ...", "options": ["cosα·cosβ + sinα·sinβ", "cosα·cosβ − sinα·sinβ", "sinα·cosβ + cosα·sinβ", "cosα+cosβ"], "correct": 1, "explain": "cos(α+β) = cosα·cosβ − sinα·sinβ։"}, {"q": "cos(α − β) = ...", "options": ["cosα·cosβ + sinα·sinβ", "cosα·cosβ − sinα·sinβ", "sinα·cosβ − cosα·sinβ", "cosα−cosβ"], "correct": 0, "explain": "cos(α−β) = cosα·cosβ + sinα·sinβ։"}, {"q": "sin(α − β) = ...", "options": ["sinα·cosβ + cosα·sinβ", "sinα·cosβ − cosα·sinβ", "cosα·cosβ − sinα·sinβ", "sinα−sinβ"], "correct": 1, "explain": "sin(α−β) = sinα·cosβ − cosα·sinβ։"}, {"q": "tg(α+β) = ...", "options": ["(tgα+tgβ)/(1−tgα·tgβ)", "(tgα+tgβ)/(1+tgα·tgβ)", "tgα+tgβ", "tgα·tgβ"], "correct": 0, "explain": "tg(α+β) = (tgα+tgβ)/(1−tgα·tgβ)։"}, {"type": "fill", "q": "Եթե α=30°, β=60°, ապա sin(α+β) = sin 90° = ...", "accepted": ["1"], "placeholder": "Քո պատասխանը...", "explain": "sin(α + β) = sin 90° = 1, մինչդեռ sin α + sin β ≈ 0,5 + 0,866 = 1,366։ Այսպիսով՝ ընդհանուր դեպքում sin(α + β) ≠ sin α + sin β։"}, {"q": "sin 75°-ը կարելի է հաշվել որպես...", "options": ["sin(45°+30°)", "sin(90°−15°)", "երկու ձևով էլ", "sin 45° + sin 30°"], "correct": 2, "explain": "75° = 45° + 30° = 90° − 15°, ուստի երկու հավասարությունն էլ ճիշտ են։ Հարմար է առաջինը, որովհետև 45°-ի և 30°-ի արժեքները գիտենք։"}, {"type": "fill", "q": "Եթե α=60°, β=30°, ապա α − β = ... աստիճան", "accepted": ["30", "30°"], "placeholder": "Քո պատասխանը...", "explain": "α−β = 60°−30° = 30°, ուստի cos(α−β)=cos30°։"}, {"type": "fill", "q": "sin(α+β)·sin(α−β) = sin²α − ...", "accepted": ["sin²β"], "placeholder": "Քո պատասխանը...", "explain": "Արտադրյալը հավասար է sin²α − sin²β-ի։ Դա ստացվում է, երբ գումարի և տարբերության բանաձևերը բազմապատկում ենք իրար և պարզեցնում։"}, {"type": "fill", "q": "Եթե tg α = 1 և tg β = 1, ապա tg(α+β) բանաձևի հայտարարը (1−tgα·tgβ) հավասար է ...", "accepted": ["0"], "placeholder": "Քո պատասխանը...", "explain": "(1−1·1)=0, ուստի tg(α+β) այս դեպքում սահմանված չէ (հայտարարը 0 է)։"}];
 const root = document.getElementById('quizRoot');
 function renderQuiz(){
   root.innerHTML = '';
@@ -58,8 +60,15 @@ function renderQuiz(){
       inp.type = 'text';
       inp.className = 'fillInput';
       inp.id = 'fill_'+qi;
-      inp.placeholder = q.placeholder || 'Ձեր պատասխանը...';
+      inp.placeholder = q.placeholder || 'Քո պատասխանը...';
       card.appendChild(inp);
+      if(/[αβ]/.test(q.accepted[0])){
+        const h = document.createElement('div'); h.className = 'hint';
+        const L = [];
+        if(/α/.test(q.accepted[0])) L.push('α-ի փոխարեն՝ a'); if(/β/.test(q.accepted[0])) L.push('β-ի փոխարեն՝ b'); if(/²/.test(q.accepted[0])) L.push('²-ի փոխարեն՝ ^2');
+        h.textContent = 'Կարող ես գրել ' + L.join(', ');
+        card.appendChild(h);
+      }
       const note = document.createElement('div');
       note.className = 'correctAnswerNote';
       note.id = 'note_'+qi;
@@ -85,9 +94,21 @@ function renderQuiz(){
   });
 }
 function normalizeAnswer(s){
-  return s.trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.');
+  return s.trim().toLowerCase().replace(/\s+/g,'').replace(/,/g,'.').replace(/[−–—]/g,'-').replace(/[·*×•]/g,'')
+    .replace(/[αаա]/g,'a').replace(/[βբ]/g,'b').replace(/²/g,'^2').replace(/\((a|b)\)/g,'$1');
 }
 function checkAll(){
+  const cards = [...root.children], miss = [];
+  QUESTIONS.forEach((q,qi)=>{
+    const has = q.type==='fill' ? document.getElementById('fill_'+qi).value.trim()!=='' : !!document.querySelector(`input[name="q${qi}"]:checked`);
+    cards[qi].classList.toggle('miss', !has);
+    if(!has) miss.push(qi+1);
+  });
+  if(miss.length){
+    document.getElementById('scoreCard').textContent = miss.length===1 ? `Դեռ չես պատասխանել ${miss[0]}${miss[0]===1?'-ին':'-րդ'} հարցին` : `Դեռ չես պատասխանել ${miss.join(', ')} հարցերին`;
+    cards[miss[0]-1].scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   let score = 0;
   let answeredAll = true;
   QUESTIONS.forEach((q,qi)=>{
@@ -120,23 +141,21 @@ function checkAll(){
       if(chosen===q.correct) score++;
     }
   });
+  document.querySelectorAll('#quizRoot input').forEach(e=>e.disabled=true);
   const scoreCard = document.getElementById('scoreCard');
-  if(!answeredAll){
-    scoreCard.textContent = 'Պատասխանե՛ք բոլոր հարցերին, ապա նորից սեղմե՛ք «Ստուգել»';
-    return;
-  }
-  scoreCard.textContent = `Ձեր արդյունքը՝ ${score} / ${QUESTIONS.length}`;
+  scoreCard.textContent = `Քո արդյունքը՝ ${score} / ${QUESTIONS.length}`;
   document.getElementById('checkBtn').style.display = 'none';
   document.getElementById('resetBtn').style.display = 'block';
 }
 document.getElementById('checkBtn').addEventListener('click', checkAll);
 document.getElementById('resetBtn').addEventListener('click', ()=>{
+  document.querySelectorAll('#quizRoot input').forEach(e=>e.disabled=false);
   document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
   document.querySelectorAll('input.fillInput').forEach(i=>{ i.value=''; i.classList.remove('correct','wrong'); });
   document.querySelectorAll('.opt').forEach(o=>o.classList.remove('correct','wrong'));
   document.querySelectorAll('.explain').forEach(e=>e.classList.remove('show'));
   document.querySelectorAll('.correctAnswerNote').forEach(e=>e.classList.remove('show'));
-  document.getElementById('scoreCard').textContent = 'Պատասխանե՛ք բոլոր հարցերին, ապա սեղմե՛ք «Ստուգել»';
+  document.getElementById('scoreCard').textContent = 'Պատասխանի՛ր բոլոր հարցերին, ապա սեղմի՛ր «Ստուգել»';
   document.getElementById('checkBtn').style.display = 'block';
   document.getElementById('resetBtn').style.display = 'none';
   window.scrollTo(0,0);

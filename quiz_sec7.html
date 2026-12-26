@@ -48,11 +48,11 @@ button:hover{opacity:.92} button:disabled{opacity:.5;cursor:not-allowed}
 #confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
 </style>
 </head>
-<body><a href="index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<body><a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
 <canvas id="confetti"></canvas>
 <div class="wrap">
-  <h1>Ինքնաստուգիչ թեստ · §7</h1>
-  <p class="sub">Իրական թվի իռացիոնալ ցուցիչով աստիճանը — պատասխանե՛ք բոլոր հարցերին և սեղմե՛ք «Ստուգել»։ Ավարտին կստանաք արդյունքն ու խրախուսանք։</p>
+  <h1>Ինքնաստուգման թեստ · §7</h1>
+  <p class="sub">Իրական թվի իռացիոնալ ցուցիչով աստիճանը — պատասխանի՛ր բոլոր հարցերին և սեղմի՛ր «Ստուգել»։ Ավարտին կստանաս արդյունքն ու խրախուսանք։</p>
   <div class="bar"><i id="barFill"></i></div>
   <div class="progress"><span id="progress">Պատասխանված է՝ 0 / 10</span><span>⏱ առանց ժամանակի սահմանափակման</span></div>
   <div id="quiz"></div>
@@ -66,10 +66,10 @@ button:hover{opacity:.92} button:disabled{opacity:.5;cursor:not-allowed}
     <div class="best" id="best"></div>
     <button class="alt" id="retryBtn">🔄 Նորից փորձել</button>
   </div>
-  <p class="foot">Դինամիկ ինքնաստուգիչ թեստ · §7 Իրական թվի իռացիոնալ ցուցիչով աստիճանը</p>
+  <p class="foot">Դինամիկ ինքնաստուգման թեստ · §7 Իրական թվի իռացիոնալ ցուցիչով աստիճանը</p>
 </div>
 <script>
-const DATA = [{"q": "a<sup>√2</sup> · a<sup>√3</sup> = ? (a > 0)", "options": ["a<sup>√2+√3</sup>", "a<sup>√6</sup>", "a<sup>2√6</sup>", "a<sup>√5</sup>"], "correct": 0}, {"q": "a<sup>√5</sup> : a<sup>√2</sup> = ? (a > 0)", "options": ["a<sup>√5−√2</sup>", "a<sup>√3</sup>", "a<sup>√5+√2</sup>", "a<sup>√10</sup>"], "correct": 0}, {"q": "(2<sup>√3</sup>)<sup>√3</sup> = ?", "type": "input", "answer": ["8"]}, {"q": "(3<sup>√2</sup>)<sup>√2</sup> = ?", "type": "input", "answer": ["9"]}, {"q": "5<sup>√2</sup> · 5<sup>−√2</sup> = ?", "type": "input", "answer": ["1"]}, {"q": "Եթե a > 1, ապա a<sup>√2</sup> և a<sup>√3</sup> թվերից ո՞րն է մեծ", "options": ["a<sup>√2</sup>", "a<sup>√3</sup>", "հավասար են", "չի կարելի որոշել"], "correct": 1}, {"q": "Եթե 0 < a < 1, ապա a<sup>√2</sup> և a<sup>√3</sup> թվերից ո՞րն է մեծ", "options": ["a<sup>√2</sup>", "a<sup>√3</sup>", "հավասար են", "չի կարելի որոշել"], "correct": 0}, {"q": "(2<sup>√2</sup>)<sup>√8</sup> = ?", "type": "input", "answer": ["16"]}, {"q": "1<sup>√7</sup> = ?", "type": "input", "answer": ["1"]}, {"q": "a<sup>√2</sup> թիվը (a > 0) միշտ ինչպիսի՞ նշան ունի", "options": ["դրական", "բացասական", "կարող է լինել 0", "կախված է a-ի նշանից"], "correct": 0}];
+const DATA = [{"q": "a<sup>√2</sup> · a<sup>√3</sup> = ? (a > 0)", "options": ["a<sup>√2+√3</sup>", "a<sup>√6</sup>", "a<sup>2√6</sup>", "a<sup>√5</sup>"], "correct": 0}, {"q": "a<sup>√5</sup> : a<sup>√2</sup> = ? (a > 0)", "options": ["a<sup>√5−√2</sup>", "a<sup>√3</sup>", "a<sup>√5+√2</sup>", "a<sup>√10</sup>"], "correct": 0}, {"q": "(2<sup>√3</sup>)<sup>√3</sup> = ?", "type": "input", "answer": ["8"]}, {"q": "(3<sup>√2</sup>)<sup>√2</sup> = ?", "type": "input", "answer": ["9"]}, {"q": "5<sup>√2</sup> · 5<sup>−√2</sup> = ?", "type": "input", "answer": ["1"]}, {"q": "Եթե a > 1, ապա a<sup>√2</sup> և a<sup>√3</sup> թվերից ո՞րն է մեծ", "options": ["a<sup>√2</sup>", "a<sup>√3</sup>", "հավասար են", "հնարավոր չէ որոշել"], "correct": 1}, {"q": "Եթե 0 < a < 1, ապա a<sup>√2</sup> և a<sup>√3</sup> թվերից ո՞րն է մեծ", "options": ["a<sup>√2</sup>", "a<sup>√3</sup>", "հավասար են", "հնարավոր չէ որոշել"], "correct": 0}, {"q": "(2<sup>√2</sup>)<sup>√8</sup> = ?", "type": "input", "answer": ["16"]}, {"q": "1<sup>√7</sup> = ?", "type": "input", "answer": ["1"]}, {"q": "a<sup>√2</sup> թիվը (a > 0) միշտ ինչպիսի՞ նշան ունի", "options": ["դրական", "բացասական", "կարող է լինել 0", "կախված է a-ի նշանից"], "correct": 0}];
 const N = DATA.length, SEC = 7;
 const quizEl=document.getElementById('quiz');
 let checked=false;
@@ -84,7 +84,7 @@ function build(){
     if(it.type==='input'){
       card.innerHTML=`<div class="qnum"><span>Հարց ${qi+1} / ${N} · մուտքագրվող պատասխան</span><span class="mark"></span></div>
         <div class="qtext">${it.q}</div>
-        <input type="text" class="textans" data-qi="${qi}" placeholder="Ձեր պատասխանը" inputmode="decimal" autocomplete="off">
+        <input type="text" class="textans" data-qi="${qi}" placeholder="Քո պատասխանը" inputmode="decimal" autocomplete="off">
         <div class="fb" data-qi="${qi}"></div>`;
     } else {
       const order=shuffle(it.options.map((t,i)=>({t,ok:i===it.correct})));
@@ -116,12 +116,12 @@ quizEl.addEventListener('input',update);
 
 function tier(pct){
   if(pct===100) return {e:'🏆',b:'Վարպետ',m:'Կատարյալ արդյունք։ Դու այս թեման հիանալի գիտես։',conf:true};
-  if(pct>=90) return {e:'🌟',b:'Փայլուն',m:'Գերազանց։ Գրեթե առանց սխալ։',conf:true};
+  if(pct>=90) return {e:'🌟',b:'Փայլուն',m:'Գերազանց։ Գրեթե անսխալ։',conf:true};
   if(pct>=80) return {e:'🎉',b:'Շատ լավ',m:'Շատ լավ արդյունք։ Մի փոքր էլ, և կլինի կատարյալ։',conf:true};
   if(pct>=70) return {e:'😊',b:'Լավ',m:'Լավ արդյունք։ Նայի՛ր սխալներին և կրկին փորձի՛ր։',conf:true};
   if(pct>=50) return {e:'🙂',b:'Բավարար',m:'Լավ սկիզբ է։ Կրկնի՛ր նյութը և փորձի՛ր նորից։'};
   if(pct>=30) return {e:'🤔',b:'Շարունակի՛ր',m:'Դեռ մի քիչ աշխատանք է պետք։ Կարդա՛ §'+SEC+'-ը և փորձի՛ր նորից։'};
-  return {e:'💪',b:'Մի՛ հուսահատվիր',m:'Սխալները ուսման մասն են։ Նայի՛ր բացատրությանը և փորձի՛ր նորից։'};
+  return {e:'💪',b:'Մի՛ հուսահատվիր',m:'Սխալվելով ենք սովորում։ Նայի՛ր ճիշտ պատասխաններին և փորձի՛ր նորից։'};
 }
 function check(){
   const miss=[];
@@ -132,7 +132,7 @@ function check(){
   if(miss.length){
     miss.forEach(i=>{const c=document.getElementById('q'+i);c.classList.remove('miss');void c.offsetWidth;c.classList.add('miss')});
     document.getElementById('q'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});
-    document.getElementById('progress').textContent=`Խնդրում ենք պատասխանել նաև՝ հարց ${miss.map(i=>i+1).join(', ')}`;
+    document.getElementById('progress').textContent=miss.length===1?`Դեռ չես պատասխանել ${miss[0]+1}${miss[0]===0?'-ին':'-րդ'} հարցին`:`Դեռ չես պատասխանել ${miss.map(i=>i+1).join(', ')} հարցերին`;
     return;
   }
   checked=true;let score=0;

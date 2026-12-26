@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ինքնաստուգիչ թեստ · Կոտորակագծային ֆունկցիա</title>
-<meta name="description" content="10 կարճ-պատասխան հարցից բաղկացած ինքնաստուգիչ թեստ՝ կոտորակագծային ֆունկցիայի, նրա որոշման և արժեքների տիրույթների մասին">
+<title>Ինքնաստուգման թեստ · Կոտորակագծային ֆունկցիա</title>
+<meta name="description" content="10 կարճ-պատասխան հարցից բաղկացած ինքնաստուգման թեստ՝ կոտորակագծային ֆունկցիայի, նրա որոշման տիրույթի և արժեքների բազմության մասին">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
   }
   .card.correct{ border-color:var(--good); }
   .card.wrong{ border-color:var(--bad); }
-  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin:0 0 8px; }
+  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--teal); margin:0 0 8px; }
   .qtext{ font-family:'Sora',sans-serif; font-weight:600; font-size:15.5px; line-height:1.4; margin:0 0 10px; }
   .qhint{ font-size:12.5px; color:var(--ink-soft); margin:-4px 0 10px; }
 
@@ -76,7 +76,7 @@
   .feedback .explain-text{ color:var(--ink-soft); margin-top:5px; }
 
   .submit-bar{
-    position:sticky; bottom:14px; display:flex; justify-content:center; margin-top:10px;
+    display:flex; justify-content:center; margin:16px 0 24px;
   }
   .submit-btn{
     font-family:'Inter',sans-serif; font-weight:700; font-size:15px; color:#fff;
@@ -104,8 +104,9 @@
 </head>
 <body>
 
-<h1>Ինքնաստուգիչ թեստ · §5 Կոտորակագծային ֆունկցիա</h1>
-<p class="subtitle">10 հարց՝ կարճ պատասխանով։ Պատասխանիր բոլոր հարցերին, ապա սեղմիր «Ստուգել բոլոր պատասխանները»։ Թվային պատասխանները կարող ես գրել ինչպես հարմար է. բացատները և մեծ/փոքրատառը կարևոր չեն։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ · §5 Կոտորակագծային ֆունկցիա</h1>
+<p class="subtitle">10 հարց՝ կարճ պատասխանով։ Պատասխանի՛ր բոլոր հարցերին, ապա սեղմի՛ր «Ստուգել բոլոր պատասխանները»։ Թվային պատասխանները կարող ես գրել ինչպես հարմար է. բացատները և մեծ/փոքրատառը կարևոր չեն։</p>
 
 <div class="result-card" id="resultCard">
   <div class="qnum">Արդյունք</div>
@@ -124,66 +125,89 @@
 // Each question: q (text), hint (optional small note about format), accept (array of
 // acceptable raw answer strings — comma-separated parts are order-independent), explain.
 const QUESTIONS = [
-  {
-    q: "x-ի ո՞ր արժեքի դեպքում y = 1/x ֆունկցիան որոշված չէ (գրիր՝ x = ...)։",
-    hint: "Օրինակ՝ x=2",
-    accept: ["x=0"],
-    explain: "Հայտարարը զրո է x = 0-ում, ուստի ֆունկցիան որոշված չէ x = 0-ում։"
-  },
-  {
-    q: "x-ի ո՞ր արժեքի դեպքում y = (x − 1)/(x + 2) ֆունկցիան որոշված չէ (գրիր՝ x = ...)։",
-    hint: "Օրինակ՝ x=2",
-    accept: ["x=-2"],
-    explain: "Հայտարարը զրո է, երբ x + 2 = 0, այսինքն՝ x = −2։"
-  },
-  {
-    q: "y-ի ո՞ր արժեքը երբեք չի ընդունում y = (2x + 3)/(x − 1) ֆունկցիան (գրիր՝ y = ...)։",
-    hint: "Օրինակ՝ y=2",
-    accept: ["y=2"],
-    explain: "Չընդունվող արժեքը հաշվարկվում է որպես a/c = 2/1 = 2, ուստի y = 2։"
-  },
-  {
-    q: "Ո՞ր պայմանի դեպքում y = (ax + b)/(cx + d) ֆունկցիան դառնում է հաստատուն (գրիր՝ ad = ...)։",
-    hint: "Օրինակ՝ ad=bc",
-    accept: ["ad=bc"],
-    explain: "Երբ ad = bc, համարիչն ու հայտարարը համեմատական են, և կոտորակը կրճատվելով դառնում է հաստատուն։"
-  },
-  {
-    q: "y = 1/(x − 8) ֆունկցիայի D(f)-ից բացառվող x արժեքն ինչի՞ է հավասար։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["8"],
-    explain: "Հայտարարը զրո է x = 8-ում, ուստի D(f)-ից բացառվում է x = 8։"
-  },
-  {
-    q: "y = 1/(x² + 25) ֆունկցիայի D(f)-ն ամբողջ R-ն է, թե՞ ոչ («այո» կամ «ոչ»)։",
-    hint: "Պատասխանիր՝ այո կամ ոչ",
-    accept: ["այո"],
-    explain: "x² + 25 ≥ 25 > 0 ցանկացած x-ի համար, ուստի հայտարարը երբեք զրո չէ, և D(f) = R։"
-  },
-  {
-    q: "y = 1/(x − 5) ֆունկցիան ստացվում է y = 1/x հիպերբոլի քանի՞ միավոր տեղաշարժով աջ։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["5"],
-    explain: "x-ի փոխարեն (x − 5) տեղադրելը գրաֆիկը շարժում է 5 միավոր աջ։"
-  },
-  {
-    q: "y = (ax + b)/(cx + d) ֆունկցիայի համար բացառվում է a/c արժեքը։ Ո՞ր մեծության արժեքների բազմությունից է այն բացառվում՝ x-ի՞, թե՞ y-ի (գրիր՝ x կամ y)։",
-    hint: "Գրիր՝ x կամ y",
-    accept: ["y"],
-    explain: "Կոտորակագծային ֆունկցիան երբեք չի ընդունում y = a/c արժեքը (եթե ad ≠ bc), ուստի a/c-ն բացառվում է E(f)-ից՝ y-ի արժեքներից։"
-  },
-  {
-    q: "Կոտորակագծային ֆունկցիայի գրաֆիկը կոչվում է ինչպե՞ս (մեկ բառով, հայերեն)։",
-    hint: "Մեկ բառ",
-    accept: ["հիպերբոլ"],
-    explain: "y = (ax + b)/(cx + d) տեսքի ֆունկցիայի գրաֆիկը կոչվում է հիպերբոլ (կամ տեղափոխված հիպերբոլ)։"
-  },
-  {
-    q: "Եթե ֆունկցիան որոշված չէ x = −4 կետում, ապա d/c հարաբերությունը (−d/c = −4-ից) ինչի՞ է հավասար։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["4"],
-    explain: "Ֆունկցիան որոշված չէ x = −d/c կետում. −d/c = −4-ից ստանում ենք d/c = 4։"
-  }
+ {
+  "q": "x-ի ո՞ր արժեքի դեպքում y = 1/x ֆունկցիան որոշված չէ (գրի՛ր՝ x = ...)։",
+  "hint": "Օրինակ՝ x = 7",
+  "accept": [
+   "x=0",
+   "0"
+  ],
+  "explain": "Հայտարարը զրո է x = 0-ում, ուստի ֆունկցիան որոշված չէ x = 0-ում։"
+ },
+ {
+  "q": "x-ի ո՞ր արժեքի դեպքում y = (x − 1)/(x + 2) ֆունկցիան որոշված չէ (գրի՛ր՝ x = ...)։",
+  "hint": "Օրինակ՝ x = 7",
+  "accept": [
+   "x=-2",
+   "-2"
+  ],
+  "explain": "Հայտարարը զրո է, երբ x + 2 = 0, այսինքն՝ x = −2։"
+ },
+ {
+  "q": "y-ի ո՞ր արժեքը երբեք չի ընդունում y = (2x + 3)/(x − 1) ֆունկցիան (գրի՛ր՝ y = ...)։",
+  "hint": "Օրինակ՝ y = 7",
+  "accept": [
+   "y=2",
+   "2"
+  ],
+  "explain": "Չընդունվող արժեքը հաշվարկվում է որպես a/c = 2/1 = 2, ուստի y = 2։"
+ },
+ {
+  "q": "Ի՞նչ է դառնում y = (ax + b)/(cx + d) ֆունկցիան, երբ ad = bc («հաստատուն» կամ «քառակուսային»)։",
+  "hint": "Մեկ բառ",
+  "accept": [
+   "հաստատուն"
+  ],
+  "explain": "Երբ ad = bc, համարիչն ու հայտարարը համեմատական են, և կոտորակը կրճատվելով դառնում է հաստատուն։"
+ },
+ {
+  "q": "y = 1/(x − 8) ֆունկցիայի D(f)-ից բացառվող x արժեքն ինչի՞ է հավասար։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "8"
+  ],
+  "explain": "Հայտարարը զրո է x = 8-ում, ուստի D(f)-ից բացառվում է x = 8։"
+ },
+ {
+  "q": "y = 1/(x² + 25) ֆունկցիայի D(f)-ն ամբողջ R-ն է, թե՞ ոչ («այո» կամ «ոչ»)։",
+  "hint": "Պատասխանի՛ր՝ այո կամ ոչ",
+  "accept": [
+   "այո"
+  ],
+  "explain": "x² + 25 ≥ 25 > 0 ցանկացած x-ի համար, ուստի հայտարարը երբեք զրո չէ, և D(f) = R։"
+ },
+ {
+  "q": "y = 1/(x − 5) ֆունկցիան ստացվում է y = 1/x հիպերբոլի քանի՞ միավոր տեղաշարժով աջ։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "5"
+  ],
+  "explain": "x-ի փոխարեն (x − 5) տեղադրելը գրաֆիկը շարժում է 5 միավոր աջ։"
+ },
+ {
+  "q": "y = (ax + b)/(cx + d) ֆունկցիայի համար բացառվում է a/c արժեքը։ Ո՞ր մեծության արժեքների բազմությունից է այն բացառվում՝ x-ի՞, թե՞ y-ի (գրի՛ր՝ x կամ y)։",
+  "hint": "Գրի՛ր՝ x կամ y",
+  "accept": [
+   "y"
+  ],
+  "explain": "Կոտորակագծային ֆունկցիան երբեք չի ընդունում y = a/c արժեքը (եթե ad ≠ bc), ուստի a/c-ն բացառվում է E(f)-ից՝ y-ի արժեքներից։"
+ },
+ {
+  "q": "Ինչպե՞ս է կոչվում կոտորակագծային ֆունկցիայի գրաֆիկը (մեկ բառով)։",
+  "hint": "Մեկ բառ",
+  "accept": [
+   "հիպերբոլ"
+  ],
+  "explain": "y = (ax + b)/(cx + d) տեսքի ֆունկցիայի գրաֆիկը (երբ c ≠ 0 և ad ≠ bc) կոչվում է հիպերբոլ։"
+ },
+ {
+  "q": "Եթե ֆունկցիան որոշված չէ x = −4 կետում, ապա d/c հարաբերությունը (−d/c = −4-ից) ինչի՞ է հավասար։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "4"
+  ],
+  "explain": "Ֆունկցիան որոշված չէ x = −d/c կետում. −d/c = −4-ից ստանում ենք d/c = 4։"
+ }
 ];
 
 const quizList = document.getElementById("quizList");
@@ -198,9 +222,11 @@ function normalize(s){
   return s
     .trim()
     .toLowerCase()
-    .replace(/−/g, "-")
+    .replace(/[−–—]/g, "-")
     .replace(/\s+/g, "")
-    .replace(/;/g, ",");
+    .replace(/;/g, ",")
+    .replace(/[։.]$/, "")
+    .replace(/oo|օօ|оо|inf|անվերջ/g, "∞").replace(/pi|պի|пи/g, "π").replace(/х/g, "x").replace(/у/g, "y");
 }
 function canon(s){
   const norm = normalize(s);
@@ -232,8 +258,9 @@ function buildQuiz(){
 
 function gradeAll(){
   const allInputs = QUESTIONS.map((_, idx) => document.getElementById(`input-${idx}`));
-  const anyEmpty = allInputs.some(inp => !inp.value.trim());
-  if (anyEmpty){
+  const empty = allInputs.map((inp, k) => inp.value.trim() ? 0 : k + 1).filter(Boolean);
+  if (empty.length){
+    unansweredNote.textContent = empty.length === 1 ? `Դեռ չես պատասխանել ${empty[0]}${empty[0] === 1 ? "-ին" : "-րդ"} հարցին։` : `Դեռ չես պատասխանել ${empty.join(", ")} հարցերին։`;
     unansweredNote.classList.add("show");
     return;
   }
@@ -261,7 +288,7 @@ function gradeAll(){
   resultScore.textContent = score + " / " + QUESTIONS.length;
   let msg;
   if (score === QUESTIONS.length) msg = "Գերազանց։ Դու հիանալի տիրապետում ես թեմային։";
-  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայիր բացթողումները և կրկնիր դասը։";
+  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայի՛ր բացթողումները և կրկնի՛ր դասը։";
   else msg = "Արժե կրկին կարդալ §5 պարագրաֆը և փորձել կրկին։";
   resultMsg.textContent = msg;
   resultCard.scrollIntoView({ behavior: "smooth", block: "start" });

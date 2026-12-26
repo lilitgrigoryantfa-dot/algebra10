@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Զույգ և կենտ ֆունկցիաներ</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի զույգության և կենտության հասկացության ուսումնասիրության համար">
+<meta name="description" content="Դինամիկ մոդել՝ ֆունկցիայի զույգության և կենտության հասկացության ուսումնասիրության համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@
   .verdict-badge.even{ border-color:var(--teal); }
   .verdict-badge.odd{ border-color:var(--purple); }
   .verdict-badge.neither{ border-color:var(--pink); }
-  .verdict-badge .vlab{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); }
+  .verdict-badge .vlab{ font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--ink-soft); }
   .verdict-badge .vval{ font-family:'Sora',sans-serif; font-weight:700; font-size:17px; }
   .verdict-badge.even .vval{ color:var(--teal); }
   .verdict-badge.odd .vval{ color:var(--purple); }
@@ -89,7 +89,7 @@
     flex-wrap:wrap;
   }
   .readout .box{ text-align:center; padding:8px 14px; border-radius:10px; background:var(--surface); border:1.5px solid var(--line); }
-  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin-bottom:3px; }
+  .readout .box .lab{ font-size:10.5px; color:var(--ink-soft); letter-spacing:.05em; margin-bottom:3px; }
   .readout .box .val{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
   .readout .box.x0 .val{ color:var(--pink); }
   .readout .box.xm .val{ color:var(--orange); }
@@ -125,8 +125,9 @@
 </head>
 <body>
 
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Զույգ և կենտ ֆունկցիաներ</h1>
-<p class="subtitle">Ընտրիր ֆունկցիա և տեղափոխիր x₀ սողնակը՝ տեսնելու, թե ինչպես են կապված f(x₀) և f(−x₀) արժեքները, և ինչ համաչափություն ունի գրաֆիկը։</p>
+<p class="subtitle">Ընտրի՛ր ֆունկցիա և տեղափոխի՛ր x₀ սողնակը՝ տեսնելու, թե ինչպես են կապված f(x₀) և f(−x₀) արժեքները, և ինչ համաչափություն ունի գրաֆիկը։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -179,6 +180,9 @@
 <footer>f ֆունկցիան զույգ է, եթե D(f) համաչափ է 0-ի նկատմամբ և f(−x) = f(x)՝ ցանկացած x ∈ D(f)-ի համար (գրաֆիկը համաչափ է Oy առանցքի նկատմամբ)։ Կենտ է, եթե f(−x) = −f(x) (գրաֆիկը համաչափ է կոորդինատների սկզբնակետի նկատմամբ)։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -201,7 +205,7 @@
       plotRange: [0.3, 1.8],
       viewR: 4,
       kind: "odd",
-      hint: "f(−x) = (−x)³ = −x³ = −f(x) ցանկացած x-ի համար, ուստի ֆունկցիան կենտ է։ Գրաֆիկը համաչափ է կոորդինատների սկզբնակետի (O) նկատմամբ. x₀ և −x₀ կետերում արժեքները հակադիր նշանով են։"
+      hint: "f(−x) = (−x)³ = −x³ = −f(x) ցանկացած x-ի համար, ուստի ֆունկցիան կենտ է։ Գրաֆիկը համաչափ է կոորդինատների սկզբնակետի (O) նկատմամբ. x₀ և −x₀ կետերում արժեքները հակադիր թվեր են։"
     },
     {
       name: "y = x² + x",
@@ -210,7 +214,7 @@
       plotRange: [0.3, 2.8],
       viewR: 4,
       kind: "neither",
-      hint: "f(−x) = x² − x, որը հավասար չէ ո՛չ f(x)-ին (x² + x), ո՛չ էլ −f(x)-ին (−x² − x)։ Ուստի ֆունկցիան ո՛չ զույգ է, ո՛չ էլ կենտ. գրաֆիկն ունի ո՛չ մի համաչափություն։"
+      hint: "f(−x) = x² − x, որը հավասար չէ ո՛չ f(x)-ին (x² + x), ո՛չ էլ −f(x)-ին (−x² − x)։ Ուստի ֆունկցիան ո՛չ զույգ է, ո՛չ էլ կենտ. գրաֆիկը համաչափ չէ ո՛չ Oy առանցքի, ո՛չ էլ O կետի նկատմամբ։"
     },
     {
       name: "y = cos x",
@@ -219,7 +223,7 @@
       plotRange: [0.4, 3*PI/2],
       viewR: 5,
       kind: "even",
-      hint: "cos(−x) = cos x ցանկացած x-ի համար (եռանկյունաչափության հիմնական հատկություն), ուստի cos x-ը զույգ ֆունկցիա է. գրաֆիկը համաչափ է Oy առանցքի նկատմամբ։"
+      hint: "cos(−x) = cos x ցանկացած x-ի համար, ուստի cos x-ը զույգ ֆունկցիա է. գրաֆիկը համաչափ է Oy առանցքի նկատմամբ։"
     },
     {
       name: "y = x·sin x",
@@ -228,7 +232,7 @@
       plotRange: [0.4, 3*PI/2],
       viewR: 5,
       kind: "even",
-      hint: "x-ը կենտ է, sin x-ը՝ նույնպես կենտ. երկու կենտ ֆունկցիաների արտադրյալը զույգ է. (−x)·sin(−x) = (−x)·(−sin x) = x·sin x = f(x)։ Սա §8-ում ուսումնասիրվող «կենտ × կենտ = զույգ» կանոնի օրինակն է։"
+      hint: "x-ը կենտ է, sin x-ը՝ նույնպես կենտ. երկու կենտ ֆունկցիաների արտադրյալը զույգ է. (−x)·sin(−x) = (−x)·(−sin x) = x·sin x = f(x)։ Սա «երկու կենտ ֆունկցիաների արտադրյալը զույգ է» կանոնի օրինակ է։"
     }
   ];
 
@@ -381,9 +385,9 @@
     if (Math.abs(y0) <= R * 1.4) drawPoint(x0, y0, R, W, H, pink, surface);
     if (Math.abs(ym) <= R * 1.4) drawPoint(xm, ym, R, W, H, orange, surface);
 
-    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
-    document.getElementById('y0val').textContent = isFinite(y0) ? y0.toFixed(3) : '—';
-    document.getElementById('ymval').textContent = isFinite(ym) ? ym.toFixed(3) : '—';
+    document.getElementById('x0valLabel').textContent = N(x0, 2);
+    document.getElementById('y0val').textContent = isFinite(y0) ? N(y0, 3) : '—';
+    document.getElementById('ymval').textContent = isFinite(ym) ? N(ym, 3) : '—';
 
     const eqMark = document.getElementById('eqMark');
     const relationNote = document.getElementById('relationNote');

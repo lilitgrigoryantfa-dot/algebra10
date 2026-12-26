@@ -48,11 +48,11 @@ button:hover{opacity:.92} button:disabled{opacity:.5;cursor:not-allowed}
 #confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
 </style>
 </head>
-<body><a href="index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<body><a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
 <canvas id="confetti"></canvas>
 <div class="wrap">
-  <h1>Ինքնաստուգիչ թեստ · §2</h1>
-  <p class="sub">Ռացիոնալ թվերի գրառումը տասնորդական կոտորակների տեսքով — պատասխանե՛ք բոլոր հարցերին և սեղմե՛ք «Ստուգել»։ Ավարտին կստանաք արդյունքն ու խրախուսանք։</p>
+  <h1>Ինքնաստուգման թեստ · §2</h1>
+  <p class="sub">Ռացիոնալ թվերի գրառումը տասնորդական կոտորակների տեսքով — պատասխանի՛ր բոլոր հարցերին և սեղմի՛ր «Ստուգել»։ Ավարտին կստանաս արդյունքն ու խրախուսանք։</p>
   <div class="bar"><i id="barFill"></i></div>
   <div class="progress"><span id="progress">Պատասխանված է՝ 0 / 10</span><span>⏱ առանց ժամանակի սահմանափակման</span></div>
   <div id="quiz"></div>
@@ -66,10 +66,10 @@ button:hover{opacity:.92} button:disabled{opacity:.5;cursor:not-allowed}
     <div class="best" id="best"></div>
     <button class="alt" id="retryBtn">🔄 Նորից փորձել</button>
   </div>
-  <p class="foot">Դինամիկ ինքնաստուգիչ թեստ · §2 Ռացիոնալ թվերի գրառումը տասնորդական կոտորակների տեսքով</p>
+  <p class="foot">Դինամիկ ինքնաստուգման թեստ · §2 Ռացիոնալ թվերի գրառումը տասնորդական կոտորակների տեսքով</p>
 </div>
 <script>
-const DATA = [{"q": "1/4 կոտորակի տասնորդական գրառումն է (գրե՛ք ստորակետով)", "type": "input", "answer": ["0,25", "0.25"]}, {"q": "1/3 կոտորակի տասնորդական գրառումն է", "options": ["0,3", "0,33", "0,(3)", "0,(03)"], "correct": 2}, {"q": "Ո՞ր հայտարարով կոտորակն է միշտ վերջավոր տասնորդական տալիս", "options": ["3-ի բազմապատիկ հայտարար", "2-ի և/կամ 5-ի աստիճան հայտարար", "7-ի բազմապատիկ հայտարար", "ցանկացած կենտ հայտարար"], "correct": 1}, {"q": "0,(6) գրառման մեջ փակագծում գրվածը կոչվում է", "options": ["համարիչ", "պարբերություն", "նշանիչ", "աստիճան"], "correct": 1}, {"q": "Գրե՛ք 7/16 կոտորակի տասնորդական գրառումը (ստորակետով)", "type": "input", "answer": ["0,4375", "0.4375"]}, {"q": "Ընդհանուր տեսքով տասնորդական կոտորակը գրվում է որպես", "options": ["a₁·10 + a₂·10² + …", "a₁·10⁻¹ + a₂·10⁻² + … + aₘ·10⁻ᵐ", "a₁/10 − a₂/10² + …", "10ᵃ¹ · 10ᵃ²…"], "correct": 1}, {"q": "Ո՞ր կոտորակն է տալիս անվերջ պարբերական տասնորդական", "options": ["1/8", "1/6", "3/4", "1/5"], "correct": 1}, {"q": "0,4375 թիվը ստացվում է ո՞ր կոտորակից", "options": ["3/8", "7/16", "5/8", "7/8"], "correct": 1}, {"q": "Անվերջ պարբերական կոտորակի կրկնվող մասը կարճ գրելու համար օգտագործում ենք", "options": ["փակագծեր", "ընդգծում", "աստղանիշ", "վերին ինդեքս"], "correct": 0}, {"q": "Ցանկացած ռացիոնալ թիվ ունի", "options": ["միայն վերջավոր տասնորդական գրառում", "վերջավոր կամ անվերջ պարբերական տասնորդական գրառում", "անվերջ ոչ պարբերական գրառում", "ոչ մի տասնորդական գրառում"], "correct": 1}];
+const DATA = [{"q": "1/4 կոտորակի տասնորդական գրառումն է (գրի՛ր ստորակետով)", "type": "input", "answer": ["0,25", "0.25"]}, {"q": "1/3 կոտորակի տասնորդական գրառումն է", "options": ["0,3", "0,33", "0,(3)", "0,(03)"], "correct": 2}, {"q": "Ո՞ր հայտարարի դեպքում է կոտորակը միշտ վերածվում վերջավոր տասնորդական կոտորակի", "options": ["3-ի բազմապատիկ հայտարար", "հայտարար, որի պարզ արտադրիչները միայն 2 և (կամ) 5 են", "7-ի բազմապատիկ հայտարար", "ցանկացած կենտ հայտարար"], "correct": 1}, {"q": "0,(6) գրառման մեջ փակագծում գրվածը կոչվում է", "options": ["համարիչ", "պարբերություն", "նշանիչ", "աստիճան"], "correct": 1}, {"q": "Գրի՛ր 7/16 կոտորակի տասնորդական գրառումը (ստորակետով)", "type": "input", "answer": ["0,4375", "0.4375"]}, {"q": "Ընդհանուր տեսքով տասնորդական կոտորակը գրվում է որպես", "options": ["a₁·10 + a₂·10² + …", "a₁·10⁻¹ + a₂·10⁻² + … + aₘ·10⁻ᵐ", "a₁/10 − a₂/10² + …", "10ᵃ¹ · 10ᵃ²…"], "correct": 1}, {"q": "Ո՞ր կոտորակն է տալիս անվերջ պարբերական տասնորդական", "options": ["1/8", "1/6", "3/4", "1/5"], "correct": 1}, {"q": "0,4375 թիվը ստացվում է ո՞ր կոտորակից", "options": ["3/8", "7/16", "5/8", "7/8"], "correct": 1}, {"q": "Անվերջ պարբերական կոտորակի կրկնվող մասը կարճ գրելու համար օգտագործում ենք", "options": ["փակագծեր", "ընդգծում", "աստղանիշ", "վերին ինդեքս"], "correct": 0}, {"q": "Ցանկացած ռացիոնալ թիվ ունի", "options": ["միայն վերջավոր տասնորդական գրառում", "վերջավոր կամ անվերջ պարբերական տասնորդական գրառում", "անվերջ ոչ պարբերական գրառում", "ոչ մի տասնորդական գրառում"], "correct": 1}];
 const N = DATA.length, SEC = 2;
 const quizEl=document.getElementById('quiz');
 let checked=false;
@@ -84,7 +84,7 @@ function build(){
     if(it.type==='input'){
       card.innerHTML=`<div class="qnum"><span>Հարց ${qi+1} / ${N} · մուտքագրվող պատասխան</span><span class="mark"></span></div>
         <div class="qtext">${it.q}</div>
-        <input type="text" class="textans" data-qi="${qi}" placeholder="Ձեր պատասխանը" inputmode="decimal" autocomplete="off">
+        <input type="text" class="textans" data-qi="${qi}" placeholder="Քո պատասխանը" inputmode="decimal" autocomplete="off">
         <div class="fb" data-qi="${qi}"></div>`;
     } else {
       const order=shuffle(it.options.map((t,i)=>({t,ok:i===it.correct})));
@@ -116,12 +116,12 @@ quizEl.addEventListener('input',update);
 
 function tier(pct){
   if(pct===100) return {e:'🏆',b:'Վարպետ',m:'Կատարյալ արդյունք։ Դու այս թեման հիանալի գիտես։',conf:true};
-  if(pct>=90) return {e:'🌟',b:'Փայլուն',m:'Գերազանց։ Գրեթե առանց սխալ։',conf:true};
+  if(pct>=90) return {e:'🌟',b:'Փայլուն',m:'Գերազանց։ Գրեթե անսխալ։',conf:true};
   if(pct>=80) return {e:'🎉',b:'Շատ լավ',m:'Շատ լավ արդյունք։ Մի փոքր էլ, և կլինի կատարյալ։',conf:true};
   if(pct>=70) return {e:'😊',b:'Լավ',m:'Լավ արդյունք։ Նայի՛ր սխալներին և կրկին փորձի՛ր։',conf:true};
   if(pct>=50) return {e:'🙂',b:'Բավարար',m:'Լավ սկիզբ է։ Կրկնի՛ր նյութը և փորձի՛ր նորից։'};
   if(pct>=30) return {e:'🤔',b:'Շարունակի՛ր',m:'Դեռ մի քիչ աշխատանք է պետք։ Կարդա՛ §'+SEC+'-ը և փորձի՛ր նորից։'};
-  return {e:'💪',b:'Մի՛ հուսահատվիր',m:'Սխալները ուսման մասն են։ Նայի՛ր բացատրությանը և փորձի՛ր նորից։'};
+  return {e:'💪',b:'Մի՛ հուսահատվիր',m:'Սխալվելով ենք սովորում։ Նայի՛ր ճիշտ պատասխաններին և փորձի՛ր նորից։'};
 }
 function check(){
   const miss=[];
@@ -132,7 +132,7 @@ function check(){
   if(miss.length){
     miss.forEach(i=>{const c=document.getElementById('q'+i);c.classList.remove('miss');void c.offsetWidth;c.classList.add('miss')});
     document.getElementById('q'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});
-    document.getElementById('progress').textContent=`Խնդրում ենք պատասխանել նաև՝ հարց ${miss.map(i=>i+1).join(', ')}`;
+    document.getElementById('progress').textContent=miss.length===1?`Դեռ չես պատասխանել ${miss[0]+1}${miss[0]===0?'-ին':'-րդ'} հարցին`:`Դեռ չես պատասխանել ${miss.map(i=>i+1).join(', ')} հարցերին`;
     return;
   }
   checked=true;let score=0;

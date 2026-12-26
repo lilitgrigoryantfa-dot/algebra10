@@ -26,10 +26,10 @@
   .foot{font-size:.8rem;opacity:.6;text-align:center;margin-top:6px;}
 </style>
 </head>
-<body><a href="index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<body><a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
 <div class="wrap">
   <h1>§5 · Իրական թվի n-րդ աստիճանի արմատի գրաֆիկը</h1>
-  <p class="sub">Փոխե՛ք n-ը սահիչով և տեսե՛ք, թե ինչպես է փոխվում y = ⁿ√x ֆունկցիայի գրաֆիկը՝ զույգ և կենտ n-երի համար, ներառյալ որոշման տիրույթի սահմանափակումը:</p>
+  <p class="sub">Փոխի՛ր n-ը սահիչով և տե՛ս, թե ինչպես է փոխվում y = ⁿ√x ֆունկցիայի գրաֆիկը՝ զույգ և կենտ n-երի համար, ներառյալ որոշման տիրույթի սահմանափակումը։</p>
 
   <div class="card">
     <label>n</label>
@@ -79,6 +79,7 @@ function draw(){
   for(let gy=-2;gy<=2;gy++){ grid += `<line x1="${x0}" y1="${toY(gy)}" x2="${x1}" y2="${toY(gy)}" stroke="#eee"/>`; }
 
   const xv = parseFloat(xIn.value);
+  const xs = String(xv).replace('.',',').replace('-','−');
   const yv = nthRoot(xv,n);
   let pt = '';
   const warn = document.getElementById('warn');
@@ -86,7 +87,7 @@ function draw(){
     pt = `<circle cx="${toX(xv)}" cy="${toY(Math.max(ymin,Math.min(ymax,yv)))}" r="6" fill="#D6336C" stroke="#fff" stroke-width="2"/>`;
     warn.textContent = '';
   } else {
-    warn.textContent = `x = ${xv} — որոշման տիրույթից դուրս է (զույգ n-ի դեպքում x ≥ 0 պետք է լինի)`;
+    warn.textContent = `x = ${xs} — որոշման տիրույթից դուրս է (զույգ n-ի դեպքում x ≥ 0 պետք է լինի)`;
   }
 
   svg.innerHTML = `
@@ -101,9 +102,9 @@ function draw(){
 
   const out = document.getElementById('out');
   if(isFinite(yv)){
-    out.innerHTML = `<sup>${n}</sup>√${xv} = <b>${(Math.round(yv*1000)/1000).toString().replace('.',',')}</b>`;
+    out.innerHTML = `<sup>${n}</sup>√${xv<0?`(${xs})`:xs} = <b>${(Math.round(yv*1000)/1000).toString().replace('.',',').replace('-','−')}</b>`;
   } else {
-    out.innerHTML = `<sup>${n}</sup>√${xv} — գոյություն չունի ℝ-ում`;
+    out.innerHTML = `<sup>${n}</sup>√${xv<0?`(${xs})`:xs} — գոյություն չունի ℝ-ում`;
   }
 }
 nSlider.addEventListener('input', draw);

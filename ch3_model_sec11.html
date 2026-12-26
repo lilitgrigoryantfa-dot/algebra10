@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Հակադարձ ֆունկցիա</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի և նրա հակադարձի գրաֆիկները, տիրույթները և հուշումները ուսումնասիրելու համար">
+<meta name="description" content="Դինամիկ մոդել՝ ֆունկցիայի և նրա հակադարձի գրաֆիկները, տիրույթները և հուշումները ուսումնասիրելու համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -72,7 +76,7 @@
   .eq.inv{ color:var(--pink); }
 
   .field-title{
-    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    font-size:11px; font-weight:700; letter-spacing:.06em;
     color:var(--ink-soft); margin:0 0 10px;
   }
 
@@ -158,8 +162,9 @@
   .step-fields label{ display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; }
 </style>
 
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Հակադարձ ֆունկցիա և դրա գրաֆիկը</h1>
-<p class="subtitle">Ընտրիր ֆունկցիա, տես նրա գրաֆիկը իր հակադարձի հետ մեկտեղ, ուսումնասիրիր որոշման և արժեքների տիրույթները, և տեղափոխիր կետը՝ տեսնելու համաչափությունը y = x գծի նկատմամբ։</p>
+<p class="subtitle">Ընտրի՛ր ֆունկցիա, տե՛ս նրա գրաֆիկը իր հակադարձի հետ միասին, ուսումնասիրի՛ր որոշման տիրույթը և արժեքների բազմությունը, և տեղափոխի՛ր կետը՝ տեսնելու համաչափությունը y = x ուղղի նկատմամբ։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -200,7 +205,7 @@
 
       <div class="toggle-row">
         <input type="checkbox" id="toggleSym" checked>
-        <label for="toggleSym">Ցուցադրել y = x համաչափության գիծը</label>
+        <label for="toggleSym">Ցուցադրել y = x համաչափության ուղիղը</label>
       </div>
     </div>
 
@@ -211,11 +216,11 @@
       </button>
       <div class="hint-panel" id="hintPanel" hidden>
         <ol>
-          <li>Գրիր <b>y = f(x)</b>։</li>
-          <li>Ստուգիր՝ f-ը մոնոտոն է (և հետևաբար՝ հակադարձելի) իր որոշման տիրույթում։</li>
-          <li><b>x</b>-ը և <b>y</b>-ը փոխանակիր տեղերով։</li>
-          <li>Ստացված հավասարությունը լուծիր y-ի նկատմամբ. ստացվածը f⁻¹(x) է։</li>
-          <li>Հիշիր. <b>D(f⁻¹) = E(f)</b> և <b>E(f⁻¹) = D(f)</b>։</li>
+          <li>Գրի՛ր <b>y = f(x)</b>։</li>
+          <li>Ստուգի՛ր, որ որոշման տիրույթի տարբեր x-երին համապատասխանում են տարբեր y-ներ (օրինակ՝ եթե f-ը մոնոտոն է)։</li>
+          <li><b>x</b>-ը և <b>y</b>-ը փոխանակի՛ր տեղերով։</li>
+          <li>Ստացված հավասարությունը լուծի՛ր y-ի նկատմամբ. ստացվածը f⁻¹(x) է։</li>
+          <li>Հիշի՛ր. <b>D(f⁻¹) = E(f)</b> և <b>E(f⁻¹) = D(f)</b>։</li>
         </ol>
         <div class="hint-note" id="hintNote"></div>
       </div>
@@ -225,38 +230,38 @@
 
 <section class="practical">
   <h2>Գործնական աշխատանք դինամիկ մոդելով</h2>
-  <p class="lead">Աշխատիր վերևի մոդելի հետ՝ քայլերով, նշված հերթականությամբ։ Յուրաքանչյուր քայլում փոխիր ներդիրը և/կամ սողնակը, դիտարկիր գրաֆիկը ու տիրույթների աղյուսակը, ապա գրիր պատասխանդ համապատասխան դաշտում։</p>
+  <p class="lead">Աշխատի՛ր վերևի մոդելի հետ՝ քայլերով, նշված հերթականությամբ։ Յուրաքանչյուր քայլում փոխի՛ր ներդիրը և/կամ սողնակը, դիտարկի՛ր գրաֆիկը ու տիրույթների աղյուսակը, ապա գրի՛ր պատասխանդ համապատասխան դաշտում։</p>
 
   <ol class="steps">
     <li class="step">
       <div class="step-num">1</div>
       <div class="step-body">
-        <h3>Ստուգիր հակադարձ գտնելու ալգորիթմը</h3>
-        <p>Բացիր <b>«Գծային»</b> ներդիրը (f(x) = 2x + 3)։ Հուշման կոճակի հինգ քայլերով, առանց մոդելին նայելու, թղթի վրա ինքդ գտիր f⁻¹(x)-ը։</p>
-        <textarea placeholder="Գրիր քո ստացած f⁻¹(x) բանաձևը և հաշվարկի հիմնական քայլերը..."></textarea>
-        <div class="step-tip">Հետո բացիր մոդելի բանաձևը և ստուգիր՝ արդյոք համընկնում է քո պատասխանի հետ։</div>
+        <h3>Ստուգի՛ր հակադարձ գտնելու ալգորիթմը</h3>
+        <p>Բացի՛ր <b>«Գծային»</b> ներդիրը (f(x) = 2x + 3)։ Հուշման կոճակի հինգ քայլերով, առանց մոդելին նայելու, թղթի վրա ինքդ գտի՛ր f⁻¹(x)-ը։</p>
+        <textarea placeholder="Գրի՛ր քո ստացած f⁻¹(x) բանաձևը և հաշվարկի հիմնական քայլերը..."></textarea>
+        <div class="step-tip">Հետո բացի՛ր մոդելի բանաձևը և ստուգի՛ր՝ արդյոք համընկնում է քո պատասխանի հետ։</div>
       </div>
     </li>
 
     <li class="step">
       <div class="step-num">2</div>
       <div class="step-body">
-        <h3>Ինչու՞ է պետք սահմանափակել տիրույթը</h3>
-        <p>Անցիր <b>«Քառակուսային (սահմանափակված)»</b> ներդիրին։ Մոդելում f-ը սահմանված է միայն [0; +∞)-ում։ Բացատրիր՝ ինչ կպատահեր, եթե f(x) = x²-ը վերցնեինք ամբողջ R-ում (այսինքն՝ առանց x ≥ 0 սահմանափակման)՝ արդյո՞ք այն կունենար հակադարձ ֆունկցիա։</p>
-        <textarea placeholder="Բացատրիր՝ վկայակոչելով մոնոտոնությունը..."></textarea>
+        <h3>Ինչո՞ւ է պետք սահմանափակել տիրույթը</h3>
+        <p>Անցի՛ր <b>«Քառակուսային (սահմանափակված)»</b> ներդիրին։ Մոդելում f-ը որոշված է միայն [0; +∞)-ում։ Բացատրի՛ր՝ ինչ կպատահեր, եթե f(x) = x²-ը վերցնեինք ամբողջ R-ում (այսինքն՝ առանց x ≥ 0 սահմանափակման)՝ արդյո՞ք այն կունենար հակադարձ ֆունկցիա։</p>
+        <textarea placeholder="Բացատրի՛ր՝ վկայակոչելով մոնոտոնությունը..."></textarea>
       </div>
     </li>
 
     <li class="step">
       <div class="step-num">3</div>
       <div class="step-body">
-        <h3>Ստուգիր M(a; b) և M′(b; a) համաչափությունը</h3>
-        <p>«Խորանարդային» ներդիրում (f(x) = x³) տեղափոխիր սողնակը այնպես, որ <b>x₀ = 1</b> (կամ մոտավորապես)։ Կարդա A և B կետերի կոորդինատները էկրանից և լրացրու աղյուսակը.</p>
+        <h3>Ստուգի՛ր M(a; b) և M′(b; a) համաչափությունը</h3>
+        <p>«Խորանարդային» ներդիրում (f(x) = x³) տեղափոխի՛ր սողնակը այնպես, որ <b>x₀ = 1</b> (կամ մոտավորապես)։ Կարդա՛ A և B կետերի կոորդինատները էկրանից և լրացրո՛ւ աղյուսակը.</p>
         <div class="step-fields">
           <div><label>A(x₀; f(x₀)) =</label><input type="text" placeholder="օր.՝ (1; 1)"></div>
           <div><label>B(f(x₀); x₀) =</label><input type="text" placeholder="օր.՝ (1; 1)"></div>
         </div>
-        <p>Կրկնիր նույնը <b>x₀ = 1.5</b>-ի մոտ և գրիր՝ ինչպիսի՞ կապ ես նկատում A և B կետերի կոորդինատների միջև, և ինչու՞ է դա այդպես y = x գծի նկատմամբ համաչափության պատճառով։</p>
+        <p>Կրկնի՛ր նույնը <b>x₀ = 1,5</b>-ի մոտ և գրի՛ր՝ ինչպիսի՞ կապ ես նկատում A և B կետերի կոորդինատների միջև, և ինչո՞ւ է դա այդպես y = x ուղղի նկատմամբ համաչափության պատճառով։</p>
         <textarea placeholder="Քո դիտարկումը..."></textarea>
       </div>
     </li>
@@ -265,12 +270,12 @@
       <div class="step-num">4</div>
       <div class="step-body">
         <h3>«Ինքն իր հակադարձը» դեպքի ուսումնասիրություն</h3>
-        <p>Անցիր <b>«Ինքն իր հակադարձը»</b> ներդիրին (f(x) = 1/x)։ Ընտրիր ցանկացած x₀ ≠ 0 արժեք (կարդա այն սողնակից), հաշվիր y₀ = f(x₀), ապա հաշվիր f(y₀)։</p>
+        <p>Անցի՛ր <b>«Ինքն իր հակադարձը»</b> ներդիրին (f(x) = 1/x)։ Ընտրի՛ր ցանկացած x₀ ≠ 0 արժեք (կարդա՛ այն սողնակից), հաշվի՛ր y₀ = f(x₀), ապա հաշվի՛ր f(y₀)։</p>
         <div class="step-fields">
           <div><label>x₀ =</label><input type="text"></div>
           <div><label>f(x₀) =</label><input type="text"></div>
         </div>
-        <p>Ստուգիր՝ f(f(x₀)) = x₀. Բացատրիր, թե դա ինչու է նշանակում, որ գրաֆիկները մոդելում ամբողջությամբ համընկնում են (իսկ վարդագույն կորը գծված է կետագծով միայն դրանք տարբերելու համար)։</p>
+        <p>Ստուգի՛ր՝ f(f(x₀)) = x₀. Բացատրի՛ր, թե դա ինչու է նշանակում, որ գրաֆիկները մոդելում ամբողջությամբ համընկնում են (իսկ վարդագույն կորը գծված է կետագծով միայն դրանք տարբերելու համար)։</p>
         <textarea placeholder="Բացատրություն..."></textarea>
       </div>
     </li>
@@ -278,13 +283,13 @@
     <li class="step">
       <div class="step-num">5</div>
       <div class="step-body">
-        <h3>Կանխատեսիր, ապա ստուգիր տիրույթները</h3>
-        <p>Չբացելով դեռ մոդելի աղյուսակը՝ «Արմատային (շեղված)» ներդիրի համար (f(x) = √(x − 2) + 1, x ∈ [2; +∞)) թղթի վրա հաշվիր D(f⁻¹) և E(f⁻¹)՝ օգտվելով կանոնից D(f⁻¹) = E(f) և E(f⁻¹) = D(f)։</p>
+        <h3>Կանխատեսի՛ր, ապա ստուգի՛ր տիրույթները</h3>
+        <p>Չբացելով դեռ մոդելի աղյուսակը՝ «Արմատային (տեղաշարժված)» ներդիրի համար (f(x) = √(x − 2) + 1, x ∈ [2; +∞)) թղթի վրա հաշվի՛ր D(f⁻¹) և E(f⁻¹)՝ օգտվելով կանոնից D(f⁻¹) = E(f) և E(f⁻¹) = D(f)։</p>
         <div class="step-fields">
           <div><label>Իմ կանխատեսումը՝ D(f⁻¹) =</label><input type="text"></div>
           <div><label>Իմ կանխատեսումը՝ E(f⁻¹) =</label><input type="text"></div>
         </div>
-        <p>Հետո ընտրիր ներդիրը մոդելում և համեմատիր ցուցադրված արժեքների հետ։ Եթե սխալվել ես, գրիր՝ որտե՞ղ էր սխալը։</p>
+        <p>Հետո ընտրի՛ր ներդիրը մոդելում և համեմատի՛ր ցուցադրված արժեքների հետ։ Եթե սխալվել ես, գրի՛ր՝ որտե՞ղ էր սխալը։</p>
         <textarea placeholder="Համեմատության արդյունքը..."></textarea>
       </div>
     </li>
@@ -293,16 +298,19 @@
       <div class="step-num">6</div>
       <div class="step-body">
         <h3>Եզրակացություն (ընդհանրացում)</h3>
-        <p>Հիմնվելով վերևի բոլոր դիտարկումների վրա՝ ձևակերպիր ընդհանուր կանոն, որը կապում է D(f), E(f), D(f⁻¹), E(f⁻¹) մեծությունները, ինչպես նաև բացատրիր՝ ինչ պայմանի դեպքում է ֆունկցիան ընդհանրապես ունենում հակադարձ։</p>
+        <p>Հիմնվելով վերևի բոլոր դիտարկումների վրա՝ ձևակերպի՛ր ընդհանուր կանոն, որը կապում է D(f), E(f), D(f⁻¹), E(f⁻¹) մեծությունները, ինչպես նաև բացատրի՛ր՝ ինչ պայմանի դեպքում է ֆունկցիան ընդհանրապես ունենում հակադարձ։</p>
         <textarea placeholder="Իմ եզրակացությունը..." style="min-height:80px;"></textarea>
       </div>
     </li>
   </ol>
 </section>
 
-<footer>Ցանկացած M(a; b) կետի համար՝ M′(b; a) կետը գտնվում է հակադարձի գրաֆիկի վրա. երկուսը համաչափ են y = x գծի նկատմամբ։</footer>
+<footer>Ցանկացած M(a; b) կետի համար՝ M′(b; a) կետը գտնվում է հակադարձի գրաֆիկի վրա. երկուսը համաչափ են y = x ուղղի նկատմամբ։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -369,7 +377,7 @@
       selfInverse: true
     },
     {
-      name: "Արմատային (շեղված)",
+      name: "Արմատային (տեղաշարժված)",
       fLabel: "f(x) = √(x − 2) + 1, x ∈ [2; +∞)",
       invLabel: "f⁻¹(x) = (x − 1)² + 2, x ∈ [1; +∞)",
       f: x => x < 2 ? NaN : Math.sqrt(x-2) + 1,
@@ -381,7 +389,7 @@
       ranF: "[1; +∞)",
       domInv: "[1; +∞)",
       ranInv: "[2; +∞)",
-      hint: "Հակադարձի տիրույթը ճիշտ հավասար է f-ի արժեքների բազմությանը՝ [1; +∞), ոչ թե [2; +∞)։ Հենց այս սահմանափակումն է թույլ չտալիս մոռանալ հակադարձի իսկական տիրույթը։"
+      hint: "Հակադարձի որոշման տիրույթը f-ի արժեքների բազմությունն է՝ [1; +∞), ոչ թե [2; +∞)։ Մի՛ մոռացիր այն գրել բանաձևի կողքին։"
     }
   ];
 
@@ -400,7 +408,7 @@
     const b = document.createElement('button');
     b.className = 'tab' + (i === 0 ? ' active' : '');
     b.textContent = p.name;
-    b.addEventListener('click', () => { current = i; x0Frac = 0.5; render(); });
+    b.addEventListener('click', () => { current = i; x0Frac = 0.5; slider.value = 0.5; render(); });
     tabsEl.appendChild(b);
   });
 
@@ -457,9 +465,9 @@
     for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
       if (v === 0) continue;
       let [xn,yn] = worldToCanvas(v, 0, R, W, H);
-      ctx.fillText(String(v), xn-6, oy+16);
+      ctx.fillText(N(v, 0), xn-6, oy+16);
       let [xm,ym] = worldToCanvas(0, v, R, W, H);
-      ctx.fillText(String(v), ox+6, ym+4);
+      ctx.fillText(N(v, 0), ox+6, ym+4);
     }
     ctx.restore();
   }
@@ -537,7 +545,7 @@
     if (p.selfInverse && Math.abs(x0) < 0.3) x0 = x0 >= 0 ? 0.3 : -0.3;
     const y0 = p.f(x0);
 
-    document.getElementById('x0val').textContent = x0.toFixed(2);
+    document.getElementById('x0val').textContent = N(x0, 2);
 
     if (isFinite(y0)){
       const [ax, ay] = worldToCanvas(x0, y0, R, W, H);
@@ -565,11 +573,11 @@
       ctx.restore();
 
       document.getElementById('pointA').textContent =
-        `A(x₀; f(x₀)) = (${x0.toFixed(2)}; ${y0.toFixed(2)})`;
+        `A(x₀; f(x₀)) = (${N(x0, 2)}; ${N(y0, 2)})`;
       document.getElementById('pointB').textContent =
-        `B(f(x₀); x₀) = (${y0.toFixed(2)}; ${x0.toFixed(2)})  ← կետ f⁻¹-ի գրաֆիկի վրա`;
+        `B(f(x₀); x₀) = (${N(y0, 2)}; ${N(x0, 2)})  ← կետ f⁻¹-ի գրաֆիկի վրա`;
     } else {
-      document.getElementById('pointA').textContent = 'A — կետը գտնվում է տիրույթից դուրս';
+      document.getElementById('pointA').textContent = 'A կետը որոշման տիրույթից դուրս է';
       document.getElementById('pointB').textContent = '';
     }
   }

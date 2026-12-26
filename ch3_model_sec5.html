@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="hy">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Կոտորակագծային ֆունկցիա</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ y = (ax + b)/(cx + d) կոտորակագծային ֆունկցիայի գրաֆիկը, որոշման և արժեքների տիրույթները ուսումնասիրելու համար">
+<meta name="description" content="Դինամիկ մոդել՝ y = (ax + b)/(cx + d) կոտորակագծային ֆունկցիայի գրաֆիկը, որոշման տիրույթը և արժեքների բազմությունը ուսումնասիրելու համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -68,7 +72,7 @@
   .eq{ font-family:'Sora',sans-serif; font-weight:600; font-size:16px; color:var(--teal); margin-bottom:14px; }
 
   .field-title{
-    font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    font-size:11px; font-weight:700; letter-spacing:.06em;
     color:var(--ink-soft); margin:0 0 10px;
   }
 
@@ -143,8 +147,9 @@
   .step-fields label{ display:block; font-size:11.5px; color:var(--ink-soft); margin-bottom:4px; }
 </style>
 
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Կոտորակագծային ֆունկցիա</h1>
-<p class="subtitle">Կարգավորիր a, b, c, d գործակիցները՝ տեսնելու, թե ինչպես է y = (ax + b) / (cx + d) գրաֆիկը (հիպերբոլը) կախված գործակիցներից։</p>
+<p class="subtitle">Կարգավորի՛ր a, b, c, d գործակիցները՝ տեսնելու, թե ինչպես է y = (ax + b) / (cx + d) գրաֆիկը (հիպերբոլը) կախված գործակիցներից։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -165,11 +170,11 @@
       <div class="grid4">
         <div class="slider-row">
           <label>a <span class="val" id="aVal"></span></label>
-          <input type="range" id="aSlider" min="-4" max="4" step="0.5" value="1">
+          <input type="range" id="aSlider" min="-4" max="4" step="0.5" value="0">
         </div>
         <div class="slider-row">
           <label>b <span class="val" id="bVal"></span></label>
-          <input type="range" id="bSlider" min="-4" max="4" step="0.5" value="0">
+          <input type="range" id="bSlider" min="-4" max="4" step="0.5" value="1">
         </div>
         <div class="slider-row">
           <label>c <span class="val" id="cVal"></span></label>
@@ -177,7 +182,7 @@
         </div>
         <div class="slider-row">
           <label>d <span class="val" id="dVal"></span></label>
-          <input type="range" id="dSlider" min="-4" max="4" step="0.5" value="-2">
+          <input type="range" id="dSlider" min="-4" max="4" step="0.5" value="0">
         </div>
       </div>
 
@@ -199,10 +204,10 @@
       </button>
       <div class="hint-panel" id="hintPanel" hidden>
         <ul>
-          <li><b>Ուղղահայաց ուղիղ</b>. հայտարարը հավասարեցրու 0-ի. cx + d = 0 ⟹ x = −d / c։ Այս x-ի դեպքում ֆունկցիան որոշված չէ։</li>
+          <li><b>Ուղղահայաց ուղիղ</b>. հայտարարը հավասարեցրո՛ւ 0-ի. cx + d = 0 ⟹ x = −d / c։ Այս x-ի դեպքում ֆունկցիան որոշված չէ։</li>
           <li><b>Հորիզոնական ուղիղ</b>. y = a/c (առաջատար գործակիցների հարաբերությունը)։ Ֆունկցիան այդ y արժեքը երբեք չի ընդունում (եթե ad ≠ bc)։</li>
-          <li><b>D(f) = R \\ {−d/c}</b>, <b>E(f) = R \\ {a/c}</b> (երբ ad ≠ bc)։</li>
-          <li>Եթե <b>ad = bc</b>, ֆունկցիան այլասերվում է հաստատունի, և իրական հիպերբոլ չի ստացվում. փորձիր դա տեսնել՝ սողնակները կարգավորելով։</li>
+          <li><b>D(f) = R \ {−d/c}</b>, <b>E(f) = R \ {a/c}</b> (երբ ad ≠ bc)։</li>
+          <li>Եթե <b>ad = bc</b>, ֆունկցիան հաստատուն է, և հիպերբոլ չի ստացվում. փորձի՛ր դա տեսնել՝ սողնակները կարգավորելով։</li>
         </ul>
       </div>
     </div>
@@ -211,14 +216,14 @@
 
 <section class="practical">
   <h2>Գործնական աշխատանք դինամիկ մոդելով</h2>
-  <p class="lead">Աշխատիր վերևի մոդելի հետ՝ կարգավորելով a, b, c, d գործակիցները։ Դիտարկիր, թե ինչպես են դրանք որոշում x-ի այն արժեքը, որի դեպքում ֆունկցիան որոշված չէ, և y-ի այն արժեքը, որը ֆունկցիան երբեք չի ընդունում։</p>
+  <p class="lead">Աշխատի՛ր վերևի մոդելի հետ՝ կարգավորելով a, b, c, d գործակիցները։ Դիտարկի՛ր, թե ինչպես են դրանք որոշում x-ի այն արժեքը, որի դեպքում ֆունկցիան որոշված չէ, և y-ի այն արժեքը, որը ֆունկցիան երբեք չի ընդունում։</p>
 
   <ol class="steps">
     <li class="step">
       <div class="step-num">1</div>
       <div class="step-body">
-        <h3>Ստուգիր ամենապարզ դեպքը</h3>
-        <p>Ընտրիր <b>«y = 1 / x»</b> ներդիրը։ Ստուգիր, որ ֆունկցիան որոշված չէ x = 0-ում և երբեք չի ընդունում y = 0 արժեքը։ Հետո d սողնակը դարձրու 3 (a = 0, b = 1, c = 1, d = 3)։ Ինչպե՞ս փոխվեց x-ի այն արժեքը, որի դեպքում ֆունկցիան որոշված չէ։</p>
+        <h3>Ստուգի՛ր ամենապարզ դեպքը</h3>
+        <p>Ընտրի՛ր <b>«y = 1 / x»</b> ներդիրը։ Ստուգի՛ր, որ ֆունկցիան որոշված չէ x = 0-ում և երբեք չի ընդունում y = 0 արժեքը։ Հետո d սողնակը դարձրո՛ւ 3 (a = 0, b = 1, c = 1, d = 3)։ Ինչպե՞ս փոխվեց x-ի այն արժեքը, որի դեպքում ֆունկցիան որոշված չէ։</p>
         <textarea placeholder="Իմ դիտարկումը..."></textarea>
       </div>
     </li>
@@ -226,15 +231,15 @@
       <div class="step-num">2</div>
       <div class="step-body">
         <h3>a-ի ազդեցությունը</h3>
-        <p>Ընտրիր <b>«y = (x − 1) / (x + 2)»</b> ներդիրը (a = 1, b = −1, c = 1, d = 2)։ Փոխիր միայն a-ն՝ դարձնելով 2։ Ինչպե՞ս փոխվեց y-ի չընդունվող արժեքը, և ինչու՞ (մտածիր a/c հարաբերության մասին)։</p>
+        <p>Ընտրի՛ր <b>«y = (x − 1) / (x + 2)»</b> ներդիրը (a = 1, b = −1, c = 1, d = 2)։ Փոխի՛ր միայն a-ն՝ դարձնելով 2։ Ինչպե՞ս փոխվեց y-ի չընդունվող արժեքը, և ինչո՞ւ (մտածի՛ր a/c հարաբերության մասին)։</p>
         <textarea placeholder="Իմ բացատրությունը..."></textarea>
       </div>
     </li>
     <li class="step">
       <div class="step-num">3</div>
       <div class="step-body">
-        <h3>Հաշվիր ինքդ և ստուգիր</h3>
-        <p>Ընտրիր <b>«y = (2x + 3) / (x − 1)»</b> ներդիրը։ Առանց մոդելի պատասխանին նայելու՝ թղթի վրա հաշվիր, x-ի ո՞ր արժեքի դեպքում ֆունկցիան որոշված չէ և y-ի ո՞ր արժեքը չի ընդունվում։ Հետո ստուգիր մոդելով։</p>
+        <h3>Հաշվի՛ր ինքդ և ստուգի՛ր</h3>
+        <p>Ընտրի՛ր <b>«y = (2x + 3) / (x − 1)»</b> ներդիրը։ Առանց մոդելի պատասխանին նայելու՝ թղթի վրա հաշվի՛ր, x-ի ո՞ր արժեքի դեպքում ֆունկցիան որոշված չէ և y-ի ո՞ր արժեքը չի ընդունվում։ Հետո ստուգի՛ր մոդելով։</p>
         <div class="step-fields">
           <div><label>x-ի արժեքը, որտեղ որոշված չէ =</label><input type="text" placeholder=""></div>
           <div><label>y-ի չընդունվող արժեքը =</label><input type="text" placeholder=""></div>
@@ -244,16 +249,16 @@
     <li class="step">
       <div class="step-num">4</div>
       <div class="step-body">
-        <h3>Գտիր այլասերված (ad = bc) դեպքը</h3>
-        <p>Փորձարկելով a, b, c, d արժեքները՝ գտիր համակցություն, որի դեպքում մոդելը ցույց է տալիս «այլասերված» նախազգուշացումը (օրինակ՝ a = 2, b = 4, c = 1, d = 2)։ Բացատրիր՝ ինչու՞ է հենց ad = bc պայմանի դեպքում ֆունկցիան դառնում հաստատուն, այլ ոչ թե իրական հիպերբոլ։</p>
+        <h3>Գտի՛ր ad = bc դեպքը</h3>
+        <p>Փորձարկելով a, b, c, d արժեքները՝ գտի՛ր համակցություն, որի դեպքում մոդելը գրում է, որ ֆունկցիան հաստատուն է (օրինակ՝ a = 2, b = 4, c = 1, d = 2)։ Բացատրի՛ր՝ ինչո՞ւ է հենց ad = bc պայմանի դեպքում ֆունկցիան դառնում հաստատուն։</p>
         <textarea placeholder="Իմ բացատրությունը..."></textarea>
       </div>
     </li>
     <li class="step">
       <div class="step-num">5</div>
       <div class="step-body">
-        <h3>Կառուցիր տրված արժեքներով ֆունկցիա</h3>
-        <p>Սողնակների օգնությամբ գտիր a, b, c, d գործակիցների այնպիսի համակցություն, որի դեպքում ֆունկցիան որոշված չէ x = 3-ում և երբեք չի ընդունում y = −2 արժեքը։ Գրիր քո գտած արժեքները և ստացված ֆունկցիայի բանաձևը։</p>
+        <h3>Կառուցի՛ր տրված արժեքներով ֆունկցիա</h3>
+        <p>Սողնակների օգնությամբ գտի՛ր a, b, c, d գործակիցների այնպիսի համակցություն, որի դեպքում ֆունկցիան որոշված չէ x = 3-ում և երբեք չի ընդունում y = −2 արժեքը։ Գրի՛ր քո գտած արժեքները և ստացված ֆունկցիայի բանաձևը։</p>
         <div class="step-fields">
           <div><label>a, b, c, d =</label><input type="text" placeholder="օր.՝ 1, 0, 1, −3"></div>
           <div><label>Ֆունկցիայի բանաձևը</label><input type="text" placeholder="y = ..."></div>
@@ -263,17 +268,20 @@
     <li class="step final">
       <div class="step-num">6</div>
       <div class="step-body">
-        <h3>Ձևակերպիր ընդհանուր կանոն (*ավելի բարդ)</h3>
-        <p>Հիմնվելով բոլոր դիտարկումների վրա՝ գրավոր ձևակերպիր կանոն, որով a, b, c, d գործակիցներից կարելի է արագ որոշել D(f)-ը և E(f)-ը՝ առանց հաշվարկների։</p>
+        <h3>Ձևակերպի՛ր ընդհանուր կանոն (*ավելի բարդ)</h3>
+        <p>Հիմնվելով բոլոր դիտարկումների վրա՝ գրավոր ձևակերպի՛ր կանոն, որով a, b, c, d գործակիցներից կարելի է արագ որոշել D(f)-ը և E(f)-ը՝ առանց հաշվարկների։</p>
         <textarea placeholder="Իմ կանոնը..." style="min-height:80px;"></textarea>
       </div>
     </li>
   </ol>
 </section>
 
-<footer>Փորձիր փոխել միայն c-ն կամ միայն d-ն՝ տեսնելու, թե դրանցից յուրաքանչյուրն ինչպես է առանձին ազդում այս ուղիղների դիրքի վրա։</footer>
+<footer>Փորձի՛ր փոխել միայն c-ն կամ միայն d-ն՝ տեսնելու, թե դրանցից յուրաքանչյուրն ինչպես է առանձին ազդում այս ուղիղների դիրքի վրա։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -284,7 +292,7 @@
     { name: "y = (−x + 4) / (x − 1)", a: -1, b: 4, c: 1, d: -1 }
   ];
 
-  let a = 1, b = 0, c = 1, d = -2;
+  let a = 0, b = 1, c = 1, d = 0;
 
   const tabsEl = document.getElementById('tabs');
   const canvas = document.getElementById('graph');
@@ -360,14 +368,14 @@
     for (let v = -Math.ceil(R); v <= Math.ceil(R); v += step){
       if (v === 0) continue;
       let [xn] = worldToCanvas(v, 0, R, W, H);
-      ctx.fillText(String(v), xn-6, oy+16);
+      ctx.fillText(N(v, 0), xn-6, oy+16);
       let [,ym] = worldToCanvas(0, v, R, W, H);
-      ctx.fillText(String(v), ox+6, ym+4);
+      ctx.fillText(N(v, 0), ox+6, ym+4);
     }
     ctx.restore();
   }
 
-  function fmt(n){ return (Math.round(n*100)/100).toString(); }
+  function fmt(n){ return N(Math.round(n*100)/100, 2); }
 
   function fracLabel(num, val){
     if (Math.abs(val) < 1e-9) return null;
@@ -386,32 +394,35 @@
       if (Math.abs(v + 1) < 1e-9) return '−x';
       return `${fmt(v)}x`;
     }
-    const bStr = b === 0 ? '' : (b > 0 ? ` + ${fmt(b)}` : ` − ${fmt(-b)}`);
-    const dStr = d === 0 ? '' : (d > 0 ? ` + ${fmt(d)}` : ` − ${fmt(-d)}`);
-    document.getElementById('eqF').textContent = `y = (${coefX(a)}${bStr}) / (${coefX(c)}${dStr})`;
+    const poly = (p, q) => {
+      if (p === 0) return fmt(q);
+      return coefX(p) + (q === 0 ? '' : (q > 0 ? ` + ${fmt(q)}` : ` − ${fmt(-q)}`));
+    };
+    const wrap = s => /[+−].*|^.*\s/.test(s.slice(1)) ? `(${s})` : s;
+    document.getElementById('eqF').textContent = `y = ${wrap(poly(a, b))} / ${wrap(poly(c, d))}`;
 
-    const cSafe = Math.abs(c) < 1e-9 ? (c >= 0 ? 0.001 : -0.001) : c;
-    const vAsymX = -d / cSafe;
-    const hAsymY = a / cSafe;
-    const degenerate = Math.abs(a*d - b*c) < 1e-9;
+    const linear = c === 0;                        // հայտարարը x չի պարունակում
+    const vAsymX = linear ? Infinity : -d / c;
+    const hAsymY = linear ? Infinity : a / c;
+    const degenerate = !linear && Math.abs(a*d - b*c) < 1e-9;
+    const set = (id, t) => document.getElementById(id).textContent = t;
 
-    if (Math.abs(c) < 1e-9){
+    if (linear){
       statusBox.hidden = false;
-      statusBox.textContent = 'c = 0 դեպքում սա այլևս կոտորակագծային ֆունկցիա չէ, այլ գծային։ Սողնակը փոքր-ինչ շեղվեց 0-ից՝ գրաֆիկը ցույց տալու համար։';
-    } else if (degenerate){
-      statusBox.hidden = false;
-      statusBox.textContent = `Այս գործակիցներով ad = bc, ուստի ֆունկցիան այլասերվում է y = ${fmt(hAsymY)} հաստատունի (x ≠ ${fmt(vAsymX)}), և իրական հիպերբոլ չի ստացվում։`;
+      statusBox.textContent = d === 0 ? 'c = 0 և d = 0. հայտարարը միշտ 0 է, ուստի ֆունկցիան ոչ մի կետում որոշված չէ։'
+        : a === 0 ? 'c = 0 և a = 0. ֆունկցիան հաստատուն է, գրաֆիկը հորիզոնական ուղիղ է։'
+        : 'c = 0 դեպքում ֆունկցիան կոտորակագծային չէ, այլ գծային, և գրաֆիկը ուղիղ է։';
+      set('vAsym', 'չկա'); set('hAsym', 'չկա');
+      set('domF', d === 0 ? '∅' : 'R'); set('ranF', d === 0 ? '∅' : a === 0 ? `{${fmt(b/d)}}` : 'R');
     } else {
-      statusBox.hidden = true;
+      statusBox.hidden = !degenerate;
+      if (degenerate) statusBox.textContent = `Այս գործակիցներով ad = bc, ուստի ֆունկցիան հաստատուն է՝ y = ${fmt(hAsymY)} (x ≠ ${fmt(vAsymX)}), և գրաֆիկը հիպերբոլ չէ։`;
+      set('vAsym', `x = ${fmt(vAsymX)}`); set('hAsym', degenerate ? 'չկա' : `y = ${fmt(hAsymY)}`);
+      set('domF', `R \\ {${fmt(vAsymX)}}`); set('ranF', degenerate ? `{${fmt(hAsymY)}}` : `R \\ {${fmt(hAsymY)}}`);
     }
 
-    document.getElementById('vAsym').textContent = `x = ${fmt(vAsymX)}`;
-    document.getElementById('hAsym').textContent = `y = ${fmt(hAsymY)}`;
-    document.getElementById('domF').textContent = `R \\ {${fmt(vAsymX)}}`;
-    document.getElementById('ranF').textContent = degenerate ? '{' + fmt(hAsymY) + '}' : `R \\ {${fmt(hAsymY)}}`;
-
     const W = canvas.width, H = canvas.height;
-    const R = Math.max(8, Math.abs(vAsymX) * 1.6, Math.abs(hAsymY) * 1.6, 6);
+    const R = linear ? 8 : Math.max(8, Math.abs(vAsymX) * 1.6, Math.abs(hAsymY) * 1.6);
     ctx.clearRect(0,0,W,H);
     const surface = cssVar('--surface');
     ctx.fillStyle = surface;
@@ -430,7 +441,7 @@
       const [vx] = worldToCanvas(vAsymX, 0, R, W, H);
       ctx.beginPath(); ctx.moveTo(vx, 0); ctx.lineTo(vx, H); ctx.stroke();
     }
-    if (Math.abs(hAsymY) < R * 1.4){
+    if (!degenerate && Math.abs(hAsymY) < R * 1.4){
       const [,hy] = worldToCanvas(0, hAsymY, R, W, H);
       ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
     }

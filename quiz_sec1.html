@@ -48,11 +48,11 @@ button:hover{opacity:.92} button:disabled{opacity:.5;cursor:not-allowed}
 #confetti{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9}
 </style>
 </head>
-<body><a href="index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<body><a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
 <canvas id="confetti"></canvas>
 <div class="wrap">
-  <h1>Ինքնաստուգիչ թեստ · §1</h1>
-  <p class="sub">Բնական, ամբողջ և ռացիոնալ թվեր — պատասխանե՛ք բոլոր հարցերին և սեղմե՛ք «Ստուգել»։ Ավարտին կստանաք արդյունքն ու խրախուսանք։</p>
+  <h1>Ինքնաստուգման թեստ · §1</h1>
+  <p class="sub">Բնական, ամբողջ և ռացիոնալ թվեր — պատասխանի՛ր բոլոր հարցերին և սեղմի՛ր «Ստուգել»։ Ավարտին կստանաս արդյունքն ու խրախուսանք։</p>
   <div class="bar"><i id="barFill"></i></div>
   <div class="progress"><span id="progress">Պատասխանված է՝ 0 / 10</span><span>⏱ առանց ժամանակի սահմանափակման</span></div>
   <div id="quiz"></div>
@@ -66,10 +66,10 @@ button:hover{opacity:.92} button:disabled{opacity:.5;cursor:not-allowed}
     <div class="best" id="best"></div>
     <button class="alt" id="retryBtn">🔄 Նորից փորձել</button>
   </div>
-  <p class="foot">Դինամիկ ինքնաստուգիչ թեստ · §1 Բնական, ամբողջ և ռացիոնալ թվեր</p>
+  <p class="foot">Դինամիկ ինքնաստուգման թեստ · §1 Բնական, ամբողջ և ռացիոնալ թվեր</p>
 </div>
 <script>
-const DATA = [{"q": "Ո՞ր բազմությանն է պատկանում −5 թիվը", "options": ["միայն ℕ", "ℤ, բայց ոչ ℕ", "միայն ℚ", "ոչ մի թվային բազմության"], "correct": 1}, {"q": "|−7| = ?", "type": "input", "answer": ["7"]}, {"q": "Ո՞ր ներառումն է ճիշտ", "options": ["ℚ ⊂ ℤ ⊂ ℕ", "ℕ ⊂ ℤ ⊂ ℚ", "ℤ ⊂ ℕ ⊂ ℚ", "ℚ ⊂ ℕ ⊂ ℤ"], "correct": 1}, {"q": "3/4 կոտորակը ո՞ր բազմության տարրն է", "options": ["ℕ", "ℤ", "ℚ+", "ոչ մեկը"], "correct": 2}, {"q": "|a| = −a հավասարությունը ճիշտ է, երբ", "options": ["a > 0", "a ≥ 0", "a < 0", "a = 0"], "correct": 2}, {"q": "Հակադիր թվերի բացարձակ արժեքները", "options": ["միշտ տարբեր են", "հավասար են", "գումարում տալիս են 0", "երբեք հավասար չեն"], "correct": 1}, {"q": "AB = k · OO₁ բանաձևում k թիվը ներկայացնում է", "options": ["միայն ամբողջ թիվ", "հատվածների հարաբերական երկարությունը (ռացիոնալ թիվ)", "միայն բնական թիվ", "միշտ 1-ը"], "correct": 1}, {"q": "0 թիվը", "options": ["բնական թիվ է (ℕ-ի տարր)", "ոչ բացասական ամբողջ թիվ է (ℕ₀-ի տարր), բայց ոչ ℕ-ի", "ոչ ամբողջ թիվ է", "իռացիոնալ թիվ է"], "correct": 1}, {"q": "|3 − 8| = ?", "type": "input", "answer": ["5"]}, {"q": "Ո՞ր թիվն է ամենափոքր դրական ամբողջ թիվը", "type": "input", "answer": ["1"]}];
+const DATA = [{"q": "Ո՞ր բազմությանն է պատկանում −5 թիվը", "options": ["միայն ℕ", "ℤ, բայց ոչ ℕ", "միայն ℚ", "ոչ մի թվային բազմության"], "correct": 1}, {"q": "|−7| = ?", "type": "input", "answer": ["7"]}, {"q": "Ո՞ր ներառումն է ճիշտ", "options": ["ℚ ⊂ ℤ ⊂ ℕ", "ℕ ⊂ ℤ ⊂ ℚ", "ℤ ⊂ ℕ ⊂ ℚ", "ℚ ⊂ ℕ ⊂ ℤ"], "correct": 1}, {"q": "3/4 կոտորակը ո՞ր բազմության տարրն է", "options": ["ℕ", "ℤ", "ℚ₊", "ոչ մեկը"], "correct": 2}, {"q": "|a| = −a հավասարությունը ճիշտ է, երբ", "options": ["a > 0", "a ≥ 0", "a ≤ 0", "միայն a = 0"], "correct": 2}, {"q": "Հակադիր թվերի բացարձակ արժեքները", "options": ["միշտ տարբեր են", "հավասար են", "գումարում տալիս են 0", "երբեք հավասար չեն"], "correct": 1}, {"q": "AB = k · OO₁ բանաձևում k թիվը ներկայացնում է", "options": ["միայն ամբողջ թիվ", "հատվածների հարաբերական երկարությունը (ռացիոնալ թիվ)", "միայն բնական թիվ", "միշտ 1-ը"], "correct": 1}, {"q": "0 թիվը", "options": ["բնական թիվ է (ℕ-ի տարր)", "ոչ բացասական ամբողջ թիվ է (ℕ₀-ի տարր), բայց ոչ ℕ-ի", "ոչ ամբողջ թիվ է", "իռացիոնալ թիվ է"], "correct": 1}, {"q": "|3 − 8| = ?", "type": "input", "answer": ["5"]}, {"q": "Ո՞ր թիվն է ամենափոքր դրական ամբողջ թիվը", "type": "input", "answer": ["1"]}];
 const N = DATA.length, SEC = 1;
 const quizEl=document.getElementById('quiz');
 let checked=false;
@@ -84,7 +84,7 @@ function build(){
     if(it.type==='input'){
       card.innerHTML=`<div class="qnum"><span>Հարց ${qi+1} / ${N} · մուտքագրվող պատասխան</span><span class="mark"></span></div>
         <div class="qtext">${it.q}</div>
-        <input type="text" class="textans" data-qi="${qi}" placeholder="Ձեր պատասխանը" inputmode="decimal" autocomplete="off">
+        <input type="text" class="textans" data-qi="${qi}" placeholder="Քո պատասխանը" inputmode="decimal" autocomplete="off">
         <div class="fb" data-qi="${qi}"></div>`;
     } else {
       const order=shuffle(it.options.map((t,i)=>({t,ok:i===it.correct})));
@@ -116,12 +116,12 @@ quizEl.addEventListener('input',update);
 
 function tier(pct){
   if(pct===100) return {e:'🏆',b:'Վարպետ',m:'Կատարյալ արդյունք։ Դու այս թեման հիանալի գիտես։',conf:true};
-  if(pct>=90) return {e:'🌟',b:'Փայլուն',m:'Գերազանց։ Գրեթե առանց սխալ։',conf:true};
+  if(pct>=90) return {e:'🌟',b:'Փայլուն',m:'Գերազանց։ Գրեթե անսխալ։',conf:true};
   if(pct>=80) return {e:'🎉',b:'Շատ լավ',m:'Շատ լավ արդյունք։ Մի փոքր էլ, և կլինի կատարյալ։',conf:true};
   if(pct>=70) return {e:'😊',b:'Լավ',m:'Լավ արդյունք։ Նայի՛ր սխալներին և կրկին փորձի՛ր։',conf:true};
   if(pct>=50) return {e:'🙂',b:'Բավարար',m:'Լավ սկիզբ է։ Կրկնի՛ր նյութը և փորձի՛ր նորից։'};
   if(pct>=30) return {e:'🤔',b:'Շարունակի՛ր',m:'Դեռ մի քիչ աշխատանք է պետք։ Կարդա՛ §'+SEC+'-ը և փորձի՛ր նորից։'};
-  return {e:'💪',b:'Մի՛ հուսահատվիր',m:'Սխալները ուսման մասն են։ Նայի՛ր բացատրությանը և փորձի՛ր նորից։'};
+  return {e:'💪',b:'Մի՛ հուսահատվիր',m:'Սխալվելով ենք սովորում։ Նայի՛ր ճիշտ պատասխաններին և փորձի՛ր նորից։'};
 }
 function check(){
   const miss=[];
@@ -132,7 +132,7 @@ function check(){
   if(miss.length){
     miss.forEach(i=>{const c=document.getElementById('q'+i);c.classList.remove('miss');void c.offsetWidth;c.classList.add('miss')});
     document.getElementById('q'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});
-    document.getElementById('progress').textContent=`Խնդրում ենք պատասխանել նաև՝ հարց ${miss.map(i=>i+1).join(', ')}`;
+    document.getElementById('progress').textContent=miss.length===1?`Դեռ չես պատասխանել ${miss[0]+1}${miss[0]===0?'-ին':'-րդ'} հարցին`:`Դեռ չես պատասխանել ${miss.map(i=>i+1).join(', ')} հարցերին`;
     return;
   }
   checked=true;let score=0;

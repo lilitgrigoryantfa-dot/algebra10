@@ -26,16 +26,16 @@
   .foot{font-size:.8rem;opacity:.6;text-align:center;margin-top:6px;}
 </style>
 </head>
-<body><a href="index.html" style="position:fixed;top:8px;left:8px;z-index:9999;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
+<body><a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px;opacity:.92">← Գլխավոր</a>
 <div class="wrap">
   <h1>§6 · Ռացիոնալ ցուցիչով աստիճանը</h1>
-  <p class="sub">a<sup>m/n</sup> = (ⁿ√a)ᵐ = ⁿ√(aᵐ), a &gt; 0: Մուտքագրե՛ք a, m, n և տեսե՛ք, թե երկու ճանապարհով հաշվարկը տալիս է նույն արդյունքը:</p>
+  <p class="sub">a<sup>m/n</sup> = (ⁿ√a)ᵐ = ⁿ√(aᵐ), a &gt; 0։ Մուտքագրի՛ր a, m, n և տե՛ս, որ երկու ճանապարհով էլ ստացվում է նույն արդյունքը։</p>
 
   <div class="card">
     <div class="grid">
       <div><label>a &gt; 0</label><input type="number" id="a" value="16" step="any" min="0.0001"></div>
-      <div><label>m</label><input type="number" id="m" value="3"></div>
-      <div><label>n</label><input type="number" id="n" value="4" min="1"></div>
+      <div><label>m</label><input type="number" id="m" value="3" step="1"></div>
+      <div><label>n</label><input type="number" id="n" value="4" min="2" step="1"></div>
     </div>
     <div class="warn" id="warn"></div>
     <div class="paths">
@@ -61,22 +61,23 @@
 function fmt(x){
   if(!isFinite(x)) return '—';
   const r = Math.round(x*1e5)/1e5;
-  return r.toString().replace('.',',');
+  return r.toString().replace('.',',').replace('-','−');
 }
 function update(){
   const a = parseFloat(document.getElementById('a').value);
-  const m = parseInt(document.getElementById('m').value,10);
-  const n = parseInt(document.getElementById('n').value,10);
+  const m = Number(document.getElementById('m').value||NaN);
+  const n = Number(document.getElementById('n').value||NaN);
   const warn = document.getElementById('warn');
-  if(!(a>0) || !n){ warn.textContent = 'Պահանջվում է a > 0 և n ≠ 0'; return; }
+  if(!(a>0) || !Number.isInteger(m) || !Number.isInteger(n) || n<2){ warn.textContent = 'Պահանջվում է՝ a > 0, m-ը ամբողջ թիվ, n-ը բնական թիվ, n ≥ 2'; ['p1','p2','p3'].forEach(i=>document.getElementById(i).textContent='—'); return; }
+  const A = fmt(a), M = String(m).replace('-','−');
   warn.textContent = '';
   const root = Math.pow(a,1/n);
   const path1 = Math.pow(root,m);
   const path2 = Math.pow(Math.pow(a,m),1/n);
   const path3 = Math.pow(a,m/n);
-  document.getElementById('p1').innerHTML = `(<sup>${n}</sup>√${a})<sup>${m}</sup> = (${fmt(root)})<sup>${m}</sup> = <b>${fmt(path1)}</b>`;
-  document.getElementById('p2').innerHTML = `<sup>${n}</sup>√(${a}<sup>${m}</sup>) = <sup>${n}</sup>√${fmt(Math.pow(a,m))} = <b>${fmt(path2)}</b>`;
-  document.getElementById('p3').innerHTML = `${a}<sup>${m}/${n}</sup> = ${a}<sup>${fmt(m/n)}</sup> = <b>${fmt(path3)}</b>`;
+  document.getElementById('p1').innerHTML = `(<sup>${n}</sup>√${A})<sup>${M}</sup> = (${fmt(root)})<sup>${M}</sup> = <b>${fmt(path1)}</b>`;
+  document.getElementById('p2').innerHTML = `<sup>${n}</sup>√(${A}<sup>${M}</sup>) = <sup>${n}</sup>√${fmt(Math.pow(a,m))} = <b>${fmt(path2)}</b>`;
+  document.getElementById('p3').innerHTML = `${A}<sup>${M}/${n}</sup> = ${A}<sup>${fmt(m/n)}</sup> = <b>${fmt(path3)}</b>`;
 }
 ['a','m','n'].forEach(id=>document.getElementById(id).addEventListener('input', update));
 update();

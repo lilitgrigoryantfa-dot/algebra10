@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ինքնաստուգիչ թեստ · Թվային ֆունկցիա</title>
-<meta name="description" content="10 կարճ-պատասխան հարցից բաղկացած ինքնաստուգիչ թեստ՝ թվային ֆունկցիայի, D(f)/E(f) տիրույթների մասին, ավտոմատ ստուգմամբ">
+<title>Ինքնաստուգման թեստ · Թվային ֆունկցիա</title>
+<meta name="description" content="10 կարճ-պատասխան հարցից բաղկացած ինքնաստուգման թեստ՝ թվային ֆունկցիայի, D(f)/E(f) տիրույթների մասին, ավտոմատ ստուգմամբ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
   }
   .card.correct{ border-color:var(--good); }
   .card.wrong{ border-color:var(--bad); }
-  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin:0 0 8px; }
+  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--teal); margin:0 0 8px; }
   .qtext{ font-family:'Sora',sans-serif; font-weight:600; font-size:15.5px; line-height:1.4; margin:0 0 10px; }
   .qhint{ font-size:12.5px; color:var(--ink-soft); margin:-4px 0 10px; }
 
@@ -76,7 +76,7 @@
   .feedback .explain-text{ color:var(--ink-soft); margin-top:5px; }
 
   .submit-bar{
-    position:sticky; bottom:14px; display:flex; justify-content:center; margin-top:10px;
+    display:flex; justify-content:center; margin:16px 0 24px;
   }
   .submit-btn{
     font-family:'Inter',sans-serif; font-weight:700; font-size:15px; color:#fff;
@@ -104,8 +104,9 @@
 </head>
 <body>
 
-<h1>Ինքնաստուգիչ թեստ · §1 Թվային ֆունկցիա</h1>
-<p class="subtitle">10 հարց՝ կարճ պատասխանով։ Պատասխանիր բոլոր հարցերին, ապա սեղմիր «Ստուգել բոլոր պատասխանները»։ Թվային պատասխանները կարող ես գրել ինչպես հարմար է. բացատները և մեծ/փոքրատառը կարևոր չեն։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ · §1 Թվային ֆունկցիա</h1>
+<p class="subtitle">10 հարց՝ կարճ պատասխանով։ Պատասխանի՛ր բոլոր հարցերին, ապա սեղմի՛ր «Ստուգել բոլոր պատասխանները»։ Թվային պատասխանները կարող ես գրել ինչպես հարմար է. բացատները և մեծ/փոքրատառը կարևոր չեն։</p>
 
 <div class="result-card" id="resultCard">
   <div class="qnum">Արդյունք</div>
@@ -124,66 +125,88 @@
 // Each question: q (text), hint (optional small note about format), accept (array of
 // acceptable raw answer strings — comma-separated parts are order-independent), explain.
 const QUESTIONS = [
-  {
-    q: "f(x) = 3x − 4. Ինչի՞ է հավասար f(2)-ը։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["2"],
-    explain: "f(2) = 3·2 − 4 = 6 − 4 = 2։"
-  },
-  {
-    q: "f(x) = 1/(x + 5). Ո՞ր x արժեքի դեպքում ֆունկցիան որոշված չէ։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["-5"],
-    explain: "Հայտարարը զրո է, երբ x + 5 = 0, այսինքն՝ x = −5. այդ կետում ֆունկցիան որոշված չէ։"
-  },
-  {
-    q: "f(x) = √(x − 7). Ո՞րն է D(f)-ի ամենափոքր (ձախ եզրի) x արժեքը։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["7"],
-    explain: "Ենթարմատային արտահայտությունը պետք է լինի ոչ բացասական. x − 7 ≥ 0, այսինքն՝ x ≥ 7. ամենափոքր թույլատրելի արժեքը 7 է։"
-  },
-  {
-    q: "f(x) = x² + 3. Ո՞րն է ֆունկցիայի ամենափոքր (նվազագույն) արժեքը։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["3"],
-    explain: "x² ≥ 0 ցանկացած x-ի համար, ուստի x² + 3 ≥ 3. նվազագույն արժեքը 3 է (երբ x = 0)։"
-  },
-  {
-    q: "f(x) = 1/(x² − 16). Գրիր (ստորակետով բաժանված) այն x արժեքները, որոնց դեպքում ֆունկցիան որոշված չէ։",
-    hint: "Օրինակ՝ 4,-4 (կարգը կարևոր չէ)",
-    accept: ["4,-4", "-4,4"],
-    explain: "x² − 16 = 0-ից ստանում ենք x² = 16, այսինքն՝ x = 4 կամ x = −4. այս երկու կետերում ֆունկցիան որոշված չէ։"
-  },
-  {
-    q: "f(x) = x³ − 1. Ինչի՞ է հավասար f(−2)-ը։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["-9"],
-    explain: "f(−2) = (−2)³ − 1 = −8 − 1 = −9։"
-  },
-  {
-    q: "Ինչպե՞ս է կոչվում այն բազմությունը, որի տարրերի համար ֆունկցիան որոշված է (երկու բառով)։",
-    hint: "Երկու բառ",
-    accept: ["որոշման տիրույթ"],
-    explain: "Այն բազմությունը, որի յուրաքանչյուր տարրի համար ֆունկցիան ունի արժեք, կոչվում է որոշման տիրույթ և նշանակվում D(f)։"
-  },
-  {
-    q: "Ինչպե՞ս է կոչվում ֆունկցիայի ընդունած բոլոր y արժեքների բազմությունը (երկու բառով)։",
-    hint: "Երկու բառ",
-    accept: ["արժեքների տիրույթ"],
-    explain: "Ֆունկցիայի ընդունած բոլոր y արժեքների բազմությունը կոչվում է արժեքների տիրույթ և նշանակվում E(f)։"
-  },
-  {
-    q: "Զույգերի ցանկը {(2, 5), (3, 7), (2, 9)} ֆունկցիայի գրաֆի՞կ է, թե՞ ոչ («այո» կամ «ոչ»)։",
-    hint: "Պատասխանիր՝ այո կամ ոչ",
-    accept: ["ոչ"],
-    explain: "x = 2-ին համապատասխանում են երկու տարբեր արժեք (5 և 9), ուստի սա ֆունկցիայի գրաֆիկ չէ։"
-  },
-  {
-    q: "f(x) = |x + 4|. Ո՞րն է ֆունկցիայի ամենափոքր արժեքը։",
-    hint: "Գրիր միայն թիվը",
-    accept: ["0"],
-    explain: "|x + 4| ≥ 0 միշտ, և հավասարությունը ստացվում է x = −4-ում, ուստի ամենափոքր արժեքը 0 է։"
-  }
+ {
+  "q": "f(x) = 3x − 4. Ինչի՞ է հավասար f(2)-ը։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "2"
+  ],
+  "explain": "f(2) = 3·2 − 4 = 6 − 4 = 2։"
+ },
+ {
+  "q": "f(x) = 1/(x + 5). Ո՞ր x արժեքի դեպքում ֆունկցիան որոշված չէ։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "-5"
+  ],
+  "explain": "Հայտարարը զրո է, երբ x + 5 = 0, այսինքն՝ x = −5. այդ կետում ֆունկցիան որոշված չէ։"
+ },
+ {
+  "q": "f(x) = √(x − 7). Ո՞րն է D(f)-ի ամենափոքր (ձախ եզրի) x արժեքը։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "7"
+  ],
+  "explain": "Ենթարմատային արտահայտությունը պետք է լինի ոչ բացասական. x − 7 ≥ 0, այսինքն՝ x ≥ 7. ամենափոքր թույլատրելի արժեքը 7 է։"
+ },
+ {
+  "q": "f(x) = x² + 3. Ո՞րն է ֆունկցիայի փոքրագույն արժեքը։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "3"
+  ],
+  "explain": "x² ≥ 0 ցանկացած x-ի համար, ուստի x² + 3 ≥ 3. փոքրագույն արժեքը 3 է (երբ x = 0)։"
+ },
+ {
+  "q": "f(x) = 1/(x² − 16). Գրի՛ր (ստորակետով բաժանված) այն x արժեքները, որոնց դեպքում ֆունկցիան որոշված չէ։",
+  "hint": "Թվերը բաժանի՛ր ստորակետով, օրինակ՝ 7, −9 (կարգը կարևոր չէ)",
+  "accept": [
+   "4,-4",
+   "-4,4"
+  ],
+  "explain": "x² − 16 = 0-ից ստանում ենք x² = 16, այսինքն՝ x = 4 կամ x = −4. այս երկու կետերում ֆունկցիան որոշված չէ։"
+ },
+ {
+  "q": "f(x) = x³ − 1. Ինչի՞ է հավասար f(−2)-ը։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "-9"
+  ],
+  "explain": "f(−2) = (−2)³ − 1 = −8 − 1 = −9։"
+ },
+ {
+  "q": "Ինչպե՞ս է կոչվում այն բազմությունը, որի տարրերի համար ֆունկցիան որոշված է (երկու բառով)։",
+  "hint": "Երկու բառ",
+  "accept": [
+   "որոշման տիրույթ"
+  ],
+  "explain": "Այն բազմությունը, որի յուրաքանչյուր տարրի համար ֆունկցիան ունի արժեք, կոչվում է որոշման տիրույթ և նշանակվում D(f)։"
+ },
+ {
+  "q": "Ինչպե՞ս է կոչվում ֆունկցիայի ընդունած բոլոր y արժեքների բազմությունը (երկու բառով)։",
+  "hint": "Երկու բառ",
+  "accept": [
+   "արժեքների բազմություն",
+   "արժեքների տիրույթ"
+  ],
+  "explain": "Ֆունկցիայի ընդունած բոլոր y արժեքների բազմությունը կոչվում է արժեքների բազմություն և նշանակվում E(f)։"
+ },
+ {
+  "q": "Զույգերի ցանկը {(2; 5), (3; 7), (2; 9)} ֆունկցիայի գրաֆի՞կ է, թե՞ ոչ («այո» կամ «ոչ»)։",
+  "hint": "Պատասխանի՛ր՝ այո կամ ոչ",
+  "accept": [
+   "ոչ"
+  ],
+  "explain": "x = 2-ին համապատասխանում են երկու տարբեր արժեք (5 և 9), ուստի սա ֆունկցիայի գրաֆիկ չէ։"
+ },
+ {
+  "q": "f(x) = |x + 4|. Ո՞րն է ֆունկցիայի փոքրագույն արժեքը։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "0"
+  ],
+  "explain": "|x + 4| ≥ 0 միշտ, և հավասարությունը ստացվում է x = −4-ում, ուստի փոքրագույն արժեքը 0 է։"
+ }
 ];
 
 const quizList = document.getElementById("quizList");
@@ -198,9 +221,11 @@ function normalize(s){
   return s
     .trim()
     .toLowerCase()
-    .replace(/−/g, "-")
+    .replace(/[−–—]/g, "-")
     .replace(/\s+/g, "")
-    .replace(/;/g, ",");
+    .replace(/;/g, ",")
+    .replace(/[։.]$/, "")
+    .replace(/oo|օօ|оо|inf|անվերջ/g, "∞").replace(/pi|պի|пи/g, "π").replace(/х/g, "x").replace(/у/g, "y");
 }
 function canon(s){
   const norm = normalize(s);
@@ -232,8 +257,9 @@ function buildQuiz(){
 
 function gradeAll(){
   const allInputs = QUESTIONS.map((_, idx) => document.getElementById(`input-${idx}`));
-  const anyEmpty = allInputs.some(inp => !inp.value.trim());
-  if (anyEmpty){
+  const empty = allInputs.map((inp, k) => inp.value.trim() ? 0 : k + 1).filter(Boolean);
+  if (empty.length){
+    unansweredNote.textContent = empty.length === 1 ? `Դեռ չես պատասխանել ${empty[0]}${empty[0] === 1 ? "-ին" : "-րդ"} հարցին։` : `Դեռ չես պատասխանել ${empty.join(", ")} հարցերին։`;
     unansweredNote.classList.add("show");
     return;
   }
@@ -261,7 +287,7 @@ function gradeAll(){
   resultScore.textContent = score + " / " + QUESTIONS.length;
   let msg;
   if (score === QUESTIONS.length) msg = "Գերազանց։ Դու հիանալի տիրապետում ես թեմային։";
-  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայիր բացթողումները և կրկնիր դասը։";
+  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայի՛ր բացթողումները և կրկնի՛ր դասը։";
   else msg = "Արժե կրկին կարդալ §1 պարագրաֆը և փորձել կրկին։";
   resultMsg.textContent = msg;
   resultCard.scrollIntoView({ behavior: "smooth", block: "start" });

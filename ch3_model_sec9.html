@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ֆունկցիայի մոնոտոնության միջակայքեր և էքստրեմումներ</title>
-<meta name="description" content="Ինտերակտիվ մոդել՝ ֆունկցիայի աճման/նվազման միջակայքերի և էքստրեմումների ուսումնասիրության համար">
+<meta name="description" content="Դինամիկ մոդել՝ ֆունկցիայի աճման/նվազման միջակայքերի և էքստրեմումների ուսումնասիրության համար">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,14 +76,14 @@
   }
   .dir-badge.up{ border-color:var(--teal); }
   .dir-badge.down{ border-color:var(--pink); }
-  .dir-badge .vlab{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); }
+  .dir-badge .vlab{ font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--ink-soft); }
   .dir-badge .vval{ font-family:'Sora',sans-serif; font-weight:700; font-size:16px; }
   .dir-badge.up .vval{ color:var(--teal); }
   .dir-badge.down .vval{ color:var(--pink); }
   .dir-arrow{ font-size:20px; }
 
   .info-block{ margin-bottom:14px; padding:11px 13px; border-radius:10px; background:var(--bg); border:1px solid var(--line); }
-  .info-block .lab{ font-size:11px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px; }
+  .info-block .lab{ font-size:11px; font-weight:700; letter-spacing:.05em; color:var(--ink-soft); margin-bottom:5px; }
   .info-block .content{ font-size:13.5px; line-height:1.6; color:var(--ink); }
   .info-block .content b{ color:var(--purple); }
 
@@ -112,8 +112,9 @@
 </head>
 <body>
 
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Ֆունկցիայի մոնոտոնության միջակայքեր և էքստրեմումներ</h1>
-<p class="subtitle">Ընտրիր ֆունկցիա և տեղափոխիր x₀ սողնակը՝ տեսնելու, թե ուր է ֆունկցիան աճում, ուր՝ նվազում, և որտեղ ունի մեծագույն կամ փոքրագույն արժեքներ (էքստրեմումներ)։</p>
+<p class="subtitle">Ընտրի՛ր ֆունկցիա և տեղափոխի՛ր x₀ սողնակը՝ տեսնելու, թե որտեղ է ֆունկցիան աճում, որտեղ՝ նվազում, և որ կետերում ունի էքստրեմում (մաքսիմում կամ մինիմում)։</p>
 
 <div class="tabs" id="tabs"></div>
 
@@ -167,9 +168,12 @@
   </div>
 </div>
 
-<footer>f ֆունկցիան աճում է X միջակայքում, եթե x₁ &lt; x₂ ⟹ f(x₁) &lt; f(x₂)՝ ցանկացած x₁,x₂ ∈ X-ի համար. նվազում է, եթե x₁ &lt; x₂ ⟹ f(x₁) &gt; f(x₂)։ Այն կետը, որտեղ աճը փոխարինվում է նվազումով, կոչվում է մաքսիմում, իսկ հակառակը՝ մինիմում։</footer>
+<footer>f ֆունկցիան աճում է X միջակայքում, եթե x₁ &lt; x₂ ⟹ f(x₁) &lt; f(x₂)՝ ցանկացած x₁,x₂ ∈ X-ի համար. նվազում է, եթե x₁ &lt; x₂ ⟹ f(x₁) &gt; f(x₂)։ Այն կետը, որտեղ աճումը փոխվում է նվազման, մաքսիմումի կետ է, իսկ որտեղ նվազումը փոխվում է աճման՝ մինիմումի կետ։ Ուշադրություն. մաքսիմումը պարտադիր չէ, որ լինի ֆունկցիայի մեծագույն արժեքը, իսկ մինիմումը՝ փոքրագույնը։ Օրինակ՝ y = x³ − 3x ֆունկցիան ունի մաքսիմում (2), բայց f(3) = 18-ը դրանից մեծ է։</footer>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const N = (x, d) => { const t = Number(x).toFixed(d), v = Number(t); if (v === 0) return "0"; return (Math.abs(v - x) < 1e-9 ? String(v) : t).replace(".", ",").replace("-", "−"); };
+
 (function(){
   "use strict";
 
@@ -194,7 +198,7 @@
       viewRy: 12,
       extrema: [{x:-3, kind:'min'}],
       mono: "Նվազում է (−∞; −3]-ում, աճում է [−3; +∞)-ում։",
-      hint: "(x+3)⁴ ≥ 0 միշտ, ուստի ֆունկցիայի ամենափոքր արժեքը −2 է՝ x = −3-ում։ Ձախից այդ կետից ֆունկցիան նվազում է, աջից՝ աճում, ուստի x = −3-ը մինիմումի կետ է։"
+      hint: "(x+3)⁴ ≥ 0 միշտ, ուստի ֆունկցիայի փոքրագույն արժեքը −2 է՝ x = −3-ում։ Ձախից այդ կետից ֆունկցիան նվազում է, աջից՝ աճում, ուստի x = −3-ը մինիմումի կետ է։"
     },
     {
       name: "y = −(x + 1)⁵",
@@ -204,8 +208,8 @@
       viewR: 4,
       viewRy: 12,
       extrema: [],
-      mono: "Նվազում է ամբողջ (−∞; +∞) տիրույթում։",
-      hint: "(x+1)⁵-ը խիստ աճող է (կենտ աստիճան), իսկ մինուս նշանը շրջում է ուղղությունը, ուստի ամբողջ ֆունկցիան խիստ նվազող է։ Քանի որ ուղղությունը երբեք չի փոխվում, էքստրեմումներ չկան։"
+      mono: "Նվազում է (−∞; +∞)-ում։",
+      hint: "(x + 1)⁵-ը աճող է, իսկ մինուս նշանը շրջում է ուղղությունը, ուստի ամբողջ ֆունկցիան նվազող է։ Քանի որ ուղղությունը երբեք չի փոխվում, էքստրեմումներ չկան։"
     },
     {
       name: "y = x³ − 3x",
@@ -216,7 +220,7 @@
       viewRy: 6,
       extrema: [{x:-1, kind:'max'}, {x:1, kind:'min'}],
       mono: "Աճում է (−∞; −1]-ում, նվազում է [−1; 1]-ում, աճում է [1; +∞)-ում։",
-      hint: "Ածանցյալը f′(x) = 3x² − 3 = 0 տալիս է x = ±1։ x = −1-ում ֆունկցիան անցնում է աճից նվազման (մաքսիմում, f(−1) = 2), իսկ x = 1-ում՝ նվազումից աճի (մինիմում, f(1) = −2)։"
+      hint: "Գրաֆիկից երևում է, որ x = −1-ում ֆունկցիան անցնում է աճումից նվազման (մաքսիմում, f(−1) = 2), իսկ x = 1-ում՝ նվազումից աճման (մինիմում, f(1) = −2)։"
     },
     {
       name: "y = 6|x| − x²",
@@ -227,7 +231,7 @@
       viewRy: 10,
       extrema: [{x:-3, kind:'max'}, {x:0, kind:'min'}, {x:3, kind:'max'}],
       mono: "Աճում է (−∞; −3]-ում, նվազում է [−3; 0]-ում, աճում է [0; 3]-ում, նվազում է [3; +∞)-ում։",
-      hint: "Այս զույգ ֆունկցիան ունի երեք էքստրեմում. x = ±3-ում մաքսիմումներ են (f(±3) = 9), իսկ x = 0-ում («անկյան» կետում, |x|-ի ոչ-հարթության պատճառով)՝ մինիմում (f(0) = 0)։"
+      hint: "Այս զույգ ֆունկցիան ունի երեք էքստրեմում. x = ±3-ում մաքսիմումներ են (f(±3) = 9), իսկ x = 0-ում՝ մինիմում (f(0) = 0). այդտեղ նվազումը փոխվում է աճման։"
     }
   ];
 
@@ -345,8 +349,8 @@
     } else {
       document.getElementById('extremaContent').innerHTML = p.extrema.map(e => {
         const val = p.f(e.x);
-        const label = e.kind === 'max' ? 'Մաքսիմում' : 'Մինիմում';
-        return `<b>${label}</b>՝ x = ${e.x}, f(${e.x}) = ${val.toFixed(2)}`;
+        const label = e.kind === 'max' ? 'Մաքսիմումի կետ' : 'Մինիմումի կետ';
+        return `<b>${label}</b>՝ x = ${N(e.x, 0)}, f(${N(e.x, 0)}) = ${N(val, 2)}`;
       }).join('<br>');
     }
 
@@ -370,27 +374,28 @@
     const x0 = pxMin + (pxMax - pxMin) * x0Frac;
     const y0 = p.f(x0);
 
-    document.getElementById('x0valLabel').textContent = x0.toFixed(2);
+    document.getElementById('x0valLabel').textContent = N(x0, 2);
 
     if (Math.abs(y0) <= Ry * 1.4) drawPoint(x0, y0, Rx, Ry, W, H, pink, surface, 6.5);
 
     const h = 0.01;
-    const deriv = (p.f(x0 + h) - p.f(x0 - h)) / (2*h);
+    const diff = p.f(x0 + h) - p.f(x0 - h);
+    const near = p.extrema.find(e => Math.abs(x0 - e.x) < 0.06);
     const badge = document.getElementById('dirBadge');
     const arrow = document.getElementById('dirArrow');
     const val = document.getElementById('dirVal');
-    if (deriv > 0.01){
+    if (!near && diff >= 0){
       badge.classList.remove('down'); badge.classList.add('up');
       arrow.textContent = '↗';
       val.textContent = 'Աճում է';
-    } else if (deriv < -0.01){
+    } else if (!near){
       badge.classList.remove('up'); badge.classList.add('down');
       arrow.textContent = '↘';
       val.textContent = 'Նվազում է';
     } else {
       badge.classList.remove('up','down');
       arrow.textContent = '→';
-      val.textContent = 'Էքստրեմումի մոտ (ածանցյալը ≈ 0)';
+      val.textContent = near.kind === 'max' ? 'Մաքսիմումի կետում է' : 'Մինիմումի կետում է';
     }
   }
 

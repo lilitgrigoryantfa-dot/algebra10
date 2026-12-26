@@ -45,13 +45,13 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Բերման բանաձևերը միավոր շրջանագծի վրա</h1>
-<p class="sub">Ընտրե՛ք բերման տիպը և շարժե՛ք α-ի սահիչը՝ տեսնելու, թե ինչպես է սկզբնական կետը (վարդագույն) արտապատկերվում նոր կետի (կանաչ) մեջ։</p>
+<p class="sub">Ընտրի՛ր բերման բանաձևը և շարժի՛ր α-ի սահիչը՝ տեսնելու, թե ինչպես է սկզբնական կետը (վարդագույն) տեղափոխվում նոր դիրք (կանաչ)։</p>
 
 <div class="card">
   <svg id="circleSvg" viewBox="0 0 320 320"></svg>
   <div class="legend">
     <span class="dot" style="background:#E4287C"></span>α (սկզբնական անկյուն)&nbsp;&nbsp;
-    <span class="dot" style="background:#1F6E63"></span>փոխակերպված անկյուն
+    <span class="dot" style="background:#1F6E63"></span>նոր անկյուն
   </div>
 </div>
 
@@ -63,10 +63,15 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 
 <div class="card">
   <div class="formula" id="identityLine">sin(180° − α) = sin α</div>
-  <div class="check" id="checkLine">sin(140°) = 0.643 = sin(40°) = 0.643 ✓</div>
+  <div class="check" id="checkLine">sin(140°) ≈ 0,643;  sin(40°) ≈ 0,643 ✓</div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 function normDeg(d){ return ((d%360)+360)%360; }
 function quadrantOf(deg){
@@ -89,7 +94,7 @@ const slider = document.getElementById('angleSlider');
 const types = [
   {key:'180-a', label:'180° − α', fn:a=>180-a, name:'sin(180° − α) = sin α', func:'sin'},
   {key:'180+a', label:'180° + α', fn:a=>180+a, name:'sin(180° + α) = −sin α', func:'sin'},
-  {key:'360-a', label:'360° − α (−α)', fn:a=>360-a, name:'cos(−α) = cos α', func:'cos'},
+  {key:'360-a', label:'360° − α (−α)', fn:a=>360-a, name:'cos(360° − α) = cos(−α) = cos α', func:'cos'},
   {key:'90-a', label:'90° − α', fn:a=>90-a, name:'sin(90° − α) = cos α', func:'cross'},
   {key:'90+a', label:'90° + α', fn:a=>90+a, name:'cos(90° + α) = −sin α', func:'cross2'},
 ];
@@ -104,7 +109,6 @@ function buildStatic(){
 }
 
 function render(deg){
-  deg = normDeg(deg);
   const deg2 = curType.fn(deg);
   const p1 = pointFor(deg,R,CX,CY);
   const p2 = pointFor(deg2,R,CX,CY);
@@ -117,22 +121,19 @@ function render(deg){
   g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
   document.getElementById('dyn').innerHTML = g;
 
-  document.getElementById('angleReadout').textContent = deg.toFixed(0)+'°';
+  document.getElementById('angleReadout').textContent = An(deg)+'°';
 
   const rad1 = deg*Math.PI/180, rad2 = deg2*Math.PI/180;
   const s1=Math.sin(rad1), c1=Math.cos(rad1), s2=Math.sin(rad2), c2=Math.cos(rad2);
 
   let identity = curType.name;
   let check = '';
-  if(curType.func==='sin'){
-    check = `sin(${deg2.toFixed(0)}°) = ${s2.toFixed(3)}   ${curType.key==='180+a'?'= −':'='} sin(${deg.toFixed(0)}°) = ${(curType.key==='180+a'? -s1: s1).toFixed(3)} ${Math.abs(s2-(curType.key==='180+a'?-s1:s1))<1e-6?'✓':''}`;
-  } else if(curType.func==='cos'){
-    check = `cos(${deg2.toFixed(0)}°) = ${c2.toFixed(3)}  =  cos(${deg.toFixed(0)}°) = ${c1.toFixed(3)} ${Math.abs(c2-c1)<1e-6?'✓':''}`;
-  } else if(curType.func==='cross'){
-    check = `sin(${deg2.toFixed(0)}°) = ${s2.toFixed(3)}  =  cos(${deg.toFixed(0)}°) = ${c1.toFixed(3)} ${Math.abs(s2-c1)<1e-6?'✓':''}`;
-  } else if(curType.func==='cross2'){
-    check = `cos(${deg2.toFixed(0)}°) = ${c2.toFixed(3)}  =  −sin(${deg.toFixed(0)}°) = ${(-s1).toFixed(3)} ${Math.abs(c2-(-s1))<1e-6?'✓':''}`;
-  }
+  const L = (n,d,v) => `${n}(${An(d)}°) ${Eq(v)}`, ok = (u,v) => Math.abs(u-v)<1e-6 ? ' ✓' : '';
+  if(curType.key==='180+a')            check = L('sin',deg2,s2)+';  '+L('−sin',deg,-s1)+ok(s2,-s1);
+  else if(curType.func==='sin')        check = L('sin',deg2,s2)+';  '+L('sin',deg,s1)+ok(s2,s1);
+  else if(curType.func==='cos')        check = L('cos',deg2,c2)+';  '+L('cos',deg,c1)+ok(c2,c1);
+  else if(curType.func==='cross')      check = L('sin',deg2,s2)+';  '+L('cos',deg,c1)+ok(s2,c1);
+  else                                 check = L('cos',deg2,c2)+';  '+L('−sin',deg,-s1)+ok(c2,-s1);
   document.getElementById('identityLine').textContent = identity;
   document.getElementById('checkLine').textContent = check;
 }
@@ -155,6 +156,6 @@ slider.addEventListener('input', e=>render(+e.target.value));
 render(40);
 
 </script>
-<footer>Գլուխ 2 · §5 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §5 · Դինամիկ մոդել</footer>
 </body>
 </html>

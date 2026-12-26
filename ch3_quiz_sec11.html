@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ինքնաստուգիչ թեստ. Հակադարձ ֆունկցիան և դրա գրաֆիկը</title>
-<meta name="description" content="10 հարցից բաղկացած ինքնաստուգիչ թեստ՝ հակադարձ ֆունկցիայի և դրա գրաֆիկի թեմայով, ավտոմատ ստուգմամբ։">
+<title>Ինքնաստուգման թեստ. Հակադարձ ֆունկցիան և դրա գրաֆիկը</title>
+<meta name="description" content="10 հարցից բաղկացած ինքնաստուգման թեստ՝ հակադարձ ֆունկցիայի և դրա գրաֆիկի թեմայով, ավտոմատ ստուգմամբ։">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +52,7 @@
   }
   .card.correct{ border-color:var(--good); }
   .card.wrong{ border-color:var(--bad); }
-  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--teal); margin:0 0 8px; }
+  .qnum{ font-size:12px; font-weight:700; letter-spacing:.06em; color:var(--teal); margin:0 0 8px; }
   .qtext{ font-family:'Sora',sans-serif; font-weight:600; font-size:15.5px; line-height:1.4; margin:0 0 10px; }
   .qhint{ font-size:12.5px; color:var(--ink-soft); margin:-4px 0 10px; }
 
@@ -76,7 +76,7 @@
   .feedback .explain-text{ color:var(--ink-soft); margin-top:5px; }
 
   .submit-bar{
-    position:sticky; bottom:14px; display:flex; justify-content:center; margin-top:10px;
+    display:flex; justify-content:center; margin:16px 0 24px;
   }
   .submit-btn{
     font-family:'Inter',sans-serif; font-weight:700; font-size:15px; color:#fff;
@@ -104,8 +104,9 @@
 </head>
 <body>
 
-<h1>Ինքնաստուգիչ թեստ. Հակադարձ ֆունկցիան և դրա գրաֆիկը</h1>
-<p class="subtitle">Պատասխանիր բոլոր 10 հարցերին և սեղմիր «Ստուգել բոլոր պատասխանները» կոճակը՝ արդյունքը տեսնելու համար։</p>
+<a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
+<h1>Ինքնաստուգման թեստ. Հակադարձ ֆունկցիան և դրա գրաֆիկը</h1>
+<p class="subtitle">Պատասխանի՛ր բոլոր 10 հարցերին և սեղմի՛ր «Ստուգել բոլոր պատասխանները» կոճակը՝ արդյունքը տեսնելու համար։</p>
 
 <div class="result-card" id="resultCard">
   <div class="qnum">Արդյունք</div>
@@ -122,66 +123,88 @@
 
 <script>
 const QUESTIONS = [
-  {
-    "q": "f(x) = 3x + 6։ f⁻¹(12)-ն ինչի՞ է հավասար։",
-    "hint": "Գրիր միայն թիվը",
-    "accept": ["2"],
-    "explain": "3x + 6 = 12-ից x = 2, ուստի f⁻¹(12) = 2։"
-  },
-  {
-    "q": "Նույն f(x) = 3x + 6 ֆունկցիայի համար՝ f⁻¹(0)-ն ինչի՞ է հավասար։",
-    "hint": "Գրիր միայն թիվը",
-    "accept": ["-2"],
-    "explain": "3x + 6 = 0-ից x = −2, ուստի f⁻¹(0) = −2։"
-  },
-  {
-    "q": "y = x² ֆունկցիան (D(f) = R) ունի՞ հակադարձ ֆունկցիա ամբողջ որոշման տիրույթում, թե՞ ոչ («այո» կամ «ոչ»)։",
-    "hint": "Պատասխանիր՝ այո կամ ոչ",
-    "accept": ["ոչ"],
-    "explain": "y = x² ֆունկցիան մոնոտոն չէ ամբողջ R-ում (նվազում է, ապա աճում), ուստի այն ներարկային (1-ը-1) չէ, և ամբողջ տիրույթում հակադարձ չունի։"
-  },
-  {
-    "q": "y = x³ ֆունկցիան ունի՞ հակադարձ ֆունկցիա ամբողջ R-ում, թե՞ ոչ («այո» կամ «ոչ»)։",
-    "hint": "Պատասխանիր՝ այո կամ ոչ",
-    "accept": ["այո"],
-    "explain": "y = x³-ը խիստ աճող է ամբողջ R-ում, ուստի ներարկային է, և ունի հակադարձ ֆունկցիա ամբողջ որոշման տիրույթում։"
-  },
-  {
-    "q": "f ֆունկցիայի հակադարձի գրաֆիկը ստացվում է f-ի գրաֆիկը ո՞ր ուղղի նկատմամբ համաչափ արտապատկերելով (գրիր հավասարումը, օրինակ՝ y=x)։",
-    "hint": "Օրինակ՝ y=x",
-    "accept": ["y=x"],
-    "explain": "f-ի և f⁻¹-ի գրաֆիկները փոխադարձաբար համաչափ են y = x ուղղի նկատմամբ։"
-  },
-  {
-    "q": "Եթե D(f) = [2; 7], ապա E(f⁻¹)-ն ինչի՞ է հավասար (գրիր [ա;բ] տեսքով)։",
-    "hint": "Օրինակ՝ [2;7]",
-    "accept": ["[2;7]"],
-    "explain": "Հակադարձ ֆունկցիայի դեպքում D(f) = E(f⁻¹) և E(f) = D(f⁻¹), ուստի E(f⁻¹) = D(f) = [2; 7]։"
-  },
-  {
-    "q": "Եթե E(f) = [−3; 5], ապա D(f⁻¹)-ն ինչի՞ է հավասար (գրիր [ա;բ] տեսքով)։",
-    "hint": "Օրինակ՝ [-3;5]",
-    "accept": ["[-3;5]"],
-    "explain": "D(f⁻¹) = E(f) = [−3; 5]։"
-  },
-  {
-    "q": "(f⁻¹)⁻¹ ֆունկցիան հավասար է ինչի՞ն (գրիր մեկ տառով)։",
-    "hint": "Մեկ տառ",
-    "accept": ["f"],
-    "explain": "Հակադարձի հակադարձը վերադարձնում է սկզբնական ֆունկցիան, ուստի (f⁻¹)⁻¹ = f։"
-  },
-  {
-    "q": "f(x) = 2x − 4-ի հակադարձ ֆունկցիայի թեքության գործակիցը (x-ի գործակիցը) ինչի՞ է հավասար (գրիր կոտորակով, օրինակ՝ 1/2)։",
-    "hint": "Օրինակ՝ 1/2",
-    "accept": ["1/2"],
-    "explain": "y = 2x − 4-ից x = (y + 4)/2, ուստի f⁻¹(x) = x/2 + 2, և x-ի գործակիցը 1/2 է։"
-  },
-  {
-    "q": "f(x) = (x − 1)/2-ի հակադարձ ֆունկցիայի բանաձևում ազատ անդամը (հաստատունը, առանց x-ի անդամի) ինչի՞ է հավասար։",
-    "hint": "Գրիր միայն թիվը",
-    "accept": ["1"],
-    "explain": "y = (x − 1)/2-ից x = 2y + 1, ուստի f⁻¹(x) = 2x + 1, և ազատ անդամը 1 է։"
-  }
+ {
+  "q": "f(x) = 3x + 6։ f⁻¹(12)-ն ինչի՞ է հավասար։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "2"
+  ],
+  "explain": "3x + 6 = 12-ից x = 2, ուստի f⁻¹(12) = 2։"
+ },
+ {
+  "q": "Նույն f(x) = 3x + 6 ֆունկցիայի համար՝ f⁻¹(0)-ն ինչի՞ է հավասար։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "-2"
+  ],
+  "explain": "3x + 6 = 0-ից x = −2, ուստի f⁻¹(0) = −2։"
+ },
+ {
+  "q": "y = x² ֆունկցիան (D(f) = R) ունի՞ հակադարձ ֆունկցիա ամբողջ որոշման տիրույթում, թե՞ ոչ («այո» կամ «ոչ»)։",
+  "hint": "Պատասխանի՛ր՝ այո կամ ոչ",
+  "accept": [
+   "ոչ"
+  ],
+  "explain": "y = x² ֆունկցիան (−∞; 0]-ում նվազում է, [0; +∞)-ում՝ աճում, և տարբեր x-երի համապատասխանում են նույն y-ները (օրինակ՝ x = 2-ին և x = −2-ին՝ y = 4), ուստի ամբողջ R-ում հակադարձ չունի։"
+ },
+ {
+  "q": "y = x³ ֆունկցիան ունի՞ հակադարձ ֆունկցիա ամբողջ R-ում, թե՞ ոչ («այո» կամ «ոչ»)։",
+  "hint": "Պատասխանի՛ր՝ այո կամ ոչ",
+  "accept": [
+   "այո"
+  ],
+  "explain": "y = x³ ֆունկցիան աճում է ամբողջ R-ում, ուստի տարբեր x-երի համապատասխանում են տարբեր y-ներ, և այն ունի հակադարձ ֆունկցիա։"
+ },
+ {
+  "q": "Ո՞ր ուղղի նկատմամբ են համաչափ f և f⁻¹ ֆունկցիաների գրաֆիկները (գրի՛ր ուղղի հավասարումը)։",
+  "hint": "Օրինակ՝ y = 5x",
+  "accept": [
+   "y=x"
+  ],
+  "explain": "f-ի և f⁻¹-ի գրաֆիկները փոխադարձաբար համաչափ են y = x ուղղի նկատմամբ։"
+ },
+ {
+  "q": "Եթե D(f) = [2; 7], ապա ինչի՞ է հավասար E(f⁻¹)-ը։",
+  "hint": "Գրի՛ր հատվածի տեսքով, օրինակ՝ [0; 1]",
+  "accept": [
+   "[2;7]"
+  ],
+  "explain": "Հակադարձ ֆունկցիայի դեպքում D(f) = E(f⁻¹) և E(f) = D(f⁻¹), ուստի E(f⁻¹) = D(f) = [2; 7]։"
+ },
+ {
+  "q": "Եթե E(f) = [−3; 5], ապա ինչի՞ է հավասար D(f⁻¹)-ը։",
+  "hint": "Գրի՛ր հատվածի տեսքով, օրինակ՝ [0; 1]",
+  "accept": [
+   "[-3;5]"
+  ],
+  "explain": "D(f⁻¹) = E(f) = [−3; 5]։"
+ },
+ {
+  "q": "(f⁻¹)⁻¹ ֆունկցիան հավասար է ինչի՞ն (գրի՛ր մեկ տառով)։",
+  "hint": "Մեկ տառ",
+  "accept": [
+   "f"
+  ],
+  "explain": "Հակադարձի հակադարձը վերադարձնում է սկզբնական ֆունկցիան, ուստի (f⁻¹)⁻¹ = f։"
+ },
+ {
+  "q": "f(x) = 2x − 4 ֆունկցիայի հակադարձի բանաձևում ինչի՞ է հավասար x-ի գործակիցը։",
+  "hint": "Կոտորակով, օրինակ՝ 3/7",
+  "accept": [
+   "1/2",
+   "0.5",
+   "0,5"
+  ],
+  "explain": "y = 2x − 4-ից x = (y + 4)/2, ուստի f⁻¹(x) = x/2 + 2, և x-ի գործակիցը 1/2 է։"
+ },
+ {
+  "q": "f(x) = (x − 1)/2 ֆունկցիայի հակադարձի բանաձևում ինչի՞ է հավասար ազատ անդամը։",
+  "hint": "Գրի՛ր միայն թիվը",
+  "accept": [
+   "1"
+  ],
+  "explain": "y = (x − 1)/2-ից x = 2y + 1, ուստի f⁻¹(x) = 2x + 1, և ազատ անդամը 1 է։"
+ }
 ];
 
 const quizList = document.getElementById("quizList");
@@ -196,9 +219,11 @@ function normalize(s){
   return s
     .trim()
     .toLowerCase()
-    .replace(/−/g, "-")
+    .replace(/[−–—]/g, "-")
     .replace(/\s+/g, "")
-    .replace(/;/g, ",");
+    .replace(/;/g, ",")
+    .replace(/[։.]$/, "")
+    .replace(/oo|օօ|оо|inf|անվերջ/g, "∞").replace(/pi|պի|пи/g, "π").replace(/х/g, "x").replace(/у/g, "y");
 }
 function canon(s){
   const norm = normalize(s);
@@ -230,8 +255,9 @@ function buildQuiz(){
 
 function gradeAll(){
   const allInputs = QUESTIONS.map((_, idx) => document.getElementById(`input-${idx}`));
-  const anyEmpty = allInputs.some(inp => !inp.value.trim());
-  if (anyEmpty){
+  const empty = allInputs.map((inp, k) => inp.value.trim() ? 0 : k + 1).filter(Boolean);
+  if (empty.length){
+    unansweredNote.textContent = empty.length === 1 ? `Դեռ չես պատասխանել ${empty[0]}${empty[0] === 1 ? "-ին" : "-րդ"} հարցին։` : `Դեռ չես պատասխանել ${empty.join(", ")} հարցերին։`;
     unansweredNote.classList.add("show");
     return;
   }
@@ -259,8 +285,8 @@ function gradeAll(){
   resultScore.textContent = score + " / " + QUESTIONS.length;
   let msg;
   if (score === QUESTIONS.length) msg = "Գերազանց։ Դու հիանալի տիրապետում ես թեմային։";
-  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայիր բացթողումները և կրկնիր դասը։";
-  else msg = "Արժե վերանայել §11 նյութը՝ հակադարձ ֆունկցիայի գոյության պայմանը, նրա որոշման ու արժեքների տիրույթների կապը սկզբնական ֆունկցիայի հետ, և գրաֆիկների համաչափությունը y=x ուղղի նկատմամբ, ապա նորից փորձել։";
+  else if (score >= QUESTIONS.length*0.7) msg = "Լավ արդյունք է։ Վերանայի՛ր բացթողումները և կրկնի՛ր դասը։";
+  else msg = "Արժե վերանայել §11 նյութը՝ հակադարձ ֆունկցիայի գոյության պայմանը, նրա որոշման տիրույթի և արժեքների բազմության կապը սկզբնական ֆունկցիայի հետ, և գրաֆիկների համաչափությունը y=x ուղղի նկատմամբ, ապա նորից փորձել։";
   resultMsg.textContent = msg;
   resultCard.scrollIntoView({ behavior: "smooth", block: "start" });
 }

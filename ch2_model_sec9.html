@@ -45,7 +45,7 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Արտադրյալից գումար և գումարից արտադրյալ անցման բանաձևերը</h1>
-<p class="sub">Ընտրե՛ք ուղղությունը և շարժե՛ք α-ի ու β-ի սահիչները՝ ստուգելու համար բանաձևերի ճշտությունը թվային օրինակով։</p>
+<p class="sub">Ընտրի՛ր ուղղությունը և շարժի՛ր α-ի ու β-ի սահիչները՝ ստուգելու համար բանաձևերի ճշտությունը թվային օրինակով։</p>
 
 <div class="card">
   <div class="btnrow" id="modeRow"></div>
@@ -60,12 +60,17 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 
 <div class="card">
   <div class="formula" id="formulaLine">sinα·cosβ = ½[sin(α+β) + sin(α−β)]</div>
-  <div class="num" id="leftLine">sin70°·cos20° = 0.883</div>
-  <div class="num" id="rightLine">½[sin(90°) + sin(50°)] = 0.883</div>
+  <div class="num" id="leftLine">sin70°·cos20° ≈ 0,883</div>
+  <div class="num" id="rightLine">½[sin(90°) + sin(50°)] ≈ 0,883</div>
   <div class="check" id="checkLine">✓ Համընկնում է</div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 const aSlider = document.getElementById('aSlider');
 const bSlider = document.getElementById('bSlider');
@@ -87,16 +92,16 @@ function update(){
     formula = 'sinα·cosβ = ½[sin(α+β) + sin(α−β)]';
     const left = sa*cb;
     const right = 0.5*(Math.sin((a+b)*Math.PI/180) + Math.sin((a-b)*Math.PI/180));
-    leftStr = `sin${a}°·cos${b}° = ${left.toFixed(3)}`;
-    rightStr = `½[sin(${a+b}°) + sin(${a-b}°)] = ${right.toFixed(3)}`;
+    leftStr = `sin${a}°·cos${b}° ${Eq(left)}`;
+    rightStr = `½[sin(${An(a+b)}°) + sin(${An(a-b)}°)] ${Eq(right)}`;
     ok = Math.abs(left-right)<1e-3;
   } else {
     formula = 'sinα + sinβ = 2·sin((α+β)/2)·cos((α−β)/2)';
     const left = sa+sb;
     const half1 = (a+b)/2*Math.PI/180, half2 = (a-b)/2*Math.PI/180;
     const right = 2*Math.sin(half1)*Math.cos(half2);
-    leftStr = `sin${a}° + sin${b}° = ${left.toFixed(3)}`;
-    rightStr = `2·sin(${((a+b)/2).toFixed(1)}°)·cos(${((a-b)/2).toFixed(1)}°) = ${right.toFixed(3)}`;
+    leftStr = `sin${a}° + sin${b}° ${Eq(left)}`;
+    rightStr = `2·sin(${An((a+b)/2)}°)·cos(${An((a-b)/2)}°) ${Eq(right)}`;
     ok = Math.abs(left-right)<1e-3;
   }
   document.getElementById('formulaLine').textContent = formula;
@@ -123,6 +128,6 @@ bSlider.addEventListener('input', update);
 update();
 
 </script>
-<footer>Գլուխ 2 · §9 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §9 · Դինամիկ մոդել</footer>
 </body>
 </html>

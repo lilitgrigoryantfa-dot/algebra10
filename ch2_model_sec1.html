@@ -45,11 +45,11 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 10px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
 <h1>Ռադիան, աստիճան և բացասական անկյուններ</h1>
-<p class="sub">Շարժե՛ք սահիչը (նաև դեպի բացասական արժեքներ)՝ տեսնելու, թե ինչպես է անկյան ուղղությունը որոշում աստիճան/ռադիան փոխակերպումն ու շարժման ուղղությունը։</p>
+<p class="sub">Շարժի՛ր սահիչը (նաև դեպի բացասական արժեքներ) և տե՛ս անկյան աստիճանային և ռադիանային արժեքներն ու պտույտի ուղղությունը։</p>
 
 <div class="card">
   <svg id="circleSvg" viewBox="0 0 320 320"></svg>
-  <div class="legend" id="dirLegend">Ուղղություն՝ ժամացույցի սլաքի հակառակ (դրական)</div>
+  <div class="legend" id="dirLegend">Ուղղություն՝ ժամացույցի սլաքին հակառակ (դրական)</div>
 </div>
 
 <div class="card">
@@ -62,16 +62,21 @@ footer{text-align:center; font-size:0.72rem; color:#8a8794; margin-top:6px;}
   <div class="row">
     <div class="pill"><div class="lab">Աստիճան</div><div class="val" id="degVal">60°</div></div>
     <div class="pill"><div class="lab">Ռադիան</div><div class="val" id="radVal">π/3</div></div>
-    <div class="pill"><div class="lab">Աղեղի երկարություն (r=1)</div><div class="val" id="arcVal">1.047</div></div>
+    <div class="pill"><div class="lab">Աղեղի երկարություն (r = 1)</div><div class="val" id="arcVal">1,047</div></div>
   </div>
 </div>
 
 <div class="card">
-  <div class="formula">Ռադիան = աստիճան × (π / 180)</div>
-  <div class="formula" id="convFormula">60° × (π/180) = 1.047 ռադիան</div>
+  <div class="formula">α° = α · π/180 ռադիան</div>
+  <div class="formula" id="convFormula">60 · π/180 ≈ 1,047 ռադիան</div>
 </div>
 
 <script>
+// թվերի գրառումը՝ ստորակետով և − նշանով
+const Fx = x => { const r=Math.round(x*1000)/1000; let s = Math.abs(x-r)<1e-9 ? String(r===0?0:r) : x.toFixed(3);
+  if(Number(s)===0) s='0'; return s.replace('.',',').replace('-','−'); };
+const Eq = x => (Math.abs(x-Math.round(x*1000)/1000)<1e-9 ? '= ' : '≈ ')+Fx(x);
+const An = d => String(Math.round(d*10)/10).replace('.',',').replace('-','−');
 
 function normDeg(d){ return ((d%360)+360)%360; }
 function quadrantOf(deg){
@@ -124,20 +129,21 @@ function render(deg){
   const startX = CX + arcR, startY = CY;
 
   let g = '';
-  g += `<path d="M ${startX} ${startY} A ${arcR} ${arcR} 0 ${large} ${sweep} ${ax} ${ay}" fill="none" stroke="#E4287C" stroke-width="2.5"/>`;
+  if(Math.abs(deg)>=360) g += `<circle cx="${CX}" cy="${CY}" r="${arcR}" fill="none" stroke="#E4287C" stroke-width="2.5"/>`;
+  else g += `<path d="M ${startX} ${startY} A ${arcR} ${arcR} 0 ${large} ${sweep} ${ax} ${ay}" fill="none" stroke="#E4287C" stroke-width="2.5"/>`;
   g += `<line x1="${CX}" y1="${CY}" x2="${p.x}" y2="${p.y}" stroke="#1F6E63" stroke-width="2.5"/>`;
   g += `<circle cx="${p.x}" cy="${p.y}" r="5.5" fill="#E4287C"/>`;
   g += `<circle cx="${CX}" cy="${CY}" r="3" fill="#1B1B22"/>`;
   document.getElementById('dynamicG').innerHTML = g;
 
-  document.getElementById('angleReadout').textContent = deg.toFixed(0)+'°';
-  document.getElementById('degVal').textContent = deg.toFixed(0)+'°';
+  document.getElementById('angleReadout').textContent = An(deg)+'°';
+  document.getElementById('degVal').textContent = An(deg)+'°';
   document.getElementById('radVal').textContent = radToPiString(deg);
-  document.getElementById('arcVal').textContent = Math.abs(deg*Math.PI/180).toFixed(3);
+  document.getElementById('arcVal').textContent = Fx(Math.abs(deg*Math.PI/180));
   document.getElementById('convFormula').textContent =
-    deg.toFixed(0)+'° × (π/180) = '+(deg*Math.PI/180).toFixed(3)+' ռադիան';
-  document.getElementById('dirLegend').textContent = deg>=0
-    ? 'Ուղղություն՝ ժամացույցի սլաքի հակառակ (դրական անկյուն)'
+    An(deg)+'° = '+An(deg)+' · π/180 '+Eq(deg*Math.PI/180)+' ռադիան';
+  document.getElementById('dirLegend').textContent = deg===0 ? 'Պտույտ չկա' : deg>0
+    ? 'Ուղղություն՝ ժամացույցի սլաքին հակառակ (դրական անկյուն)'
     : 'Ուղղություն՝ ժամացույցի սլաքի ուղղությամբ (բացասական անկյուն)';
 }
 
@@ -148,12 +154,12 @@ const presets = [-270,-180,-90,-45,0,45,90,180,270,360];
 const presetRow = document.getElementById('presetRow');
 presets.forEach(p=>{
   const b = document.createElement('button');
-  b.className='btn'; b.textContent=p+'°';
+  b.className='btn'; b.textContent=An(p)+'°';
   b.onclick=()=>{ slider.value=p; render(p); };
   presetRow.appendChild(b);
 });
 
 </script>
-<footer>Գլուխ 2 · §1 · Ինտերակտիվ մոդել</footer>
+<footer>Գլուխ 2 · §1 · Դինամիկ մոդել</footer>
 </body>
 </html>
