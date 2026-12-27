@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ծառաձև դիագրամ. Աշոտ և Գոռ</title>
+<title>Ծառաձև դիագրամ. ծիրանի արկղերը</title>
 <style>
 /* Layout: n-slider + presets -> flat-distribution bar chart -> two-formula verification panel -> non-uniform counterexample -> investigation. House palette shared with the chapter's other models. */
 :root{
@@ -88,19 +88,19 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
 </head>
 <body>
 <a href="index.html" style="display:inline-block;margin:0 0 12px;background:#2E3192;color:#fff;text-decoration:none;font:bold 13px Arial;padding:6px 10px;border-radius:8px">← Գլխավոր</a>
-<h1>Ծառաձև դիագրամ. Աշոտ և Գոռ</h1>
-<p class="lede">Դու ուզում ես դարպասապահ լինել, բայց դա կախված է նրանից, թե ով է այդ օրը մարզիչը։ Փոխի՛ր հավանականությունները սահիչներով և քայլ առ քայլ կառուցի՛ր ծառաձև դիագրամը։ Ճյուղերի երկայնքով հավանականությունները բազմապատկում ենք, իսկ տարբեր ճանապարհներինը՝ գումարում։</p>
+<h1>Ծառաձև դիագրամ. ծիրանի արկղերը</h1>
+<p class="lede">Խանութը ծիրանի արկղեր ստանում է Արմավիրից և Արարատից։ Պատահականորեն ընտրում ենք մեկ արկղ. ծիրանը կա՛մ հասած է, կա՛մ՝ ոչ։ Փոխի՛ր հավանականությունները սահիչներով և քայլ առ քայլ կառուցի՛ր ծառաձև դիագրամը։ Ճյուղերի երկայնքով հավանականությունները բազմապատկում ենք, իսկ տարբեր ճանապարհներինը՝ գումարում։</p>
 
 <div class="card">
   <h2><span class="n">1</span>Կառուցի՛ր ծառը</h2>
   <div class="presets">
-    <button data-p="0.6" data-a="0.5" data-b="0.3" class="active">Գրքի օրինակը</button>
-    <button data-p="0.8" data-a="0.5" data-b="0.3">Աշոտը հաճախ է</button>
-    <button data-p="0.2" data-a="0.5" data-b="0.3">Գոռը հաճախ է</button>
+    <button data-p="0.8" data-a="0.9" data-b="0.6" class="active">Գրքի օրինակը</button>
+    <button data-p="0.5" data-a="0.9" data-b="0.6">Հավասար քանակով</button>
+    <button data-p="0.2" data-a="0.9" data-b="0.6">Արարատից շատ են</button>
   </div>
-  <div class="sliderRow"><label>P(Աշոտ մարզիչ է) <b id="pVal">0,6</b></label><input type="range" id="pS" min="0" max="1" step="0.05" value="0.6"></div>
-  <div class="sliderRow"><label>P(դարպասապահ | Աշոտ) <b id="aVal">0,5</b></label><input type="range" id="aS" min="0" max="1" step="0.05" value="0.5"></div>
-  <div class="sliderRow"><label>P(դարպասապահ | Գոռ) <b id="bVal">0,3</b></label><input type="range" id="bS" min="0" max="1" step="0.05" value="0.3"></div>
+  <div class="sliderRow"><label>P(Արմավիրից է) <b id="pVal">0,8</b></label><input type="range" id="pS" min="0" max="1" step="0.05" value="0.8"></div>
+  <div class="sliderRow"><label>P(հասած է | Արմավիր) <b id="aVal">0,9</b></label><input type="range" id="aS" min="0" max="1" step="0.05" value="0.9"></div>
+  <div class="sliderRow"><label>P(հասած է | Արարատ) <b id="bVal">0,6</b></label><input type="range" id="bS" min="0" max="1" step="0.05" value="0.6"></div>
   <div class="svgwrap"><svg id="tree" viewBox="0 0 680 300"></svg></div>
   <div class="stepRow"><button id="prev" type="button">← Հետ</button><span class="lab" id="stepLab"></span><button id="next" type="button">Առաջ →</button></div>
 </div>
@@ -109,7 +109,7 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
   <h2><span class="n">2</span>Հաշվարկները</h2>
   <table class="paths" id="tbl"></table>
   <div class="formulaGrid" style="margin-top:12px">
-    <div class="fbox"><div class="ftitle">Դարպասապահ լինելու հավանականություն</div><div class="frow"><span id="yesF">—</span><span id="yesV">—</span></div></div>
+    <div class="fbox"><div class="ftitle">Ծիրանը հասած լինելու հավանականություն</div><div class="frow"><span id="yesF">—</span><span id="yesV">—</span></div></div>
     <div class="fbox"><div class="ftitle">Բոլոր ճանապարհների գումարը</div><div class="frow"><span id="sumF">—</span><span id="sumV">—</span></div></div>
   </div>
   <span class="matchBadge ok" id="chk">✓ Գումարը 1 է, հաշվարկը ճիշտ է</span>
@@ -118,24 +118,24 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
 <div class="card">
   <h2><span class="n">3</span>Հետազոտական մաս</h2>
   <div class="quest">
-    <p class="q">1) Ընտրի՛ր «Գրքի օրինակը»։ Որքա՞ն է դարպասապահ լինելու հավանականությունը։ Ո՞ր ճանապարհներն ես գումարում և ինչո՞ւ։</p>
+    <p class="q">1) Ընտրի՛ր «Գրքի օրինակը»։ Որքա՞ն է հավանականությունը, որ ծիրանը հասած է։ Ո՞ր ճանապարհներն ես գումարում և ինչո՞ւ։</p>
     <textarea data-key="tree-q1" placeholder="Գրի՛ր քո պատասխանը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">«Այո» ավարտվող երկու ճանապարհներն են՝ Աշոտ — Այո (0,6 · 0,5 = 0,3) և Գոռ — Այո (0,4 · 0,3 = 0,12)։ Դրանք իրար բացառող տարբեր ճանապարհներ են, ուստի գումարում ենք՝ 0,3 + 0,12 = 0,42։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">«Հասած է» ելքով ավարտվող երկու ճանապարհներն են՝ Արմավիր — հասած է (0,8 · 0,9 = 0,72) և Արարատ — հասած է (0,2 · 0,6 = 0,12)։ Դրանք իրար բացառող տարբեր ճանապարհներ են, ուստի գումարում ենք՝ 0,72 + 0,12 = 0,84։</div></details>
   </div>
   <div class="quest">
-    <p class="q">2) Առաջին սահիչը դի՛ր 1 (Աշոտը միշտ մարզիչ է)։ Ի՞նչ է լինում Գոռի ճյուղի հետ, և ինչի՞ է հավասար դարպասապահ լինելու հավանականությունը։</p>
+    <p class="q">2) Առաջին սահիչը դի՛ր 1 (բոլոր արկղերն Արմավիրից են)։ Ի՞նչ է լինում Արարատի ճյուղի հետ, և ինչի՞ է հավասար հավանականությունը, որ ծիրանը հասած է։</p>
     <textarea data-key="tree-q2" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Գոռի ճյուղի հավանականությունը դառնում է 0, ուստի նրա ճանապարհները 0 են։ Դարպասապահ լինելու հավանականությունը հավասար է երկրորդ սահիչի արժեքին՝ P(դարպասապահ | Աշոտ)-ին։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Արարատի ճյուղի հավանականությունը դառնում է 0, ուստի նրա ճանապարհները 0 են։ Ծիրանը հասած լինելու հավանականությունը հավասար է երկրորդ սահիչի արժեքին՝ P(հասած է | Արմավիր)-ին։</div></details>
   </div>
   <div class="quest">
-    <p class="q">3) Երկրորդ և երրորդ սահիչներին տո՛ւր նույն արժեքը։ Փոխի՛ր առաջին սահիչը։ Փոխվո՞ւմ է արդյոք դարպասապահ լինելու հավանականությունը։</p>
+    <p class="q">3) Երկրորդ և երրորդ սահիչներին տո՛ւր նույն արժեքը։ Փոխի՛ր առաջին սահիչը։ Փոխվո՞ւմ է արդյոք հավանականությունը, որ ծիրանը հասած է։</p>
     <textarea data-key="tree-q3" placeholder="Գրի՛ր քո դիտարկումը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Հավանականությունը չի փոխվում և հավասար է այդ ընդհանուր արժեքին։ Իրոք, p · a + (1 − p) · a = a. մարզիչը չի ազդում դարպասապահ լինելու վրա։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Հավանականությունը չի փոխվում և հավասար է այդ ընդհանուր արժեքին։ Իրոք, p · a + (1 − p) · a = a. արկղի տեղը չի ազդում հասած լինելու վրա։</div></details>
   </div>
   <div class="quest">
     <p class="q">4) Ինչո՞ւ ենք ճյուղերի երկայնքով բազմապատկում, իսկ տարբեր ճանապարհների հավանականությունները՝ գումարում։ Բացատրի՛ր քո բառերով։</p>
     <textarea data-key="tree-q4" placeholder="Գրի՛ր քո բացատրությունը..."></textarea>
-    <details class="reveal"><summary>Հուշում</summary><div class="ans">Մեկ ճանապարհի վրա երկու քայլն էլ պետք է կատարվեն (օրինակ՝ Աշոտը լինի մարզիչ և քեզ դարպասապահ նշանակի), այդ պատճառով հավանականությունները բազմապատկում ենք։ Եթե ցանկալի ելքը կարող է ստացվել տարբեր ճանապարհներով, բավական է, որ իրականանա դրանցից մեկը, ուստի հավանականությունները գումարում ենք։</div></details>
+    <details class="reveal"><summary>Հուշում</summary><div class="ans">Մեկ ճանապարհի վրա երկու քայլն էլ պետք է կատարվեն (օրինակ՝ արկղը լինի Արմավիրից, և ծիրանը հասած լինի), այդ պատճառով հավանականությունները բազմապատկում ենք։ Եթե ցանկալի ելքը կարող է ստացվել տարբեր ճանապարհներով, բավական է, որ իրականանա դրանցից մեկը, ուստի հավանականությունները գումարում ենք։</div></details>
   </div>
 </div>
 
@@ -171,21 +171,21 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
     svg.appendChild(el("circle",{cx:R[0],cy:R[1],r:7,fill:"none",stroke:"#1E7FD6","stroke-width":2.5}));
     arrow(svg,R[0]+6,R[1]-3,A[0]-8,A[1]+8,NAVY); arrow(svg,R[0]+6,R[1]+3,G[0]-8,G[1]-8,NAVY);
     T(svg,K>1?86:98,K>1?86:92,fmt(v.p),NAVY,15,700,"middle"); T(svg,K>1?86:98,K>1?216:212,fmt(v.q),NAVY,15,700,"middle");
-    T(svg,A[0]+4,A[1]-16,"Աշոտ",NAVY,16,400); T(svg,G[0]+4,G[1]+16,"Գոռ",NAVY,16,400);
+    T(svg,A[0]+4,A[1]-16,"Արմավիր",NAVY,16,400); T(svg,G[0]+4,G[1]+16,"Արարատ",NAVY,16,400);
     if(step>=1){
-      var pr=[v.a,v.na,v.b,v.nb], lab=["Այո","Ո՛չ","Այո","Ո՛չ"], src=[A,A,G,G];
+      var pr=[v.a,v.na,v.b,v.nb], lab=K>1?["հասած","ոչ","հասած","ոչ"]:["հասած է","հասած չէ","հասած է","հասած չէ"], src=[A,A,G,G];
       for(var i=0;i<4;i++){
         var s=src[i], up=(i%2===0);
-        arrow(svg,s[0]+60,s[1]+(up?-4:4),L[i][0]-8,L[i][1],NAVY);
-        T(svg,(s[0]+60+L[i][0])/2,(s[1]+L[i][1])/2+(up?-14:14)*K,fmt(pr[i]),up?PNK:ORG,14,700,"middle");
+        arrow(svg,s[0]+(K>1?120:84),s[1]+(up?-4:4),L[i][0]-8,L[i][1],NAVY);
+        T(svg,(s[0]+(K>1?120:84)+L[i][0])/2,(s[1]+L[i][1])/2+(up?-14:14)*K,fmt(pr[i]),up?PNK:ORG,14,700,"middle");
         T(svg,L[i][0]+6,L[i][1],lab[i],NAVY,15,400);
       }
     }
     if(step>=2){
       var prod=[v.p*v.a,v.p*v.na,v.q*v.b,v.q*v.nb], f=[[v.p,v.a],[v.p,v.na],[v.q,v.b],[v.q,v.nb]];
       for(var j=0;j<4;j++){
-        svg.appendChild(el("line",{x1:450,y1:L[j][1],x2:490,y2:L[j][1],stroke:NAVY,"stroke-width":1.2,"stroke-dasharray":"2,4"}));
-        T(svg,496,L[j][1],(K>1 ? "" : fmt(f[j][0])+" · "+fmt(f[j][1])+" = ")+fmt(prod[j]),NAVY,13,700);
+        svg.appendChild(el("line",{x1:K>1?496:487,y1:L[j][1],x2:K>1?506:498,y2:L[j][1],stroke:NAVY,"stroke-width":1.2,"stroke-dasharray":"2,4"}));
+        T(svg,K>1?512:503,L[j][1],(K>1 ? "" : fmt(f[j][0])+" · "+fmt(f[j][1])+" = ")+fmt(prod[j]),NAVY,13,700);
       }
     }
     if(step>=3){
@@ -197,7 +197,7 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
     document.getElementById("next").disabled=(step===3);
     // table
     var prod2=[v.p*v.a,v.p*v.na,v.q*v.b,v.q*v.nb];
-    var rows=[["Աշոտ — Այո",v.p,v.a,prod2[0],1],["Աշոտ — Ո՛չ",v.p,v.na,prod2[1],0],["Գոռ — Այո",v.q,v.b,prod2[2],1],["Գոռ — Ո՛չ",v.q,v.nb,prod2[3],0]];
+    var rows=[["Արմավիր — հասած է",v.p,v.a,prod2[0],1],["Արմավիր — հասած չէ",v.p,v.na,prod2[1],0],["Արարատ — հասած է",v.q,v.b,prod2[2],1],["Արարատ — հասած չէ",v.q,v.nb,prod2[3],0]];
     var h='<tr><th>Ճանապարհ</th><th>1-ին ճյուղ</th><th>2-րդ ճյուղ</th><th>Արտադրյալ</th></tr>';
     rows.forEach(function(r){ h+='<tr'+(r[4]?' class="yes"':'')+'><td>'+r[0]+'</td><td>'+fmt(r[1])+'</td><td>'+fmt(r[2])+'</td><td><b>'+fmt(r[3])+'</b></td></tr>'; });
     document.getElementById("tbl").innerHTML=h;
@@ -220,7 +220,7 @@ table.paths tr.yes td{background:color-mix(in srgb, var(--accent-2) 9%, transpar
   document.getElementById("prev").addEventListener("click",function(){ if(step>0){step--;draw();} });
   document.getElementById("next").addEventListener("click",function(){ if(step<3){step++;draw();} });
   document.querySelectorAll(".quest textarea[data-key]").forEach(function(ta){
-    var key="tree-diagram-"+ta.getAttribute("data-key");
+    var key="tree-apricot-"+ta.getAttribute("data-key");
     try{ var saved=localStorage.getItem(key); if(saved) ta.value=saved; }catch(e){}
     ta.addEventListener("input",function(){ try{ localStorage.setItem(key,ta.value); }catch(e){} });
   });
